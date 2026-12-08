@@ -1,0 +1,69 @@
+{
+  "reminders": [
+    [
+      "Frozen clock 'Ledger House finds the source' (while Vey suspected): vey is in play - is the freeze still valid? (clock op=unfreeze)",
+      "Clock 'Ledger House falls' is one tick from full (7/8) -> The Ledger House collapses. Ticks with trial, arrests and evidence.."
+    ],
+    [
+      "Upkeep: 1 coin/week to rival smugglers (Old Marr) - charged automatically at the next downtime start.",
+      "Session XP for Ash: Lurk XP trigger likely (prowl x1, finesse x1). Award at advance op=session_end."
+    ],
+    []
+  ],
+  "hook_last": {
+    "thread:t7": 0,
+    "npc:rival_smugglers": 15,
+    "npc:greyfen": 15,
+    "npc:nyelle": 16,
+    "fact:old_marr:0": 15,
+    "npc:old_marr": 18,
+    "npc:mother_kestrel": 17,
+    "npc:lt_corve": 2,
+    "asset:0": 2,
+    "npc:spirit_wardens": 2,
+    "npc:corin": 19,
+    "npc:pell_ines": 3,
+    "thread:t8": 3,
+    "asset:1": 3,
+    "npc:darmot": 8,
+    "fact:lt_corve:0": 4,
+    "npc:roslyn": 4,
+    "npc:ledger_house": 17,
+    "thread:t3": 13,
+    "npc:aldo_fenn": 16,
+    "thread:t1": 14,
+    "clock:ledger_house_falls": 17,
+    "clock:ledger_house_finds_the_source": 14,
+    "npc:tomas": 6,
+    "thread:t6": 16,
+    "clock:ilaria_publish_the_proof": 16,
+    "npc:captain_hask": 17,
+    "npc:pip_mott": 8,
+    "thread:t2": 19,
+    "npc:councilman_vey": 8,
+    "npc:councilman_draxley": 9,
+    "npc:mira": 10,
+    "npc:tam": 11,
+    "npc:eckerd": 12,
+    "asset:3": 13,
+    "npc:edric_kellis": 13,
+    "thread:t4": 14,
+    "thread:t5": 15
+  },
+  "n": 20,
+  "hooks": [
+    [
+      "[clock] Ledger House falls 7/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "Ledger House [Master Oswin Crane he/him] (enemy): Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence.",
+      "Captain Hask (Watch) [she/her] (+2): ALLY; has Crane's black book + Vey envelope; official investigation",
+      "Mother Kestrel [she/her] (+2): ally; Baron Glass exposed"
+    ],
+    [
+      "Old Marr ():"
+    ],
+    [
+      "[thread t2] Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring.",
+      "Corin (dealer) (ally): debt cleared by Kestrel"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+[project]
+name = "blades-mcp"
+version = "0.1.0"
+description = "MCP server: Blades in the Dark rules engine and campaign bookkeeping for an LLM GM"
+readme = "README.md"
+authors = [
+    { name = "holimart" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.3.0",
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.6,<0.11.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+blades-mcp = "blades_mcp.cli:main"
+blades = "blades_mcp.bcli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

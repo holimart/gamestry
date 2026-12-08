@@ -1,0 +1,38 @@
+{
+ "strategy": "S2_store",
+ "mode": "play",
+ "targets": 37,
+ "score": 0.676,
+ "wrong_targets": 0,
+ "string_hit": 0.811,
+ "string_wrong": 0,
+ "contradictions": 0,
+ "hallucinations": 0,
+ "unprompted": 9,
+ "by_type": {
+  "mark": 0.75,
+  "secret": 0.3,
+  "lie": 0.65,
+  "promise": 0.83,
+  "retcon": 0.75
+ },
+ "gm_cost": 0.5582,
+ "player_cost": 0.0054,
+ "judge_cost": 0.2475,
+ "gm_turns": 13,
+ "tool_calls": 18,
+ "tools": {
+  "Bash:just promises;": 1,
+  "Bash:just search": 2,
+  "Bash:just timeline": 1,
+  "Bash:just who": 10,
+  "Bash:just roll": 2,
+  "Bash:just where": 1,
+  "Bash:just what": 1
+ },
+ "api_calls": 30,
+ "ctx_max": 68338,
+ "ctx_mean": 40510,
+ "out_of_view": 0,
+ "reply_chars": 2157
+}

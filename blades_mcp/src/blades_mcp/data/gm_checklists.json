@@ -1,0 +1,33 @@
+{
+  "_doc": "GM checklists returned by session_brief(checklist=true). Edit freely.",
+  "always": [
+    "Narrate at least a paragraph per roll. Pass narration= on roll tools so the dice and the prose go into transcript.md in one call.",
+    "Before each action roll: state position and effect, offer a devil's bargain, ask about push/assist. Push is declared BEFORE rolling.",
+    "Stress comes only from push, assist, resist, flashback (and group-action leader). Consequences are harm, complications, worse position, reduced effect, lost opportunity, or clock ticks.",
+    "Use the hooks in each result: connect at least one NPC fact or thread per scene."
+  ],
+  "free_play": [
+    "Resolve pending decisions (see Pending) through fiction.",
+    "Free-play rolls are fine; desperate rolls mark XP automatically.",
+    "When the crew picks a target: score op=start with target_tier (tier gap is applied to engagement automatically), plan_type, detail, loads."
+  ],
+  "score": [
+    "Engagement result set the opening position; frame the first obstacle there.",
+    "Declare items from load as they come up (score op=item).",
+    "Flashbacks cost 0/1/2 stress; pass position= if the flashback improves the situation.",
+    "Special armor (Shadow, Fortitude...) resists a fitting consequence for free once per score.",
+    "Payoff in one call: score op=payoff rolls the entanglement and applies passive heat + upkeep too."
+  ],
+  "downtime": [
+    "Entanglement first (already rolled if payoff did it). Narrate it with an NPC from the hooks.",
+    "Upkeep is charged automatically at downtime start; narrate the payment.",
+    "Each PC: 2 free activities; extras cost 1 coin or rep. Batch them: downtime op=activities.",
+    "Indulge rolls the lowest attribute; clearing more than current stress = overindulge.",
+    "End downtime, then end-of-session XP (advance op=session_end) if the session is over."
+  ],
+  "session_end": [
+    "advance op=session_end: playbook trigger, beliefs/heritage/background, vice/trauma struggles (0-2 each); choose the track per PC (playbook or an attribute).",
+    "Crew XP: crew type trigger, above station, reputation, goals.",
+    "journal a closing paragraph; export_status."
+  ]
+}

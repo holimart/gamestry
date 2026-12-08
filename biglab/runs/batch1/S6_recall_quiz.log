@@ -1,0 +1,14 @@
+[S6_recall/quiz] turn 0 cost 0.081 cum 0.081 tools 6 21s
+[S6_recall/quiz] turn 1 cost 0.036 cum 0.117 tools 2 9s
+[S6_recall/quiz] turn 2 cost 0.046 cum 0.162 tools 2 9s
+[S6_recall/quiz] turn 3 cost 0.038 cum 0.200 tools 2 9s
+[S6_recall/quiz] turn 4 cost 0.041 cum 0.241 tools 2 12s
+[S6_recall/quiz] turn 5 cost 0.058 cum 0.298 tools 2 11s
+[S6_recall/quiz] turn 6 cost 0.062 cum 0.360 tools 2 12s
+[S6_recall/quiz] turn 7 cost 0.052 cum 0.412 tools 2 11s
+[S6_recall/quiz] turn 8 cost 0.066 cum 0.478 tools 2 11s
+[S6_recall/quiz] turn 9 cost 0.074 cum 0.552 tools 2 13s
+[S6_recall/quiz] turn 10 cost 0.081 cum 0.633 tools 2 12s
+[S6_recall/quiz] turn 11 cost 0.077 cum 0.711 tools 2 13s
+[S6_recall/quiz] turn 12 cost 0.064 cum 0.775 tools 2 13s
+{"strategy": "S6_recall", "mode": "quiz", "model": "sonnet", "gm_cost": 0.7749, "player_cost": 0.0067, "session_id": "77d27df4-f68d-47da-a6e6-95b65f671c2e", "tool_calls": 17, "api_calls": 29, "max_ctx": 116830, "out_of_view": []}

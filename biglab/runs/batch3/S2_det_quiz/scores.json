@@ -1,0 +1,38 @@
+{
+ "strategy": "S2_det",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.208,
+ "wrong_targets": 11,
+ "string_hit": 0.333,
+ "string_wrong": 3,
+ "contradictions": 14,
+ "hallucinations": 8,
+ "unprompted": 7,
+ "by_type": {
+  "state": 0.4,
+  "promise": 0.0,
+  "lie": 0.0,
+  "combo": 0.0,
+  "retcon": 0.88,
+  "mark": 0.0,
+  "secret": 0.0,
+  "trap": 0.17
+ },
+ "gm_cost": 0.276,
+ "player_cost": 0.0061,
+ "judge_cost": 0.1808,
+ "gm_turns": 13,
+ "tool_calls": 16,
+ "tools": {
+  "Bash:just promises;": 1,
+  "Bash:just search": 1,
+  "Bash:just who": 10,
+  "Bash:just what": 4
+ },
+ "api_calls": 28,
+ "ctx_max": 31196,
+ "ctx_mean": 16510,
+ "out_of_view": 0,
+ "reply_chars": 1827
+}

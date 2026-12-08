@@ -1,0 +1,160 @@
+{
+ "strategy": "S0_raw",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.6971,
+ "player_cost": 0.0056,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0879,
+   "num_turns": 14,
+   "secs": 27,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0567,
+   "num_turns": 8,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0318,
+   "num_turns": 4,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0475,
+   "num_turns": 6,
+   "secs": 19,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0484,
+   "num_turns": 7,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0342,
+   "num_turns": 4,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0469,
+   "num_turns": 4,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0573,
+   "num_turns": 7,
+   "secs": 21,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.054,
+   "num_turns": 7,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0567,
+   "num_turns": 7,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0536,
+   "num_turns": 5,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0575,
+   "num_turns": 7,
+   "secs": 18,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0646,
+   "num_turns": 7,
+   "secs": 20,
+   "error": false
+  }
+ ],
+ "session_id": "d71743c5-ca84-4123-af07-86452c9f7c09",
+ "session": {
+  "tool_calls": 74,
+  "tools": {
+   "Bash:cd corpus;": 1,
+   "Read": 28,
+   "Glob": 2,
+   "Bash:ls /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus/sessions/s34": 1,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus;": 6,
+   "Grep": 33,
+   "Bash:cat /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus/locations/glass_market.md;": 1,
+   "Bash:cat /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus/locations/drowned_eel.md;": 1,
+   "Bash:just roll": 1
+  },
+  "api_calls": 41,
+  "ctx": [
+   5528,
+   5666,
+   8217,
+   10561,
+   13555,
+   14783,
+   16948,
+   18638,
+   20861,
+   21107,
+   23405,
+   24786,
+   25990,
+   27205,
+   28779,
+   30826,
+   32154,
+   32919,
+   35298,
+   36427,
+   38171,
+   39312,
+   43882,
+   44881,
+   46964,
+   48471,
+   49942,
+   51691,
+   52418,
+   53581,
+   55662,
+   56629,
+   58182,
+   59915,
+   60622,
+   61672,
+   63420,
+   65143,
+   66431,
+   67985,
+   70456
+  ],
+  "out_of_view": []
+ }
+}

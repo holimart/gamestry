@@ -1,0 +1,773 @@
+{
+  "_doc": "Core playbooks. starting_actions are the playbook's fixed dots; a new character adds 4 more (max 2 per action at creation). Items: load is how many load slots the item uses (0 = free). Descriptions are short paraphrases; consult the book for full text.",
+  "heritages": [
+    "Akoros",
+    "The Dagger Isles",
+    "Iruvia",
+    "Severos",
+    "Skovlan",
+    "Tycheros"
+  ],
+  "backgrounds": [
+    "Academic",
+    "Labor",
+    "Law",
+    "Trade",
+    "Military",
+    "Noble",
+    "Underworld"
+  ],
+  "vices": [
+    "Faith",
+    "Gambling",
+    "Luxury",
+    "Obligation",
+    "Pleasure",
+    "Stupor",
+    "Weird"
+  ],
+  "standard_items": [
+    {
+      "name": "A Blade or Two",
+      "load": 1
+    },
+    {
+      "name": "Throwing Knives",
+      "load": 1
+    },
+    {
+      "name": "A Pistol",
+      "load": 1
+    },
+    {
+      "name": "A 2nd Pistol",
+      "load": 1
+    },
+    {
+      "name": "A Large Weapon",
+      "load": 2
+    },
+    {
+      "name": "An Unusual Weapon",
+      "load": 1
+    },
+    {
+      "name": "Armor",
+      "load": 2,
+      "grants": "armor"
+    },
+    {
+      "name": "+Heavy",
+      "load": 3,
+      "grants": "heavy_armor"
+    },
+    {
+      "name": "Burglary Gear",
+      "load": 1
+    },
+    {
+      "name": "Climbing Gear",
+      "load": 2
+    },
+    {
+      "name": "Arcane Implements",
+      "load": 1
+    },
+    {
+      "name": "Documents",
+      "load": 1
+    },
+    {
+      "name": "Subterfuge Supplies",
+      "load": 1
+    },
+    {
+      "name": "Demolition Tools",
+      "load": 2
+    },
+    {
+      "name": "Tinkering Tools",
+      "load": 1
+    },
+    {
+      "name": "Lantern",
+      "load": 1
+    },
+    {
+      "name": "Spiritbane Charm",
+      "load": 0
+    }
+  ],
+  "playbooks": {
+    "Cutter": {
+      "summary": "A dangerous and intimidating fighter.",
+      "starting_actions": {
+        "skirmish": 2,
+        "command": 1
+      },
+      "xp_trigger": "You addressed a challenge with violence or coercion.",
+      "starting_ability_hint": "Pick one special ability.",
+      "abilities": [
+        {
+          "name": "Battleborn",
+          "text": "You may expend your special armor to reduce harm from an attack in combat or to push yourself during a fight.",
+          "special_armor": true,
+          "resist_scope": [
+            "physical"
+          ],
+          "push_actions": [
+            "skirmish",
+            "wreck"
+          ],
+          "push_keywords": [
+            "fight",
+            "melee",
+            "brawl",
+            "duel",
+            "combat"
+          ]
+        },
+        {
+          "name": "Bodyguard",
+          "text": "When you protect a teammate, take +1d to your resistance roll. When you gather info to anticipate threats, take +1 effect."
+        },
+        {
+          "name": "Ghost Fighter",
+          "text": "You may imbue your hands, melee weapons or tools with spirit energy and grapple with spirits."
+        },
+        {
+          "name": "Leader",
+          "text": "When you Command a cohort in combat, they continue to fight when they would otherwise break. They get +1 effect and 1 armor."
+        },
+        {
+          "name": "Mule",
+          "text": "Your load limits are higher: light 5, normal 7, heavy 8."
+        },
+        {
+          "name": "Not to Be Trifled With",
+          "text": "Push yourself to perform a feat of physical force verging on the superhuman, or to engage a small gang on equal footing."
+        },
+        {
+          "name": "Savage",
+          "text": "When you unleash violence, it's especially frightening; +1d to Command those who are cowed."
+        },
+        {
+          "name": "Vigorous",
+          "text": "You recover from harm faster: tick one extra healing segment. Take +1d to healing treatment rolls."
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine hand weapon",
+          "load": 1
+        },
+        {
+          "name": "Fine heavy weapon",
+          "load": 2
+        },
+        {
+          "name": "Scary weapon or tool",
+          "load": 1
+        },
+        {
+          "name": "Manacles & chain",
+          "load": 0
+        },
+        {
+          "name": "Rage essence vial",
+          "load": 0
+        },
+        {
+          "name": "Spiritbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Marlane, a pugilist",
+        "Chael, a vicious thug",
+        "Mercy, a cold killer",
+        "Grace, an extortionist",
+        "Sawtooth, a physicker"
+      ],
+      "xp_trigger_actions": [
+        "skirmish",
+        "command"
+      ]
+    },
+    "Hound": {
+      "summary": "A deadly sharpshooter and tracker.",
+      "starting_actions": {
+        "hunt": 2,
+        "survey": 1
+      },
+      "xp_trigger": "You addressed a challenge with tracking or violence.",
+      "abilities": [
+        {
+          "name": "Sharpshooter",
+          "text": "Push yourself to make a ranged attack at extreme distance, or to maintain a steady rate of suppression fire."
+        },
+        {
+          "name": "Focused",
+          "text": "You may expend your special armor to resist a consequence of surprise or mental harm, or to push yourself for ranged combat or tracking.",
+          "special_armor": true,
+          "resist_scope": [
+            "surprise",
+            "mental"
+          ],
+          "push_actions": [
+            "hunt",
+            "survey"
+          ],
+          "push_keywords": [
+            "track",
+            "shoot",
+            "ranged",
+            "aim",
+            "trail"
+          ]
+        },
+        {
+          "name": "Ghost Hunter",
+          "text": "Your hunting pet is imbued with spirit energy (choose arcane abilities)."
+        },
+        {
+          "name": "Scout",
+          "text": "When you gather info to locate a target, get +1 effect. When you hide in a prepared position, +1d to rolls to avoid detection."
+        },
+        {
+          "name": "Survivor",
+          "text": "From hard won experience or occult ritual, you are immune to the poisonous miasma of the deathlands; +1 stress box."
+        },
+        {
+          "name": "Tough As Nails",
+          "text": "Penalties from harm are one level less severe (level 4 harm still fatal)."
+        },
+        {
+          "name": "Vengeful",
+          "text": "You gain an additional XP trigger: you got payback against someone who harmed you or someone you care about."
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine pair of pistols",
+          "load": 1
+        },
+        {
+          "name": "Fine long rifle",
+          "load": 2
+        },
+        {
+          "name": "Electroplasmic ammunition",
+          "load": 1
+        },
+        {
+          "name": "A trained hunting pet",
+          "load": 0
+        },
+        {
+          "name": "Spyglass",
+          "load": 1
+        },
+        {
+          "name": "Spiritbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Steiner, an assassin",
+        "Celene, a sentinel",
+        "Melvir, a physicker",
+        "Veleris, a spy",
+        "Casta, a bounty hunter"
+      ],
+      "_todo": "Only 7 of 8 Hound abilities transcribed; add the missing one from the book.",
+      "xp_trigger_actions": [
+        "hunt",
+        "skirmish"
+      ]
+    },
+    "Leech": {
+      "summary": "A saboteur and technician.",
+      "starting_actions": {
+        "tinker": 2,
+        "wreck": 1
+      },
+      "xp_trigger": "You addressed a challenge with technical skill or mayhem.",
+      "abilities": [
+        {
+          "name": "Alchemist",
+          "text": "When you invent or craft a creation with alchemical features, take +1 result level. You begin with one special formula already known."
+        },
+        {
+          "name": "Analyst",
+          "text": "During downtime, you get two ticks to distribute among any long term project clocks that involve investigation or learning a new formula or design plan."
+        },
+        {
+          "name": "Artificer",
+          "text": "When you invent or craft a creation with spark-craft features, take +1 result level. You begin with one special design already known."
+        },
+        {
+          "name": "Fortitude",
+          "text": "You may expend your special armor to resist a consequence of fatigue, weakness, or chemical effects, or to push yourself when working with technical skill or handling alchemicals.",
+          "special_armor": true,
+          "resist_scope": [
+            "fatigue",
+            "weakness",
+            "poison"
+          ],
+          "push_actions": [
+            "tinker"
+          ],
+          "push_keywords": [
+            "alchemical",
+            "technical",
+            "tinker",
+            "brew",
+            "mechanism"
+          ]
+        },
+        {
+          "name": "Ghost Ward",
+          "text": "Push yourself to make an area anathema or enticing to spirits."
+        },
+        {
+          "name": "Physicker",
+          "text": "You can Tinker with bones, blood, and bodily humours to treat wounds or stabilize the dying. You may study a malady or corpse. Everyone in your crew (including you) gets +1d to their healing treatment rolls.",
+          "healing_bonus": 1
+        },
+        {
+          "name": "Saboteur",
+          "text": "When you Wreck, the work is much quieter than it should be and the damage is very well-hidden from casual inspection."
+        },
+        {
+          "name": "Venomous",
+          "text": "Choose a drug or poison. You have become immune to it and can secrete it through your skin or saliva."
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine tinkering tools",
+          "load": 1
+        },
+        {
+          "name": "Fine wrecking tools",
+          "load": 2
+        },
+        {
+          "name": "Blowgun & darts, syringes",
+          "load": 1
+        },
+        {
+          "name": "Bandolier (3 uses)",
+          "load": 1
+        },
+        {
+          "name": "Bandolier (3 uses) #2",
+          "load": 1
+        },
+        {
+          "name": "Gadgets",
+          "load": 1
+        },
+        {
+          "name": "Spiritbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Stazia, an apothecary",
+        "Veldren, a psychonaut",
+        "Eckerd, a corpse thief",
+        "Jul, a blood dealer",
+        "Malista, a priestess"
+      ],
+      "xp_trigger_actions": [
+        "tinker",
+        "wreck"
+      ]
+    },
+    "Lurk": {
+      "summary": "A stealthy infiltrator and burglar.",
+      "starting_actions": {
+        "prowl": 2,
+        "finesse": 1
+      },
+      "xp_trigger": "You addressed a challenge with stealth or evasion.",
+      "abilities": [
+        {
+          "name": "Infiltrator",
+          "text": "You are not affected by quality or Tier when you bypass security measures."
+        },
+        {
+          "name": "Ambush",
+          "text": "When you attack from hiding or spring a trap, you get +1d."
+        },
+        {
+          "name": "Daredevil",
+          "text": "When you roll a desperate action, you get +1d to your roll if you also take -1d to any resistance rolls against consequences from your action."
+        },
+        {
+          "name": "The Devil's Footsteps",
+          "text": "Push yourself to perform a feat of athletics verging on the superhuman, or to maneuver to confuse your enemies so they mistakenly attack each other."
+        },
+        {
+          "name": "Expertise",
+          "text": "Choose one of your action ratings. When you lead a group action using that action, you can suffer only 1 stress at most regardless of the number of failed rolls."
+        },
+        {
+          "name": "Ghost Veil",
+          "text": "Push yourself to shift partially into the ghost field, becoming shadowy and insubstantial for a few minutes."
+        },
+        {
+          "name": "Reflexes",
+          "text": "When there's a question about who acts first, the answer is you."
+        },
+        {
+          "name": "Shadow",
+          "text": "You may expend your special armor to resist a consequence from detection or security measures, or to push yourself for a feat of athletics or stealth.",
+          "special_armor": true,
+          "resist_scope": [
+            "detection",
+            "security"
+          ],
+          "push_actions": [
+            "prowl"
+          ],
+          "push_keywords": [
+            "climb",
+            "leap",
+            "jump",
+            "run",
+            "sneak",
+            "hide",
+            "stealth",
+            "athletic",
+            "balance",
+            "swim",
+            "vault",
+            "scale",
+            "creep"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine lockpicks",
+          "load": 0
+        },
+        {
+          "name": "Fine shadow cloak",
+          "load": 0
+        },
+        {
+          "name": "Light climbing gear",
+          "load": 1
+        },
+        {
+          "name": "Silence potion vial",
+          "load": 1
+        },
+        {
+          "name": "Dark-sight goggles",
+          "load": 1
+        },
+        {
+          "name": "Spiritbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Telda, a beggar",
+        "Darmot, a bluecoat",
+        "Frake, a locksmith",
+        "Roslyn Kellis, a noble",
+        "Petra, a city clerk"
+      ],
+      "xp_trigger_actions": [
+        "prowl",
+        "finesse"
+      ]
+    },
+    "Slide": {
+      "summary": "A subtle manipulator and spy.",
+      "starting_actions": {
+        "sway": 2,
+        "consort": 1
+      },
+      "xp_trigger": "You addressed a challenge with deception or influence.",
+      "abilities": [
+        {
+          "name": "Rook's Gambit",
+          "text": "Take 2 stress to roll your best action rating while performing a different action."
+        },
+        {
+          "name": "Cloak & Dagger",
+          "text": "When you use a disguise or other form of covert misdirection, you get +1d to rolls to confuse or deflect suspicion."
+        },
+        {
+          "name": "Ghost Voice",
+          "text": "You know the secret method to interact with a ghost or demon as if it was a normal human."
+        },
+        {
+          "name": "Like Looking into a Mirror",
+          "text": "You can always tell when someone is lying to you."
+        },
+        {
+          "name": "A Little Something on the Side",
+          "text": "At the end of each downtime phase, you earn +2 stash."
+        },
+        {
+          "name": "Mesmerism",
+          "text": "When you Sway someone, you may cause them to forget that it's happened until they next interact with you."
+        },
+        {
+          "name": "Subterfuge",
+          "text": "You may expend your special armor to resist a consequence from suspicion or persuasion, or to push yourself for subterfuge.",
+          "special_armor": true,
+          "resist_scope": [
+            "suspicion",
+            "persuasion",
+            "deception",
+            "social"
+          ],
+          "push_actions": [
+            "sway"
+          ],
+          "push_keywords": [
+            "lie",
+            "disguise",
+            "bluff",
+            "con",
+            "subterfuge"
+          ]
+        },
+        {
+          "name": "Trust in Me",
+          "text": "You get +1d vs. a target with whom you have an intimate relationship."
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine clothes & jewelry",
+          "load": 0
+        },
+        {
+          "name": "Fine disguise kit",
+          "load": 1
+        },
+        {
+          "name": "Fine loaded dice, trick cards",
+          "load": 0
+        },
+        {
+          "name": "Trance powder",
+          "load": 0
+        },
+        {
+          "name": "A cane-sword",
+          "load": 1
+        },
+        {
+          "name": "Spiritbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Bryl, a drug dealer",
+        "Bazso Baz, a gang leader",
+        "Klyra, a tavern owner",
+        "Nyryx, a prostitute",
+        "Harker, a jail-bird"
+      ],
+      "xp_trigger_actions": [
+        "sway",
+        "consort"
+      ]
+    },
+    "Spider": {
+      "summary": "A devious mastermind.",
+      "starting_actions": {
+        "consort": 2,
+        "study": 1
+      },
+      "xp_trigger": "You addressed a challenge with calculation or conspiracy.",
+      "abilities": [
+        {
+          "name": "Foresight",
+          "text": "Two times per score you can assist a teammate without paying stress. Tell us how you prepared for this."
+        },
+        {
+          "name": "Calculating",
+          "text": "Due to your careful planning, during downtime you may give yourself or another crew member +1 downtime action."
+        },
+        {
+          "name": "Connected",
+          "text": "During downtime, you get +1 result level when you acquire an asset or reduce heat."
+        },
+        {
+          "name": "Functioning Vice",
+          "text": "When you indulge your vice, you may adjust the dice outcome by 1 or 2 (up or down)."
+        },
+        {
+          "name": "Ghost Contract",
+          "text": "When you shake on a deal, you and your partner both have an arcane mark: break it and take level 3 harm 'Cursed'."
+        },
+        {
+          "name": "Jail Bird",
+          "text": "When incarcerated, your wanted level counts as 1 less, Tier as 1 more, and you gain +1 faction status with a faction you help on the inside."
+        },
+        {
+          "name": "Mastermind",
+          "text": "You may expend your special armor to protect a teammate, or to push yourself when you gather information or work on a long-term project.",
+          "special_armor": true,
+          "resist_scope": [
+            "any"
+          ],
+          "push_actions": [
+            "study",
+            "survey"
+          ],
+          "push_keywords": [
+            "gather information",
+            "research",
+            "project",
+            "plan"
+          ]
+        },
+        {
+          "name": "Weaving the Web",
+          "text": "You gain +1d to Consort when you gather information on a target for a score. You get +1d to the engagement roll for that operation."
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine cover identity",
+          "load": 0
+        },
+        {
+          "name": "Fine bottle of whiskey",
+          "load": 1
+        },
+        {
+          "name": "Blueprints",
+          "load": 1
+        },
+        {
+          "name": "Vial of slumber essence",
+          "load": 0
+        },
+        {
+          "name": "Concealed palm pistol",
+          "load": 0
+        },
+        {
+          "name": "Spiritbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Salia, an information broker",
+        "Augus, a master architect",
+        "Jennah, a servant",
+        "Riven, a chemist",
+        "Jeren, a bluecoat archivist"
+      ],
+      "xp_trigger_actions": [
+        "consort",
+        "study"
+      ]
+    },
+    "Whisper": {
+      "summary": "An arcane adept and channeler.",
+      "starting_actions": {
+        "attune": 2,
+        "study": 1
+      },
+      "xp_trigger": "You addressed a challenge with knowledge or arcane power.",
+      "abilities": [
+        {
+          "name": "Compel",
+          "text": "You can Attune to the ghost field to force a nearby ghost to appear and obey a command you give it."
+        },
+        {
+          "name": "Ghost Mind",
+          "text": "You're always aware of supernatural entities in your presence. Take +1d when you gather info about the supernatural."
+        },
+        {
+          "name": "Iron Will",
+          "text": "You're immune to the terror that some supernatural entities inflict on sight. Take +1d to resistance rolls with Resolve."
+        },
+        {
+          "name": "Occultist",
+          "text": "You know the secret ways of the Forgotten Gods and demons."
+        },
+        {
+          "name": "Ritual",
+          "text": "You can Study an occult ritual (or create a new one) to summon a supernatural effect or being."
+        },
+        {
+          "name": "Strange Methods",
+          "text": "When you invent or craft a creation with arcane features, take +1 result level."
+        },
+        {
+          "name": "Tempest",
+          "text": "You can push yourself to unleash a stroke of lightning or a torrent of wind as a weapon."
+        },
+        {
+          "name": "Warded",
+          "text": "You may expend your special armor to resist a supernatural consequence, or to push yourself when you deal with arcane forces.",
+          "special_armor": true,
+          "resist_scope": [
+            "supernatural"
+          ],
+          "push_actions": [
+            "attune"
+          ],
+          "push_keywords": [
+            "arcane",
+            "spirit",
+            "ghost",
+            "ritual"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Fine lightning hook",
+          "load": 1
+        },
+        {
+          "name": "Fine spirit mask",
+          "load": 1
+        },
+        {
+          "name": "Electroplasm vials",
+          "load": 1
+        },
+        {
+          "name": "Spirit bottles (2)",
+          "load": 1
+        },
+        {
+          "name": "Ghost key",
+          "load": 0
+        },
+        {
+          "name": "Demonbane charm",
+          "load": 0
+        }
+      ],
+      "friends": [
+        "Nyryx, a possessor ghost",
+        "Scurlock, a vampire",
+        "Setarra, a demon",
+        "Quellyn, a witch",
+        "Flint, a spirit trafficker"
+      ],
+      "xp_trigger_actions": [
+        "attune",
+        "study"
+      ]
+    }
+  }
+}

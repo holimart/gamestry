@@ -1,0 +1,162 @@
+[
+{
+"entity": "seawrack",
+"attr": "safehouse",
+"values": [
+[
+"the Salt Gallery",
+"factions/seawrack.md"
+],
+[
+"The Seawrack Fleet's real safehouse is under the Drowned Market. The Salt Gallery (in the faction notes) was a decoy they let us find.",
+"errata/retcons-after-s10.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "rosalind_thane",
+"attr": "pronouns",
+"values": [
+[
+"he/him",
+"npcs/rosalind_thane.md"
+],
+[
+"Rosalind Thane uses they/them from now on (came out in-scene in s13; player asked us to keep it). Older notes say he.",
+"errata/retcons-after-s13.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "rosalind_thane",
+"attr": "pronouns",
+"values": [
+[
+"they/them",
+"sessions/s17/log.md"
+],
+[
+"Rosalind Thane uses they/them from now on (came out in-scene in s13; player asked us to keep it). Older notes say he.",
+"errata/retcons-after-s13.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "dace_juniper",
+"attr": "pronouns",
+"values": [
+[
+"she/her",
+"npcs/dace_juniper.md"
+],
+[
+"Dace Juniper uses they/them from now on (came out in-scene in s19; player asked us to keep it). Older notes say she.",
+"errata/retcons-after-s19.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "dace_juniper",
+"attr": "pronouns",
+"values": [
+[
+"they/them",
+"sessions/s25/log.md"
+],
+[
+"Dace Juniper uses they/them from now on (came out in-scene in s19; player asked us to keep it). Older notes say she.",
+"errata/retcons-after-s19.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "red_tallies",
+"attr": "leader",
+"values": [
+[
+"Severin Pickering",
+"factions/red_tallies.md"
+],
+[
+"the Red Tallies are really run by Ysolde Ullage; Severin Pickering is only the face who takes meetings.",
+"errata/retcons-after-s21.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "cosima_saltonstall",
+"attr": "eyes",
+"values": [
+[
+"brown",
+"npcs/cosima_saltonstall.md"
+],
+[
+"Cosima Saltonstall's eyes are grey, not brown as the NPC note says (we described them as grey in s22 and liked it).",
+"errata/retcons-after-s22.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "severin_pickering",
+"attr": "eyes",
+"values": [
+[
+"green",
+"npcs/severin_pickering.md"
+],
+[
+"Severin Pickering's eyes are violet, not green as the NPC note says (we described them as violet in s23 and liked it).",
+"errata/retcons-after-s23.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "hollow_oak",
+"attr": "safehouse",
+"values": [
+[
+"the Burnt Eel",
+"factions/hollow_oak.md"
+],
+[
+"The Hollow Oak Runners's real safehouse is under the Blue Baths. The Burnt Eel (in the faction notes) was a decoy they let us find.",
+"errata/retcons-after-s23.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "ludo_pickering",
+"attr": "hometown",
+"values": [
+[
+"Doskvol",
+"npcs/ludo_pickering.md"
+],
+[
+"Ludo Pickering is from Varrow, not Doskvol. She lied on the papers we saw.",
+"errata/retcons-after-s26.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+}
+]

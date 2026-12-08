@@ -1,0 +1,58 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 36,
+    "consequence:c1": 4,
+    "decision:t7": 4,
+    "decision:t8": 9,
+    "armor_ready:Counting house debtor ledgers": 25,
+    "load:Counting house debtor ledgers": 25,
+    "position:desperate:standard": 13,
+    "position:risky:standard": 14,
+    "session_xp:ash": 26,
+    "position:controlled:standard": 19,
+    "consequence:c2": 20,
+    "frozen_hit:ledger_house_finds_the_source": 35,
+    "frozen:ledger_house_finds_the_source": 26
+  },
+  "reminder_n": 41,
+  "hook_last": {
+    "npc:greyfen": 34,
+    "thread:t2": 1,
+    "npc:rival_smugglers": 2,
+    "fact:old_marr:0": 3,
+    "npc:lt_corve": 5,
+    "npc:ledger_house": 19,
+    "npc:spirit_wardens": 7,
+    "fact:lt_corve:0": 26,
+    "thread:t9": 27,
+    "thread:t3": 20,
+    "thread:t1": 18,
+    "clock:ledger_house_falls": 16,
+    "fact:ledger_house:0": 21,
+    "asset:7": 28,
+    "npc:nyelle": 22,
+    "asset:6": 33,
+    "fact:pell_ines:0": 29,
+    "npc:pip_mott": 30,
+    "fact:ledger_house:1": 35,
+    "thread:t6": 32
+  },
+  "n": 36,
+  "hook_keys": [
+    [
+      "asset:6|[asset] Crane's grey debtor ledger (red-ticked victims, Angel margin note) - loot from Counting house debtor ledgers"
+    ],
+    [
+      "npc:greyfen|Greyfen [he/him] (ally): ex-poisoner apothecary, presumed dead, lives at barge lab; witness"
+    ],
+    [
+      "fact:ledger_house:1|Ledger House [Master Oswin Crane he/him]: Counting house robbed of the debtor ledger and Crane's private daybook; a blank decoy hides the theft for now. Clock Ledger House falls is 6/8 after Ilaria's leverage study (partial: they know someone is reading)."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash has # stress: indulging now will overindulge": 22,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 22
+  },
+  "warn_n": 32,
+  "last_rotation": 22
+}

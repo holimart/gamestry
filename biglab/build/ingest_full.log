@@ -1,0 +1,15 @@
+llm batch 1/129 cost so far $0.006
+llm batch 11/129 cost so far $0.132
+llm batch 21/129 cost so far $0.210
+llm batch 31/129 cost so far $0.286
+llm batch 41/129 cost so far $0.355
+llm batch 51/129 cost so far $0.425
+llm batch 61/129 cost so far $0.491
+llm batch 71/129 cost so far $0.550
+llm batch 81/129 cost so far $0.619
+llm batch 91/129 cost so far $0.696
+llm batch 101/129 cost so far $0.759
+llm batch 111/129 cost so far $0.823
+llm batch 121/129 cost so far $0.894
+{"files": 386, "chunks": 1343, "facts_before": 0, "facts_after": 890}
+{"batches": 129, "cost": 0.9441579499999999, "facts": 4443, "errors": 0}

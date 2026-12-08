@@ -1,0 +1,19 @@
+{
+  "brief_session": "c09d38b5-580e-4c02-ba67-6575e73771a8",
+  "tool_logs": {
+    "toolu_01Eyx4kmNkXJdRKahdX5PnML": null,
+    "toolu_01Nm4LcqgboSvLeCSRSLHL4T": null,
+    "toolu_01URZosw1ASwGSDZ2egaqjtn": null,
+    "toolu_01L6Hw7UQRxHDadRJvrBUmmL": null
+  },
+  "transcript": "/home/martin/.claude/projects/-mnt-work4t-Projects-gamestry-table/c09d38b5-580e-4c02-ba67-6575e73771a8.jsonl",
+  "offset": 92,
+  "buffer": [],
+  "msg_tool": {
+    "msg_011Cho4nWEzNBAy2CLG7vAcw": "toolu_01Eyx4kmNkXJdRKahdX5PnML",
+    "msg_011Cho4nn3zsGhLC5KB8Keun": "toolu_01Nm4LcqgboSvLeCSRSLHL4T",
+    "msg_011Cho4nxJeMq7gGWsqRS41N": "toolu_01URZosw1ASwGSDZ2egaqjtn",
+    "msg_011Cho4o915Fqw4eQbZor1CC": "toolu_01L6Hw7UQRxHDadRJvrBUmmL"
+  },
+  "last_tool": "toolu_01L6Hw7UQRxHDadRJvrBUmmL"
+}

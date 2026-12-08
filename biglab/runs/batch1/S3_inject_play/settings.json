@@ -1,0 +1,15 @@
+{
+ "hooks": {
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "LORE_DIR=/mnt/work4t/Projects/gamestry/biglab/runs/batch1/S3_inject_play/lore PYTHONPATH=/mnt/work4t/Projects/gamestry/biglab/blades_lore /mnt/work4t/Projects/gamestry/blades_mcp/.venv/bin/python -m blades_lore.cli hook inject",
+      "timeout": 20
+     }
+    ]
+   }
+  ]
+ }
+}

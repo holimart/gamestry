@@ -1,0 +1,52 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 0,
+    "armor_ready:Ledger House counting house": 9,
+    "load:Ledger House counting house": 9,
+    "position:desperate:standard": 3,
+    "position:risky:standard": 6,
+    "stress:ash:7": 7,
+    "session_xp:ash": 7,
+    "session_xp:ilaria": 9,
+    "frozen:ledger_house_finds_the_source": 10
+  },
+  "reminder_n": 14,
+  "hook_last": {
+    "npc:ledger_house": 8,
+    "npc:nyelle": 0,
+    "npc:lt_corve": 1,
+    "npc:mother_kestrel": 1,
+    "npc:pell_ines": 2,
+    "npc:corin": 9,
+    "thread:t1": 7,
+    "npc:aldo_fenn": 13,
+    "thread:t2": 4,
+    "thread:t3": 9,
+    "thread:t6": 5,
+    "clock:ledger_house_falls": 12,
+    "npc:pip_mott": 6,
+    "npc:captain_hask": 7,
+    "npc:edric_kellis": 8,
+    "npc:rival_smugglers": 10,
+    "npc:darmot": 10,
+    "clock:ilaria_publish_the_proof": 11,
+    "npc:roslyn": 11,
+    "npc:tomas": 12,
+    "npc:spirit_wardens": 13
+  },
+  "n": 14,
+  "hook_keys": [
+    [
+      "clock:ilaria_publish_the_proof|[clock] Ilaria: Publish the proof 4/8",
+      "npc:roslyn|Roslyn [she/her] (friend): widow, heir of Kellis estate"
+    ],
+    [
+      "clock:ledger_house_falls|[clock] Ledger House falls 6/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "npc:tomas|Tomas [he/him] (ally): alive, Kellis steward"
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria",
+      "npc:spirit_wardens|Spirit Wardens (+1): Pell & Ines vouch"
+    ]
+  ]
+}

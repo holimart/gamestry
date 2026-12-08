@@ -1,0 +1,63 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 37,
+    "decision:t7": 7,
+    "decision:t8": 7,
+    "consequence:c1": 5,
+    "consequence:c2": 6,
+    "armor_ready:Ledger House counting house": 29,
+    "load:Ledger House counting house": 29,
+    "position:desperate:standard": 11,
+    "position:risky:standard": 28,
+    "session_xp:ash": 35,
+    "consequence:c3": 19,
+    "session_xp:ilaria": 36,
+    "consequence:c4": 22,
+    "consequence:c5": 25,
+    "queued:New names not in the campaign: Level. Record them: blades note npc \"<Name>\" \"<who they are>\".": 26,
+    "stress:ash:7": 28,
+    "frozen:ledger_house_finds_the_source": 30,
+    "queued:New names not in the campaign: Eleven. Record them: blades note npc \"<Name>\" \"<who they are>\".": 33,
+    "near_full:quiet_the_ledger_ghosts": 35
+  },
+  "reminder_n": 42,
+  "hook_last": {
+    "npc:lt_corve": 36,
+    "npc:ledger_house": 25,
+    "thread:t8": 2,
+    "npc:pip_mott": 3,
+    "npc:spirit_wardens": 4,
+    "thread:t2": 30,
+    "npc:aldo_fenn": 38,
+    "thread:t6": 28,
+    "thread:t1": 26,
+    "thread:t3": 23,
+    "clock:ledger_house_falls": 24,
+    "asset:6": 27,
+    "npc:nyelle": 27,
+    "npc:pell_ines": 35,
+    "clock:quiet_the_ledger_ghosts": 31,
+    "clock:ilaria_publish_the_proof": 32,
+    "npc:mother_kestrel": 32,
+    "thread:t9": 33,
+    "npc:rival_smugglers": 37
+  },
+  "n": 39,
+  "hook_keys": [
+    [
+      "npc:lt_corve|Lt. Corve (Spirit Wardens) (enemy): LH payroll 20/mo, 'bodies, no questions' — tell Pell"
+    ],
+    [
+      "npc:rival_smugglers|Rival smugglers [Old Marr he/him] (-1): paid weekly"
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 25,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 32
+  },
+  "warn_n": 39,
+  "last_rotation": 32
+}

@@ -1,0 +1,61 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 39,
+    "decision:t7": 1,
+    "consequence:c1": 3,
+    "decision:t8": 9,
+    "armor_ready:Debtor ledgers": 31,
+    "load:Debtor ledgers": 31,
+    "position:desperate:standard": 13,
+    "position:risky:standard": 18,
+    "consequence:c2": 19,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 20,
+    "session_xp:ash": 38,
+    "consequence:c3": 22,
+    "stress:ash:7": 36,
+    "position:controlled:standard": 29,
+    "consequence:c4": 30,
+    "stress:ilaria:7": 36,
+    "frozen:ledger_house_finds_the_source": 32
+  },
+  "reminder_n": 45,
+  "hook_last": {
+    "npc:rival_smugglers": 0,
+    "npc:greyfen": 1,
+    "npc:mira": 2,
+    "npc:aldo_fenn": 3,
+    "npc:pip_mott": 36,
+    "thread:t9": 5,
+    "npc:lt_corve": 24,
+    "npc:pell_ines": 7,
+    "npc:spirit_wardens": 8,
+    "fact:pell_ines:0": 33,
+    "npc:ledger_house": 38,
+    "thread:t1": 30,
+    "thread:t3": 32,
+    "clock:ledger_house_falls": 28,
+    "clock:ledger_house_finds_the_source": 18,
+    "asset:6": 35,
+    "npc:nyelle": 29,
+    "fact:ledger_house:0": 37
+  },
+  "n": 39,
+  "hook_keys": [
+    [
+      "npc:pip_mott|Pip Mott [she/her] (contact → wants in): Jessa's daughter, ~10, street scout; wants to live on barge (future cohort?)"
+    ],
+    [
+      "fact:ledger_house:0|Ledger House [Master Oswin Crane he/him]: Picked up Veldren (Ilaria's friend and vice dealer) looking for the \"Lantern Angel\". Released for 1 coin after Ilaria claimed he was a stupor dealer who owed her money. They didn't connect him to the crew."
+    ],
+    [
+      "npc:ledger_house|Ledger House [Master Oswin Crane he/him] (enemy): Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 26,
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 25,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 30
+  },
+  "warn_n": 36,
+  "last_rotation": 29
+}

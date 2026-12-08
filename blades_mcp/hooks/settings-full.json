@@ -1,0 +1,59 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh session_start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh prompt_ambient",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh post_write",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh post_bash",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh stop_enforce",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2400 @@
+{
+ "entities": {
+  "cressida_callow": {
+   "hair": "a widow's peak of iron grey",
+   "build": "wiry",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a flat, bored tone",
+   "role": "scholar",
+   "faction": "The Red Tallies",
+   "pronouns": "she/her",
+   "name": "Cressida Callow"
+  },
+  "ragna_rusk": {
+   "hair": "dark hair cut in a fringe",
+   "build": "lanky",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a sing-song lilt",
+   "role": "forger",
+   "faction": "The Ironwharf Dockers' Union",
+   "pronouns": "they/them",
+   "name": "Ragna Rusk"
+  },
+  "dorran_underhill": {
+   "hair": "white hair in a long plait",
+   "build": "wiry",
+   "attire": "a sailcloth vest",
+   "voice": "a booming laugh",
+   "role": "ropewalker",
+   "faction": "The Ironwharf Dockers' Union",
+   "pronouns": "they/them",
+   "name": "Dorran Underhill"
+  },
+  "lucan_lark": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "stooped",
+   "attire": "a sailcloth vest",
+   "voice": "a booming laugh",
+   "role": "fence",
+   "faction": "The Gondoliers",
+   "pronouns": "he/him",
+   "name": "Lucan Lark"
+  },
+  "olwen_kell": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "heavyset",
+   "attire": "a long black cassock",
+   "voice": "a harbour drawl",
+   "role": "fence",
+   "pronouns": "he/him",
+   "vice": "pleasure",
+   "eyes": "grey",
+   "hometown": "Doskvol",
+   "district": "Lampblack",
+   "name": "Olwen Kell"
+  },
+  "odo_chalk": {
+   "hair": "thin sandy hair",
+   "build": "heavyset",
+   "attire": "a patched oilskin coat",
+   "voice": "a soft, careful voice",
+   "role": "priest",
+   "faction": "The Saltpeter Guild",
+   "pronouns": "he/him",
+   "name": "Odo Chalk"
+  },
+  "leopold_umber": {
+   "hair": "ash-blond hair under a cap",
+   "build": "big-shouldered",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a booming laugh",
+   "role": "clerk",
+   "pronouns": "he/him",
+   "vice": "pleasure",
+   "eyes": "pale blue",
+   "hometown": "the Skellan Isles",
+   "district": "Kettle Ward",
+   "name": "Leopold Umber"
+  },
+  "rosalind_thane": {
+   "hair": "greasy brown hair",
+   "build": "slight",
+   "attire": "a brocade dressing gown",
+   "voice": "a rasping whisper",
+   "role": "locksmith",
+   "faction": "Wardens of the Leaden Gate",
+   "pronouns": "they/them",
+   "vice": "the pipe",
+   "eyes": "green",
+   "hometown": "the Skellan Isles",
+   "district": "Drownmarket",
+   "name": "Rosalind Thane"
+  },
+  "evander_hask": {
+   "hair": "a shaved scalp",
+   "build": "tall and gaunt",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a harbour drawl",
+   "role": "courier",
+   "pronouns": "she/her",
+   "name": "Evander Hask"
+  },
+  "marek_ledger": {
+   "hair": "tight black braids",
+   "build": "lanky",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a harbour drawl",
+   "role": "forger",
+   "faction": "The Glass Choir",
+   "pronouns": "she/her",
+   "name": "Marek Ledger"
+  },
+  "bram_umber": {
+   "hair": "close-cropped grey hair",
+   "build": "short and broad",
+   "attire": "a neat grey suit",
+   "voice": "a flat, bored tone",
+   "role": "fence",
+   "faction": "Chapel of the Drowned Bell",
+   "pronouns": "she/her",
+   "name": "Bram Umber"
+  },
+  "dace_juniper": {
+   "hair": "white hair in a long plait",
+   "build": "tall and gaunt",
+   "attire": "a brocade dressing gown",
+   "voice": "a clipped Brightstone accent",
+   "role": "smuggler",
+   "faction": "The Brass Lantern Society",
+   "pronouns": "they/them",
+   "vice": "faith",
+   "eyes": "amber",
+   "hometown": "the Skellan Isles",
+   "district": "Kettle Ward",
+   "name": "Dace Juniper"
+  },
+  "garrick_quaile": {
+   "hair": "close-cropped grey hair",
+   "build": "wiry",
+   "attire": "a sailcloth vest",
+   "voice": "a clipped Brightstone accent",
+   "role": "scholar",
+   "faction": "The City Watch",
+   "pronouns": "he/him",
+   "name": "Garrick Quaile"
+  },
+  "isra_embry": {
+   "hair": "a mane of black curls",
+   "build": "stooped",
+   "attire": "fingerless gloves and a muffler",
+   "voice": "a rasping whisper",
+   "role": "apothecary",
+   "pronouns": "she/her",
+   "vice": "the pipe",
+   "eyes": "amber",
+   "hometown": "Lockport",
+   "district": "Tallow Heights",
+   "name": "Isra Embry"
+  },
+  "hesketh_eskarn": {
+   "hair": "greasy brown hair",
+   "build": "round and soft-spoken in build",
+   "attire": "a long black cassock",
+   "voice": "a booming laugh",
+   "role": "bookmaker",
+   "faction": "The Seawrack Fleet",
+   "pronouns": "she/her",
+   "name": "Hesketh Eskarn"
+  },
+  "wren_fallow": {
+   "hair": "a shaved scalp",
+   "build": "short and broad",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a rasping whisper",
+   "role": "bartender",
+   "faction": "The Night Cartographers",
+   "pronouns": "she/her",
+   "name": "Wren Fallow"
+  },
+  "ilse_bellweather": {
+   "hair": "a mane of black curls",
+   "build": "slight",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a harbour drawl",
+   "role": "priest",
+   "faction": "The Quiet Archive",
+   "pronouns": "she/her",
+   "name": "Ilse Bellweather"
+  },
+  "tamsin_kettleby": {
+   "hair": "ash-blond hair under a cap",
+   "build": "wiry",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a clipped Brightstone accent",
+   "role": "smuggler",
+   "faction": "The Rustmen",
+   "pronouns": "they/them",
+   "name": "Tamsin Kettleby"
+  },
+  "hale_gallow": {
+   "hair": "white hair in a long plait",
+   "build": "heavyset",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a nervous stammer",
+   "role": "priest",
+   "faction": "The Brass Lantern Society",
+   "pronouns": "he/him",
+   "vice": "weird rituals",
+   "eyes": "dark",
+   "hometown": "Doskvol",
+   "district": "Kettle Ward",
+   "name": "Hale Gallow",
+   "status": "dead"
+  },
+  "katrin_stave": {
+   "hair": "white hair in a long plait",
+   "build": "lanky",
+   "attire": "a fisherman's smock",
+   "voice": "a nervous stammer",
+   "role": "surgeon",
+   "faction": "House Crowfeather",
+   "pronouns": "she/her",
+   "name": "Katrin Stave"
+  },
+  "hesper_coil": {
+   "hair": "thin sandy hair",
+   "build": "heavyset",
+   "attire": "a sailcloth vest",
+   "voice": "a booming laugh",
+   "role": "Watch inspector",
+   "faction": "The City Watch",
+   "pronouns": "she/her",
+   "vice": "the pipe",
+   "eyes": "amber",
+   "hometown": "Iskar",
+   "district": "Ironwharf",
+   "name": "Hesper Coil"
+  },
+  "ansel_kell": {
+   "hair": "close-cropped grey hair",
+   "build": "slight",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a hoarse smoker's voice",
+   "role": "smuggler",
+   "faction": "The Mirrorwrights",
+   "pronouns": "she/her",
+   "name": "Ansel Kell"
+  },
+  "ingram_tolland": {
+   "hair": "white hair in a long plait",
+   "build": "compact and quick",
+   "attire": "a patched oilskin coat",
+   "voice": "a nervous stammer",
+   "role": "bookmaker",
+   "faction": "The Gondoliers",
+   "pronouns": "he/him",
+   "name": "Ingram Tolland",
+   "status": "dead"
+  },
+  "cato_galloway": {
+   "hair": "a shaved scalp",
+   "build": "wiry",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a soft, careful voice",
+   "role": "scholar",
+   "faction": "The Brass Lantern Society",
+   "pronouns": "he/him",
+   "vice": "faith",
+   "eyes": "grey",
+   "hometown": "Doskvol",
+   "district": "Kettle Ward",
+   "name": "Cato Galloway"
+  },
+  "juno_ledger": {
+   "hair": "close-cropped grey hair",
+   "build": "slight",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a sing-song lilt",
+   "role": "collector",
+   "faction": "The Ironwharf Dockers' Union",
+   "pronouns": "she/her",
+   "name": "Juno Ledger"
+  },
+  "quill_dorne": {
+   "hair": "greasy brown hair",
+   "build": "tall and gaunt",
+   "attire": "a leather apron",
+   "voice": "a nervous stammer",
+   "role": "smuggler",
+   "pronouns": "she/her",
+   "name": "Quill Dorne"
+  },
+  "imre_mullion": {
+   "hair": "white hair in a long plait",
+   "build": "short and broad",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a booming laugh",
+   "role": "fence",
+   "faction": "The Night Cartographers",
+   "pronouns": "they/them",
+   "vice": "pleasure",
+   "eyes": "brown",
+   "hometown": "Doskvol",
+   "district": "Lampblack",
+   "name": "Imre Mullion"
+  },
+  "verity_vantress": {
+   "hair": "dark hair cut in a fringe",
+   "build": "slight",
+   "attire": "a patched oilskin coat",
+   "voice": "a rasping whisper",
+   "role": "pawnbroker",
+   "faction": "The Mirrorwrights",
+   "pronouns": "she/her",
+   "name": "Verity Vantress"
+  },
+  "gustav_dunmore": {
+   "hair": "a widow's peak of iron grey",
+   "build": "slight",
+   "attire": "a long black cassock",
+   "voice": "a clipped Brightstone accent",
+   "role": "pawnbroker",
+   "faction": "The Cinder Kids",
+   "pronouns": "she/her",
+   "vice": "pleasure",
+   "eyes": "grey",
+   "hometown": "Lockport",
+   "district": "Ironwharf",
+   "name": "Gustav Dunmore"
+  },
+  "pell_inkwell": {
+   "hair": "tight black braids",
+   "build": "slight",
+   "attire": "a patched oilskin coat",
+   "voice": "a harbour drawl",
+   "role": "pawnbroker",
+   "faction": "The Saltpeter Guild",
+   "pronouns": "she/her",
+   "name": "Pell Inkwell"
+  },
+  "ada_veck": {
+   "hair": "thin sandy hair",
+   "build": "tall and gaunt",
+   "attire": "fingerless gloves and a muffler",
+   "voice": "a harbour drawl",
+   "role": "apothecary",
+   "faction": "The Saltpeter Guild",
+   "pronouns": "he/him",
+   "name": "Ada Veck"
+  },
+  "ysbel_hask": {
+   "hair": "a mane of black curls",
+   "build": "lanky",
+   "attire": "a patched oilskin coat",
+   "voice": "a clipped Brightstone accent",
+   "role": "fence",
+   "faction": "The Gondoliers",
+   "pronouns": "she/her",
+   "vice": "obligation",
+   "eyes": "green",
+   "hometown": "Doskvol",
+   "district": "Old Canal",
+   "name": "Ysbel Hask"
+  },
+  "liesl_ember": {
+   "hair": "a shaved scalp",
+   "build": "lanky",
+   "attire": "a long black cassock",
+   "voice": "a clipped Brightstone accent",
+   "role": "clerk",
+   "faction": "The Bridge Tollkeepers",
+   "pronouns": "he/him",
+   "name": "Liesl Ember"
+  },
+  "severin_pickering": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "stooped",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a sing-song lilt",
+   "role": "fence",
+   "faction": "The Red Tallies",
+   "pronouns": "she/her",
+   "vice": "weird rituals",
+   "eyes": "violet",
+   "hometown": "Iskar",
+   "district": "Hollowgate",
+   "name": "Severin Pickering"
+  },
+  "godric_nock": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "tall and gaunt",
+   "attire": "a sailcloth vest",
+   "voice": "a booming laugh",
+   "role": "fence",
+   "faction": "The Cinder Kids",
+   "pronouns": "she/her",
+   "vice": "obligation",
+   "eyes": "hazel",
+   "hometown": "Iskar",
+   "district": "Tallow Heights",
+   "name": "Godric Nock"
+  },
+  "caspian_jessop": {
+   "hair": "a shaved scalp",
+   "build": "compact and quick",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a hoarse smoker's voice",
+   "role": "ropewalker",
+   "faction": "The Pale Doctors",
+   "pronouns": "he/him",
+   "name": "Caspian Jessop"
+  },
+  "talia_flint": {
+   "hair": "dark hair cut in a fringe",
+   "build": "wiry",
+   "attire": "a brocade dressing gown",
+   "voice": "a harbour drawl",
+   "role": "locksmith",
+   "pronouns": "he/him",
+   "name": "Talia Flint"
+  },
+  "calla_upshaw": {
+   "hair": "close-cropped grey hair",
+   "build": "stooped",
+   "attire": "a leather apron",
+   "voice": "a harbour drawl",
+   "role": "smuggler",
+   "pronouns": "she/her",
+   "name": "Calla Upshaw"
+  },
+  "winnie_knell": {
+   "hair": "close-cropped grey hair",
+   "build": "big-shouldered",
+   "attire": "a patched oilskin coat",
+   "voice": "a soft, careful voice",
+   "role": "bookmaker",
+   "faction": "Wardens of the Leaden Gate",
+   "pronouns": "she/her",
+   "vice": "luxury",
+   "eyes": "grey",
+   "hometown": "Varrow",
+   "district": "Old Canal",
+   "name": "Winnie Knell"
+  },
+  "greer_ravel": {
+   "hair": "a widow's peak of iron grey",
+   "build": "stooped",
+   "attire": "a sailcloth vest",
+   "voice": "a harbour drawl",
+   "role": "card dealer",
+   "faction": "House Crowfeather",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "amber",
+   "hometown": "Doskvol",
+   "district": "Old Canal",
+   "name": "Greer Ravel"
+  },
+  "dorit_ostrander": {
+   "hair": "white hair in a long plait",
+   "build": "lanky",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a sing-song lilt",
+   "role": "ropewalker",
+   "pronouns": "he/him",
+   "name": "Dorit Ostrander"
+  },
+  "jessamy_wick": {
+   "hair": "a widow's peak of iron grey",
+   "build": "slight",
+   "attire": "a sailcloth vest",
+   "voice": "a soft, careful voice",
+   "role": "ropewalker",
+   "pronouns": "he/him",
+   "name": "Jessamy Wick"
+  },
+  "florian_hollin": {
+   "hair": "dark hair cut in a fringe",
+   "build": "short and broad",
+   "attire": "a fisherman's smock",
+   "voice": "a clipped Brightstone accent",
+   "role": "ropewalker",
+   "faction": "The Bridge Tollkeepers",
+   "pronouns": "she/her",
+   "name": "Florian Hollin"
+  },
+  "hilde_tallow": {
+   "hair": "tight black braids",
+   "build": "short and broad",
+   "attire": "a long black cassock",
+   "voice": "a hoarse smoker's voice",
+   "role": "clerk",
+   "faction": "The Night Cartographers",
+   "pronouns": "she/her",
+   "name": "Hilde Tallow"
+  },
+  "quentin_jorvik": {
+   "hair": "a mane of black curls",
+   "build": "big-shouldered",
+   "attire": "a long black cassock",
+   "voice": "a nervous stammer",
+   "role": "bartender",
+   "faction": "The Rustmen",
+   "pronouns": "he/him",
+   "vice": "gambling",
+   "eyes": "green",
+   "hometown": "Lockport",
+   "district": "Old Canal",
+   "name": "Quentin Jorvik"
+  },
+  "esko_whitlock": {
+   "hair": "dark hair cut in a fringe",
+   "build": "lanky",
+   "attire": "a fisherman's smock",
+   "voice": "a flat, bored tone",
+   "role": "singer",
+   "pronouns": "she/her",
+   "vice": "pleasure",
+   "eyes": "dark",
+   "hometown": "Doskvol",
+   "district": "Saltmarsh Row",
+   "name": "Esko Whitlock"
+  },
+  "varro_hatch": {
+   "hair": "a shaved scalp",
+   "build": "lanky",
+   "attire": "a sailcloth vest",
+   "voice": "a harbour drawl",
+   "role": "surgeon",
+   "faction": "The Ninefold Bank",
+   "pronouns": "he/him",
+   "vice": "drink",
+   "eyes": "hazel",
+   "hometown": "the Skellan Isles",
+   "district": "Saltmarsh Row",
+   "name": "Varro Hatch"
+  },
+  "ludo_pickering": {
+   "hair": "a shaved scalp",
+   "build": "wiry",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a sing-song lilt",
+   "role": "boatman",
+   "faction": "Wardens of the Leaden Gate",
+   "pronouns": "she/her",
+   "vice": "gambling",
+   "eyes": "amber",
+   "hometown": "Varrow",
+   "district": "Weepers' Quay",
+   "name": "Ludo Pickering"
+  },
+  "xan_pallant": {
+   "hair": "a mane of black curls",
+   "build": "wiry",
+   "attire": "a sailcloth vest",
+   "voice": "a soft, careful voice",
+   "role": "ropewalker",
+   "faction": "House Crowfeather",
+   "pronouns": "she/her",
+   "vice": "faith",
+   "eyes": "grey",
+   "hometown": "the Skellan Isles",
+   "district": "Ironwharf",
+   "name": "Xan Pallant"
+  },
+  "faye_whitlock": {
+   "hair": "white hair in a long plait",
+   "build": "wiry",
+   "attire": "a leather apron",
+   "voice": "a rasping whisper",
+   "role": "scholar",
+   "pronouns": "she/her",
+   "name": "Faye Whitlock"
+  },
+  "mirela_brack": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "wiry",
+   "attire": "a patched oilskin coat",
+   "voice": "a soft, careful voice",
+   "role": "tailor",
+   "faction": "The Eelmongers' Combine",
+   "pronouns": "they/them",
+   "name": "Mirela Brack"
+  },
+  "vashti_bilge": {
+   "hair": "tight black braids",
+   "build": "round and soft-spoken in build",
+   "attire": "a sailcloth vest",
+   "voice": "a booming laugh",
+   "role": "courier",
+   "faction": "The Eelmongers' Combine",
+   "pronouns": "they/them",
+   "name": "Vashti Bilge"
+  },
+  "edda_varga": {
+   "hair": "ash-blond hair under a cap",
+   "build": "heavyset",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a clipped Brightstone accent",
+   "role": "boatman",
+   "faction": "The Rustmen",
+   "pronouns": "he/him",
+   "name": "Edda Varga"
+  },
+  "una_tarrant": {
+   "hair": "tight black braids",
+   "build": "tall and gaunt",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a rasping whisper",
+   "role": "singer",
+   "faction": "The Cinder Kids",
+   "pronouns": "he/him",
+   "name": "Una Tarrant"
+  },
+  "lirien_lusk": {
+   "hair": "a widow's peak of iron grey",
+   "build": "heavyset",
+   "attire": "a neat grey suit",
+   "voice": "a hoarse smoker's voice",
+   "role": "lamplighter",
+   "faction": "The Saltpeter Guild",
+   "pronouns": "they/them",
+   "vice": "the pipe",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Cinderfall",
+   "name": "Lirien Lusk"
+  },
+  "orrin_knell": {
+   "hair": "a shaved scalp",
+   "build": "lanky",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a sing-song lilt",
+   "role": "bookmaker",
+   "pronouns": "she/her",
+   "name": "Orrin Knell"
+  },
+  "oswy_quarry": {
+   "hair": "a mane of black curls",
+   "build": "big-shouldered",
+   "attire": "fingerless gloves and a muffler",
+   "voice": "a hoarse smoker's voice",
+   "role": "ropewalker",
+   "faction": "The Gondoliers",
+   "pronouns": "she/her",
+   "name": "Oswy Quarry"
+  },
+  "bastien_orme": {
+   "hair": "tight black braids",
+   "build": "round and soft-spoken in build",
+   "attire": "a brocade dressing gown",
+   "voice": "a sing-song lilt",
+   "role": "dock boss",
+   "faction": "The Red Tallies",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "pale blue",
+   "hometown": "Doskvol",
+   "district": "Lampblack",
+   "name": "Bastien Orme"
+  },
+  "zeb_abernathy": {
+   "hair": "dark hair cut in a fringe",
+   "build": "tall and gaunt",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a soft, careful voice",
+   "role": "boatman",
+   "faction": "The Quiet Archive",
+   "pronouns": "he/him",
+   "vice": "the pipe",
+   "eyes": "hazel",
+   "hometown": "Varrow",
+   "district": "Kettle Ward",
+   "name": "Zeb Abernathy"
+  },
+  "sigrun_mossop": {
+   "hair": "copper-red hair tied back",
+   "build": "tall and gaunt",
+   "attire": "a leather apron",
+   "voice": "a nervous stammer",
+   "role": "lamplighter",
+   "faction": "The Mirrorwrights",
+   "pronouns": "she/her",
+   "vice": "obligation",
+   "eyes": "brown",
+   "hometown": "Iskar",
+   "district": "Ironwharf",
+   "name": "Sigrun Mossop"
+  },
+  "fenwick_thorne": {
+   "hair": "tight black braids",
+   "build": "stooped",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a rasping whisper",
+   "role": "glazier",
+   "faction": "The Rustmen",
+   "pronouns": "he/him",
+   "vice": "faith",
+   "eyes": "amber",
+   "hometown": "Doskvol",
+   "district": "Old Canal",
+   "name": "Fenwick Thorne"
+  },
+  "teodor_underhill": {
+   "hair": "close-cropped grey hair",
+   "build": "round and soft-spoken in build",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a sing-song lilt",
+   "role": "clerk",
+   "faction": "The Red Tallies",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "dark",
+   "hometown": "Iskar",
+   "district": "Old Canal",
+   "name": "Teodor Underhill"
+  },
+  "abel_ivers": {
+   "hair": "a widow's peak of iron grey",
+   "build": "tall and gaunt",
+   "attire": "a patched oilskin coat",
+   "voice": "a harbour drawl",
+   "role": "glazier",
+   "faction": "The Eelmongers' Combine",
+   "pronouns": "she/her",
+   "vice": "gambling",
+   "eyes": "hazel",
+   "hometown": "Varrow",
+   "district": "Cinderfall",
+   "name": "Abel Ivers"
+  },
+  "cormac_hemlock": {
+   "hair": "copper-red hair tied back",
+   "build": "big-shouldered",
+   "attire": "a leather apron",
+   "voice": "a clipped Brightstone accent",
+   "role": "dock boss",
+   "faction": "The Ashen Hand",
+   "pronouns": "he/him",
+   "vice": "faith",
+   "eyes": "grey",
+   "hometown": "the Skellan Isles",
+   "district": "Brightstone",
+   "name": "Cormac Hemlock",
+   "relation": "sibling of Niko Strand"
+  },
+  "kerstin_pallant": {
+   "hair": "a shaved scalp",
+   "build": "heavyset",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a flat, bored tone",
+   "role": "locksmith",
+   "faction": "The Lamplight Vigil",
+   "pronouns": "she/her",
+   "name": "Kerstin Pallant"
+  },
+  "hamish_harrow": {
+   "hair": "white hair in a long plait",
+   "build": "slight",
+   "attire": "fingerless gloves and a muffler",
+   "voice": "a harbour drawl",
+   "role": "enforcer",
+   "pronouns": "they/them",
+   "vice": "weird rituals",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Hollowgate",
+   "name": "Hamish Harrow"
+  },
+  "fitch_brine": {
+   "hair": "copper-red hair tied back",
+   "build": "stooped",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a booming laugh",
+   "role": "glazier",
+   "faction": "The Night Cartographers",
+   "pronouns": "she/her",
+   "name": "Fitch Brine"
+  },
+  "mabyn_blackwood": {
+   "hair": "close-cropped grey hair",
+   "build": "lanky",
+   "attire": "a brocade dressing gown",
+   "voice": "a nervous stammer",
+   "role": "scholar",
+   "pronouns": "he/him",
+   "vice": "weird rituals",
+   "eyes": "green",
+   "hometown": "Varrow",
+   "district": "Weepers' Quay",
+   "name": "Mabyn Blackwood"
+  },
+  "wilhelmina_marrow": {
+   "hair": "dark hair cut in a fringe",
+   "build": "tall and gaunt",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a rasping whisper",
+   "role": "bookmaker",
+   "faction": "The Pale Doctors",
+   "pronouns": "he/him",
+   "name": "Wilhelmina Marrow"
+  },
+  "ysolde_ullage": {
+   "hair": "a shaved scalp",
+   "build": "big-shouldered",
+   "attire": "a long black cassock",
+   "voice": "a clipped Brightstone accent",
+   "role": "boatman",
+   "faction": "The Red Tallies",
+   "pronouns": "she/her",
+   "name": "Ysolde Ullage"
+  },
+  "rosamund_quaile": {
+   "hair": "tight black braids",
+   "build": "tall and gaunt",
+   "attire": "a long black cassock",
+   "voice": "a booming laugh",
+   "role": "locksmith",
+   "faction": "The Saltpeter Guild",
+   "pronouns": "she/her",
+   "vice": "obligation",
+   "eyes": "pale blue",
+   "hometown": "Doskvol",
+   "district": "Tallow Heights",
+   "name": "Rosamund Quaile"
+  },
+  "jasper_oakum": {
+   "hair": "a widow's peak of iron grey",
+   "build": "round and soft-spoken in build",
+   "attire": "a leather apron",
+   "voice": "a sing-song lilt",
+   "role": "bookmaker",
+   "faction": "House Crowfeather",
+   "pronouns": "she/her",
+   "vice": "the pipe",
+   "eyes": "grey",
+   "hometown": "Varrow",
+   "district": "Lampblack",
+   "name": "Jasper Oakum"
+  },
+  "ione_oriel": {
+   "hair": "thin sandy hair",
+   "build": "wiry",
+   "attire": "a long black cassock",
+   "voice": "a soft, careful voice",
+   "role": "scholar",
+   "pronouns": "she/her",
+   "name": "Ione Oriel"
+  },
+  "piet_orme": {
+   "hair": "a mane of black curls",
+   "build": "big-shouldered",
+   "attire": "fingerless gloves and a muffler",
+   "voice": "a nervous stammer",
+   "role": "priest",
+   "pronouns": "she/her",
+   "name": "Piet Orme"
+  },
+  "wolfe_mardock": {
+   "hair": "tight black braids",
+   "build": "big-shouldered",
+   "attire": "a long black cassock",
+   "voice": "a sing-song lilt",
+   "role": "cook",
+   "faction": "The Red Tallies",
+   "pronouns": "he/him",
+   "vice": "faith",
+   "eyes": "pale blue",
+   "hometown": "Doskvol",
+   "district": "Brightstone",
+   "name": "Wolfe Mardock"
+  },
+  "niko_strand": {
+   "hair": "a widow's peak of iron grey",
+   "build": "round and soft-spoken in build",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a hoarse smoker's voice",
+   "role": "clerk",
+   "faction": "Wardens of the Leaden Gate",
+   "pronouns": "he/him",
+   "vice": "luxury",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Brightstone",
+   "name": "Niko Strand"
+  },
+  "cosima_saltonstall": {
+   "hair": "thin sandy hair",
+   "build": "big-shouldered",
+   "attire": "a leather apron",
+   "voice": "a booming laugh",
+   "role": "fence",
+   "faction": "The Mulberry Weavers",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "grey",
+   "hometown": "Iskar",
+   "district": "Old Canal",
+   "name": "Cosima Saltonstall"
+  },
+  "yara_hatch": {
+   "hair": "a widow's peak of iron grey",
+   "build": "lanky",
+   "attire": "a fisherman's smock",
+   "voice": "a hoarse smoker's voice",
+   "role": "bookmaker",
+   "faction": "The Rustmen",
+   "pronouns": "he/him",
+   "vice": "gambling",
+   "eyes": "brown",
+   "hometown": "Doskvol",
+   "district": "Drownmarket",
+   "name": "Yara Hatch"
+  },
+  "ugo_yarrow": {
+   "hair": "a widow's peak of iron grey",
+   "build": "round and soft-spoken in build",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a clipped Brightstone accent",
+   "role": "forger",
+   "faction": "The Hollow Oak Runners",
+   "pronouns": "she/her",
+   "name": "Ugo Yarrow"
+  },
+  "delphine_sorrow": {
+   "hair": "ash-blond hair under a cap",
+   "build": "heavyset",
+   "attire": "a sailcloth vest",
+   "voice": "a rasping whisper",
+   "role": "bartender",
+   "faction": "The Pale Doctors",
+   "pronouns": "he/him",
+   "vice": "drink",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Old Canal",
+   "name": "Delphine Sorrow",
+   "relation": "cousin of Oswy Quarry"
+  },
+  "silas_ibbot": {
+   "hair": "a mane of black curls",
+   "build": "wiry",
+   "attire": "a neat grey suit",
+   "voice": "a hoarse smoker's voice",
+   "role": "forger",
+   "faction": "The Seawrack Fleet",
+   "pronouns": "she/her",
+   "name": "Silas Ibbot"
+  },
+  "petra_dusk": {
+   "hair": "a mane of black curls",
+   "build": "stooped",
+   "attire": "a fisherman's smock",
+   "voice": "a harbour drawl",
+   "role": "informant",
+   "faction": "The Seawrack Fleet",
+   "pronouns": "she/her",
+   "vice": "luxury",
+   "eyes": "grey",
+   "hometown": "the Skellan Isles",
+   "district": "Cinderfall",
+   "name": "Petra Dusk"
+  },
+  "aurek_dray": {
+   "hair": "a mane of black curls",
+   "build": "short and broad",
+   "attire": "a neat grey suit",
+   "voice": "a booming laugh",
+   "role": "bookmaker",
+   "faction": "The Ninefold Bank",
+   "pronouns": "he/him",
+   "vice": "drink",
+   "eyes": "green",
+   "hometown": "the Skellan Isles",
+   "district": "Cinderfall",
+   "name": "Aurek Dray",
+   "status": "dead"
+  },
+  "nestor_hemlock": {
+   "hair": "ash-blond hair under a cap",
+   "build": "round and soft-spoken in build",
+   "attire": "a leather apron",
+   "voice": "a soft, careful voice",
+   "role": "boatman",
+   "faction": "The Glass Choir",
+   "pronouns": "he/him",
+   "name": "Nestor Hemlock"
+  },
+  "jonas_cinder": {
+   "hair": "dark hair cut in a fringe",
+   "build": "stooped",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a flat, bored tone",
+   "role": "bartender",
+   "faction": "The Pale Doctors",
+   "pronouns": "he/him",
+   "name": "Jonas Cinder"
+  },
+  "lorcan_lantry": {
+   "hair": "white hair in a long plait",
+   "build": "stooped",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a hoarse smoker's voice",
+   "role": "scholar",
+   "faction": "The Seawrack Fleet",
+   "pronouns": "he/him",
+   "name": "Lorcan Lantry"
+  },
+  "willa_ullage": {
+   "hair": "dark hair cut in a fringe",
+   "build": "round and soft-spoken in build",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a nervous stammer",
+   "role": "rat-catcher",
+   "faction": "The Hollow Oak Runners",
+   "pronouns": "she/her",
+   "name": "Willa Ullage"
+  },
+  "hedda_mullion": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "heavyset",
+   "attire": "a sailcloth vest",
+   "voice": "a hoarse smoker's voice",
+   "role": "apothecary",
+   "faction": "The Eelmongers' Combine",
+   "pronouns": "they/them",
+   "vice": "luxury",
+   "eyes": "pale blue",
+   "hometown": "Iskar",
+   "district": "Tallow Heights",
+   "name": "Hedda Mullion"
+  },
+  "norrie_prentice": {
+   "hair": "greasy brown hair",
+   "build": "wiry",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a booming laugh",
+   "role": "dock boss",
+   "faction": "The Mirrorwrights",
+   "pronouns": "he/him",
+   "name": "Norrie Prentice"
+  },
+  "jarl_netherby": {
+   "hair": "close-cropped grey hair",
+   "build": "heavyset",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a rasping whisper",
+   "role": "surgeon",
+   "faction": "The Quiet Archive",
+   "pronouns": "she/her",
+   "name": "Jarl Netherby",
+   "relation": "sibling of Nell Keel"
+  },
+  "tilde_gant": {
+   "hair": "a widow's peak of iron grey",
+   "build": "round and soft-spoken in build",
+   "attire": "a fisherman's smock",
+   "voice": "a harbour drawl",
+   "role": "card dealer",
+   "faction": "The Ninefold Bank",
+   "pronouns": "he/him",
+   "name": "Tilde Gant"
+  },
+  "barnaby_greaves": {
+   "hair": "a widow's peak of iron grey",
+   "build": "big-shouldered",
+   "attire": "a sailcloth vest",
+   "voice": "a hoarse smoker's voice",
+   "role": "priest",
+   "pronouns": "he/him",
+   "name": "Barnaby Greaves"
+  },
+  "lenz_warrender": {
+   "hair": "white hair in a long plait",
+   "build": "stooped",
+   "attire": "a leather apron",
+   "voice": "a harbour drawl",
+   "role": "dock boss",
+   "faction": "The City Watch",
+   "pronouns": "he/him",
+   "vice": "weird rituals",
+   "eyes": "grey",
+   "hometown": "Doskvol",
+   "district": "Saltmarsh Row",
+   "name": "Lenz Warrender"
+  },
+  "kaia_hollin": {
+   "hair": "a widow's peak of iron grey",
+   "build": "compact and quick",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a rasping whisper",
+   "role": "clerk",
+   "faction": "The Seawrack Fleet",
+   "pronouns": "she/her",
+   "name": "Kaia Hollin"
+  },
+  "drusa_fitch": {
+   "hair": "ash-blond hair under a cap",
+   "build": "wiry",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a flat, bored tone",
+   "role": "forger",
+   "pronouns": "he/him",
+   "vice": "weird rituals",
+   "eyes": "hazel",
+   "hometown": "the Skellan Isles",
+   "district": "Cinderfall",
+   "name": "Drusa Fitch"
+  },
+  "valko_gallow": {
+   "hair": "a shaved scalp",
+   "build": "stooped",
+   "attire": "a sailcloth vest",
+   "voice": "a hoarse smoker's voice",
+   "role": "dock boss",
+   "faction": "Chapel of the Drowned Bell",
+   "pronouns": "she/her",
+   "name": "Valko Gallow"
+  },
+  "brennick_jarrow": {
+   "hair": "thin sandy hair",
+   "build": "round and soft-spoken in build",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a soft, careful voice",
+   "role": "scholar",
+   "faction": "The Mulberry Weavers",
+   "pronouns": "he/him",
+   "vice": "weird rituals",
+   "eyes": "grey",
+   "hometown": "Doskvol",
+   "district": "Kettle Ward",
+   "name": "Brennick Jarrow"
+  },
+  "runa_ivers": {
+   "hair": "a mane of black curls",
+   "build": "wiry",
+   "attire": "a leather apron",
+   "voice": "a nervous stammer",
+   "role": "informant",
+   "faction": "The Lamplight Vigil",
+   "pronouns": "she/her",
+   "vice": "drink",
+   "eyes": "amber",
+   "hometown": "Varrow",
+   "district": "Old Canal",
+   "name": "Runa Ivers"
+  },
+  "pascal_corrigan": {
+   "hair": "tight black braids",
+   "build": "lanky",
+   "attire": "a long black cassock",
+   "voice": "a soft, careful voice",
+   "role": "priest",
+   "faction": "The Brass Lantern Society",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "green",
+   "hometown": "Doskvol",
+   "district": "Gallowmere",
+   "name": "Pascal Corrigan"
+  },
+  "hollis_inkwell": {
+   "hair": "close-cropped grey hair",
+   "build": "stooped",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a nervous stammer",
+   "role": "card dealer",
+   "faction": "The Brass Lantern Society",
+   "pronouns": "she/her",
+   "name": "Hollis Inkwell"
+  },
+  "reva_nail": {
+   "hair": "a shaved scalp",
+   "build": "compact and quick",
+   "attire": "a neat grey suit",
+   "voice": "a flat, bored tone",
+   "role": "scholar",
+   "faction": "The Eelmongers' Combine",
+   "pronouns": "she/her",
+   "vice": "faith",
+   "eyes": "green",
+   "hometown": "Lockport",
+   "district": "Saltmarsh Row",
+   "name": "Reva Nail"
+  },
+  "kesh_nettle": {
+   "hair": "white hair in a long plait",
+   "build": "tall and gaunt",
+   "attire": "a fisherman's smock",
+   "voice": "a booming laugh",
+   "role": "collector",
+   "faction": "The Lamplight Vigil",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "green",
+   "hometown": "Varrow",
+   "district": "Tallow Heights",
+   "name": "Kesh Nettle"
+  },
+  "nell_keel": {
+   "hair": "a shaved scalp",
+   "build": "round and soft-spoken in build",
+   "attire": "a sailcloth vest",
+   "voice": "a sing-song lilt",
+   "role": "smuggler",
+   "faction": "The Rustmen",
+   "pronouns": "she/her",
+   "name": "Nell Keel"
+  },
+  "perrin_pyke": {
+   "hair": "ash-blond hair under a cap",
+   "build": "stooped",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a rasping whisper",
+   "role": "glazier",
+   "faction": "The Mirrorwrights",
+   "pronouns": "he/him",
+   "name": "Perrin Pyke"
+  },
+  "bryony_vane": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "short and broad",
+   "attire": "a brocade dressing gown",
+   "voice": "a hoarse smoker's voice",
+   "role": "dock boss",
+   "faction": "The City Watch",
+   "pronouns": "she/her",
+   "name": "Bryony Vane"
+  },
+  "marta_vell": {
+   "hair": "a shaved scalp",
+   "build": "compact and quick",
+   "attire": "a sailcloth vest",
+   "voice": "a flat, bored tone",
+   "role": "fence",
+   "faction": "The Eelmongers' Combine",
+   "pronouns": "she/her",
+   "vice": "luxury",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Weepers' Quay",
+   "name": "Marta Vell"
+  },
+  "jory_mossop": {
+   "hair": "greasy brown hair",
+   "build": "tall and gaunt",
+   "attire": "a brocade dressing gown",
+   "voice": "a clipped Brightstone accent",
+   "role": "scholar",
+   "faction": "The Cinder Kids",
+   "pronouns": "they/them",
+   "vice": "pleasure",
+   "eyes": "dark",
+   "hometown": "Varrow",
+   "district": "Brightstone",
+   "name": "Jory Mossop"
+  },
+  "saskia_thane": {
+   "hair": "a mane of black curls",
+   "build": "short and broad",
+   "attire": "a sailcloth vest",
+   "voice": "a sing-song lilt",
+   "role": "rat-catcher",
+   "faction": "The Hollow Oak Runners",
+   "pronouns": "he/him",
+   "name": "Saskia Thane"
+  },
+  "uriah_ironside": {
+   "hair": "white hair in a long plait",
+   "build": "heavyset",
+   "attire": "a sailcloth vest",
+   "voice": "a clipped Brightstone accent",
+   "role": "boatman",
+   "faction": "The Bridge Tollkeepers",
+   "pronouns": "she/her",
+   "vice": "obligation",
+   "eyes": "grey",
+   "hometown": "Iskar",
+   "district": "Old Canal",
+   "name": "Uriah Ironside"
+  },
+  "ursa_oriel": {
+   "hair": "ash-blond hair under a cap",
+   "build": "stooped",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a rasping whisper",
+   "role": "singer",
+   "faction": "The Mulberry Weavers",
+   "pronouns": "he/him",
+   "vice": "weird rituals",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Tallow Heights",
+   "name": "Ursa Oriel"
+  },
+  "zelda_saltonstall": {
+   "hair": "ash-blond hair under a cap",
+   "build": "lanky",
+   "attire": "a moth-eaten fur collar",
+   "voice": "a clipped Brightstone accent",
+   "role": "card dealer",
+   "faction": "The Ashen Hand",
+   "pronouns": "he/him",
+   "vice": "the pipe",
+   "eyes": "pale blue",
+   "hometown": "Doskvol",
+   "district": "Ironwharf",
+   "name": "Zelda Saltonstall"
+  },
+  "vidar_dusk": {
+   "hair": "white hair in a long plait",
+   "build": "lanky",
+   "attire": "a patched oilskin coat",
+   "voice": "a sing-song lilt",
+   "role": "priest",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "pale blue",
+   "hometown": "Iskar",
+   "district": "Cinderfall",
+   "name": "Vidar Dusk"
+  },
+  "sten_morrow": {
+   "hair": "copper-red hair tied back",
+   "build": "slight",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a nervous stammer",
+   "role": "glazier",
+   "faction": "The Ninefold Bank",
+   "pronouns": "they/them",
+   "vice": "weird rituals",
+   "eyes": "brown",
+   "hometown": "Doskvol",
+   "district": "Gallowmere",
+   "name": "Sten Morrow"
+  },
+  "gideon_quillon": {
+   "hair": "a mane of black curls",
+   "build": "heavyset",
+   "attire": "a long black cassock",
+   "voice": "a harbour drawl",
+   "role": "smuggler",
+   "faction": "The Ironwharf Dockers' Union",
+   "pronouns": "she/her",
+   "name": "Gideon Quillon"
+  },
+  "gisela_rusk": {
+   "hair": "tight black braids",
+   "build": "short and broad",
+   "attire": "a faded bluecoat jacket",
+   "voice": "a rasping whisper",
+   "role": "courier",
+   "pronouns": "she/her",
+   "name": "Gisela Rusk"
+  },
+  "ulric_thorne": {
+   "hair": "copper-red hair tied back",
+   "build": "heavyset",
+   "attire": "a leather apron",
+   "voice": "a rasping whisper",
+   "role": "smuggler",
+   "faction": "House Crowfeather",
+   "pronouns": "he/him",
+   "name": "Ulric Thorne"
+  },
+  "wendel_elbridge": {
+   "hair": "copper-red hair tied back",
+   "build": "heavyset",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a harbour drawl",
+   "role": "locksmith",
+   "faction": "The Glass Choir",
+   "pronouns": "he/him",
+   "name": "Wendel Elbridge",
+   "relation": "sibling of Quentin Jorvik"
+  },
+  "yusuf_lusk": {
+   "hair": "copper-red hair tied back",
+   "build": "short and broad",
+   "attire": "a patched oilskin coat",
+   "voice": "a booming laugh",
+   "role": "forger",
+   "faction": "The City Watch",
+   "pronouns": "he/him",
+   "name": "Yusuf Lusk"
+  },
+  "ophra_kettleby": {
+   "hair": "copper-red hair tied back",
+   "build": "lanky",
+   "attire": "a long black cassock",
+   "voice": "a hoarse smoker's voice",
+   "role": "cook",
+   "pronouns": "he/him",
+   "vice": "obligation",
+   "eyes": "brown",
+   "hometown": "Doskvol",
+   "district": "Brightstone",
+   "name": "Ophra Kettleby"
+  },
+  "dagny_abernathy": {
+   "hair": "tight black braids",
+   "build": "short and broad",
+   "attire": "a long black cassock",
+   "voice": "a flat, bored tone",
+   "role": "surgeon",
+   "faction": "The Gondoliers",
+   "pronouns": "she/her",
+   "vice": "pleasure",
+   "eyes": "brown",
+   "hometown": "Iskar",
+   "district": "Gallowmere",
+   "name": "Dagny Abernathy"
+  },
+  "berit_redmane": {
+   "hair": "greasy brown hair",
+   "build": "short and broad",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a sing-song lilt",
+   "role": "rat-catcher",
+   "faction": "Wardens of the Leaden Gate",
+   "pronouns": "he/him",
+   "name": "Berit Redmane"
+  },
+  "rook_harrow": {
+   "hair": "white hair in a long plait",
+   "build": "tall and gaunt",
+   "attire": "a fisherman's smock",
+   "voice": "a sing-song lilt",
+   "role": "clerk",
+   "faction": "The Glass Choir",
+   "pronouns": "she/her",
+   "name": "Rook Harrow"
+  },
+  "tobiah_juniper": {
+   "hair": "a mane of black curls",
+   "build": "wiry",
+   "attire": "a long black cassock",
+   "voice": "a booming laugh",
+   "role": "clerk",
+   "faction": "The Saltpeter Guild",
+   "pronouns": "he/him",
+   "vice": "pleasure",
+   "eyes": "brown",
+   "hometown": "Varrow",
+   "district": "Cinderfall",
+   "name": "Tobiah Juniper"
+  },
+  "emeric_wexley": {
+   "hair": "a mane of black curls",
+   "build": "heavyset",
+   "attire": "a velvet waistcoat gone shiny at the elbows",
+   "voice": "a sing-song lilt",
+   "role": "locksmith",
+   "faction": "Chapel of the Drowned Bell",
+   "pronouns": "she/her",
+   "vice": "luxury",
+   "eyes": "grey",
+   "hometown": "the Skellan Isles",
+   "district": "Kettle Ward",
+   "name": "Emeric Wexley",
+   "relation": "sibling of Kesh Nettle"
+  },
+  "brigid_skerry": {
+   "hair": "salt-and-pepper stubble and no hair to speak of",
+   "build": "compact and quick",
+   "attire": "a brocade dressing gown",
+   "voice": "a nervous stammer",
+   "role": "singer",
+   "faction": "The Quiet Archive",
+   "pronouns": "they/them",
+   "vice": "luxury",
+   "eyes": "grey",
+   "hometown": "Iskar",
+   "district": "Hollowgate",
+   "name": "Brigid Skerry"
+  },
+  "freya_rook": {
+   "hair": "a widow's peak of iron grey",
+   "build": "compact and quick",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a sing-song lilt",
+   "role": "bookmaker",
+   "faction": "The Cinder Kids",
+   "pronouns": "she/her",
+   "name": "Freya Rook"
+  },
+  "ivo_sorrow": {
+   "hair": "close-cropped grey hair",
+   "build": "short and broad",
+   "attire": "a canvas duster with brass buttons",
+   "voice": "a clipped Brightstone accent",
+   "role": "collector",
+   "faction": "The Bridge Tollkeepers",
+   "pronouns": "she/her",
+   "name": "Ivo Sorrow"
+  },
+  "nadia_fosse": {
+   "hair": "thin sandy hair",
+   "build": "lanky",
+   "attire": "a sailcloth vest",
+   "voice": "a harbour drawl",
+   "role": "apothecary",
+   "faction": "The Ashen Hand",
+   "pronouns": "she/her",
+   "name": "Nadia Fosse"
+  },
+  "vesna_gant": {
+   "hair": "close-cropped grey hair",
+   "build": "short and broad",
+   "attire": "a brocade dressing gown",
+   "voice": "a hoarse smoker's voice",
+   "role": "cook",
+   "faction": "The Cinder Kids",
+   "pronouns": "he/him",
+   "name": "Vesna Gant"
+  },
+  "alder_ashgrove": {
+   "role": "informant",
+   "build": "lanky",
+   "hair": "a widow's peak of iron grey",
+   "attire": "a brocade dressing gown",
+   "voice": "a clipped Brightstone accent",
+   "vice": "gambling",
+   "eyes": "hazel",
+   "hometown": "Doskvol",
+   "district": "Cinderfall",
+   "pronouns": "he/him",
+   "name": "Alder Ashgrove",
+   "faction": "The Mulberry Weavers"
+  },
+  "gondoliers": {
+   "name": "The Gondoliers",
+   "turf": "Old Canal",
+   "leader": "Dagny Abernathy",
+   "safehouse": "the Drowned Mill"
+  },
+  "watch": {
+   "name": "The City Watch",
+   "turf": "Brightstone",
+   "leader": "Yusuf Lusk",
+   "safehouse": "the Blue Arch"
+  },
+  "saltpeter_guild": {
+   "name": "The Saltpeter Guild",
+   "turf": "Cinderfall",
+   "leader": "Rosamund Quaile",
+   "safehouse": "the Hollow Cellar"
+  },
+  "brass_lantern": {
+   "name": "The Brass Lantern Society",
+   "turf": "Tallow Heights",
+   "leader": "Dace Juniper",
+   "safehouse": "the Velvet Market"
+  },
+  "drowned_bell": {
+   "name": "Chapel of the Drowned Bell",
+   "turf": "Weepers' Quay",
+   "leader": "Valko Gallow",
+   "safehouse": "the Hollow Cellar"
+  },
+  "hollow_oak": {
+   "name": "The Hollow Oak Runners",
+   "turf": "Hollowgate",
+   "leader": "Willa Ullage",
+   "safehouse": "the Blue Baths"
+  },
+  "leaden_gate": {
+   "name": "Wardens of the Leaden Gate",
+   "turf": "Gallowmere",
+   "leader": "Rosalind Thane",
+   "safehouse": "the Burnt Eel"
+  },
+  "red_tallies": {
+   "name": "The Red Tallies",
+   "turf": "Kettle Ward",
+   "leader": "Ysolde Ullage",
+   "safehouse": "the Burnt Cellar"
+  },
+  "ironwharf_union": {
+   "name": "The Ironwharf Dockers' Union",
+   "turf": "Ironwharf",
+   "leader": "Dorran Underhill",
+   "safehouse": "the Copper Bellhouse"
+  },
+  "glass_choir": {
+   "name": "The Glass Choir",
+   "turf": "Brightstone",
+   "leader": "Marek Ledger",
+   "safehouse": "the Hollow Cellar"
+  },
+  "ashen_hand": {
+   "name": "The Ashen Hand",
+   "turf": "Lampblack",
+   "leader": "Cormac Hemlock",
+   "safehouse": "the Bitter Gallery"
+  },
+  "weavers": {
+   "name": "The Mulberry Weavers",
+   "turf": "Saltmarsh Row",
+   "leader": "Cosima Saltonstall",
+   "safehouse": "the Tallow Bridge"
+  },
+  "cartographers": {
+   "name": "The Night Cartographers",
+   "turf": "Lampblack",
+   "leader": "Fitch Brine",
+   "safehouse": "the Sunken Yard"
+  },
+  "eelmongers": {
+   "name": "The Eelmongers' Combine",
+   "turf": "Drownmarket",
+   "leader": "Abel Ivers",
+   "safehouse": "the Drowned Market"
+  },
+  "vigil": {
+   "name": "The Lamplight Vigil",
+   "turf": "Kettle Ward",
+   "leader": "Runa Ivers",
+   "safehouse": "the Salt Cistern"
+  },
+  "crowfeather": {
+   "name": "House Crowfeather",
+   "turf": "Tallow Heights",
+   "leader": "Xan Pallant",
+   "safehouse": "the Copper Bellhouse"
+  },
+  "rustmen": {
+   "name": "The Rustmen",
+   "turf": "Ironwharf",
+   "leader": "Tamsin Kettleby",
+   "safehouse": "the Drowned Chapel"
+  },
+  "ninefold": {
+   "name": "The Ninefold Bank",
+   "turf": "Brightstone",
+   "leader": "Varro Hatch",
+   "safehouse": "the Silent Baths"
+  },
+  "cinder_kids": {
+   "name": "The Cinder Kids",
+   "turf": "Cinderfall",
+   "leader": "Godric Nock",
+   "safehouse": "the Copper Wharf"
+  },
+  "mirrorwrights": {
+   "name": "The Mirrorwrights",
+   "turf": "Gallowmere",
+   "leader": "Sigrun Mossop",
+   "safehouse": "the Lantern Gate"
+  },
+  "pale_doctors": {
+   "name": "The Pale Doctors",
+   "turf": "Drownmarket",
+   "leader": "Jonas Cinder",
+   "safehouse": "the Iron Lantern"
+  },
+  "tollkeepers": {
+   "name": "The Bridge Tollkeepers",
+   "turf": "Old Canal",
+   "leader": "Ivo Sorrow",
+   "safehouse": "the Silent Stair"
+  },
+  "seawrack": {
+   "name": "The Seawrack Fleet",
+   "turf": "Weepers' Quay",
+   "leader": "Kaia Hollin",
+   "safehouse": "the Drowned Market"
+  },
+  "archive": {
+   "name": "The Quiet Archive",
+   "turf": "Hollowgate",
+   "leader": "Ilse Bellweather",
+   "safehouse": "the Drowned Mill"
+  },
+  "drowned_market": {
+   "owner": "Marek Ledger",
+   "name": "The Drowned Market",
+   "district": "Cinderfall",
+   "kind": "printing house"
+  },
+  "copper_wharf": {
+   "owner": "Nell Keel",
+   "name": "The Copper Wharf",
+   "district": "Weepers' Quay",
+   "kind": "salon",
+   "status": "burned down"
+  },
+  "blue_bridge": {
+   "name": "The Blue Bridge",
+   "district": "Lampblack",
+   "kind": "boarding house"
+  },
+  "glass_market": {
+   "owner": "Dorran Underhill",
+   "name": "The Glass Market",
+   "district": "Brightstone",
+   "kind": "cistern"
+  },
+  "copper_eel": {
+   "name": "The Copper Eel",
+   "district": "Tallow Heights",
+   "kind": "market hall"
+  },
+  "tallow_cistern": {
+   "owner": "Wendel Elbridge",
+   "name": "The Tallow Cistern",
+   "district": "Cinderfall",
+   "kind": "tavern"
+  },
+  "silent_wharf": {
+   "name": "The Silent Wharf",
+   "district": "Weepers' Quay",
+   "kind": "warehouse"
+  },
+  "blue_gallery": {
+   "owner": "Ada Veck",
+   "name": "The Blue Gallery",
+   "district": "Drownmarket",
+   "kind": "bathhouse"
+  },
+  "black_stair": {
+   "name": "The Black Stair",
+   "district": "Brightstone",
+   "kind": "market hall"
+  },
+  "salt_gallery": {
+   "name": "The Salt Gallery",
+   "district": "Gallowmere",
+   "kind": "pawnshop"
+  },
+  "lantern_baths": {
+   "name": "The Lantern Baths",
+   "district": "Old Canal",
+   "kind": "bathhouse"
+  },
+  "drowned_tower": {
+   "owner": "Godric Nock",
+   "name": "The Drowned Tower",
+   "district": "Tallow Heights",
+   "kind": "bridge"
+  },
+  "black_baths": {
+   "name": "The Black Baths",
+   "district": "Weepers' Quay",
+   "kind": "cistern"
+  },
+  "blue_gate": {
+   "name": "The Blue Gate",
+   "district": "Weepers' Quay",
+   "kind": "workshop"
+  },
+  "sunken_eel": {
+   "name": "The Sunken Eel",
+   "district": "Drownmarket",
+   "kind": "bridge"
+  },
+  "salt_cistern": {
+   "name": "The Salt Cistern",
+   "district": "Lampblack",
+   "kind": "cistern"
+  },
+  "blue_stair": {
+   "owner": "Abel Ivers",
+   "name": "The Blue Stair",
+   "district": "Brightstone",
+   "kind": "workshop"
+  },
+  "gilded_mill": {
+   "owner": "Pell Inkwell",
+   "name": "The Gilded Mill",
+   "district": "Brightstone",
+   "kind": "pawnshop"
+  },
+  "blue_arch": {
+   "name": "The Blue Arch",
+   "district": "Kettle Ward",
+   "kind": "chapel"
+  },
+  "tallow_bridge": {
+   "name": "The Tallow Bridge",
+   "district": "Hollowgate",
+   "kind": "gambling den"
+  },
+  "weeping_cistern": {
+   "name": "The Weeping Cistern",
+   "district": "Gallowmere",
+   "kind": "chapel"
+  },
+  "copper_bellhouse": {
+   "owner": "Bastien Orme",
+   "name": "The Copper Bellhouse",
+   "district": "Weepers' Quay",
+   "kind": "salon"
+  },
+  "burnt_eel": {
+   "name": "The Burnt Eel",
+   "district": "Drownmarket",
+   "kind": "gambling den"
+  },
+  "lantern_bridge": {
+   "owner": "Tamsin Kettleby",
+   "name": "The Lantern Bridge",
+   "district": "Gallowmere",
+   "kind": "market hall"
+  },
+  "drowned_mill": {
+   "owner": "Hesketh Eskarn",
+   "name": "The Drowned Mill",
+   "district": "Kettle Ward",
+   "kind": "warehouse"
+  },
+  "black_eel": {
+   "owner": "Zeb Abernathy",
+   "name": "The Black Eel",
+   "district": "Lampblack",
+   "kind": "cistern"
+  },
+  "sunken_yard": {
+   "owner": "Perrin Pyke",
+   "name": "The Sunken Yard",
+   "district": "Hollowgate",
+   "kind": "chapel"
+  },
+  "silent_stair": {
+   "owner": "Dorit Ostrander",
+   "name": "The Silent Stair",
+   "district": "Brightstone",
+   "kind": "salon"
+  },
+  "iron_rope": {
+   "owner": "Marta Vell",
+   "name": "The Iron Rope",
+   "district": "Old Canal",
+   "kind": "chapel"
+  },
+  "bitter_gallery": {
+   "name": "The Bitter Gallery",
+   "district": "Tallow Heights",
+   "kind": "warehouse"
+  },
+  "lantern_gate": {
+   "owner": "Reva Nail",
+   "name": "The Lantern Gate",
+   "district": "Old Canal",
+   "kind": "chapel"
+  },
+  "drowned_cistern": {
+   "owner": "Yara Hatch",
+   "name": "The Drowned Cistern",
+   "district": "Drownmarket",
+   "kind": "workshop"
+  },
+  "silent_baths": {
+   "name": "The Silent Baths",
+   "district": "Hollowgate",
+   "kind": "printing house"
+  },
+  "blue_baths": {
+   "owner": "Runa Ivers",
+   "name": "The Blue Baths",
+   "district": "Brightstone",
+   "kind": "salon"
+  },
+  "velvet_market": {
+   "owner": "Calla Upshaw",
+   "name": "The Velvet Market",
+   "district": "Saltmarsh Row",
+   "kind": "market hall"
+  },
+  "silent_cistern": {
+   "name": "The Silent Cistern",
+   "district": "Gallowmere",
+   "kind": "dockside shed"
+  },
+  "drowned_eel": {
+   "owner": "Fenwick Thorne",
+   "name": "The Drowned Eel",
+   "district": "Brightstone",
+   "kind": "warehouse"
+  },
+  "drowned_chapel": {
+   "owner": "Ione Oriel",
+   "name": "The Drowned Chapel",
+   "district": "Brightstone",
+   "kind": "pawnshop"
+  },
+  "weeping_kettle": {
+   "owner": "Kesh Nettle",
+   "name": "The Weeping Kettle",
+   "district": "Old Canal",
+   "kind": "cistern"
+  },
+  "copper_tower": {
+   "owner": "Perrin Pyke",
+   "name": "The Copper Tower",
+   "district": "Saltmarsh Row",
+   "kind": "bridge"
+  },
+  "drowned_stair": {
+   "owner": "Piet Orme",
+   "name": "The Drowned Stair",
+   "district": "Saltmarsh Row",
+   "kind": "warehouse"
+  },
+  "sunken_rope": {
+   "owner": "Ysolde Ullage",
+   "name": "The Sunken Rope",
+   "district": "Weepers' Quay",
+   "kind": "printing house"
+  },
+  "glass_lantern": {
+   "owner": "Ilse Bellweather",
+   "name": "The Glass Lantern",
+   "district": "Lampblack",
+   "kind": "bathhouse",
+   "status": "burned down"
+  },
+  "hollow_cellar": {
+   "owner": "Jarl Netherby",
+   "name": "The Hollow Cellar",
+   "district": "Drownmarket",
+   "kind": "bathhouse"
+  },
+  "tallow_mill": {
+   "name": "The Tallow Mill",
+   "district": "Drownmarket",
+   "kind": "warehouse"
+  },
+  "copper_cellar": {
+   "owner": "Yusuf Lusk",
+   "name": "The Copper Cellar",
+   "district": "Drownmarket",
+   "kind": "tavern"
+  },
+  "iron_lantern": {
+   "owner": "Abel Ivers",
+   "name": "The Iron Lantern",
+   "district": "Weepers' Quay",
+   "kind": "tavern",
+   "property": "carries a curse of bad luck at cards",
+   "holder": "the crew"
+  },
+  "burnt_cellar": {
+   "name": "The Burnt Cellar",
+   "district": "Weepers' Quay",
+   "kind": "tavern"
+  },
+  "bone_spyglass": {
+   "name": "The Bone Spyglass",
+   "property": "hums when a ghost is near",
+   "holder": "Lucan Lark"
+  },
+  "amber_locket": {
+   "name": "The Amber Locket",
+   "property": "was used in a Crowfeather wedding rite",
+   "holder": "Aurek Dray"
+  },
+  "brass_dagger": {
+   "name": "The Brass Dagger",
+   "property": "keeps the bearer dry in any rain",
+   "holder": "Vesna Gant"
+  },
+  "lead_bell": {
+   "name": "The Lead Bell",
+   "property": "carries a curse of bad luck at cards",
+   "holder": "Ansel Kell"
+  },
+  "glass_mask": {
+   "name": "The Glass Mask",
+   "property": "is warm to the touch, always",
+   "holder": "Aurek Dray"
+  },
+  "jade_mirror": {
+   "name": "The Jade Mirror",
+   "property": "carries a curse of bad luck at cards",
+   "holder": "the crew"
+  },
+  "ivory_crown": {
+   "name": "The Ivory Crown",
+   "property": "points toward the nearest drowned body",
+   "holder": "Abel Ivers"
+  },
+  "pearl_flute": {
+   "name": "The Pearl Flute",
+   "property": "is worth 12 coin to the right collector",
+   "holder": "Sigrun Mossop"
+  },
+  "copper_hourglass": {
+   "name": "The Copper Hourglass",
+   "property": "never runs out of oil",
+   "holder": "Wendel Elbridge"
+  },
+  "obsidian_compass": {
+   "name": "The Obsidian Compass",
+   "property": "never runs out of oil",
+   "holder": "Reva Nail"
+  },
+  "silver_seal": {
+   "name": "The Silver Seal",
+   "property": "never runs out of oil",
+   "holder": "Severin Pickering"
+  },
+  "bone_ledger": {
+   "name": "The Bone Ledger",
+   "property": "hums when a ghost is near",
+   "holder": "Quill Dorne"
+  },
+  "amber_scale": {
+   "name": "The Amber Scale",
+   "property": "hums when a ghost is near",
+   "holder": "Florian Hollin"
+  },
+  "brass_key": {
+   "name": "The Brass Key",
+   "property": "opens any lock on the old canal bridges",
+   "holder": "Orrin Knell"
+  },
+  "iron_spyglass": {
+   "name": "The Iron Spyglass",
+   "property": "shows the face of the last person who died holding it",
+   "holder": "Jasper Oakum"
+  },
+  "lead_locket": {
+   "name": "The Lead Locket",
+   "property": "never runs out of oil",
+   "holder": "Lorcan Lantry"
+  },
+  "glass_dagger": {
+   "name": "The Glass Dagger",
+   "property": "keeps the bearer dry in any rain",
+   "holder": "Teodor Underhill"
+  },
+  "jade_lantern": {
+   "name": "The Jade Lantern",
+   "property": "hums when a ghost is near",
+   "holder": "Lorcan Lantry"
+  },
+  "ivory_bell": {
+   "name": "The Ivory Bell",
+   "property": "never runs out of oil",
+   "holder": "Florian Hollin"
+  },
+  "pearl_mask": {
+   "name": "The Pearl Mask",
+   "property": "opens any lock on the old canal bridges",
+   "holder": "Wolfe Mardock"
+  },
+  "copper_mirror": {
+   "name": "The Copper Mirror",
+   "property": "is warm to the touch, always",
+   "holder": "Cressida Callow"
+  },
+  "obsidian_crown": {
+   "name": "The Obsidian Crown",
+   "property": "was used in a Crowfeather wedding rite",
+   "holder": "Barnaby Greaves"
+  },
+  "silver_flute": {
+   "name": "The Silver Flute",
+   "property": "keeps the bearer dry in any rain",
+   "holder": "Fenwick Thorne"
+  },
+  "bone_hourglass": {
+   "name": "The Bone Hourglass",
+   "property": "is worth 12 coin to the right collector",
+   "holder": "Saskia Thane"
+  },
+  "amber_compass": {
+   "name": "The Amber Compass",
+   "property": "is worth 12 coin to the right collector",
+   "holder": "Faye Whitlock"
+  },
+  "brass_seal": {
+   "name": "The Brass Seal",
+   "property": "is worth 12 coin to the right collector",
+   "holder": "the crew"
+  },
+  "iron_ledger": {
+   "name": "The Iron Ledger",
+   "property": "carries a curse of bad luck at cards",
+   "holder": "Gideon Quillon"
+  },
+  "lead_scale": {
+   "name": "The Lead Scale",
+   "property": "never runs out of oil",
+   "holder": "Talia Flint"
+  },
+  "glass_key": {
+   "name": "The Glass Key",
+   "property": "carries a curse of bad luck at cards",
+   "holder": "Mirela Brack"
+  },
+  "red_tallies_collect_the_crew_s_debt": {
+   "name": "Red Tallies collect the crew's debt",
+   "value": "7/8"
+  },
+  "coil_s_investigation": {
+   "name": "Coil's investigation",
+   "value": "7/8"
+  },
+  "the_drowned_bell_rings": {
+   "name": "The Drowned Bell rings",
+   "value": "5/6"
+  },
+  "gondolier_toll_war": {
+   "name": "Gondolier toll war",
+   "value": "7/8"
+  },
+  "crowfeather_manor_haunting": {
+   "name": "Crowfeather manor haunting",
+   "value": "5/6"
+  },
+  "saltpeter_yard_explosion": {
+   "name": "Saltpeter yard explosion",
+   "value": "3/4"
+  },
+  "ilaria_s_proof_of_soul_binding": {
+   "name": "Ilaria's proof of soul-binding",
+   "value": "8/10"
+  },
+  "hollow_oak_turf_grab": {
+   "name": "Hollow Oak turf grab",
+   "value": "5/6"
+  },
+  "ninefold_bank_forecloses_on_the_weavers": {
+   "name": "Ninefold Bank forecloses on the Weavers",
+   "value": "7/8"
+  },
+  "ashen_hand_contract_on_ash": {
+   "name": "Ashen Hand contract on Ash",
+   "value": "5/6"
+  },
+  "plague_ship_breaks_quarantine": {
+   "name": "Plague ship breaks quarantine",
+   "value": "3/4"
+  },
+  "seawrack_fleet_raids_the_harbour": {
+   "name": "Seawrack Fleet raids the harbour",
+   "value": "7/8"
+  }
+ },
+ "names": {
+  "cressida_callow": "Cressida Callow",
+  "ragna_rusk": "Ragna Rusk",
+  "dorran_underhill": "Dorran Underhill",
+  "lucan_lark": "Lucan Lark",
+  "olwen_kell": "Olwen Kell",
+  "odo_chalk": "Odo Chalk",
+  "leopold_umber": "Leopold Umber",
+  "rosalind_thane": "Rosalind Thane",
+  "evander_hask": "Evander Hask",
+  "marek_ledger": "Marek Ledger",
+  "bram_umber": "Bram Umber",
+  "dace_juniper": "Dace Juniper",
+  "garrick_quaile": "Garrick Quaile",
+  "isra_embry": "Isra Embry",
+  "hesketh_eskarn": "Hesketh Eskarn",
+  "wren_fallow": "Wren Fallow",
+  "ilse_bellweather": "Ilse Bellweather",
+  "tamsin_kettleby": "Tamsin Kettleby",
+  "hale_gallow": "Hale Gallow",
+  "katrin_stave": "Katrin Stave",
+  "hesper_coil": "Hesper Coil",
+  "ansel_kell": "Ansel Kell",
+  "ingram_tolland": "Ingram Tolland",
+  "cato_galloway": "Cato Galloway",
+  "juno_ledger": "Juno Ledger",
+  "quill_dorne": "Quill Dorne",
+  "imre_mullion": "Imre Mullion",
+  "verity_vantress": "Verity Vantress",
+  "gustav_dunmore": "Gustav Dunmore",
+  "pell_inkwell": "Pell Inkwell",
+  "ada_veck": "Ada Veck",
+  "ysbel_hask": "Ysbel Hask",
+  "liesl_ember": "Liesl Ember",
+  "severin_pickering": "Severin Pickering",
+  "godric_nock": "Godric Nock",
+  "caspian_jessop": "Caspian Jessop",
+  "talia_flint": "Talia Flint",
+  "calla_upshaw": "Calla Upshaw",
+  "winnie_knell": "Winnie Knell",
+  "greer_ravel": "Greer Ravel",
+  "dorit_ostrander": "Dorit Ostrander",
+  "jessamy_wick": "Jessamy Wick",
+  "florian_hollin": "Florian Hollin",
+  "hilde_tallow": "Hilde Tallow",
+  "quentin_jorvik": "Quentin Jorvik",
+  "esko_whitlock": "Esko Whitlock",
+  "varro_hatch": "Varro Hatch",
+  "ludo_pickering": "Ludo Pickering",
+  "xan_pallant": "Xan Pallant",
+  "faye_whitlock": "Faye Whitlock",
+  "mirela_brack": "Mirela Brack",
+  "vashti_bilge": "Vashti Bilge",
+  "edda_varga": "Edda Varga",
+  "una_tarrant": "Una Tarrant",
+  "lirien_lusk": "Lirien Lusk",
+  "orrin_knell": "Orrin Knell",
+  "oswy_quarry": "Oswy Quarry",
+  "bastien_orme": "Bastien Orme",
+  "zeb_abernathy": "Zeb Abernathy",
+  "sigrun_mossop": "Sigrun Mossop",
+  "fenwick_thorne": "Fenwick Thorne",
+  "teodor_underhill": "Teodor Underhill",
+  "abel_ivers": "Abel Ivers",
+  "cormac_hemlock": "Cormac Hemlock",
+  "kerstin_pallant": "Kerstin Pallant",
+  "hamish_harrow": "Hamish Harrow",
+  "fitch_brine": "Fitch Brine",
+  "mabyn_blackwood": "Mabyn Blackwood",
+  "wilhelmina_marrow": "Wilhelmina Marrow",
+  "ysolde_ullage": "Ysolde Ullage",
+  "rosamund_quaile": "Rosamund Quaile",
+  "jasper_oakum": "Jasper Oakum",
+  "ione_oriel": "Ione Oriel",
+  "piet_orme": "Piet Orme",
+  "wolfe_mardock": "Wolfe Mardock",
+  "niko_strand": "Niko Strand",
+  "cosima_saltonstall": "Cosima Saltonstall",
+  "yara_hatch": "Yara Hatch",
+  "ugo_yarrow": "Ugo Yarrow",
+  "delphine_sorrow": "Delphine Sorrow",
+  "silas_ibbot": "Silas Ibbot",
+  "petra_dusk": "Petra Dusk",
+  "aurek_dray": "Aurek Dray",
+  "nestor_hemlock": "Nestor Hemlock",
+  "jonas_cinder": "Jonas Cinder",
+  "lorcan_lantry": "Lorcan Lantry",
+  "willa_ullage": "Willa Ullage",
+  "hedda_mullion": "Hedda Mullion",
+  "norrie_prentice": "Norrie Prentice",
+  "jarl_netherby": "Jarl Netherby",
+  "tilde_gant": "Tilde Gant",
+  "barnaby_greaves": "Barnaby Greaves",
+  "lenz_warrender": "Lenz Warrender",
+  "kaia_hollin": "Kaia Hollin",
+  "drusa_fitch": "Drusa Fitch",
+  "valko_gallow": "Valko Gallow",
+  "brennick_jarrow": "Brennick Jarrow",
+  "runa_ivers": "Runa Ivers",
+  "pascal_corrigan": "Pascal Corrigan",
+  "hollis_inkwell": "Hollis Inkwell",
+  "reva_nail": "Reva Nail",
+  "kesh_nettle": "Kesh Nettle",
+  "nell_keel": "Nell Keel",
+  "perrin_pyke": "Perrin Pyke",
+  "bryony_vane": "Bryony Vane",
+  "marta_vell": "Marta Vell",
+  "jory_mossop": "Jory Mossop",
+  "saskia_thane": "Saskia Thane",
+  "uriah_ironside": "Uriah Ironside",
+  "ursa_oriel": "Ursa Oriel",
+  "zelda_saltonstall": "Zelda Saltonstall",
+  "vidar_dusk": "Vidar Dusk",
+  "sten_morrow": "Sten Morrow",
+  "gideon_quillon": "Gideon Quillon",
+  "gisela_rusk": "Gisela Rusk",
+  "ulric_thorne": "Ulric Thorne",
+  "wendel_elbridge": "Wendel Elbridge",
+  "yusuf_lusk": "Yusuf Lusk",
+  "ophra_kettleby": "Ophra Kettleby",
+  "dagny_abernathy": "Dagny Abernathy",
+  "berit_redmane": "Berit Redmane",
+  "rook_harrow": "Rook Harrow",
+  "tobiah_juniper": "Tobiah Juniper",
+  "emeric_wexley": "Emeric Wexley",
+  "brigid_skerry": "Brigid Skerry",
+  "freya_rook": "Freya Rook",
+  "ivo_sorrow": "Ivo Sorrow",
+  "nadia_fosse": "Nadia Fosse",
+  "vesna_gant": "Vesna Gant",
+  "alder_ashgrove": "Alder Ashgrove",
+  "gondoliers": "The Gondoliers",
+  "watch": "The City Watch",
+  "saltpeter_guild": "The Saltpeter Guild",
+  "brass_lantern": "The Brass Lantern Society",
+  "drowned_bell": "Chapel of the Drowned Bell",
+  "hollow_oak": "The Hollow Oak Runners",
+  "leaden_gate": "Wardens of the Leaden Gate",
+  "red_tallies": "The Red Tallies",
+  "ironwharf_union": "The Ironwharf Dockers' Union",
+  "glass_choir": "The Glass Choir",
+  "ashen_hand": "The Ashen Hand",
+  "weavers": "The Mulberry Weavers",
+  "cartographers": "The Night Cartographers",
+  "eelmongers": "The Eelmongers' Combine",
+  "vigil": "The Lamplight Vigil",
+  "crowfeather": "House Crowfeather",
+  "rustmen": "The Rustmen",
+  "ninefold": "The Ninefold Bank",
+  "cinder_kids": "The Cinder Kids",
+  "mirrorwrights": "The Mirrorwrights",
+  "pale_doctors": "The Pale Doctors",
+  "tollkeepers": "The Bridge Tollkeepers",
+  "seawrack": "The Seawrack Fleet",
+  "archive": "The Quiet Archive",
+  "drowned_market": "The Drowned Market",
+  "copper_wharf": "The Copper Wharf",
+  "blue_bridge": "The Blue Bridge",
+  "glass_market": "The Glass Market",
+  "copper_eel": "The Copper Eel",
+  "tallow_cistern": "The Tallow Cistern",
+  "silent_wharf": "The Silent Wharf",
+  "blue_gallery": "The Blue Gallery",
+  "black_stair": "The Black Stair",
+  "salt_gallery": "The Salt Gallery",
+  "lantern_baths": "The Lantern Baths",
+  "drowned_tower": "The Drowned Tower",
+  "black_baths": "The Black Baths",
+  "blue_gate": "The Blue Gate",
+  "sunken_eel": "The Sunken Eel",
+  "salt_cistern": "The Salt Cistern",
+  "blue_stair": "The Blue Stair",
+  "gilded_mill": "The Gilded Mill",
+  "blue_arch": "The Blue Arch",
+  "tallow_bridge": "The Tallow Bridge",
+  "weeping_cistern": "The Weeping Cistern",
+  "copper_bellhouse": "The Copper Bellhouse",
+  "burnt_eel": "The Burnt Eel",
+  "lantern_bridge": "The Lantern Bridge",
+  "drowned_mill": "The Drowned Mill",
+  "black_eel": "The Black Eel",
+  "sunken_yard": "The Sunken Yard",
+  "silent_stair": "The Silent Stair",
+  "iron_rope": "The Iron Rope",
+  "bitter_gallery": "The Bitter Gallery",
+  "lantern_gate": "The Lantern Gate",
+  "drowned_cistern": "The Drowned Cistern",
+  "silent_baths": "The Silent Baths",
+  "blue_baths": "The Blue Baths",
+  "velvet_market": "The Velvet Market",
+  "silent_cistern": "The Silent Cistern",
+  "drowned_eel": "The Drowned Eel",
+  "drowned_chapel": "The Drowned Chapel",
+  "weeping_kettle": "The Weeping Kettle",
+  "copper_tower": "The Copper Tower",
+  "drowned_stair": "The Drowned Stair",
+  "sunken_rope": "The Sunken Rope",
+  "glass_lantern": "The Glass Lantern",
+  "hollow_cellar": "The Hollow Cellar",
+  "tallow_mill": "The Tallow Mill",
+  "copper_cellar": "The Copper Cellar",
+  "iron_lantern": "The Iron Lantern",
+  "burnt_cellar": "The Burnt Cellar",
+  "bone_spyglass": "The Bone Spyglass",
+  "amber_locket": "The Amber Locket",
+  "brass_dagger": "The Brass Dagger",
+  "lead_bell": "The Lead Bell",
+  "glass_mask": "The Glass Mask",
+  "jade_mirror": "The Jade Mirror",
+  "ivory_crown": "The Ivory Crown",
+  "pearl_flute": "The Pearl Flute",
+  "copper_hourglass": "The Copper Hourglass",
+  "obsidian_compass": "The Obsidian Compass",
+  "silver_seal": "The Silver Seal",
+  "bone_ledger": "The Bone Ledger",
+  "amber_scale": "The Amber Scale",
+  "brass_key": "The Brass Key",
+  "iron_spyglass": "The Iron Spyglass",
+  "lead_locket": "The Lead Locket",
+  "glass_dagger": "The Glass Dagger",
+  "jade_lantern": "The Jade Lantern",
+  "ivory_bell": "The Ivory Bell",
+  "pearl_mask": "The Pearl Mask",
+  "copper_mirror": "The Copper Mirror",
+  "obsidian_crown": "The Obsidian Crown",
+  "silver_flute": "The Silver Flute",
+  "bone_hourglass": "The Bone Hourglass",
+  "amber_compass": "The Amber Compass",
+  "brass_seal": "The Brass Seal",
+  "iron_ledger": "The Iron Ledger",
+  "lead_scale": "The Lead Scale",
+  "glass_key": "The Glass Key",
+  "red_tallies_collect_the_crew_s_debt": "Red Tallies collect the crew's debt",
+  "coil_s_investigation": "Coil's investigation",
+  "the_drowned_bell_rings": "The Drowned Bell rings",
+  "gondolier_toll_war": "Gondolier toll war",
+  "crowfeather_manor_haunting": "Crowfeather manor haunting",
+  "saltpeter_yard_explosion": "Saltpeter yard explosion",
+  "ilaria_s_proof_of_soul_binding": "Ilaria's proof of soul-binding",
+  "hollow_oak_turf_grab": "Hollow Oak turf grab",
+  "ninefold_bank_forecloses_on_the_weavers": "Ninefold Bank forecloses on the Weavers",
+  "ashen_hand_contract_on_ash": "Ashen Hand contract on Ash",
+  "plague_ship_breaks_quarantine": "Plague ship breaks quarantine",
+  "seawrack_fleet_raids_the_harbour": "Seawrack Fleet raids the harbour"
+ },
+ "focal": [
+  "marta_vell",
+  "hesper_coil",
+  "rosamund_quaile",
+  "dace_juniper",
+  "rosalind_thane",
+  "severin_pickering",
+  "cosima_saltonstall",
+  "hedda_mullion",
+  "runa_ivers",
+  "xan_pallant",
+  "fenwick_thorne",
+  "varro_hatch"
+ ]
+}

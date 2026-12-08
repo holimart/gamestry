@@ -1,0 +1,144 @@
+{
+ "strategy": "S3_inject",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.6881,
+ "player_cost": 0.0068,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0808,
+   "num_turns": 7,
+   "secs": 22,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0487,
+   "num_turns": 2,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0466,
+   "num_turns": 2,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.044,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0438,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0445,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.053,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0505,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0507,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0515,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0543,
+   "num_turns": 2,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0593,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0603,
+   "num_turns": 2,
+   "secs": 17,
+   "error": false
+  }
+ ],
+ "session_id": "4f2433cd-3cb6-4d27-8537-422f03cb2246",
+ "session": {
+  "tool_calls": 18,
+  "tools": {
+   "Bash:just timeline": 1,
+   "Bash:just secrets": 1,
+   "Bash:just who": 14,
+   "Bash:just search": 1,
+   "Bash:find lore": 1
+  },
+  "api_calls": 29,
+  "ctx": [
+   3296,
+   8899,
+   9285,
+   10986,
+   13583,
+   17589,
+   20812,
+   24212,
+   26904,
+   30175,
+   32938,
+   36410,
+   38759,
+   41965,
+   44663,
+   47468,
+   51974,
+   54945,
+   58103,
+   61569,
+   64039,
+   67409,
+   69950,
+   73295,
+   75483,
+   79178,
+   82496,
+   85952,
+   88387
+  ],
+  "out_of_view": []
+ }
+}

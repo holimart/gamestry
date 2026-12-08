@@ -1,0 +1,18 @@
+# blades_mcp development + play recipes. `just help` for the game commands.
+import 'harness/play.just'
+
+# run the test suite (passthrough: just test -k lint)
+test *args:
+    uv run pytest -q "$@"
+
+# start the MCP server on stdio
+serve:
+    uv run blades-mcp serve
+
+# import a seed into the campaigns dir: just import lantern_tide --overwrite
+import *args:
+    uv run blades-mcp import "$@"
+
+# scaffold an interactive play directory: just new-table ~/blades-table [--seed lantern_tide | --from-campaign DIR]
+new-table *args:
+    "{{justfile_directory()}}/.venv/bin/python" -m blades_mcp.table "$@"

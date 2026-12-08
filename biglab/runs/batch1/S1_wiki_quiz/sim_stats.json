@@ -1,0 +1,147 @@
+{
+ "strategy": "S1_wiki",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.6491,
+ "player_cost": 0.0062,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1266,
+   "num_turns": 7,
+   "secs": 19,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0547,
+   "num_turns": 7,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0409,
+   "num_turns": 5,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0372,
+   "num_turns": 4,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0279,
+   "num_turns": 3,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0272,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0575,
+   "num_turns": 5,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.041,
+   "num_turns": 4,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0498,
+   "num_turns": 5,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0453,
+   "num_turns": 5,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0507,
+   "num_turns": 6,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0515,
+   "num_turns": 6,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0387,
+   "num_turns": 3,
+   "secs": 10,
+   "error": false
+  }
+ ],
+ "session_id": "7e389fa8-375a-4185-ba18-bbc2e0601541",
+ "session": {
+  "tool_calls": 49,
+  "tools": {
+   "Read": 39,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/wiki/clocks;": 1,
+   "Grep": 5,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/wiki/clocks": 1,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/wiki": 2,
+   "Bash:ls /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/": 1
+  },
+  "api_calls": 31,
+  "ctx": [
+   5444,
+   17050,
+   18354,
+   28813,
+   30545,
+   30853,
+   33650,
+   34560,
+   35823,
+   39064,
+   40370,
+   43252,
+   44318,
+   45682,
+   46551,
+   47363,
+   48492,
+   51955,
+   53870,
+   55018,
+   57641,
+   58929,
+   63028,
+   64437,
+   67077,
+   68458,
+   71845,
+   73264,
+   76641,
+   78021,
+   79681
+  ],
+  "out_of_view": []
+ }
+}

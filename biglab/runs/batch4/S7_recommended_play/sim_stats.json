@@ -1,0 +1,140 @@
+{
+ "strategy": "S7_recommended",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.4979,
+ "player_cost": 0.0056,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1073,
+   "num_turns": 9,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0323,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0347,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.028,
+   "num_turns": 1,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0392,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0232,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0276,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0308,
+   "num_turns": 1,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0497,
+   "num_turns": 2,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.028,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0269,
+   "num_turns": 1,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0401,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0302,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  }
+ ],
+ "session_id": "e906db87-ab32-4b77-a9f0-6abe2e124bc6",
+ "session": {
+  "tool_calls": 13,
+  "tools": {
+   "Bash:just timeline": 1,
+   "Bash:just promises;": 1,
+   "Bash:just lies;": 1,
+   "Bash:just conflicts;": 1,
+   "Bash:just search": 5,
+   "Bash:cat sessions/s34/log.md": 1,
+   "Bash:just who": 2,
+   "Bash:just what": 1
+  },
+  "api_calls": 22,
+  "ctx": [
+   3404,
+   15290,
+   18876,
+   20768,
+   21918,
+   24577,
+   26347,
+   28826,
+   30780,
+   33462,
+   36664,
+   38444,
+   40405,
+   43088,
+   45671,
+   48508,
+   51579,
+   53902,
+   56605,
+   59100,
+   60512,
+   63572
+  ],
+  "out_of_view": []
+ }
+}

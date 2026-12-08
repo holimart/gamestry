@@ -1,0 +1,59 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 28,
+    "consequence:c1": 3,
+    "decision:t7": 3,
+    "decision:t8": 7,
+    "armor_ready:Ledger House counting house": 18,
+    "load:Ledger House counting house": 18,
+    "position:controlled:standard": 12,
+    "session_xp:ash": 34,
+    "consequence:c2": 16,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 17,
+    "stress:ilaria:7": 25,
+    "stress:ash:8": 26,
+    "frozen:ledger_house_finds_the_source": 22,
+    "stress:ash:7": 33,
+    "near_full:ledger_house_falls": 33
+  },
+  "reminder_n": 39,
+  "hook_last": {
+    "npc:aldo_fenn": 16,
+    "thread:t2": 17,
+    "npc:greyfen": 2,
+    "npc:rival_smugglers": 3,
+    "asset:1": 4,
+    "npc:lt_corve": 13,
+    "thread:t3": 6,
+    "thread:t9": 33,
+    "fact:lt_corve:0": 29,
+    "npc:ledger_house": 18,
+    "asset:8": 19,
+    "npc:nyelle": 19,
+    "asset:6": 28,
+    "clock:ilaria_publish_the_proof": 23,
+    "npc:mother_kestrel": 25,
+    "fact:old_marr:0": 27,
+    "fact:ledger_house:0": 30,
+    "fact:mother_kestrel:0": 31,
+    "fact:veldren:0": 32
+  },
+  "n": 34,
+  "hook_keys": [
+    [
+      "fact:mother_kestrel:0|Mother Kestrel [she/her]: Her back room is Ash's cover: the Marr watcher saw Ash drink a loud farewell to Severos there before the counting-house job."
+    ],
+    [
+      "fact:veldren:0|Veldren: Hauled in by Ledger House enforcers after the counting-house theft; crew bribed him loose (2 coin). Kept quiet, but now knows the crew is in trouble."
+    ],
+    [
+      "thread:t9|[thread t9] Pell is to report: (1) is Edric's soul still in the Warden vault, (2) who Lt. Corve talks to, (3) when Corve's body runs go out. Crew plans to hit the Ledger House for the debtor ledgers; Corve's run timing is the proof."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 19,
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 26
+  },
+  "warn_n": 29,
+  "last_rotation": 19
+}

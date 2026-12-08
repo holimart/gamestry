@@ -1,0 +1,65 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 57,
+    "decision:t7": 2,
+    "decision:t8": 10,
+    "consequence:c1": 6,
+    "consequence:c2": 12,
+    "armor_ready:Ledger House counting house": 30,
+    "load:Ledger House counting house": 30,
+    "position:desperate:standard": 18,
+    "session_xp:ash": 55,
+    "consequence:c3": 26,
+    "stress:ash:7": 35,
+    "position:risky:standard": 23,
+    "queued:Unlogged roll(s) in your prose: [2] match no logged dice. Roll through `blades roll/resist/fortune` (or --dice for physical dice) so the numbers are tracked.": 26,
+    "frozen:ledger_house_finds_the_source": 43,
+    "pending:ilaria:overindulge:": 36
+  },
+  "reminder_n": 63,
+  "hook_last": {
+    "npc:greyfen": 5,
+    "npc:mira": 51,
+    "npc:rival_smugglers": 36,
+    "thread:t2": 4,
+    "npc:lt_corve": 50,
+    "thread:t8": 10,
+    "npc:spirit_wardens": 32,
+    "npc:pell_ines": 12,
+    "npc:aldo_fenn": 38,
+    "thread:t10": 45,
+    "npc:ledger_house": 28,
+    "thread:t1": 29,
+    "thread:t3": 26,
+    "clock:ledger_house_falls": 48,
+    "asset:6": 30,
+    "npc:nyelle": 30,
+    "thread:t9": 34,
+    "clock:ilaria_publish_the_proof": 42,
+    "npc:mother_kestrel": 44,
+    "thread:t6": 40,
+    "npc:corin": 40,
+    "thread:t5": 46,
+    "npc:tam": 47,
+    "npc:darmot": 49,
+    "npc:edric_kellis": 52,
+    "fact:mother_kestrel:0": 53,
+    "fact:both:0": 54
+  },
+  "n": 56,
+  "hook_keys": [
+    [
+      "fact:mother_kestrel:0|Mother Kestrel [she/her]: Ilaria treated the bouncers, Kestrel stays an ally. Baron Glass was exposed. Corin's debt was cleared."
+    ],
+    [
+      "fact:both:0|Both: Not an NPC. Refers to Ash and Ilaria together."
+    ],
+    []
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 21,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 23
+  },
+  "warn_n": 41,
+  "last_rotation": 40
+}

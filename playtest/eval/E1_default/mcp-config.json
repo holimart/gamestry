@@ -1,0 +1,1 @@
+{"mcpServers":{"blades":{"command":"/mnt/work4t/Projects/gamestry/blades_mcp/.venv/bin/python","args":["-m","blades_mcp.cli","serve"],"env":{"BLADES_CAMPAIGNS_DIR":"/mnt/work4t/Projects/gamestry/playtest/eval/E1_default/campaigns"}}}}

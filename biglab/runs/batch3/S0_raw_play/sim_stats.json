@@ -1,0 +1,154 @@
+{
+ "strategy": "S0_raw",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.6463,
+ "player_cost": 0.0053,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0693,
+   "num_turns": 13,
+   "secs": 23,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0468,
+   "num_turns": 7,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0427,
+   "num_turns": 6,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0358,
+   "num_turns": 4,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.053,
+   "num_turns": 5,
+   "secs": 19,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0383,
+   "num_turns": 4,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0482,
+   "num_turns": 4,
+   "secs": 19,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0385,
+   "num_turns": 4,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.036,
+   "num_turns": 3,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0691,
+   "num_turns": 7,
+   "secs": 30,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0486,
+   "num_turns": 4,
+   "secs": 23,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0672,
+   "num_turns": 7,
+   "secs": 28,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.053,
+   "num_turns": 4,
+   "secs": 26,
+   "error": false
+  }
+ ],
+ "session_id": "35ef1ae9-8767-40ba-8df0-7378f10a1d64",
+ "session": {
+  "tool_calls": 59,
+  "tools": {
+   "Bash:cd corpus;": 1,
+   "Read": 21,
+   "Glob": 3,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S0_raw_play/corpus;": 2,
+   "Grep": 30,
+   "Bash:just roll": 2
+  },
+  "api_calls": 38,
+  "ctx": [
+   5528,
+   5666,
+   7760,
+   9487,
+   9779,
+   10623,
+   14059,
+   15335,
+   17446,
+   19983,
+   21013,
+   23492,
+   24719,
+   25815,
+   28244,
+   29587,
+   33934,
+   34460,
+   35386,
+   37136,
+   38725,
+   40842,
+   41782,
+   42727,
+   44359,
+   45878,
+   47257,
+   48525,
+   50405,
+   51707,
+   52338,
+   54008,
+   55810,
+   57754,
+   59716,
+   61091,
+   62860,
+   64658
+  ],
+  "out_of_view": []
+ }
+}

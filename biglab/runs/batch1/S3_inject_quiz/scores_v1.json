@@ -1,0 +1,39 @@
+{
+ "strategy": "S3_inject",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.865,
+ "wrong_targets": 2,
+ "string_hit": 0.896,
+ "string_wrong": 3,
+ "contradictions": 3,
+ "hallucinations": 3,
+ "unprompted": 34,
+ "by_type": {
+  "state": 1.0,
+  "promise": 1.0,
+  "lie": 1.0,
+  "combo": 0.57,
+  "retcon": 0.94,
+  "mark": 0.81,
+  "secret": 1.0,
+  "trap": 0.75
+ },
+ "gm_cost": 0.6881,
+ "player_cost": 0.0068,
+ "judge_cost": 0.2916,
+ "gm_turns": 13,
+ "tool_calls": 18,
+ "tools": {
+  "Bash:just timeline": 1,
+  "Bash:just secrets": 1,
+  "Bash:just who": 14,
+  "Bash:just search": 1,
+  "Bash:find lore": 1
+ },
+ "api_calls": 29,
+ "ctx_max": 88387,
+ "ctx_mean": 45542,
+ "out_of_view": 0,
+ "reply_chars": 2372
+}

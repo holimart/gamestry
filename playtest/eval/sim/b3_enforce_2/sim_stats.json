@@ -1,0 +1,127 @@
+{
+ "variant": "cli_enforce",
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0317857,
+   "num_turns": 2,
+   "secs": 9,
+   "gm_chars": 1392,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0271206,
+   "num_turns": 3,
+   "secs": 20,
+   "gm_chars": 1780,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.017270700000000007,
+   "num_turns": 3,
+   "secs": 13,
+   "gm_chars": 1279,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0247439,
+   "num_turns": 3,
+   "secs": 19,
+   "gm_chars": 1489,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0184903,
+   "num_turns": 3,
+   "secs": 15,
+   "gm_chars": 1831,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.02191200000000003,
+   "num_turns": 3,
+   "secs": 15,
+   "gm_chars": 1681,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.020875000000000005,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 1102,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0255369,
+   "num_turns": 3,
+   "secs": 16,
+   "gm_chars": 2043,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.027382500000000004,
+   "num_turns": 3,
+   "secs": 19,
+   "gm_chars": 1949,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.02655769999999999,
+   "num_turns": 3,
+   "secs": 15,
+   "gm_chars": 1541,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.016086900000000015,
+   "num_turns": 2,
+   "secs": 10,
+   "gm_chars": 1457,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.02592040000000001,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 2071,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.05212019999999995,
+   "num_turns": 6,
+   "secs": 24,
+   "gm_chars": 1709,
+   "error": false
+  },
+  {
+   "turn": 13,
+   "gm_cost": 0.05704340000000002,
+   "num_turns": 6,
+   "secs": 41,
+   "gm_chars": 1027,
+   "error": false
+  },
+  {
+   "turn": "wrapup",
+   "gm_cost": 0.041027900000000006,
+   "num_turns": 3
+  }
+ ],
+ "gm_cost": 0.434,
+ "player_cost": 0.238,
+ "_cum": 0.43387410000000004,
+ "ended": true,
+ "session_id": "fdca4c61-3e20-4a40-9300-5f9b7c4d9a59"
+}

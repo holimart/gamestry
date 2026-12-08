@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "PYTHONPATH=/mnt/work4t/Projects/gamestry/biglab/blades_lore /mnt/work4t/Projects/gamestry/blades_mcp/.venv/bin/python -m blades_lore.cli hook inject", "timeout": 20}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "PYTHONPATH=/mnt/work4t/Projects/gamestry/biglab/blades_lore /mnt/work4t/Projects/gamestry/blades_mcp/.venv/bin/python -m blades_lore.cli hook capture", "timeout": 30}]}
+    ]
+  }
+}

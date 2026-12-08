@@ -1,0 +1,36 @@
+{
+ "strategy": "S4_summary",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.75,
+ "wrong_targets": 5,
+ "string_hit": 0.833,
+ "string_wrong": 3,
+ "contradictions": 8,
+ "hallucinations": 6,
+ "unprompted": 32,
+ "by_type": {
+  "state": 0.9,
+  "promise": 0.9,
+  "lie": 1.0,
+  "combo": 0.36,
+  "retcon": 0.75,
+  "mark": 0.81,
+  "secret": 1.0,
+  "trap": 0.5
+ },
+ "gm_cost": 0.3691,
+ "player_cost": 0.0065,
+ "judge_cost": 0.2297,
+ "gm_turns": 13,
+ "tool_calls": 14,
+ "tools": {
+  "Read": 1,
+  "Grep": 13
+ },
+ "api_calls": 26,
+ "ctx_max": 41719,
+ "ctx_mean": 26082,
+ "out_of_view": 0,
+ "reply_chars": 2024
+}

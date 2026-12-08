@@ -1,0 +1,64 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 40,
+    "armor_ready:Ledger House counting house": 26,
+    "load:Ledger House counting house": 26,
+    "position:risky:standard": 20,
+    "session_xp:ash": 35,
+    "stress:ash:7": 30,
+    "pending:ash:trauma:": 46,
+    "note:0:RAW: stress comes from push, assist, resist and flashbacks; as a consequence use harm, a complication, worse position or a clock tick instead.": 24,
+    "session_xp:ilaria": 39,
+    "frozen:ledger_house_finds_the_source": 29,
+    "pending:ilaria:overindulge:": 32,
+    "near_full:ledger_house_falls": 45
+  },
+  "reminder_n": 47,
+  "hook_last": {
+    "thread:t2": 30,
+    "npc:nyelle": 0,
+    "npc:mother_kestrel": 1,
+    "npc:lt_corve": 4,
+    "npc:corin": 2,
+    "asset:0": 3,
+    "npc:darmot": 18,
+    "npc:pell_ines": 4,
+    "npc:ledger_house": 32,
+    "npc:captain_hask": 5,
+    "thread:t1": 19,
+    "thread:t3": 18,
+    "clock:ledger_house_falls": 26,
+    "clock:ledger_house_finds_the_source": 16,
+    "npc:rival_smugglers": 20,
+    "npc:roslyn": 20,
+    "npc:aldo_fenn": 28,
+    "npc:tomas": 22,
+    "clock:ilaria_publish_the_proof": 23,
+    "npc:spirit_wardens": 23,
+    "thread:t6": 31,
+    "npc:councilman_vey": 24,
+    "npc:councilman_draxley": 25,
+    "npc:greyfen": 26,
+    "npc:mira": 27,
+    "npc:tam": 28,
+    "npc:pip_mott": 29,
+    "npc:eckerd": 30,
+    "npc:edric_kellis": 31,
+    "thread:t4": 32,
+    "thread:t5": 33
+  },
+  "n": 34,
+  "hook_keys": [
+    [
+      "thread:t6|[thread t6] Ilaria has living proof of soul-transfer theory (her expulsion cause).",
+      "npc:edric_kellis|Edric Kellis [he/him] (trapped): soul in Warden vault"
+    ],
+    [
+      "npc:ledger_house|Ledger House [Master Oswin Crane he/him] (enemy): Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence.",
+      "thread:t4|[thread t4] Lantern ghost = Kellis servant boy (Edric's victim) — with Wardens."
+    ],
+    [
+      "thread:t5|[thread t5] Aldo Fenn restored to his body (51 yrs, mind of 20). Edric's memories only in Warden vault now."
+    ]
+  ]
+}

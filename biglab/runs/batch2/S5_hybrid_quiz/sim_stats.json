@@ -1,0 +1,168 @@
+{
+ "strategy": "S5_hybrid",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.6848,
+ "player_cost": 0.0067,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1056,
+   "num_turns": 13,
+   "secs": 24,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0559,
+   "num_turns": 5,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0462,
+   "num_turns": 3,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0396,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0329,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0499,
+   "num_turns": 3,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0579,
+   "num_turns": 3,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0594,
+   "num_turns": 3,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0495,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0457,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0486,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0485,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0451,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  }
+ ],
+ "session_id": "25c3596e-dc5d-467c-a911-051a066d27bc",
+ "session": {
+  "tool_calls": 31,
+  "tools": {
+   "Bash:just lore": 2,
+   "Bash:ls wiki": 1,
+   "Bash:cat wiki/index.md": 1,
+   "Bash:cd corpus;": 1,
+   "Bash:ls corpus/sessions/s34": 1,
+   "Bash:head -n": 1,
+   "Bash:cat corpus/sessions/s34/log.md": 1,
+   "Bash:ls corpus/players": 1,
+   "Bash:cat corpus/sessions/s34/transcript-1.md": 1,
+   "Bash:cat wiki/npcs/*ysolde*": 1,
+   "Bash:cat corpus/table/campaign-pitch.md": 1,
+   "Bash:cat wiki/npcs/severin_pickering.md;": 1,
+   "Bash:grep -n": 3,
+   "Bash:cat wiki/npcs/wendel_elbridge.md": 1,
+   "Bash:grep -rn": 2,
+   "Bash:cat wiki/npcs/fenwick_thorne.md": 1,
+   "Bash:sed -n": 8,
+   "Bash:cat wiki/items/the_bone_ledger.md;": 1,
+   "Bash:cat wiki/npcs/lorcan_lantry.md": 1,
+   "Bash:cat corpus/handouts/parish-record-ulric_thorne.md;": 1
+  },
+  "api_calls": 38,
+  "ctx": [
+   5718,
+   6514,
+   9251,
+   9396,
+   12822,
+   14849,
+   22590,
+   23237,
+   26488,
+   28807,
+   30159,
+   30996,
+   33689,
+   36000,
+   37017,
+   39649,
+   42380,
+   45257,
+   45888,
+   48638,
+   50878,
+   51514,
+   54313,
+   56720,
+   57957,
+   61063,
+   63320,
+   64274,
+   67380,
+   69876,
+   72897,
+   74398,
+   77404,
+   79413,
+   82462,
+   84604,
+   86630,
+   88447
+  ],
+  "out_of_view": []
+ }
+}

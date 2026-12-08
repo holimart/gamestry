@@ -1,0 +1,14 @@
+[S6_recall/play] turn 0 cost 0.066 cum 0.066 tools 9 18s
+[S6_recall/play] turn 1 cost 0.044 cum 0.110 tools 2 14s
+[S6_recall/play] turn 2 cost 0.054 cum 0.164 tools 2 16s
+[S6_recall/play] turn 3 cost 0.045 cum 0.209 tools 2 19s
+[S6_recall/play] turn 4 cost 0.052 cum 0.261 tools 2 17s
+[S6_recall/play] turn 5 cost 0.044 cum 0.305 tools 2 14s
+[S6_recall/play] turn 6 cost 0.053 cum 0.358 tools 2 19s
+[S6_recall/play] turn 7 cost 0.084 cum 0.442 tools 3 25s
+[S6_recall/play] turn 8 cost 0.066 cum 0.507 tools 2 16s
+[S6_recall/play] turn 9 cost 0.061 cum 0.568 tools 2 17s
+[S6_recall/play] turn 10 cost 0.060 cum 0.629 tools 2 20s
+[S6_recall/play] turn 11 cost 0.059 cum 0.688 tools 2 17s
+[S6_recall/play] turn 12 cost 0.068 cum 0.756 tools 2 16s
+{"strategy": "S6_recall", "mode": "play", "model": "sonnet", "gm_cost": 0.7558, "player_cost": 0.0051, "session_id": "113040ee-2760-47c9-9154-509966444cdf", "tool_calls": 21, "api_calls": 30, "max_ctx": 101459, "out_of_view": []}

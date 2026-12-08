@@ -1,0 +1,14 @@
+[S3_inject/play] turn 0 cost 0.081 cum 0.081 tools 7 20s
+[S3_inject/play] turn 1 cost 0.035 cum 0.116 tools 2 14s
+[S3_inject/play] turn 2 cost 0.033 cum 0.149 tools 2 13s
+[S3_inject/play] turn 3 cost 0.025 cum 0.174 tools 1 13s
+[S3_inject/play] turn 4 cost 0.036 cum 0.210 tools 2 12s
+[S3_inject/play] turn 5 cost 0.023 cum 0.233 tools 1 11s
+[S3_inject/play] turn 6 cost 0.022 cum 0.255 tools 1 11s
+[S3_inject/play] turn 7 cost 0.027 cum 0.282 tools 1 11s
+[S3_inject/play] turn 8 cost 0.024 cum 0.305 tools 1 10s
+[S3_inject/play] turn 9 cost 0.025 cum 0.330 tools 1 12s
+[S3_inject/play] turn 10 cost 0.025 cum 0.355 tools 1 11s
+[S3_inject/play] turn 11 cost 0.029 cum 0.384 tools 1 12s
+[S3_inject/play] turn 12 cost 0.038 cum 0.422 tools 2 14s
+{"strategy": "S3_inject", "mode": "play", "model": "sonnet", "gm_cost": 0.4216, "player_cost": 0.0054, "session_id": "6fff943e-aa0d-42c1-b8ce-662df5d02bd0", "tool_calls": 10, "api_calls": 22, "max_ctx": 54947, "out_of_view": []}

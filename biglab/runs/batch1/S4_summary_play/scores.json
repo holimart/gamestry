@@ -1,0 +1,33 @@
+{
+ "strategy": "S4_summary",
+ "mode": "play",
+ "targets": 36,
+ "score": 0.611,
+ "wrong_targets": 0,
+ "string_hit": 0.667,
+ "string_wrong": 0,
+ "contradictions": 2,
+ "hallucinations": 4,
+ "unprompted": 8,
+ "by_type": {
+  "mark": 0.82,
+  "secret": 0.3,
+  "lie": 0.45,
+  "promise": 0.67,
+  "retcon": 0.75
+ },
+ "gm_cost": 0.3109,
+ "player_cost": 0.0062,
+ "judge_cost": 0.2283,
+ "gm_turns": 13,
+ "tool_calls": 13,
+ "tools": {
+  "Read": 1,
+  "Grep": 12
+ },
+ "api_calls": 25,
+ "ctx_max": 32326,
+ "ctx_mean": 21695,
+ "out_of_view": 0,
+ "reply_chars": 1919
+}

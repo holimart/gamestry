@@ -1,0 +1,354 @@
+# Campaign wiki index
+
+One page per entity. Pages list current facts first; 'outdated' lines were superseded.
+
+## clocks (12)
+- [Ashen Hand contract on Ash](clocks/clock_ashen_hand_contract_on_ash.md)
+- [Coil's investigation](clocks/clock_coil_s_investigation.md)
+- [Crowfeather manor haunting](clocks/clock_crowfeather_manor_haunting.md)
+- [Gondolier toll war](clocks/clock_gondolier_toll_war.md)
+- [Hollow Oak turf grab](clocks/clock_hollow_oak_turf_grab.md)
+- [Ilaria's proof of soul-binding](clocks/clock_ilaria_s_proof_of_soul_binding.md)
+- [Ninefold Bank forecloses on the Weavers](clocks/clock_ninefold_bank_forecloses_on_the_weavers.md)
+- [Plague ship breaks quarantine](clocks/clock_plague_ship_breaks_quarantine.md)
+- [Red Tallies collect the crew's debt](clocks/clock_red_tallies_collect_the_crew_s_debt.md)
+- [Saltpeter yard explosion](clocks/clock_saltpeter_yard_explosion.md)
+- [Seawrack Fleet raids the harbour](clocks/clock_seawrack_fleet_raids_the_harbour.md)
+- [The Drowned Bell rings](clocks/clock_the_drowned_bell_rings.md)
+
+## factions (24)
+- [Chapel of the Drowned Bell](factions/drowned_bell.md) — Sect that rings a bell under the water for the drowned dead
+- [House Crowfeather](factions/crowfeather.md)
+- [The Ashen Hand](factions/ashen_hand.md) — assassins' fraternity
+- [The Brass Lantern Society](factions/brass_lantern.md) — Gentlemen's club of collectors who buy forbidden artifacts
+- [The Bridge Tollkeepers](factions/tollkeepers.md) — hereditary keepers of the nine canal bridges
+- [The Cinder Kids](factions/cinder_kids.md) — gang of orphan pickpockets and lookouts
+- [The City Watch](factions/watch.md) — bluecoat constabulary, bribable but proud
+- [The Eelmongers' Combine](factions/eelmongers.md) — fishmongers who control the eel trade and the fish-oil lamps
+- [The Glass Choir](factions/glass_choir.md)
+- [The Gondoliers](factions/gondoliers.md) — boatmen's guild that rules the canals and keeps the old wate
+- [The Hollow Oak Runners](factions/hollow_oak.md) — smuggling gang that moves goods through the root-tunnels
+- [The Ironwharf Dockers' Union](factions/ironwharf_union.md) — stevedores who strike when the leviathan ships come in
+- [The Lamplight Vigil](factions/vigil.md) — temperance charity that runs soup kitchens and informants
+- [The Mirrorwrights](factions/mirrorwrights.md)
+- [The Mulberry Weavers](factions/weavers.md) — Silk and gossip cartel run from the Saltmarsh mills
+- [The Night Cartographers](factions/cartographers.md) — mapmakers of the deathlands road and the sewers
+- [The Ninefold Bank](factions/ninefold.md)
+- [The Pale Doctors](factions/pale_doctors.md) — unlicensed surgeons who buy bodies at night
+- [The Quiet Archive](factions/archive.md) — scholars' library that sells secrets by the page
+- [The Red Tallies](factions/red_tallies.md) — debt collectors who mark doors in red chalk
+- [The Rustmen](factions/rustmen.md)
+- [The Saltpeter Guild](factions/saltpeter_guild.md) — Alchemists and powder-makers with a monopoly on blasting sal
+- [The Seawrack Fleet](factions/seawrack.md)
+- [Wardens of the Leaden Gate](factions/leaden_gate.md)
+
+## items (21)
+- [The Amber Locket](items/the_amber_locket.md)
+- [The Amber Scale](items/the_amber_scale.md)
+- [The Bone Ledger](items/the_bone_ledger.md)
+- [The Bone Spyglass](items/the_bone_spyglass.md)
+- [The Brass Key](items/the_brass_key.md)
+- [The Copper Hourglass](items/the_copper_hourglass.md)
+- [The Copper Mirror](items/the_copper_mirror.md)
+- [The Glass Dagger](items/the_glass_dagger.md)
+- [The Glass Key](items/the_glass_key.md)
+- [The Glass Mask](items/the_glass_mask.md)
+- [The Iron Lantern](items/the_iron_lantern.md)
+- [The Iron Ledger](items/the_iron_ledger.md)
+- [The Iron Spyglass](items/the_iron_spyglass.md)
+- [The Ivory Bell](items/the_ivory_bell.md)
+- [The Ivory Crown](items/the_ivory_crown.md)
+- [The Jade Lantern](items/the_jade_lantern.md)
+- [The Lead Bell](items/the_lead_bell.md)
+- [The Obsidian Compass](items/the_obsidian_compass.md)
+- [The Pearl Flute](items/the_pearl_flute.md)
+- [The Pearl Mask](items/the_pearl_mask.md)
+- [The Silver Flute](items/the_silver_flute.md)
+
+## locations (28)
+- [The Black Eel](locations/the_black_eel.md)
+- [The Blue Baths](locations/the_blue_baths.md)
+- [The Blue Gallery](locations/the_blue_gallery.md)
+- [The Blue Stair](locations/the_blue_stair.md)
+- [The Copper Bellhouse](locations/the_copper_bellhouse.md)
+- [The Copper Cellar](locations/the_copper_cellar.md)
+- [The Copper Tower](locations/the_copper_tower.md)
+- [The Copper Wharf](locations/the_copper_wharf.md)
+- [The Drowned Chapel](locations/the_drowned_chapel.md)
+- [The Drowned Cistern](locations/the_drowned_cistern.md)
+- [The Drowned Eel](locations/the_drowned_eel.md)
+- [The Drowned Market](locations/the_drowned_market.md)
+- [The Drowned Mill](locations/the_drowned_mill.md)
+- [The Drowned Stair](locations/the_drowned_stair.md)
+- [The Drowned Tower](locations/the_drowned_tower.md)
+- [The Gilded Mill](locations/the_gilded_mill.md)
+- [The Glass Lantern](locations/the_glass_lantern.md)
+- [The Glass Market](locations/the_glass_market.md)
+- [The Hollow Cellar](locations/the_hollow_cellar.md)
+- [The Iron Rope](locations/the_iron_rope.md)
+- [The Lantern Bridge](locations/the_lantern_bridge.md)
+- [The Lantern Gate](locations/the_lantern_gate.md)
+- [The Silent Stair](locations/the_silent_stair.md)
+- [The Sunken Rope](locations/the_sunken_rope.md)
+- [The Sunken Yard](locations/the_sunken_yard.md)
+- [The Tallow Cistern](locations/the_tallow_cistern.md)
+- [The Velvet Market](locations/the_velvet_market.md)
+- [The Weeping Kettle](locations/the_weeping_kettle.md)
+
+## npcs (256)
+- [Abel Ivers](npcs/abel_ivers.md) — glazier
+- [Ada Veck](npcs/ada_veck.md) — apothecary
+- [Alder Ashgrove](npcs/alder_ashgrove.md) — informant
+- [Ansel Kell](npcs/ansel_kell.md) — smuggler
+- [Ashen Hand contract on Ash clock](npcs/ashen_hand_contract_on_ash_clock.md)
+- [Aurek Dray](npcs/aurek_dray.md) — bookmaker
+- [Barnaby Greaves](npcs/barnaby_greaves.md) — priest
+- [Bastien Orme](npcs/bastien_orme.md) — dock boss
+- [Berit Redmane](npcs/berit_redmane.md) — rat-catcher
+- [Bitter Gallery patrons (unnamed)](npcs/bitter_gallery_patrons_unnamed.md)
+- [Bitter Wharf fire](npcs/bitter_wharf_fire.md)
+- [Black Eel (Lampblack)](npcs/black_eel_lampblack.md)
+- [Black Stair](npcs/black_stair.md)
+- [Blue Arch (Kettle Ward)](npcs/blue_arch_kettle_ward.md)
+- [Blue Bridge](npcs/blue_bridge.md)
+- [Blue Gallery (Drownmarket)](npcs/blue_gallery_drownmarket.md)
+- [Bram Umber](npcs/bram_umber.md) — fence
+- [Brennick Jarrow](npcs/brennick_jarrow.md) — scholar
+- [Brigid Skerry](npcs/brigid_skerry.md) — singer
+- [Brine & Ember](npcs/brine_ember.md)
+- [Bryony Vane](npcs/bryony_vane.md) — dock boss with The City Watch
+- [Burnt Cellar](npcs/burnt_cellar.md)
+- [Burnt Cellar (Weepers' Quay)](npcs/burnt_cellar_weepers_quay.md)
+- [Calla Upshaw](npcs/calla_upshaw.md) — smuggler
+- [Caspian Jessop](npcs/caspian_jessop.md) — ropewalker
+- [Cato Galloway](npcs/cato_galloway.md) — scholar
+- [Copper Eel (Tallow Heights)](npcs/copper_eel_tallow_heights.md)
+- [Cormac Hemlock](npcs/cormac_hemlock.md) — dock boss
+- [Cosima Saltonstall](npcs/cosima_saltonstall.md) — fence
+- [Cressida Callow](npcs/cressida_callow.md) — scholar
+- [Crowfeather Ghosts arc](npcs/crowfeather_ghosts_arc.md)
+- [Crowfeather heir](npcs/crowfeather_heir.md)
+- [Dace Juniper](npcs/dace_juniper.md) — smuggler
+- [Dagny Abernathy](npcs/dagny_abernathy.md) — surgeon
+- [Delphine Sorrow](npcs/delphine_sorrow.md) — bartender
+- [Dorit Ostrander](npcs/dorit_ostrander.md) — ropewalker
+- [Dorran Underhill](npcs/dorran_underhill.md) — ropewalker
+- [Drowned Eel plague ship](npcs/drowned_eel_plague_ship.md)
+- [Drowned Market (Cinderfall)](npcs/drowned_market_cinderfall.md)
+- [Drowned Mill (Kettle Ward)](npcs/drowned_mill_kettle_ward.md)
+- [Drowned Tower (Tallow Heights)](npcs/drowned_tower_tallow_heights.md)
+- [Drusa Fitch](npcs/drusa_fitch.md) — forger
+- [Edda Varga](npcs/edda_varga.md) — boatman
+- [Emeric Wexley](npcs/emeric_wexley.md) — locksmith
+- [Esko Whitlock](npcs/esko_whitlock.md) — singer, answering to no one
+- [Evander Hask](npcs/evander_hask.md) — courier
+- [Faye Whitlock](npcs/faye_whitlock.md) — scholar
+- [Fenwick Thorne](npcs/fenwick_thorne.md) — glazier
+- [Fire in the Saltpeter yards](npcs/fire_in_the_saltpeter_yards.md)
+- [Fitch Brine](npcs/fitch_brine.md) — glazier
+- [Florian Hollin](npcs/florian_hollin.md) — ropewalker
+- [Follow up on a leviathan blood shipment](npcs/follow_up_on_a_leviathan_blood_shipment.md)
+- [Freya Rook](npcs/freya_rook.md) — bookmaker
+- [Garrick Quaile](npcs/garrick_quaile.md) — scholar
+- [Gideon Quillon](npcs/gideon_quillon.md) — smuggler
+- [Gisela Rusk](npcs/gisela_rusk.md) — courier
+- [Glass Market (Brightstone)](npcs/glass_market_brightstone.md)
+- [Godric Nock](npcs/godric_nock.md) — fence
+- [Greer Ravel](npcs/greer_ravel.md) — card dealer
+- [Gustav Dunmore](npcs/gustav_dunmore.md) — pawnbroker
+- [Hale Gallow](npcs/hale_gallow.md) — priest
+- [Hamish Harrow](npcs/hamish_harrow.md) — enforcer
+- [Hedda Mullion](npcs/hedda_mullion.md) — apothecary
+- [Hesketh Eskarn](npcs/hesketh_eskarn.md) — bookmaker
+- [Hesper Coil](npcs/hesper_coil.md) — Watch inspector
+- [Hilde Tallow](npcs/hilde_tallow.md) — clerk
+- [Hollis Inkwell](npcs/hollis_inkwell.md) — card dealer
+- [Hollow Cellar (Drownmarket)](npcs/hollow_cellar_drownmarket.md)
+- [Hollow Oak turf grab clock](npcs/hollow_oak_turf_grab_clock.md)
+- [Hollowgate collapse](npcs/hollowgate_collapse.md)
+- [House Crowfeather heir](npcs/house_crowfeather_heir.md)
+- [Ilaria's proof of soul-binding clock](npcs/ilaria_s_proof_of_soul_binding_clock.md)
+- [Ilse Bellweather](npcs/ilse_bellweather.md) — priest
+- [Imre Mullion](npcs/imre_mullion.md) — fence
+- [Ingram Tolland](npcs/ingram_tolland.md) — bookmaker
+- [Ione Oriel](npcs/ione_oriel.md) — scholar, answering to no one
+- [Iron Lantern (Weepers' Quay)](npcs/iron_lantern_weepers_quay.md)
+- [Iron Rope (Old Canal)](npcs/iron_rope_old_canal.md)
+- [Isra Embry](npcs/isra_embry.md) — apothecary
+- [Ivo Sorrow](npcs/ivo_sorrow.md) — collector
+- [Jarl Netherby](npcs/jarl_netherby.md) — surgeon
+- [Jasper Oakum](npcs/jasper_oakum.md) — bookmaker
+- [Jessamy Wick](npcs/jessamy_wick.md) — ropewalker, answers to no one
+- [Jonas Cinder](npcs/jonas_cinder.md) — bartender
+- [Jory Mossop](npcs/jory_mossop.md) — scholar
+- [Juno Ledger](npcs/juno_ledger.md) — collector
+- [Kaia Hollin](npcs/kaia_hollin.md) — clerk
+- [Katrin Stave](npcs/katrin_stave.md) — surgeon
+- [Kerstin Pallant](npcs/kerstin_pallant.md) — locksmith
+- [Kesh Nettle](npcs/kesh_nettle.md) — collector
+- [Lantern Gate (Old Canal)](npcs/lantern_gate_old_canal.md)
+- [Lenz Warrender](npcs/lenz_warrender.md) — dock boss
+- [Leopold Umber](npcs/leopold_umber.md) — clerk, answers to no one
+- [Liesl Ember](npcs/liesl_ember.md) — clerk
+- [Lirien Lusk](npcs/lirien_lusk.md) — lamplighter
+- [Lorcan Lantry](npcs/lorcan_lantry.md) — scholar
+- [Lucan Lark](npcs/lucan_lark.md) — fence
+- [Ludo Pickering](npcs/ludo_pickering.md) — boatman
+- [Mabyn Blackwood](npcs/mabyn_blackwood.md) — scholar
+- [Marek Ledger](npcs/marek_ledger.md) — forger
+- [Marta Vell](npcs/marta_vell.md) — fence
+- [Mirela Brack](npcs/mirela_brack.md) — tailor
+- [Nadia Fosse](npcs/nadia_fosse.md) — apothecary
+- [Nell Keel](npcs/nell_keel.md) — smuggler
+- [Nestor Hemlock](npcs/nestor_hemlock.md) — boatman
+- [Niko Strand](npcs/niko_strand.md) — clerk
+- [Ninefold Bank foreclosure on the Weavers clock](npcs/ninefold_bank_foreclosure_on_the_weavers_clock.md)
+- [Norrie Prentice](npcs/norrie_prentice.md) — dock boss
+- [Odo Chalk](npcs/odo_chalk.md) — priest
+- [Olwen Kell](npcs/olwen_kell.md) — fence, answering to no one
+- [Ophra Kettleby](npcs/ophra_kettleby.md) — cook
+- [Orrin Knell](npcs/orrin_knell.md) — bookmaker, answers to no one
+- [Oswy Quarry](npcs/oswy_quarry.md) — ropewalker
+- [Pascal Corrigan](npcs/pascal_corrigan.md) — priest
+- [Pell Inkwell](npcs/pell_inkwell.md) — pawnbroker
+- [Perrin Pyke](npcs/perrin_pyke.md) — glazier
+- [Petra Dusk](npcs/petra_dusk.md) — informant
+- [Piet Orme](npcs/piet_orme.md) — priest
+- [Plague ship in quarantine](npcs/plague_ship_in_quarantine.md)
+- [Quentin Jorvik](npcs/quentin_jorvik.md) — bartender
+- [Quentin Jorvik's cousin](npcs/quentin_jorvik_s_cousin.md)
+- [Quill Dorne](npcs/quill_dorne.md) — smuggler
+- [Ragna Rusk](npcs/ragna_rusk.md) — forger
+- [Red Tallies debt collection clock](npcs/red_tallies_debt_collection_clock.md)
+- [Reva Nail](npcs/reva_nail.md) — Scholar with The Eelmongers' Combine
+- [Rook Harrow](npcs/rook_harrow.md) — clerk
+- [Rosalind Thane](npcs/rosalind_thane.md) — locksmith
+- [Rosamund Quaile](npcs/rosamund_quaile.md) — locksmith
+- [Runa Ivers](npcs/runa_ivers.md) — informant
+- [Salt Cistern (Lampblack)](npcs/salt_cistern_lampblack.md)
+- [Salt Gallery (Gallowmere)](npcs/salt_gallery_gallowmere.md)
+- [Saltpeter yard](npcs/saltpeter_yard.md)
+- [Saltpeter yards](npcs/saltpeter_yards.md)
+- [Saskia Thane](npcs/saskia_thane.md) — rat-catcher
+- [Scene 2 (The Burnt Cellar)](npcs/scene_2_the_burnt_cellar.md)
+- [Seawrack Fleet raids the harbour (clock)](npcs/seawrack_fleet_raids_the_harbour_clock.md)
+- [Session 10](npcs/session_10.md)
+- [Session 10 scene 2 (The Blue Arch)](npcs/session_10_scene_2_the_blue_arch.md)
+- [Session 14](npcs/session_14.md)
+- [Session 15](npcs/session_15.md)
+- [Session 17 part 3](npcs/session_17_part_3.md)
+- [Session 18](npcs/session_18.md)
+- [Session 2](npcs/session_2.md)
+- [Session 20](npcs/session_20.md)
+- [Session 21](npcs/session_21.md)
+- [Session 22](npcs/session_22.md)
+- [Session 24](npcs/session_24.md)
+- [Session 25](npcs/session_25.md)
+- [Session 26 (Plague Ship arc)](npcs/session_26_plague_ship_arc.md)
+- [Session 27](npcs/session_27.md)
+- [Session 30](npcs/session_30.md)
+- [Session 34](npcs/session_34.md)
+- [Session 4](npcs/session_4.md)
+- [Session 5 (The Ninefold Ledger, part 2)](npcs/session_5_the_ninefold_ledger_part_2.md)
+- [Session 6 part 3](npcs/session_6_part_3.md)
+- [Session 7 part 3](npcs/session_7_part_3.md)
+- [Session 8](npcs/session_8.md)
+- [Severin Pickering](npcs/severin_pickering.md) — face of the Red Tallies who takes meetings, not leader
+- [Sigrun Mossop](npcs/sigrun_mossop.md) — lamplighter
+- [Silas Ibbot](npcs/silas_ibbot.md) — forger
+- [Sten Morrow](npcs/sten_morrow.md) — glazier
+- [Sunken Eel (Drownmarket)](npcs/sunken_eel_drownmarket.md)
+- [Sunken Rope (Weepers' Quay)](npcs/sunken_rope_weepers_quay.md)
+- [Sunken Yard (Hollowgate)](npcs/sunken_yard_hollowgate.md)
+- [Talia Flint](npcs/talia_flint.md) — locksmith
+- [Tamsin Kettleby](npcs/tamsin_kettleby.md) — smuggler
+- [Teodor Underhill](npcs/teodor_underhill.md) — clerk
+- [The Amber Compass](npcs/the_amber_compass.md)
+- [The Bitter Gallery](npcs/the_bitter_gallery.md)
+- [The Black Baths](npcs/the_black_baths.md)
+- [The Black Baths (Weepers' Quay)](npcs/the_black_baths_weepers_quay.md)
+- [The Black Stair (Brightstone)](npcs/the_black_stair_brightstone.md)
+- [The Blue Arch](npcs/the_blue_arch.md)
+- [The Blue Arch regulars (unnamed)](npcs/the_blue_arch_regulars_unnamed.md)
+- [The Blue Bridge (Lampblack)](npcs/the_blue_bridge_lampblack.md)
+- [The Blue Gate](npcs/the_blue_gate.md)
+- [The Blue Gate (Weepers' Quay)](npcs/the_blue_gate_weepers_quay.md)
+- [The Brass Dagger](npcs/the_brass_dagger.md)
+- [The Brass Seal](npcs/the_brass_seal.md)
+- [The Burnt Cellar patrons](npcs/the_burnt_cellar_patrons.md)
+- [The Burnt Eel](npcs/the_burnt_eel.md) — decoy safehouse the Hollow Oak Runners let the crew find
+- [The Burnt Eel (Drownmarket)](npcs/the_burnt_eel_drownmarket.md)
+- [The Copper Cellar (Drownmarket)](npcs/the_copper_cellar_drownmarket.md)
+- [The Copper Eel](npcs/the_copper_eel.md)
+- [The Copper Tower (Saltmarsh Row)](npcs/the_copper_tower_saltmarsh_row.md)
+- [The Drowned Bell](npcs/the_drowned_bell.md)
+- [The Drowned Chapel (Brightstone)](npcs/the_drowned_chapel_brightstone.md)
+- [The Gilded Mill (Brightstone)](npcs/the_gilded_mill_brightstone.md)
+- [The Glass Choir duel](npcs/the_glass_choir_duel.md)
+- [The Glass Lantern (Lampblack)](npcs/the_glass_lantern_lampblack.md)
+- [The Jade Mirror](npcs/the_jade_mirror.md)
+- [The Lantern Baths](npcs/the_lantern_baths.md)
+- [The Leaden Gate](npcs/the_leaden_gate.md)
+- [The Ninefold Ledger](npcs/the_ninefold_ledger.md)
+- [The Ninth Bridge](npcs/the_ninth_bridge.md)
+- [The Ninth Bridge toll](npcs/the_ninth_bridge_toll.md)
+- [The Plague Ship arc](npcs/the_plague_ship_arc.md)
+- [The Salt Cistern](npcs/the_salt_cistern.md)
+- [The Salt Gallery](npcs/the_salt_gallery.md) — decoy safehouse the Seawrack Fleet let the crew find
+- [The Silent Baths](npcs/the_silent_baths.md)
+- [The Silent Cistern](npcs/the_silent_cistern.md)
+- [The Silent Cistern (Gallowmere)](npcs/the_silent_cistern_gallowmere.md)
+- [The Silent Stair (Brightstone)](npcs/the_silent_stair_brightstone.md)
+- [The Silent Stair scene](npcs/the_silent_stair_scene.md)
+- [The Silent Wharf](npcs/the_silent_wharf.md)
+- [The Silent Wharf (Weepers' Quay)](npcs/the_silent_wharf_weepers_quay.md)
+- [The Sunken Eel](npcs/the_sunken_eel.md)
+- [The Tallow Bridge](npcs/the_tallow_bridge.md)
+- [The Tallow Mill](npcs/the_tallow_mill.md)
+- [The Toll War](npcs/the_toll_war.md)
+- [The Weeping Cistern](npcs/the_weeping_cistern.md)
+- [Tilde Gant](npcs/tilde_gant.md) — card dealer
+- [Tobiah Juniper](npcs/tobiah_juniper.md) — clerk
+- [Ugo Yarrow](npcs/ugo_yarrow.md) — forger
+- [Ulric Thorne](npcs/ulric_thorne.md) — smuggler
+- [Una Tarrant](npcs/una_tarrant.md) — singer
+- [Unnamed seller at The Drowned Eel](npcs/unnamed_seller_at_the_drowned_eel.md)
+- [Unnamed seller at The Sunken Yard](npcs/unnamed_seller_at_the_sunken_yard.md)
+- [Unnamed stout docker seller](npcs/unnamed_stout_docker_seller.md)
+- [Uriah Ironside](npcs/uriah_ironside.md) — boatman
+- [Ursa Oriel](npcs/ursa_oriel.md) — singer
+- [Valko Gallow](npcs/valko_gallow.md) — dock boss
+- [Varro Hatch](npcs/varro_hatch.md) — surgeon
+- [Vashti Bilge](npcs/vashti_bilge.md) — courier
+- [Verity Vantress](npcs/verity_vantress.md) — pawnbroker
+- [Vesna Gant](npcs/vesna_gant.md) — cook
+- [Vidar Dusk](npcs/vidar_dusk.md) — priest
+- [Weeping Cistern (Gallowmere)](npcs/weeping_cistern_gallowmere.md)
+- [Weeping Kettle (Old Canal)](npcs/weeping_kettle_old_canal.md)
+- [Wendel Elbridge](npcs/wendel_elbridge.md) — locksmith
+- [Wilhelmina Marrow](npcs/wilhelmina_marrow.md) — bookmaker
+- [Willa Ullage](npcs/willa_ullage.md) — rat-catcher
+- [Winnie Knell](npcs/winnie_knell.md) — bookmaker
+- [Wolfe Mardock](npcs/wolfe_mardock.md) — cook
+- [Wren Fallow](npcs/wren_fallow.md) — bartender
+- [Xan Pallant](npcs/xan_pallant.md) — ropewalker with House Crowfeather
+- [Yara Hatch](npcs/yara_hatch.md) — bookmaker
+- [Ysbel Hask](npcs/ysbel_hask.md) — fence
+- [Ysolde Ullage](npcs/ysolde_ullage.md) — boatman
+- [Yusuf Lusk](npcs/yusuf_lusk.md) — forger
+- [Zeb Abernathy](npcs/zeb_abernathy.md) — boatman
+- [Zelda Saltonstall](npcs/zelda_saltonstall.md) — card dealer
+- [a ghost in the Bellhouse](npcs/a_ghost_in_the_bellhouse.md)
+- [dockers at The Blue Arch](npcs/dockers_at_the_blue_arch.md)
+- [eel prices](npcs/eel_prices.md)
+- [ghost in the Bellhouse](npcs/ghost_in_the_bellhouse.md)
+- [leviathan blood shipment](npcs/leviathan_blood_shipment.md)
+- [missing Crowfeather heir](npcs/missing_crowfeather_heir.md)
+- [plague ship](npcs/plague_ship.md)
+- [the Bone Hourglass](npcs/the_bone_hourglass.md)
+- [the Lead Locket](npcs/the_lead_locket.md)
+- [the crowd at The Burnt Eel](npcs/the_crowd_at_the_burnt_eel.md)
+- [the dice table operator at The Hollow Cellar](npcs/the_dice_table_operator_at_the_hollow_cellar.md)
+- [the patrons at The Drowned Stair](npcs/the_patrons_at_the_drowned_stair.md)
+- [unnamed Salt Gallery patrons](npcs/unnamed_salt_gallery_patrons.md)
+- [unnamed patrons at The Lantern Gate](npcs/unnamed_patrons_at_the_lantern_gate.md)

@@ -1,0 +1,40 @@
+{
+ "strategy": "S0_raw",
+ "mode": "play",
+ "targets": 37,
+ "score": 0.189,
+ "wrong_targets": 2,
+ "string_hit": 0.486,
+ "string_wrong": 2,
+ "contradictions": 7,
+ "hallucinations": 1,
+ "unprompted": 5,
+ "by_type": {
+  "mark": 0.17,
+  "secret": 0.0,
+  "lie": 0.2,
+  "promise": 0.33,
+  "retcon": 0.25
+ },
+ "gm_cost": 0.6971,
+ "player_cost": 0.0056,
+ "judge_cost": 0.0202,
+ "gm_turns": 13,
+ "tool_calls": 74,
+ "tools": {
+  "Bash:cd corpus;": 1,
+  "Read": 28,
+  "Glob": 2,
+  "Bash:ls /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus/sessions/s34": 1,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus;": 6,
+  "Grep": 33,
+  "Bash:cat /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus/locations/glass_market.md;": 1,
+  "Bash:cat /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S0_raw_play/corpus/locations/drowned_eel.md;": 1,
+  "Bash:just roll": 1
+ },
+ "api_calls": 41,
+ "ctx_max": 70456,
+ "ctx_mean": 38758,
+ "out_of_view": 0,
+ "reply_chars": 1793
+}

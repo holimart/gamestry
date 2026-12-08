@@ -1,0 +1,141 @@
+{
+ "strategy": "S3_inject",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.4554,
+ "player_cost": 0.0049,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.092,
+   "num_turns": 11,
+   "secs": 21,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.036,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0227,
+   "num_turns": 1,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0283,
+   "num_turns": 1,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.038,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0256,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0252,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0428,
+   "num_turns": 2,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0265,
+   "num_turns": 1,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0255,
+   "num_turns": 1,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0306,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0308,
+   "num_turns": 1,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0314,
+   "num_turns": 1,
+   "secs": 13,
+   "error": false
+  }
+ ],
+ "session_id": "66ac7a29-7d40-43ce-95a4-4f068633925c",
+ "session": {
+  "tool_calls": 13,
+  "tools": {
+   "Bash:just timeline": 1,
+   "Bash:just promises": 1,
+   "Bash:just debts": 1,
+   "Bash:just conflicts": 1,
+   "Bash:just where": 1,
+   "Bash:ls; just": 1,
+   "Bash:just secrets": 1,
+   "Bash:ls lore": 1,
+   "Bash:cat lore/sessions/s34/log.md": 1,
+   "Bash:just what": 3,
+   "Bash:just search": 1
+  },
+  "api_calls": 20,
+  "ctx": [
+   3254,
+   9153,
+   12689,
+   16639,
+   19057,
+   22264,
+   24157,
+   26773,
+   29612,
+   32890,
+   34561,
+   37260,
+   39738,
+   42539,
+   44385,
+   46862,
+   49430,
+   52374,
+   55719,
+   58847
+  ],
+  "out_of_view": []
+ }
+}

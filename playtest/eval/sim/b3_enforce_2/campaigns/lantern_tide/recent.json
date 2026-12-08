@@ -1,0 +1,69 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 31,
+    "decision:t7": 1,
+    "decision:t8": 8,
+    "consequence:c1": 3,
+    "consequence:c2": 4,
+    "note:0:Ilaria's Fortitude special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 6,
+    "stress:ilaria:8": 12,
+    "queued:[GM-only, never mention to the player] fill narration for log #6 (`just journal fill <N> \"...\"`, a full paragraph each)": 8,
+    "consequence:c3": 9,
+    "armor_ready:Ledger House counting house": 24,
+    "load:Ledger House counting house": 24,
+    "queued:[GM-only, never mention to the player] fill narration for log #12 (`just journal fill <N> \"...\"`, a full paragraph each)": 19,
+    "stress:ash:7": 25,
+    "position:desperate:standard": 13,
+    "pending:ilaria:trauma:": 17,
+    "session_xp:ash": 37,
+    "queued:[GM-only, never mention to the player] you stated outcomes but showed no dice: put the dice next to each outcome (e.g. 'Ash indulges [4] - clears 4 stress')": 26,
+    "frozen_hit:ledger_house_finds_the_source": 33,
+    "consequence:c4": 23,
+    "frozen:ledger_house_finds_the_source": 26,
+    "pending:ilaria:overindulge:": 28,
+    "near_full:ledger_house_falls": 40,
+    "queued:[GM-only, never mention to the player] fill narration for log #26.1, log #26.2, log #26.3, log #26.4, log #26.5 (`just journal fill <N> \"...\"`, a full paragraph each)": 30
+  },
+  "reminder_n": 43,
+  "hook_last": {
+    "npc:ledger_house": 37,
+    "npc:aldo_fenn": 38,
+    "thread:t1": 21,
+    "thread:t6": 3,
+    "thread:t2": 9,
+    "thread:t8": 6,
+    "npc:lt_corve": 32,
+    "asset:1": 8,
+    "npc:pell_ines": 28,
+    "thread:t3": 22,
+    "clock:ledger_house_falls": 18,
+    "clock:ledger_house_finds_the_source": 20,
+    "asset:6": 29,
+    "npc:nyelle": 23,
+    "clock:ilaria_publish_the_proof": 25,
+    "npc:councilman_vey": 30,
+    "npc:councilman_draxley": 31,
+    "npc:pip_mott": 33,
+    "npc:rival_smugglers": 36
+  },
+  "n": 39,
+  "hook_keys": [
+    [
+      "npc:rival_smugglers|Rival smugglers [Old Marr he/him] (-1): paid weekly"
+    ],
+    [
+      "npc:ledger_house|Ledger House [Master Oswin Crane he/him] (enemy): Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence."
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 11,
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 24,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 23,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 25
+  },
+  "warn_n": 39,
+  "last_rotation": 23
+}

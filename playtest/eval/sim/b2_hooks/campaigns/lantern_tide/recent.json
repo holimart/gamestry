@@ -1,0 +1,69 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 41,
+    "decision:t7": 1,
+    "decision:t8": 1,
+    "consequence:c1": 2,
+    "stress:ash:7": 9,
+    "armor_ready:Ledger House counting house": 32,
+    "load:Ledger House counting house": 32,
+    "position:risky:standard": 21,
+    "session_xp:ash": 47,
+    "consequence:c2": 12,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 13,
+    "stress:ash:8": 19,
+    "consequence:c3": 16,
+    "consequence:c4": 19,
+    "pending:ash:trauma:": 20,
+    "session_xp:ilaria": 40,
+    "consequence:c5": 24,
+    "stress:ilaria:7": 36,
+    "position:controlled:standard": 30,
+    "consequence:c6": 32,
+    "frozen:ledger_house_finds_the_source": 35,
+    "pending:ash:overindulge:": 38,
+    "near_full:ledger_house_falls": 50
+  },
+  "reminder_n": 51,
+  "hook_last": {
+    "npc:greyfen": 0,
+    "npc:mira": 46,
+    "thread:t2": 38,
+    "npc:pip_mott": 3,
+    "npc:lt_corve": 42,
+    "npc:pell_ines": 5,
+    "asset:0": 6,
+    "npc:ledger_house": 41,
+    "fact:pell_ines:0": 45,
+    "thread:t1": 32,
+    "thread:t3": 22,
+    "clock:ledger_house_relief_arrives": 33,
+    "npc:aldo_fenn": 30,
+    "asset:6": 34,
+    "npc:nyelle": 34,
+    "clock:ilaria_publish_the_proof": 37,
+    "npc:mother_kestrel": 40,
+    "fact:darmot:0": 48,
+    "npc:darmot": 44,
+    "fact:lt_corve:0": 47
+  },
+  "n": 49,
+  "hook_keys": [
+    [
+      "npc:mira|Mira [she/her] (safe): Greyfen's granddaughter, lives on barge with him"
+    ],
+    [
+      "fact:lt_corve:0|Lt. Corve (Spirit Wardens): Named in Crane's black book; Pell now knows and is gathering a case; Corve can access Edric's ghost-trap."
+    ],
+    [
+      "fact:darmot:0|Darmot / City Watch [Darmot he/him]: Holds no new orders; Ash and Ilaria hold the Charity ledger as evidence that could seal Crane's 22 murders and finish the Ledger House."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 14,
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 35,
+    "⚠ Ash has # stress: indulging now will overindulge": 34
+  },
+  "warn_n": 49,
+  "last_rotation": 34
+}

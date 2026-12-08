@@ -1,0 +1,14 @@
+[S2_store/play] turn 0 cost 0.108 cum 0.108 tools 5 17s
+[S2_store/play] turn 1 cost 0.036 cum 0.144 tools 2 13s
+[S2_store/play] turn 2 cost 0.035 cum 0.180 tools 2 14s
+[S2_store/play] turn 3 cost 0.030 cum 0.209 tools 2 13s
+[S2_store/play] turn 4 cost 0.037 cum 0.247 tools 2 15s
+[S2_store/play] turn 5 cost 0.034 cum 0.280 tools 2 13s
+[S2_store/play] turn 6 cost 0.033 cum 0.314 tools 2 13s
+[S2_store/play] turn 7 cost 0.043 cum 0.357 tools 2 14s
+[S2_store/play] turn 8 cost 0.040 cum 0.397 tools 2 14s
+[S2_store/play] turn 9 cost 0.040 cum 0.437 tools 2 13s
+[S2_store/play] turn 10 cost 0.041 cum 0.478 tools 2 15s
+[S2_store/play] turn 11 cost 0.042 cum 0.520 tools 2 14s
+[S2_store/play] turn 12 cost 0.041 cum 0.561 tools 2 13s
+{"strategy": "S2_store", "mode": "play", "model": "sonnet", "gm_cost": 0.5608, "player_cost": 0.0056, "session_id": "5e0bed60-c19e-43a3-aa77-f038703cb205", "tool_calls": 16, "api_calls": 28, "max_ctx": 72752, "out_of_view": []}

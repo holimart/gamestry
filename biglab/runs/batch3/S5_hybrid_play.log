@@ -1,0 +1,14 @@
+[S5_hybrid/play] turn 0 cost 0.099 cum 0.099 tools 16 28s
+[S5_hybrid/play] turn 1 cost 0.037 cum 0.136 tools 3 16s
+[S5_hybrid/play] turn 2 cost 0.029 cum 0.165 tools 1 17s
+[S5_hybrid/play] turn 3 cost 0.030 cum 0.195 tools 1 14s
+[S5_hybrid/play] turn 4 cost 0.038 cum 0.233 tools 3 14s
+[S5_hybrid/play] turn 5 cost 0.024 cum 0.257 tools 1 10s
+[S5_hybrid/play] turn 6 cost 0.026 cum 0.283 tools 1 13s
+[S5_hybrid/play] turn 7 cost 0.046 cum 0.329 tools 2 17s
+[S5_hybrid/play] turn 8 cost 0.049 cum 0.378 tools 3 16s
+[S5_hybrid/play] turn 9 cost 0.026 cum 0.404 tools 1 12s
+[S5_hybrid/play] turn 10 cost 0.029 cum 0.433 tools 1 13s
+[S5_hybrid/play] turn 11 cost 0.033 cum 0.466 tools 1 14s
+[S5_hybrid/play] turn 12 cost 0.034 cum 0.500 tools 1 14s
+{"strategy": "S5_hybrid", "mode": "play", "model": "sonnet", "gm_cost": 0.4999, "player_cost": 0.0049, "session_id": "87f3ffa4-303c-49df-a1e2-49ca9a08c50c", "tool_calls": 22, "api_calls": 27, "max_ctx": 62204, "out_of_view": []}

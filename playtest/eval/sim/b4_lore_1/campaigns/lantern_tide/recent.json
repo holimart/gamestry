@@ -1,0 +1,81 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 60,
+    "decision:t7": 2,
+    "decision:t8": 8,
+    "consequence:c1": 4,
+    "queued:[GM-only, never mention to the player] New names not in the campaign: Severos. Record them: blades note npc \"<Name>\" \"<who they are>\".": 5,
+    "armor_ready:Counting house debt ledgers": 35,
+    "load:Counting house debt ledgers": 35,
+    "position:risky:standard": 23,
+    "queued:[GM-only, never mention to the player] New names not in the campaign: Fishmonger. Record them: blades note npc \"<Name>\" \"<who they are>\".": 17,
+    "consequence:c2": 18,
+    "session_xp:ash": 58,
+    "stress:ash:7": 19,
+    "session_xp:ilaria": 58,
+    "consequence:c3": 70,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 24,
+    "pending:ash:trauma:": 24,
+    "stress:ilaria:7": 33,
+    "position:controlled:standard": 39,
+    "consequence:c4": 30,
+    "consequence:c5": 34,
+    "note:0:Ilaria's Fortitude special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 36,
+    "pending:ilaria:trauma:": 36,
+    "frozen:ledger_house_finds_the_source": 53,
+    "near_full:ledger_house_falls": 50,
+    "pending:ash:overindulge:": 49,
+    "pending:ilaria:overindulge:": 49,
+    "pacing:ledger_house_falls": 68,
+    "frozen_hit:ledger_house_finds_the_source": 57
+  },
+  "reminder_n": 71,
+  "hook_last": {
+    "npc:rival_smugglers": 57,
+    "thread:t7": 1,
+    "npc:pip_mott": 59,
+    "thread:t2": 52,
+    "npc:greyfen": 58,
+    "npc:lt_corve": 6,
+    "npc:pell_ines": 55,
+    "npc:spirit_wardens": 40,
+    "npc:ledger_house": 49,
+    "thread:t1": 34,
+    "thread:t3": 31,
+    "clock:ledger_house_falls": 39,
+    "asset:6": 35,
+    "npc:nyelle": 35,
+    "npc:mother_kestrel": 40,
+    "clock:ilaria_publish_the_proof": 43,
+    "npc:aldo_fenn": 56,
+    "npc:corin": 45,
+    "npc:darmot": 48,
+    "clock:ledger_house_finds_the_source": 50,
+    "npc:roslyn": 50,
+    "fact:ledger_house:0": 61,
+    "thread:t9": 54,
+    "npc:edric_kellis": 60,
+    "fact:mother_kestrel:0": 62
+  },
+  "n": 63,
+  "hook_keys": [
+    [
+      "npc:edric_kellis|Edric Kellis [he/him] (trapped): soul in Warden vault"
+    ],
+    [
+      "fact:ledger_house:0|Ledger House [Master Oswin Crane he/him]: Collapsed after the debtors' testimony and stolen ledgers reached Crane's creditors; Crane faces trial. Vey/Draxley/Corve/Marr still loose ends."
+    ],
+    [
+      "fact:mother_kestrel:0|Mother Kestrel [she/her]: Cut Ash off (Tapped) after a bad night; still +2 with the crew."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 17,
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 30,
+    "⚠ Ash has # stress: indulging now will overindulge": 49,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 47,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 38
+  },
+  "warn_n": 63,
+  "last_rotation": 50
+}

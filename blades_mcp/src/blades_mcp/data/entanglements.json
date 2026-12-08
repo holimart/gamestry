@@ -1,0 +1,169 @@
+{
+  "_doc": "Entanglement table. Columns by heat band, rows by roll result. Each cell lists the entanglements the GM picks between. Reconstructed from the core book and consistent with the playtest (heat 0-3 row 1-3 = Gang Trouble / Usual Suspects; heat 4-5 rows 1 and 2 = Rivals / Unquiet Dead). Verify against your rulebook and edit here if needed.",
+  "heat_bands": [
+    {
+      "name": "heat 0-3",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "heat 4-5",
+      "min": 4,
+      "max": 5
+    },
+    {
+      "name": "heat 6+",
+      "min": 6,
+      "max": 99
+    }
+  ],
+  "table": {
+    "heat 0-3": {
+      "1-3": [
+        "Gang Trouble",
+        "The Usual Suspects"
+      ],
+      "4-5": [
+        "Rivals",
+        "Unquiet Dead"
+      ],
+      "6": [
+        "Cooperation"
+      ]
+    },
+    "heat 4-5": {
+      "1-3": [
+        "Rivals",
+        "Unquiet Dead"
+      ],
+      "4-5": [
+        "Questioning",
+        "Reprisals"
+      ],
+      "6": [
+        "Show of Force"
+      ]
+    },
+    "heat 6+": {
+      "1-3": [
+        "Demonic Notice",
+        "Flipped"
+      ],
+      "4-5": [
+        "Interrogation",
+        "Reprisals"
+      ],
+      "6": [
+        "Show of Force",
+        "Arrest"
+      ]
+    }
+  },
+  "descriptions": {
+    "Gang Trouble": "One of your gangs causes trouble (or a cohort/contact). Pay coin equal to tier, lose rep, or face a gang problem.",
+    "The Usual Suspects": "The Bluecoats grab someone in the crew's circle for questioning. Pay off (coin), or a PC/NPC goes in (lose a downtime action, maybe +heat), or resist.",
+    "Rivals": "A neutral or hostile faction throws its weight around: pay coin equal to their tier, give up something, or take -1 status.",
+    "Unquiet Dead": "A rogue spirit is drawn to you: acquire the services of a Whisper or Rail Jack to destroy or banish it, or deal with it yourself.",
+    "Cooperation": "A +3 faction asks for a favor. Agree, or lose 1 status with them.",
+    "Questioning": "The Bluecoats grab a PC or NPC for questioning; resolve with a fortune roll or pay coin.",
+    "Reprisals": "An enemy faction makes a move against you (or a friend/contact/vice purveyor). Pay 1 rep and 1 coin per tier, or let them inflict harm/damage.",
+    "Show of Force": "A faction with negative status makes a play against your holdings: give them a claim or go to war (-3).",
+    "Demonic Notice": "A demon approaches with a dark offer. Accept, hide until it loses interest (lose rep), or deal with it.",
+    "Flipped": "One of your rivals arranges for one of your contacts, patrons, clients or allies to switch allegiance.",
+    "Interrogation": "The Bluecoats round up a PC: pay coin equal to wanted level x2, or they're held (resist torture: 2 harm or ...).",
+    "Arrest": "An Inspector presents a case to a magistrate against the crew. Pay a bribe or hand someone over (incarceration)."
+  },
+  "mechanics": {
+    "Gang Trouble": {
+      "who": "cohort_or_friend",
+      "choices": [
+        "pay coin = crew tier (adjust crew coin)",
+        "lose 1 rep (adjust crew rep -1)",
+        "the trouble becomes a scene (fortune roll or action roll)"
+      ]
+    },
+    "The Usual Suspects": {
+      "who": "friend",
+      "choices": [
+        "pay 1-2 coin (adjust crew coin)",
+        "a PC spends a downtime action to get them out",
+        "they talk: +1 heat (adjust crew heat +1)",
+        "resist with a fortune roll (crew tier)"
+      ]
+    },
+    "Rivals": {
+      "who": "rival",
+      "choices": [
+        "pay coin = their tier",
+        "give up an asset/claim",
+        "status -1 with them (faction delta=-1)"
+      ]
+    },
+    "Unquiet Dead": {
+      "who": null,
+      "choices": [
+        "hire a Whisper or Rail Jack to banish it: 1-2 coin",
+        "a PC spends a downtime action dealing with it",
+        "deal with it as a scene: an action roll against the spirit (its consequences are the cost)"
+      ]
+    },
+    "Cooperation": {
+      "who": "ally3",
+      "choices": [
+        "do the favor: a PC loses a downtime action (or it becomes a scene)",
+        "refuse: status -1 with them (faction delta=-1)"
+      ]
+    },
+    "Questioning": {
+      "who": "friend",
+      "choices": [
+        "fortune roll (crew tier): 1-3 they talk (+2 heat), 4-5 +1 heat, 6 nothing",
+        "pay 1-2 coin to end it"
+      ]
+    },
+    "Reprisals": {
+      "who": "enemy",
+      "choices": [
+        "pay 1 rep + 1 coin per their tier",
+        "they hit you: level 2 harm to a PC, or lose an asset/claim"
+      ]
+    },
+    "Show of Force": {
+      "who": "enemy",
+      "choices": [
+        "give them a claim/asset",
+        "go to war: status -3 (faction status=-3)"
+      ]
+    },
+    "Demonic Notice": {
+      "who": null,
+      "choices": [
+        "accept the dark offer (a pact, GM's terms)",
+        "hide until it loses interest: lose 1 rep",
+        "deal with it as a scene"
+      ]
+    },
+    "Flipped": {
+      "who": "ally",
+      "choices": [
+        "a contact/ally/patron turns: their status drops 2 or they become a rival's",
+        "spend a downtime action + 1-2 coin to win them back"
+      ]
+    },
+    "Interrogation": {
+      "who": "pc",
+      "choices": [
+        "pay coin = wanted x2",
+        "held: resist torture or take level 2 harm; a downtime action lost"
+      ]
+    },
+    "Arrest": {
+      "who": "pc",
+      "choices": [
+        "bribe: coin = wanted level x3",
+        "hand someone over (incarceration)",
+        "flee / fight it as a scene"
+      ]
+    }
+  }
+}

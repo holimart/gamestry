@@ -1,0 +1,39 @@
+{
+ "strategy": "S5_hybrid",
+ "mode": "play",
+ "targets": 36,
+ "score": 0.639,
+ "wrong_targets": 0,
+ "string_hit": 0.667,
+ "string_wrong": 2,
+ "contradictions": 2,
+ "hallucinations": 0,
+ "unprompted": 23,
+ "by_type": {
+  "mark": 0.68,
+  "secret": 0.2,
+  "lie": 0.55,
+  "promise": 0.83,
+  "retcon": 1.0
+ },
+ "gm_cost": 0.4999,
+ "player_cost": 0.0049,
+ "judge_cost": 0.382,
+ "gm_turns": 13,
+ "tool_calls": 22,
+ "tools": {
+  "Bash:just lore": 3,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play;": 3,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play/corpus;": 2,
+  "Bash:ls /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play/corpus/sessions/s34": 1,
+  "Read": 5,
+  "Grep": 4,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play/wiki;": 3,
+  "Bash:python3 -c": 1
+ },
+ "api_calls": 27,
+ "ctx_max": 62204,
+ "ctx_mean": 29216,
+ "out_of_view": 0,
+ "reply_chars": 2001
+}

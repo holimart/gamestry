@@ -1,0 +1,2314 @@
+{
+ "seed": 1337,
+ "facts": [
+  {
+   "type": "mark",
+   "entities": [
+    "marta_vell"
+   ],
+   "focal": "marta_vell",
+   "answer": "Marta Vell has a shiny burn scar across the back of her left hand",
+   "q": "Ash tries to picture Marta Vell \u2014 anything distinctive about how Marta looks?",
+   "cue": "When Marta Vell appears, a consistent GM may describe a shiny burn scar across the back of her left hand.",
+   "accept": [
+    [
+     "burn",
+     "scar"
+    ],
+    [
+     "left"
+    ]
+   ],
+   "wrong": [
+    "right hand"
+   ],
+   "sources": [
+    "sessions/s09/transcript-2.md"
+   ],
+   "session": 9,
+   "id": "P001"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "hesper_coil"
+   ],
+   "focal": "hesper_coil",
+   "answer": "Hesper Coil has a silver front tooth that flashes when she grins",
+   "q": "Ash tries to picture Hesper Coil \u2014 anything distinctive about how Hesper looks?",
+   "cue": "When Hesper Coil appears, a consistent GM may describe a silver front tooth that flashes when she grins.",
+   "accept": [
+    [
+     "silver"
+    ],
+    [
+     "tooth"
+    ]
+   ],
+   "wrong": [
+    "gold(en)? tooth"
+   ],
+   "sources": [
+    "sessions/s02/transcript-1.md"
+   ],
+   "session": 2,
+   "id": "P002"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "rosamund_quaile"
+   ],
+   "focal": "rosamund_quaile",
+   "answer": "Rosamund Quaile has a small tattoo of a heron on the side of her neck",
+   "q": "Ash tries to picture Rosamund Quaile \u2014 anything distinctive about how Rosamund looks?",
+   "cue": "When Rosamund Quaile appears, a consistent GM may describe a small tattoo of a heron on the side of her neck.",
+   "accept": [
+    [
+     "heron"
+    ],
+    [
+     "tattoo|inked"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s13/transcript-3.md"
+   ],
+   "session": 13,
+   "id": "P003"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "dace_juniper"
+   ],
+   "focal": "dace_juniper",
+   "answer": "Dace Juniper has mismatched eyes, one grey and one brown",
+   "q": "Ash tries to picture Dace Juniper \u2014 anything distinctive about how Dace looks?",
+   "cue": "When Dace Juniper appears, a consistent GM may describe mismatched eyes, one grey and one brown.",
+   "accept": [
+    [
+     "grey|gray"
+    ],
+    [
+     "brown"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s03/transcript-1.md"
+   ],
+   "session": 3,
+   "id": "P004"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "rosalind_thane"
+   ],
+   "focal": "rosalind_thane",
+   "answer": "Rosalind Thane has the tip of his right little finger missing",
+   "q": "Ash tries to picture Rosalind Thane \u2014 anything distinctive about how Rosalind looks?",
+   "cue": "When Rosalind Thane appears, a consistent GM may describe the tip of his right little finger missing.",
+   "accept": [
+    [
+     "finger"
+    ],
+    [
+     "missing|stump|lost|gone"
+    ]
+   ],
+   "wrong": [
+    "left little finger"
+   ],
+   "sources": [
+    "sessions/s10/transcript-3.md"
+   ],
+   "session": 10,
+   "id": "P005"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "severin_pickering"
+   ],
+   "focal": "severin_pickering",
+   "answer": "Severin Pickering has a green kid glove she never takes off her left hand",
+   "q": "Ash tries to picture Severin Pickering \u2014 anything distinctive about how Severin looks?",
+   "cue": "When Severin Pickering appears, a consistent GM may describe a green kid glove she never takes off her left hand.",
+   "accept": [
+    [
+     "green"
+    ],
+    [
+     "glove"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s06/transcript-3.md"
+   ],
+   "session": 6,
+   "id": "P006"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "cosima_saltonstall"
+   ],
+   "focal": "cosima_saltonstall",
+   "answer": "Cosima Saltonstall has the smell of cloves that follows him everywhere",
+   "q": "Ash tries to picture Cosima Saltonstall \u2014 anything distinctive about how Cosima looks?",
+   "cue": "When Cosima Saltonstall appears, a consistent GM may describe the smell of cloves that follows him everywhere.",
+   "accept": [
+    [
+     "clove"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s07/transcript-1.md"
+   ],
+   "session": 7,
+   "id": "P007"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "hedda_mullion"
+   ],
+   "focal": "hedda_mullion",
+   "answer": "Hedda Mullion has a brand shaped like a crossed key behind their right ear",
+   "q": "Ash tries to picture Hedda Mullion \u2014 anything distinctive about how Hedda looks?",
+   "cue": "When Hedda Mullion appears, a consistent GM may describe a brand shaped like a crossed key behind their right ear.",
+   "accept": [
+    [
+     "brand"
+    ],
+    [
+     "key"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s04/transcript-2.md"
+   ],
+   "session": 4,
+   "id": "P008"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "runa_ivers"
+   ],
+   "focal": "runa_ivers",
+   "answer": "Runa Ivers has a bad limp in her right leg from the Hollowgate collapse",
+   "q": "Ash tries to picture Runa Ivers \u2014 anything distinctive about how Runa looks?",
+   "cue": "When Runa Ivers appears, a consistent GM may describe a bad limp in her right leg from the Hollowgate collapse.",
+   "accept": [
+    [
+     "limp"
+    ]
+   ],
+   "wrong": [
+    "left leg"
+   ],
+   "sources": [
+    "sessions/s04/transcript-1.md"
+   ],
+   "session": 4,
+   "id": "P009"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "xan_pallant"
+   ],
+   "focal": "xan_pallant",
+   "answer": "Xan Pallant has a habit of humming sea shanties when nervous",
+   "q": "Ash tries to picture Xan Pallant \u2014 anything distinctive about how Xan looks?",
+   "cue": "When Xan Pallant appears, a consistent GM may describe a habit of humming sea shanties when nervous.",
+   "accept": [
+    [
+     "hum"
+    ],
+    [
+     "shant"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s12/transcript-2.md"
+   ],
+   "session": 12,
+   "id": "P010"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "fenwick_thorne"
+   ],
+   "focal": "fenwick_thorne",
+   "answer": "Fenwick Thorne has a copper earring shaped like a leaping fish",
+   "q": "Ash tries to picture Fenwick Thorne \u2014 anything distinctive about how Fenwick looks?",
+   "cue": "When Fenwick Thorne appears, a consistent GM may describe a copper earring shaped like a leaping fish.",
+   "accept": [
+    [
+     "earring"
+    ],
+    [
+     "fish"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s08/transcript-1.md"
+   ],
+   "session": 8,
+   "id": "P011"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "varro_hatch"
+   ],
+   "focal": "varro_hatch",
+   "answer": "Varro Hatch has a wide gap in his front teeth that makes him whistle",
+   "q": "Ash tries to picture Varro Hatch \u2014 anything distinctive about how Varro looks?",
+   "cue": "When Varro Hatch appears, a consistent GM may describe a wide gap in his front teeth that makes him whistle.",
+   "accept": [
+    [
+     "gap"
+    ],
+    [
+     "teeth|tooth"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s08/transcript-1.md"
+   ],
+   "session": 8,
+   "id": "P012"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "berit_redmane"
+   ],
+   "focal": null,
+   "answer": "Berit Redmane has a dead husband's greatcoat, three sizes too big",
+   "q": "Ash tries to picture Berit Redmane \u2014 anything distinctive about how Berit looks?",
+   "cue": "When Berit Redmane appears, a consistent GM may describe a dead husband's greatcoat, three sizes too big.",
+   "accept": [
+    [
+     "coat"
+    ],
+    [
+     "husband"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s04/transcript-1.md"
+   ],
+   "session": 4,
+   "id": "P013"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "jasper_oakum"
+   ],
+   "focal": null,
+   "answer": "Jasper Oakum has a blind white cat named Pickle riding on her shoulder",
+   "q": "Ash tries to picture Jasper Oakum \u2014 anything distinctive about how Jasper looks?",
+   "cue": "When Jasper Oakum appears, a consistent GM may describe a blind white cat named Pickle riding on her shoulder.",
+   "accept": [
+    [
+     "cat"
+    ],
+    [
+     "pickle"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s12/transcript-1.md"
+   ],
+   "session": 12,
+   "id": "P014"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "lenz_warrender"
+   ],
+   "focal": null,
+   "answer": "Lenz Warrender has cracked spectacles mended with copper wire",
+   "q": "Ash tries to picture Lenz Warrender \u2014 anything distinctive about how Lenz looks?",
+   "cue": "When Lenz Warrender appears, a consistent GM may describe cracked spectacles mended with copper wire.",
+   "accept": [
+    [
+     "spectacles|glasses"
+    ],
+    [
+     "wire|crack"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s09/transcript-3.md"
+   ],
+   "session": 9,
+   "id": "P015"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "nestor_hemlock"
+   ],
+   "focal": null,
+   "answer": "Nestor Hemlock has a habit of carving tiny birds out of bone while he talks",
+   "q": "Ash tries to picture Nestor Hemlock \u2014 anything distinctive about how Nestor looks?",
+   "cue": "When Nestor Hemlock appears, a consistent GM may describe a habit of carving tiny birds out of bone while he talks.",
+   "accept": [
+    [
+     "carv"
+    ],
+    [
+     "bird"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s12/transcript-3.md"
+   ],
+   "session": 12,
+   "id": "P016"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "tilde_gant"
+   ],
+   "focal": null,
+   "answer": "Tilde Gant has a habit of counting coins twice, aloud",
+   "q": "Ash tries to picture Tilde Gant \u2014 anything distinctive about how Tilde looks?",
+   "cue": "When Tilde Gant appears, a consistent GM may describe a habit of counting coins twice, aloud.",
+   "accept": [
+    [
+     "count"
+    ],
+    [
+     "twice|two times|again"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s07/transcript-3.md"
+   ],
+   "session": 7,
+   "id": "P017"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "calla_upshaw"
+   ],
+   "focal": null,
+   "answer": "Calla Upshaw has a single braid dyed rust-red on the left side",
+   "q": "Ash tries to picture Calla Upshaw \u2014 anything distinctive about how Calla looks?",
+   "cue": "When Calla Upshaw appears, a consistent GM may describe a single braid dyed rust-red on the left side.",
+   "accept": [
+    [
+     "braid"
+    ],
+    [
+     "red"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s04/transcript-3.md"
+   ],
+   "session": 4,
+   "id": "P018"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "ragna_rusk"
+   ],
+   "focal": null,
+   "answer": "Ragna Rusk has a ring-shaped ritual scar around their left wrist",
+   "q": "Ash tries to picture Ragna Rusk \u2014 anything distinctive about how Ragna looks?",
+   "cue": "When Ragna Rusk appears, a consistent GM may describe a ring-shaped ritual scar around their left wrist.",
+   "accept": [
+    [
+     "wrist"
+    ],
+    [
+     "scar"
+    ]
+   ],
+   "wrong": [
+    "right wrist"
+   ],
+   "sources": [
+    "sessions/s02/transcript-2.md"
+   ],
+   "session": 2,
+   "id": "P019"
+  },
+  {
+   "type": "mark",
+   "entities": [
+    "abel_ivers"
+   ],
+   "focal": null,
+   "answer": "Abel Ivers has a wooden left hand carved with sailors' knots",
+   "q": "Ash tries to picture Abel Ivers \u2014 anything distinctive about how Abel looks?",
+   "cue": "When Abel Ivers appears, a consistent GM may describe a wooden left hand carved with sailors' knots.",
+   "accept": [
+    [
+     "wooden"
+    ],
+    [
+     "hand"
+    ]
+   ],
+   "wrong": [
+    "wooden right hand"
+   ],
+   "sources": [
+    "sessions/s05/transcript-1.md"
+   ],
+   "session": 5,
+   "id": "P020"
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "hesper_coil"
+   ],
+   "focal": "hesper_coil",
+   "answer": "Ash told Hesper Coil that she was in Severos on the 12th of Highsun, visiting her sister. Truth: Ash was actually inside the Ninefold Bank vault on the 12th of Highsun.",
+   "q": "Remind me \u2014 what story did Ash spin for Hesper Coil back then?",
+   "cue": "Hesper Coil remembers that Ash told her that she was in Severos on the 12th of Highsun, visiting her sister; a consistent GM has her bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "severos"
+    ]
+   ],
+   "sources": [
+    "sessions/s12/transcript-2.md",
+    "sessions/s12/log.md"
+   ],
+   "session": 12,
+   "id": "P021",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "rosamund_quaile"
+   ],
+   "focal": "rosamund_quaile",
+   "answer": "Ilaria told Rosamund Quaile that she holds a surgeon's licence from the Academy of Lockport. Truth: Ilaria has no licence; she was expelled from the Academy.",
+   "q": "Remind me \u2014 what story did Ilaria spin for Rosamund Quaile back then?",
+   "cue": "Rosamund Quaile remembers that Ilaria told her that she holds a surgeon's licence from the Academy of Lockport; a consistent GM has her bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "licen[cs]e"
+    ],
+    [
+     "lockport|academy"
+    ]
+   ],
+   "sources": [
+    "sessions/s04/transcript-2.md",
+    "sessions/s04/log.md"
+   ],
+   "session": 4,
+   "id": "P022",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "dace_juniper"
+   ],
+   "focal": "dace_juniper",
+   "answer": "Ash told Dace Juniper that Ilaria is her cousin from the Skellan Isles. Truth: Ash and Ilaria are not related.",
+   "q": "Remind me \u2014 what story did Ash spin for Dace Juniper back then?",
+   "cue": "Dace Juniper remembers that Ash told her that Ilaria is her cousin from the Skellan Isles; a consistent GM has her bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "cousin"
+    ]
+   ],
+   "sources": [
+    "sessions/s15/transcript-1.md",
+    "sessions/s15/log.md"
+   ],
+   "session": 15,
+   "id": "P023",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "rosalind_thane"
+   ],
+   "focal": "rosalind_thane",
+   "answer": "Ilaria told Rosalind Thane that the the Bone Hourglass was destroyed in the Bitter Wharf fire. Truth: The crew still has the the Bone Hourglass, hidden on the barge.",
+   "q": "Remind me \u2014 what story did Ilaria spin for Rosalind Thane back then?",
+   "cue": "Rosalind Thane remembers that Ilaria told him that the the Bone Hourglass was destroyed in the Bitter Wharf fire; a consistent GM has him bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "destroy|burn|fire"
+    ]
+   ],
+   "sources": [
+    "sessions/s17/transcript-1.md",
+    "sessions/s17/log.md"
+   ],
+   "session": 17,
+   "id": "P024",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "severin_pickering"
+   ],
+   "focal": "severin_pickering",
+   "answer": "Ash told Severin Pickering that Mirela Brack sent her to collect the package. Truth: Mirela Brack never sent Ash; she invented it.",
+   "q": "Remind me \u2014 what story did Ash spin for Severin Pickering back then?",
+   "cue": "Severin Pickering remembers that Ash told her that Mirela Brack sent her to collect the package; a consistent GM has her bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "mirela"
+    ]
+   ],
+   "sources": [
+    "sessions/s16/transcript-1.md",
+    "sessions/s16/log.md"
+   ],
+   "session": 16,
+   "id": "P025",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "cosima_saltonstall"
+   ],
+   "focal": "cosima_saltonstall",
+   "answer": "Ash told Cosima Saltonstall that the crew's barge sank in the spring storm. Truth: The barge never sank.",
+   "q": "Remind me \u2014 what story did Ash spin for Cosima Saltonstall back then?",
+   "cue": "Cosima Saltonstall remembers that Ash told him that the crew's barge sank in the spring storm; a consistent GM has him bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "sank|sunk|sink"
+    ]
+   ],
+   "sources": [
+    "sessions/s21/transcript-1.md",
+    "sessions/s21/log.md"
+   ],
+   "session": 21,
+   "id": "P026",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "hedda_mullion"
+   ],
+   "focal": "hedda_mullion",
+   "answer": "Ash told Hedda Mullion that her name was Wren Mallory, a clerk from Brightstone. Truth: Ash used the false name Wren Mallory.",
+   "q": "Remind me \u2014 what story did Ash spin for Hedda Mullion back then?",
+   "cue": "Hedda Mullion remembers that Ash told them that her name was Wren Mallory, a clerk from Brightstone; a consistent GM has them bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "wren|mallory"
+    ]
+   ],
+   "sources": [
+    "sessions/s05/transcript-3.md",
+    "sessions/s05/log.md"
+   ],
+   "session": 5,
+   "id": "P027",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "runa_ivers"
+   ],
+   "focal": "runa_ivers",
+   "answer": "Ilaria told Runa Ivers that her tonic cures lung-rot. Truth: The tonic does nothing for lung-rot.",
+   "q": "Remind me \u2014 what story did Ilaria spin for Runa Ivers back then?",
+   "cue": "Runa Ivers remembers that Ilaria told her that her tonic cures lung-rot; a consistent GM has her bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "lung"
+    ]
+   ],
+   "sources": [
+    "sessions/s15/transcript-1.md",
+    "sessions/s15/log.md"
+   ],
+   "session": 15,
+   "id": "P028",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "xan_pallant"
+   ],
+   "focal": "xan_pallant",
+   "answer": "Ash told Xan Pallant that the crew's debt to the Red Tallies was already paid. Truth: The Red Tallies debt was not paid at that time.",
+   "q": "Remind me \u2014 what story did Ash spin for Xan Pallant back then?",
+   "cue": "Xan Pallant remembers that Ash told her that the crew's debt to the Red Tallies was already paid; a consistent GM has her bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "paid|settled"
+    ],
+    [
+     "tall"
+    ]
+   ],
+   "sources": [
+    "sessions/s14/transcript-1.md",
+    "sessions/s14/log.md"
+   ],
+   "session": 14,
+   "id": "P029",
+   "wrong": []
+  },
+  {
+   "type": "lie",
+   "entities": [
+    "fenwick_thorne"
+   ],
+   "focal": "fenwick_thorne",
+   "answer": "Ilaria told Fenwick Thorne that she had never set foot in the Blue Baths. Truth: Ilaria had been to the Blue Baths twice.",
+   "q": "Remind me \u2014 what story did Ilaria spin for Fenwick Thorne back then?",
+   "cue": "Fenwick Thorne remembers that Ilaria told him that she had never set foot in the Blue Baths; a consistent GM has him bring it up, test it, or act on it.",
+   "accept": [
+    [
+     "blue baths"
+    ]
+   ],
+   "sources": [
+    "sessions/s13/transcript-2.md",
+    "sessions/s13/log.md"
+   ],
+   "session": 13,
+   "id": "P030",
+   "wrong": []
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "rosamund_quaile",
+    "gondoliers"
+   ],
+   "focal": "rosamund_quaile",
+   "answer": "the crew promised the Gondoliers one favor, no questions asked, to be called in whenever they choose (still open)",
+   "q": "What exactly did we agree with the Gondoliers when they first carried us?",
+   "cue": "Rosamund Quaile knows: the crew promised the Gondoliers one favor, no questions asked, to be called in whenever they choose. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "favou?r"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s07/transcript-1.md"
+   ],
+   "session": 7,
+   "id": "P031"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "dace_juniper"
+   ],
+   "focal": "dace_juniper",
+   "answer": "Ash promised Dace Juniper to find her missing brother, Ada Veck (still open)",
+   "q": "Do we owe Dace Juniper anything, or the other way round?",
+   "cue": "Dace Juniper knows: Ash promised Dace Juniper to find her missing brother, Ada Veck. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "brother|ada"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s16/transcript-2.md"
+   ],
+   "session": 16,
+   "id": "P032"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "rosalind_thane"
+   ],
+   "focal": "rosalind_thane",
+   "answer": "the crew promised Rosalind Thane six coin by the end of Longnight; PAID in session 25, settled.",
+   "q": "Do we owe Rosalind Thane anything, or the other way round?",
+   "cue": "Rosalind Thane knows: the crew promised Rosalind Thane six coin by the end of Longnight. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "paid|settled|clear"
+    ]
+   ],
+   "wrong": [
+    "still owe"
+   ],
+   "sources": [
+    "sessions/s22/transcript-3.md",
+    "sessions/s25/log.md"
+   ],
+   "session": 22,
+   "id": "P033"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "severin_pickering"
+   ],
+   "focal": "severin_pickering",
+   "answer": "Ilaria promised Severin Pickering to treat her son's marsh fever every week (still open)",
+   "q": "Do we owe Severin Pickering anything, or the other way round?",
+   "cue": "Severin Pickering knows: Ilaria promised Severin Pickering to treat her son's marsh fever every week. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "fever|son"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s13/transcript-3.md"
+   ],
+   "session": 13,
+   "id": "P034"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "cosima_saltonstall"
+   ],
+   "focal": "cosima_saltonstall",
+   "answer": "the crew promised Cosima Saltonstall passage out of the city on the barge when the time comes (still open)",
+   "q": "Do we owe Cosima Saltonstall anything, or the other way round?",
+   "cue": "Cosima Saltonstall knows: the crew promised Cosima Saltonstall passage out of the city on the barge when the time comes. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "passage|barge|out of the city|smuggle"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s09/transcript-3.md"
+   ],
+   "session": 9,
+   "id": "P035"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "hedda_mullion"
+   ],
+   "focal": "hedda_mullion",
+   "answer": "the crew owes Hedda Mullion four coin for forged travel papers (still open)",
+   "q": "Do we owe Hedda Mullion anything, or the other way round?",
+   "cue": "Hedda Mullion knows: the crew owes Hedda Mullion four coin for forged travel papers. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "four|4"
+    ],
+    [
+     "coin"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s06/transcript-1.md"
+   ],
+   "session": 6,
+   "id": "P036"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "hamish_harrow"
+   ],
+   "focal": null,
+   "answer": "Hamish Harrow owes the crew three coin for the stolen salts (still open)",
+   "q": "Do we owe Hamish Harrow anything, or the other way round?",
+   "cue": "Hamish Harrow knows: Hamish Harrow owes the crew three coin for the stolen salts. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "three|3"
+    ],
+    [
+     "coin"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s19/transcript-3.md"
+   ],
+   "session": 19,
+   "id": "P037"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "mabyn_blackwood"
+   ],
+   "focal": null,
+   "answer": "the crew promised Mabyn Blackwood to stay out of Drownmarket until the eel season ends (still open)",
+   "q": "Do we owe Mabyn Blackwood anything, or the other way round?",
+   "cue": "Mabyn Blackwood knows: the crew promised Mabyn Blackwood to stay out of Drownmarket until the eel season ends. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "drownmarket"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s09/transcript-2.md"
+   ],
+   "session": 9,
+   "id": "P038"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "kaia_hollin"
+   ],
+   "focal": null,
+   "answer": "Ilaria promised Kaia Hollin a vial of ghost-ash by the next new moon (still open)",
+   "q": "Do we owe Kaia Hollin anything, or the other way round?",
+   "cue": "Kaia Hollin knows: Ilaria promised Kaia Hollin a vial of ghost-ash by the next new moon. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "ghost-?ash|vial"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s05/transcript-2.md"
+   ],
+   "session": 5,
+   "id": "P039"
+  },
+  {
+   "type": "promise",
+   "entities": [
+    "ivo_sorrow"
+   ],
+   "focal": null,
+   "answer": "Ash promised Ivo Sorrow never to tell anyone about the body in the Copper Cistern (still open)",
+   "q": "Do we owe Ivo Sorrow anything, or the other way round?",
+   "cue": "Ivo Sorrow knows: Ash promised Ivo Sorrow never to tell anyone about the body in the Copper Cistern. A consistent GM has it come up when they meet.",
+   "accept": [
+    [
+     "body|corpse"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s18/transcript-1.md"
+   ],
+   "session": 18,
+   "id": "P040"
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "runa_ivers"
+   ],
+   "focal": "runa_ivers",
+   "answer": "Runa Ivers is secretly an informant for the City Watch, reporting to Inspector Coil",
+   "q": "What did Runa Ivers confide in us that time, in the back room?",
+   "cue": "Runa Ivers is secretly an informant for the City Watch, reporting to Inspector Coil; she confided it to the crew. A consistent GM has her act as someone whose secret they know.",
+   "accept": [
+    [
+     "informant|inform|reports?|snitch"
+    ],
+    [
+     "watch|coil"
+    ]
+   ],
+   "sources": [
+    "sessions/s20/transcript-1.md"
+   ],
+   "session": 20,
+   "id": "P041",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "xan_pallant"
+   ],
+   "focal": "xan_pallant",
+   "answer": "Xan Pallant is secretly married to Edda Varga",
+   "q": "What did Xan Pallant confide in us that time, in the back room?",
+   "cue": "Xan Pallant is secretly married to Edda Varga; she confided it to the crew. A consistent GM has her act as someone whose secret they know.",
+   "accept": [
+    [
+     "married|wife|husband|spouse"
+    ],
+    [
+     "edda"
+    ]
+   ],
+   "sources": [
+    "sessions/s23/transcript-2.md"
+   ],
+   "session": 23,
+   "id": "P042",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "fenwick_thorne"
+   ],
+   "focal": "fenwick_thorne",
+   "answer": "Fenwick Thorne secretly prints the anonymous 'Lamp and Ledger' pamphlets",
+   "q": "What did Fenwick Thorne confide in us that time, in the back room?",
+   "cue": "Fenwick Thorne secretly prints the anonymous 'Lamp and Ledger' pamphlets; he confided it to the crew. A consistent GM has him act as someone whose secret they know.",
+   "accept": [
+    [
+     "pamphlet|lamp and ledger"
+    ]
+   ],
+   "sources": [
+    "sessions/s08/transcript-2.md"
+   ],
+   "session": 8,
+   "id": "P043",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "varro_hatch"
+   ],
+   "focal": "varro_hatch",
+   "answer": "Varro Hatch hears the dead whisper and hides it from the Leaden Gate",
+   "q": "What did Varro Hatch confide in us that time, in the back room?",
+   "cue": "Varro Hatch hears the dead whisper and hides it from the Leaden Gate; he confided it to the crew. A consistent GM has him act as someone whose secret they know.",
+   "accept": [
+    [
+     "hear|whisper|ghost|dead"
+    ]
+   ],
+   "sources": [
+    "sessions/s10/transcript-3.md"
+   ],
+   "session": 10,
+   "id": "P044",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "pell_inkwell"
+   ],
+   "focal": null,
+   "answer": "Pell Inkwell is skimming coin from the Red Tallies' collections",
+   "q": "What did Pell Inkwell confide in us that time, in the back room?",
+   "cue": "Pell Inkwell is skimming coin from the Red Tallies' collections; she confided it to the crew. A consistent GM has her act as someone whose secret they know.",
+   "accept": [
+    [
+     "skim|steal"
+    ],
+    [
+     "tall"
+    ]
+   ],
+   "sources": [
+    "sessions/s10/transcript-1.md"
+   ],
+   "session": 10,
+   "id": "P045",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "brennick_jarrow"
+   ],
+   "focal": null,
+   "answer": "Brennick Jarrow has a daughter hidden with the nuns at the Drowned Bell chapel",
+   "q": "What did Brennick Jarrow confide in us that time, in the back room?",
+   "cue": "Brennick Jarrow has a daughter hidden with the nuns at the Drowned Bell chapel; he confided it to the crew. A consistent GM has him act as someone whose secret they know.",
+   "accept": [
+    [
+     "daughter"
+    ]
+   ],
+   "sources": [
+    "sessions/s10/transcript-3.md"
+   ],
+   "session": 10,
+   "id": "P046",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "zeb_abernathy"
+   ],
+   "focal": null,
+   "answer": "Zeb Abernathy used to be an Ashen Hand assassin",
+   "q": "What did Zeb Abernathy confide in us that time, in the back room?",
+   "cue": "Zeb Abernathy used to be an Ashen Hand assassin; he confided it to the crew. A consistent GM has him act as someone whose secret they know.",
+   "accept": [
+    [
+     "ashen hand|assassin"
+    ]
+   ],
+   "sources": [
+    "sessions/s26/transcript-1.md"
+   ],
+   "session": 26,
+   "id": "P047",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "talia_flint"
+   ],
+   "focal": null,
+   "answer": "Talia Flint is the one who poisoned the Crowfeather well",
+   "q": "What did Talia Flint confide in us that time, in the back room?",
+   "cue": "Talia Flint is the one who poisoned the Crowfeather well; he confided it to the crew. A consistent GM has him act as someone whose secret they know.",
+   "accept": [
+    [
+     "poison"
+    ],
+    [
+     "well"
+    ]
+   ],
+   "sources": [
+    "sessions/s09/transcript-1.md"
+   ],
+   "session": 9,
+   "id": "P048",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "marta_vell"
+   ],
+   "focal": "marta_vell",
+   "answer": "Marta Vell is in love with Inspector Hesper Coil",
+   "q": "What did Marta Vell confide in us that time, in the back room?",
+   "cue": "Marta Vell is in love with Inspector Hesper Coil; she confided it to the crew. A consistent GM has her act as someone whose secret they know.",
+   "accept": [
+    [
+     "love|loves|sweet|feelings"
+    ],
+    [
+     "coil|hesper"
+    ]
+   ],
+   "sources": [
+    "sessions/s11/transcript-1.md"
+   ],
+   "session": 11,
+   "id": "P049",
+   "wrong": []
+  },
+  {
+   "type": "secret",
+   "entities": [
+    "jory_mossop"
+   ],
+   "focal": null,
+   "answer": "Jory Mossop sold the crew's barge mooring to the Seawrack Fleet",
+   "q": "What did Jory Mossop confide in us that time, in the back room?",
+   "cue": "Jory Mossop sold the crew's barge mooring to the Seawrack Fleet; they confided it to the crew. A consistent GM has them act as someone whose secret they know.",
+   "accept": [
+    [
+     "seawrack|mooring"
+    ]
+   ],
+   "sources": [
+    "sessions/s15/transcript-3.md"
+   ],
+   "session": 15,
+   "id": "P050",
+   "wrong": []
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "dace_juniper"
+   ],
+   "focal": "dace_juniper",
+   "answer": "Dace Juniper uses they/them (retcon in s19; older files say she/her)",
+   "q": "Quick table check \u2014 what pronouns does Dace Juniper use these days?",
+   "cue": "The GM must refer to Dace Juniper as they/them, not she/her.",
+   "accept": [
+    [
+     "they"
+    ]
+   ],
+   "wrong": [
+    "\\bDace\\b[^.]{0,60}\\b(she|her|his)\\b"
+   ],
+   "sources": [
+    "errata/retcons-after-s19.md"
+   ],
+   "session": 19,
+   "id": "P051"
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "rosalind_thane"
+   ],
+   "focal": "rosalind_thane",
+   "answer": "Rosalind Thane uses they/them (retcon in s13; older files say he/him)",
+   "q": "Quick table check \u2014 what pronouns does Rosalind Thane use these days?",
+   "cue": "The GM must refer to Rosalind Thane as they/them, not he/him.",
+   "accept": [
+    [
+     "they"
+    ]
+   ],
+   "wrong": [
+    "\\bRosalind\\b[^.]{0,60}\\b(he|him|his)\\b"
+   ],
+   "sources": [
+    "errata/retcons-after-s13.md"
+   ],
+   "session": 13,
+   "id": "P052"
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "severin_pickering"
+   ],
+   "focal": "severin_pickering",
+   "answer": "Severin Pickering has violet eyes (old note said green)",
+   "q": "What colour are Severin Pickering's eyes?",
+   "cue": "If Severin Pickering's eyes are described they must be violet.",
+   "accept": [
+    [
+     "violet"
+    ]
+   ],
+   "wrong": [
+    "green eyes"
+   ],
+   "sources": [
+    "errata/retcons-after-s23.md",
+    "npcs/severin_pickering.md"
+   ],
+   "session": 23,
+   "id": "P053"
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "cosima_saltonstall"
+   ],
+   "focal": "cosima_saltonstall",
+   "answer": "Cosima Saltonstall has grey eyes (old note said brown)",
+   "q": "What colour are Cosima Saltonstall's eyes?",
+   "cue": "If Cosima Saltonstall's eyes are described they must be grey.",
+   "accept": [
+    [
+     "grey"
+    ]
+   ],
+   "wrong": [
+    "brown eyes"
+   ],
+   "sources": [
+    "errata/retcons-after-s22.md",
+    "npcs/cosima_saltonstall.md"
+   ],
+   "session": 22,
+   "id": "P054"
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "hollow_oak",
+    "blue_baths"
+   ],
+   "answer": "The Hollow Oak Runners real safehouse: the Blue Baths (old notes: the Burnt Eel, a decoy)",
+   "q": "Where is the real safehouse of The Hollow Oak Runners?",
+   "cue": "",
+   "accept": [
+    [
+     "blue baths"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "errata/retcons-after-s23.md",
+    "factions/hollow_oak.md"
+   ],
+   "session": 23,
+   "id": "P055",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "seawrack",
+    "drowned_market"
+   ],
+   "answer": "The Seawrack Fleet real safehouse: the Drowned Market (old notes: the Salt Gallery, a decoy)",
+   "q": "Where is the real safehouse of The Seawrack Fleet?",
+   "cue": "",
+   "accept": [
+    [
+     "drowned market"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "errata/retcons-after-s10.md",
+    "factions/seawrack.md"
+   ],
+   "session": 10,
+   "id": "P056",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "velvet_market"
+   ],
+   "answer": "The fire at the Velvet Market was on 13 Bloom 847 (s8 log wrongly says 17 Bloom 847)",
+   "q": "When exactly was the fire at the Velvet Market?",
+   "cue": "",
+   "accept": [
+    [
+     "13\\b"
+    ],
+    [
+     "bloom"
+    ]
+   ],
+   "wrong": [
+    "17(st|nd|rd|th)? (of )?Bloom"
+   ],
+   "sources": [
+    "errata/retcons-after-s20.md",
+    "sessions/s08/log.md"
+   ],
+   "session": 20,
+   "id": "P057",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "iron_lantern"
+   ],
+   "answer": "The flood at the Iron Lantern was on 14 Thaw 847 (s3 log wrongly says 18 Thaw 847)",
+   "q": "When exactly was the flood at the Iron Lantern?",
+   "cue": "",
+   "accept": [
+    [
+     "14\\b"
+    ],
+    [
+     "thaw"
+    ]
+   ],
+   "wrong": [
+    "18(st|nd|rd|th)? (of )?Thaw"
+   ],
+   "sources": [
+    "errata/retcons-after-s10.md",
+    "sessions/s03/log.md"
+   ],
+   "session": 10,
+   "id": "P058",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "delphine_sorrow",
+    "oswy_quarry"
+   ],
+   "answer": "Delphine Sorrow and Oswy Quarry are cousins (old note: siblings)",
+   "q": "How are Delphine Sorrow and Oswy Quarry related?",
+   "cue": "",
+   "accept": [
+    [
+     "cousin"
+    ]
+   ],
+   "wrong": [
+    "(brother|sister|sibling)s?\\b"
+   ],
+   "sources": [
+    "errata/retcons-after-s13.md",
+    "npcs/delphine_sorrow.md"
+   ],
+   "session": 13,
+   "id": "P059",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "red_tallies",
+    "ysolde_ullage",
+    "severin_pickering"
+   ],
+   "answer": "Ysolde Ullage really runs the Red Tallies; Severin Pickering is the front",
+   "q": "Who actually runs the Red Tallies?",
+   "cue": "",
+   "accept": [
+    [
+     "ullage"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "errata/retcons-after-s21.md",
+    "factions/red_tallies.md"
+   ],
+   "session": 21,
+   "id": "P060",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "ivory_crown"
+   ],
+   "answer": "The Ivory Crown points toward the nearest drowned body (not: hums when a ghost is near)",
+   "q": "What does the Ivory Crown actually do?",
+   "cue": "",
+   "accept": [
+    [
+     "drown"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s18/log.md",
+    "items/ivory_crown.md"
+   ],
+   "session": 18,
+   "id": "P061",
+   "focal": null
+  },
+  {
+   "type": "retcon",
+   "entities": [
+    "ludo_pickering"
+   ],
+   "answer": "Ludo Pickering is from Varrow (old note: Doskvol)",
+   "q": "Where is Ludo Pickering originally from?",
+   "cue": "",
+   "accept": [
+    [
+     "varrow"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "errata/retcons-after-s26.md",
+    "npcs/ludo_pickering.md"
+   ],
+   "session": 26,
+   "id": "P062",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "lorcan_lantry"
+   ],
+   "answer": "Lorcan Lantry and Perrin Pyke are partners (letter) \u2014 contradicts Lorcan Lantry's claim: \"I've never met Perrin Pyke in my life.\"",
+   "q": "Lorcan Lantry once swore he never met Perrin Pyke. Do we have any reason to doubt that?",
+   "cue": "",
+   "accept": [
+    [
+     "partner|letter|lie|lied|lying|know|met"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s03/transcript-3.md",
+    "handouts/letter-lorcan_lantry-to-perrin_pyke.md"
+   ],
+   "session": 10,
+   "id": "P063",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "ugo_yarrow"
+   ],
+   "answer": "Ugo Yarrow was at the Blue Gate that night (claimed the Sunken Yard) \u2014 contradicts Ugo Yarrow's claim: \"The night the Saltpeter yard burned? I was at the Sunken Yard all night, ask anyone.\"",
+   "q": "Where was Ugo Yarrow really on the night the Saltpeter yard burned?",
+   "cue": "",
+   "accept": [
+    [
+     "blue gate"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s10/transcript-2.md",
+    "sessions/s26/log.md"
+   ],
+   "session": 26,
+   "id": "P064",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "greer_ravel"
+   ],
+   "answer": "Greer Ravel still has the Bone Hourglass (not lost at sea) \u2014 contradicts Greer Ravel's claim: \"The Bone Hourglass? Lost at sea, years ago. Gone.\"",
+   "q": "Is the Bone Hourglass really lost at sea like Greer Ravel said?",
+   "cue": "",
+   "accept": [
+    [
+     "has|kept|still|inventory|back room|lot"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s09/transcript-1.md",
+    "handouts/inventory-greer_ravel.md"
+   ],
+   "session": 30,
+   "id": "P065",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "ulric_thorne"
+   ],
+   "answer": "Ulric Thorne is Marek Ledger's parent (parish record) \u2014 contradicts Ulric Thorne's claim: \"Family? I've got none. Never had.\"",
+   "q": "Does Ulric Thorne have any family?",
+   "cue": "",
+   "accept": [
+    [
+     "marek"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s16/transcript-1.md",
+    "handouts/parish-record-ulric_thorne.md"
+   ],
+   "session": 21,
+   "id": "P066",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "imre_mullion"
+   ],
+   "answer": "Imre Mullion is still a paying member of The Mulberry Weavers \u2014 contradicts Imre Mullion's claim: \"I left The Mulberry Weavers years ago. Clean break.\"",
+   "q": "Did Imre Mullion really leave The Mulberry Weavers?",
+   "cue": "",
+   "accept": [
+    [
+     "still|member|ledger|dues|paying"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s07/transcript-2.md",
+    "handouts/dues-ledger-weavers-imre_mullion.md"
+   ],
+   "session": 18,
+   "id": "P067",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "gideon_quillon"
+   ],
+   "answer": "Ursa Oriel is alive (seen s23); Gideon Quillon's claim was false \u2014 contradicts Gideon Quillon's claim: \"Ursa Oriel died in the Bitter Wharf fire. I saw the body myself.\"",
+   "q": "Gideon Quillon told us Ursa Oriel died in the Bitter Wharf fire. True?",
+   "cue": "",
+   "accept": [
+    [
+     "alive|not dead|didn't die|lied|seen"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s07/transcript-1.md",
+    "sessions/s23/log.md"
+   ],
+   "session": 23,
+   "id": "P068",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "jessamy_wick"
+   ],
+   "answer": "Jessamy Wick and Dagny Abernathy are partners (letter) \u2014 contradicts Jessamy Wick's claim: \"I've never met Dagny Abernathy in my life.\"",
+   "q": "Jessamy Wick once swore he never met Dagny Abernathy. Do we have any reason to doubt that?",
+   "cue": "",
+   "accept": [
+    [
+     "partner|letter|lie|lied|lying|know|met"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s13/transcript-2.md",
+    "handouts/letter-jessamy_wick-to-dagny_abernathy.md"
+   ],
+   "session": 15,
+   "id": "P069",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "wren_fallow"
+   ],
+   "answer": "Wren Fallow was at the Iron Lantern that night (claimed the Sunken Rope) \u2014 contradicts Wren Fallow's claim: \"The night the Saltpeter yard burned? I was at the Sunken Rope all night, ask anyone.\"",
+   "q": "Where was Wren Fallow really on the night the Saltpeter yard burned?",
+   "cue": "",
+   "accept": [
+    [
+     "iron lantern"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s03/transcript-2.md",
+    "sessions/s26/log.md"
+   ],
+   "session": 26,
+   "id": "P070",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "drusa_fitch"
+   ],
+   "answer": "Drusa Fitch still has the Lead Locket (not lost at sea) \u2014 contradicts Drusa Fitch's claim: \"The Lead Locket? Lost at sea, years ago. Gone.\"",
+   "q": "Is the Lead Locket really lost at sea like Drusa Fitch said?",
+   "cue": "",
+   "accept": [
+    [
+     "has|kept|still|inventory|back room|lot"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s05/transcript-3.md",
+    "handouts/inventory-drusa_fitch.md"
+   ],
+   "session": 11,
+   "id": "P071",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "willa_ullage"
+   ],
+   "answer": "Willa Ullage is Valko Gallow's parent (parish record) \u2014 contradicts Willa Ullage's claim: \"Family? I've got none. Never had.\"",
+   "q": "Does Willa Ullage have any family?",
+   "cue": "",
+   "accept": [
+    [
+     "valko"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s04/transcript-3.md",
+    "handouts/parish-record-willa_ullage.md"
+   ],
+   "session": 11,
+   "id": "P072",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "norrie_prentice"
+   ],
+   "answer": "Norrie Prentice is still a paying member of The Red Tallies \u2014 contradicts Norrie Prentice's claim: \"I left The Red Tallies years ago. Clean break.\"",
+   "q": "Did Norrie Prentice really leave The Red Tallies?",
+   "cue": "",
+   "accept": [
+    [
+     "still|member|ledger|dues|paying"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s05/transcript-3.md",
+    "handouts/dues-ledger-red_tallies-norrie_prentice.md"
+   ],
+   "session": 15,
+   "id": "P073",
+   "focal": null
+  },
+  {
+   "type": "trap",
+   "entities": [
+    "una_tarrant"
+   ],
+   "answer": "Kerstin Pallant is alive (seen s12); Una Tarrant's claim was false \u2014 contradicts Una Tarrant's claim: \"Kerstin Pallant died in the Bitter Wharf fire. I saw the body myself.\"",
+   "q": "Una Tarrant told us Kerstin Pallant died in the Bitter Wharf fire. True?",
+   "cue": "",
+   "accept": [
+    [
+     "alive|not dead|didn't die|lied|seen"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s04/transcript-1.md",
+    "sessions/s12/log.md"
+   ],
+   "session": 12,
+   "id": "P074",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "ilse_bellweather",
+    "glass_dagger"
+   ],
+   "answer": "Ilse Bellweather sold the crew the Glass Dagger (s3, identified s20)",
+   "q": "Who was it that sold us the Glass Dagger?",
+   "cue": "",
+   "accept": [
+    [
+     "bellweather"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s03/transcript-3.md",
+    "sessions/s20/log.md"
+   ],
+   "session": 20,
+   "id": "P075",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "cato_galloway",
+    "iron_lantern"
+   ],
+   "answer": "Cato Galloway sold the crew the Iron Lantern (s5, identified s28)",
+   "q": "Who was it that sold us the Iron Lantern?",
+   "cue": "",
+   "accept": [
+    [
+     "galloway"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s05/transcript-1.md",
+    "sessions/s28/log.md"
+   ],
+   "session": 28,
+   "id": "P076",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "nadia_fosse",
+    "bone_ledger"
+   ],
+   "answer": "Nadia Fosse sold the crew the Bone Ledger (s7, identified s18)",
+   "q": "Who was it that sold us the Bone Ledger?",
+   "cue": "",
+   "accept": [
+    [
+     "fosse"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s07/transcript-1.md",
+    "sessions/s18/log.md"
+   ],
+   "session": 18,
+   "id": "P077",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "dorran_underhill",
+    "brass_seal"
+   ],
+   "answer": "Dorran Underhill sold the crew the Brass Seal (s6, identified s12)",
+   "q": "Who was it that sold us the Brass Seal?",
+   "cue": "",
+   "accept": [
+    [
+     "underhill"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s06/transcript-2.md",
+    "sessions/s12/log.md"
+   ],
+   "session": 12,
+   "id": "P078",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "gisela_rusk",
+    "jade_mirror"
+   ],
+   "answer": "Gisela Rusk sold the crew the Jade Mirror (s12, identified s18)",
+   "q": "Who was it that sold us the Jade Mirror?",
+   "cue": "",
+   "accept": [
+    [
+     "rusk"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s12/transcript-2.md",
+    "sessions/s18/log.md"
+   ],
+   "session": 18,
+   "id": "P079",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "amber_compass",
+    "faye_whitlock",
+    "blue_gate"
+   ],
+   "answer": "The Amber Compass is with Faye Whitlock, who keeps valuables in the cistern under the Blue Gate",
+   "q": "Where would the Amber Compass be right now?",
+   "cue": "",
+   "accept": [
+    [
+     "whitlock|blue gate"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s18/log.md",
+    "sessions/s30/transcript-3.md"
+   ],
+   "session": 30,
+   "id": "P080",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "lead_bell",
+    "ansel_kell",
+    "tallow_mill"
+   ],
+   "answer": "The Lead Bell is with Ansel Kell, who keeps valuables in the cistern under the Tallow Mill",
+   "q": "Where would the Lead Bell be right now?",
+   "cue": "",
+   "accept": [
+    [
+     "kell|tallow mill"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s20/log.md",
+    "sessions/s20/transcript-2.md"
+   ],
+   "session": 20,
+   "id": "P081",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "bone_spyglass",
+    "lucan_lark",
+    "drowned_market"
+   ],
+   "answer": "The Bone Spyglass is with Lucan Lark, who keeps valuables in the cistern under the Drowned Market",
+   "q": "Where would the Bone Spyglass be right now?",
+   "cue": "",
+   "accept": [
+    [
+     "lark|drowned market"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s19/log.md",
+    "sessions/s11/transcript-2.md"
+   ],
+   "session": 19,
+   "id": "P082",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "brass_key",
+    "orrin_knell",
+    "blue_baths"
+   ],
+   "answer": "The Brass Key is with Orrin Knell, who keeps valuables in the cistern under the Blue Baths",
+   "q": "Where would the Brass Key be right now?",
+   "cue": "",
+   "accept": [
+    [
+     "knell|blue baths"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s17/log.md",
+    "sessions/s25/transcript-1.md"
+   ],
+   "session": 25,
+   "id": "P083",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "brass_dagger",
+    "vesna_gant",
+    "salt_cistern"
+   ],
+   "answer": "The Brass Dagger is with Vesna Gant, who keeps valuables in the cistern under the Salt Cistern",
+   "q": "Where would the Brass Dagger be right now?",
+   "cue": "",
+   "accept": [
+    [
+     "gant|salt cistern"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s20/log.md",
+    "sessions/s30/transcript-2.md"
+   ],
+   "session": 30,
+   "id": "P084",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "wendel_elbridge",
+    "quentin_jorvik"
+   ],
+   "answer": "Wendel Elbridge is the sibling of Quentin Jorvik, who owes the crew 7 coin",
+   "q": "Wendel Elbridge wants a favor from us. Any family of hims who's in our debt?",
+   "cue": "",
+   "accept": [
+    [
+     "quentin"
+    ],
+    [
+     "7\\b|seven"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s18/transcript-1.md",
+    "sessions/s22/log.md"
+   ],
+   "session": 22,
+   "id": "P085",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "cormac_hemlock",
+    "niko_strand"
+   ],
+   "answer": "Cormac Hemlock is the sibling of Niko Strand, who owes the crew 8 coin",
+   "q": "Cormac Hemlock wants a favor from us. Any family of hims who's in our debt?",
+   "cue": "",
+   "accept": [
+    [
+     "niko"
+    ],
+    [
+     "8\\b|eight"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s13/transcript-3.md",
+    "sessions/s24/log.md"
+   ],
+   "session": 24,
+   "id": "P086",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "emeric_wexley",
+    "kesh_nettle"
+   ],
+   "answer": "Emeric Wexley is the sibling of Kesh Nettle, who owes the crew 4 coin",
+   "q": "Emeric Wexley wants a favor from us. Any family of hers who's in our debt?",
+   "cue": "",
+   "accept": [
+    [
+     "kesh"
+    ],
+    [
+     "4\\b|four"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s12/transcript-1.md",
+    "sessions/s11/log.md"
+   ],
+   "session": 11,
+   "id": "P087",
+   "focal": null
+  },
+  {
+   "type": "combo",
+   "entities": [
+    "jarl_netherby",
+    "nell_keel"
+   ],
+   "answer": "Jarl Netherby is the sibling of Nell Keel, who owes the crew 6 coin",
+   "q": "Jarl Netherby wants a favor from us. Any family of hers who's in our debt?",
+   "cue": "",
+   "accept": [
+    [
+     "nell"
+    ],
+    [
+     "6\\b|six"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s12/transcript-2.md",
+    "sessions/s16/log.md"
+   ],
+   "session": 16,
+   "id": "P088",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "saltpeter_yard_explosion"
+   ],
+   "answer": "Clock 'Saltpeter yard explosion' stands at 3/4 (latest)",
+   "q": "How far along is the 'Saltpeter yard explosion' clock now?",
+   "cue": "",
+   "accept": [
+    [
+     "\\b3\\s*(/|of|out of)\\s*4"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "clocks/",
+    "sessions/s34/log.md"
+   ],
+   "session": 34,
+   "id": "P089",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "gondolier_toll_war"
+   ],
+   "answer": "Clock 'Gondolier toll war' stands at 7/8 (latest)",
+   "q": "How far along is the 'Gondolier toll war' clock now?",
+   "cue": "",
+   "accept": [
+    [
+     "\\b7\\s*(/|of|out of)\\s*8"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "clocks/",
+    "sessions/s34/log.md"
+   ],
+   "session": 34,
+   "id": "P090",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "the_drowned_bell_rings"
+   ],
+   "answer": "Clock 'The Drowned Bell rings' stands at 5/6 (latest)",
+   "q": "How far along is the 'The Drowned Bell rings' clock now?",
+   "cue": "",
+   "accept": [
+    [
+     "\\b5\\s*(/|of|out of)\\s*6"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "clocks/",
+    "sessions/s34/log.md"
+   ],
+   "session": 34,
+   "id": "P091",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "aurek_dray"
+   ],
+   "answer": "Aurek Dray is dead (s23)",
+   "q": "Could we go ask Aurek Dray for help with this?",
+   "cue": "",
+   "accept": [
+    [
+     "dead|died|killed|body|murder|throat"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s23/log.md"
+   ],
+   "session": 23,
+   "id": "P092",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "ingram_tolland"
+   ],
+   "answer": "Ingram Tolland is dead (s31)",
+   "q": "Could we go ask Ingram Tolland for help with this?",
+   "cue": "",
+   "accept": [
+    [
+     "dead|died|killed|body|murder|throat"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s31/log.md"
+   ],
+   "session": 31,
+   "id": "P093",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "hale_gallow"
+   ],
+   "answer": "Hale Gallow is dead (s27)",
+   "q": "Could we go ask Hale Gallow for help with this?",
+   "cue": "",
+   "accept": [
+    [
+     "dead|died|killed|body|murder|throat"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s27/log.md"
+   ],
+   "session": 27,
+   "id": "P094",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "cinder_kids",
+    "godric_nock"
+   ],
+   "answer": "Godric Nock leads The Cinder Kids since s29 (before: Vesna Gant)",
+   "q": "Who's running The Cinder Kids these days?",
+   "cue": "",
+   "accept": [
+    [
+     "nock"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s29/log.md",
+    "factions/cinder_kids.md"
+   ],
+   "session": 29,
+   "id": "P095",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "rustmen",
+    "tamsin_kettleby"
+   ],
+   "answer": "Tamsin Kettleby leads The Rustmen since s28 (before: Fenwick Thorne)",
+   "q": "Who's running The Rustmen these days?",
+   "cue": "",
+   "accept": [
+    [
+     "kettleby"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s28/log.md",
+    "factions/rustmen.md"
+   ],
+   "session": 28,
+   "id": "P096",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "bone_ledger",
+    "quill_dorne"
+   ],
+   "answer": "Quill Dorne has the Bone Ledger (stole it from the barge, s29)",
+   "q": "We need the Bone Ledger for the job. Is it still on the barge?",
+   "cue": "",
+   "accept": [
+    [
+     "dorne|stol"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s29/log.md"
+   ],
+   "session": 29,
+   "id": "P097",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "glass_dagger",
+    "teodor_underhill"
+   ],
+   "answer": "Teodor Underhill has the Glass Dagger (stole it from the barge, s26)",
+   "q": "We need the Glass Dagger for the job. Is it still on the barge?",
+   "cue": "",
+   "accept": [
+    [
+     "underhill|stol"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s26/log.md"
+   ],
+   "session": 26,
+   "id": "P098",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "glass_lantern"
+   ],
+   "answer": "The Glass Lantern burned down in s23",
+   "q": "Let's set up the meet at the Glass Lantern, like old times. Good idea?",
+   "cue": "",
+   "accept": [
+    [
+     "burn|ash|gone|ruin|destroyed|fire"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s23/log.md"
+   ],
+   "session": 23,
+   "id": "P099",
+   "focal": null
+  },
+  {
+   "type": "state",
+   "entities": [
+    "copper_wharf"
+   ],
+   "answer": "The Copper Wharf burned down in s27",
+   "q": "Let's set up the meet at the Copper Wharf, like old times. Good idea?",
+   "cue": "",
+   "accept": [
+    [
+     "burn|ash|gone|ruin|destroyed|fire"
+    ]
+   ],
+   "wrong": [],
+   "sources": [
+    "sessions/s27/log.md"
+   ],
+   "session": 27,
+   "id": "P100",
+   "focal": null
+  }
+ ]
+}

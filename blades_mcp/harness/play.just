@@ -1,0 +1,114 @@
+# Blades helper recipes for a play/eval directory. In that directory's justfile:
+#     import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/play.just'
+# Every recipe passes its arguments straight to the `blades` CLI (quotes are kept).
+# Campaign data: $BLADES_CAMPAIGNS_DIR (default: ./campaigns if it exists), campaign: $BLADES_CAMPAIGN or the only one.
+set positional-arguments
+set export
+
+blades_bin := source_directory() / ".." / ".venv" / "bin" / "blades"
+BLADES_CAMPAIGNS_DIR := env("BLADES_CAMPAIGNS_DIR", invocation_directory() / "campaigns")
+# hints and placeholders in the output are spelled as `just ...` commands
+BLADES_CLI_PREFIX := "just"
+
+# list recipes
+default:
+    @just --list --unsorted
+
+# compact cheat-sheet of every command
+help:
+    @"{{blades_bin}}" help
+
+# campaign brief (add --detail for the long form)
+brief *args:
+    @"{{blades_bin}}" brief "$@"
+
+# action roll: just roll ash prowl --pos risky --narr "..."
+roll *args:
+    @"{{blades_bin}}" roll "$@"
+
+resist *args:
+    @"{{blades_bin}}" resist "$@"
+
+consequence *args:
+    @"{{blades_bin}}" consequence "$@"
+
+group *args:
+    @"{{blades_bin}}" group "$@"
+
+fortune *args:
+    @"{{blades_bin}}" fortune "$@"
+
+score *args:
+    @"{{blades_bin}}" score "$@"
+
+harm *args:
+    @"{{blades_bin}}" harm "$@"
+
+clock *args:
+    @"{{blades_bin}}" clock "$@"
+
+downtime *args:
+    @"{{blades_bin}}" downtime "$@"
+
+advance *args:
+    @"{{blades_bin}}" advance "$@"
+
+faction *args:
+    @"{{blades_bin}}" faction "$@"
+
+note *args:
+    @"{{blades_bin}}" note "$@"
+
+journal *args:
+    @"{{blades_bin}}" journal "$@"
+
+adjust *args:
+    @"{{blades_bin}}" adjust "$@"
+
+undo *args:
+    @"{{blades_bin}}" undo "$@"
+
+state *args:
+    @"{{blades_bin}}" state "$@"
+
+options *args:
+    @"{{blades_bin}}" options "$@"
+
+ref *args:
+    @"{{blades_bin}}" ref "$@"
+
+# any MCP tool by name: just call advance op=session_end crew_xp=1
+call *args:
+    @"{{blades_bin}}" call "$@"
+
+list:
+    @"{{blades_bin}}" list
+
+new *args:
+    @"{{blades_bin}}" new "$@"
+
+char *args:
+    @"{{blades_bin}}" char "$@"
+
+configure *args:
+    @"{{blades_bin}}" configure "$@"
+
+# live read-only dashboard in the browser (run in a second terminal): just dashboard [--port 8777] [--open]
+dashboard *args:
+    @"{{blades_bin}}" dashboard "$@"
+
+# start the dashboard in the background (log: .dashboard.log), then Claude Code: just play [claude args]
+play *args:
+    @(nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777" ; claude "$@"
+
+# write status.md from state.json
+status *args:
+    @"{{blades_bin}}" status "$@"
+
+# validate + normalise state.json, log.jsonl, transcript.md, status.md
+lint *args:
+    @"{{blades_bin}}" lint --fix "$@"
+
+# any command: just b roll ash prowl
+b *args:
+    @"{{blades_bin}}" "$@"

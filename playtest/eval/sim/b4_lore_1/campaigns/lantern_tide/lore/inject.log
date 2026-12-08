@@ -1,0 +1,12 @@
+{"t": 1796670631.6912405, "turn": 1, "entities": ["name"], "chars": 165}
+{"t": 1796670688.611059, "turn": 4, "entities": ["pell_sister_ines", "name", "master_oswin_crane"], "chars": 446}
+{"t": 1796670711.8071616, "turn": 5, "entities": ["pell_sister_ines", "ledger_house", "master_oswin_crane"], "chars": 1127}
+{"t": 1796670749.8733532, "turn": 7, "entities": ["pip_mott"], "chars": 429}
+{"t": 1796670774.6546636, "turn": 8, "entities": ["tinker"], "chars": 165}
+{"t": 1796670827.0619829, "turn": 11, "entities": ["master_oswin_crane", "tinker"], "chars": 440}
+{"t": 1796670842.5352845, "turn": 12, "entities": ["tinker"], "chars": 165}
+{"t": 1796670879.7522106, "turn": 14, "entities": ["tinker"], "chars": 165}
+{"t": 1796670915.6043804, "turn": 16, "entities": ["aldo_fenn"], "chars": 411}
+{"t": 1796670942.3266923, "turn": 17, "entities": ["pell_sister_ines", "master_oswin_crane", "study", "ledger_house"], "chars": 722}
+{"t": 1796670955.610298, "turn": 18, "entities": ["pell_sister_ines"], "chars": 446}
+{"t": 1796671023.5256822, "turn": 21, "entities": ["veldren", "clock_ledger_house_falls", "master_oswin_crane"], "chars": 426}

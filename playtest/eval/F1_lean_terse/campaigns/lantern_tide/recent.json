@@ -1,0 +1,56 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 12,
+    "armor_ready:Counting house ledgers": 14,
+    "load:Counting house ledgers": 14,
+    "position:desperate:standard": 8,
+    "position:risky:standard": 11,
+    "session_xp:ash": 18,
+    "stress:ash:7": 13,
+    "frozen:ledger_house_finds_the_source": 15,
+    "session_xp:ilaria": 20,
+    "near_full:ledger_house_falls": 21
+  },
+  "reminder_n": 24,
+  "hook_last": {
+    "clock:ledger_house_finds_the_source": 8,
+    "npc:nyelle": 13,
+    "asset:0": 1,
+    "npc:mother_kestrel": 1,
+    "npc:pell_ines": 2,
+    "npc:corin": 2,
+    "fact:pell_ines:0": 3,
+    "npc:darmot": 17,
+    "npc:roslyn": 4,
+    "npc:ledger_house": 9,
+    "npc:rival_smugglers": 12,
+    "thread:t1": 10,
+    "thread:t3": 14,
+    "clock:ledger_house_falls": 18,
+    "npc:pip_mott": 8,
+    "npc:aldo_fenn": 20,
+    "npc:tomas": 13,
+    "npc:spirit_wardens": 14,
+    "npc:captain_hask": 15,
+    "clock:ilaria_publish_the_proof": 16,
+    "npc:councilman_vey": 16,
+    "npc:councilman_draxley": 17,
+    "npc:lt_corve": 18,
+    "npc:greyfen": 19,
+    "npc:mira": 20
+  },
+  "n": 21,
+  "hook_keys": [
+    [
+      "clock:ledger_house_falls|[clock] Ledger House falls 7/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "npc:lt_corve|Lt. Corve (Spirit Wardens) (enemy): LH payroll 20/mo, 'bodies, no questions' — tell Pell"
+    ],
+    [
+      "npc:greyfen|Greyfen [he/him] (ally): ex-poisoner apothecary, presumed dead, lives at barge lab; witness"
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria",
+      "npc:mira|Mira [she/her] (safe): Greyfen's granddaughter, lives on barge with him"
+    ]
+  ]
+}

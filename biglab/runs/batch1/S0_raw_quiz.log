@@ -1,0 +1,14 @@
+[S0_raw/quiz] turn 0 cost 0.111 cum 0.111 tools 24 32s
+[S0_raw/quiz] turn 1 cost 0.048 cum 0.160 tools 4 15s
+[S0_raw/quiz] turn 2 cost 0.042 cum 0.202 tools 7 14s
+[S0_raw/quiz] turn 3 cost 0.047 cum 0.249 tools 7 14s
+[S0_raw/quiz] turn 4 cost 0.038 cum 0.287 tools 6 13s
+[S0_raw/quiz] turn 5 cost 0.034 cum 0.321 tools 4 12s
+[S0_raw/quiz] turn 6 cost 0.069 cum 0.390 tools 11 23s
+[S0_raw/quiz] turn 7 cost 0.049 cum 0.438 tools 7 17s
+[S0_raw/quiz] turn 8 cost 0.055 cum 0.493 tools 7 18s
+[S0_raw/quiz] turn 9 cost 0.038 cum 0.531 tools 5 15s
+[S0_raw/quiz] turn 10 cost 0.083 cum 0.614 tools 10 24s
+[S0_raw/quiz] turn 11 cost 0.061 cum 0.676 tools 8 18s
+[S0_raw/quiz] turn 12 cost 0.052 cum 0.728 tools 6 15s
+{"strategy": "S0_raw", "mode": "quiz", "model": "sonnet", "gm_cost": 0.7282, "player_cost": 0.0075, "session_id": "3b634b47-9ac8-4ce1-8363-e562884fe6ac", "tool_calls": 93, "api_calls": 44, "max_ctx": 73179, "out_of_view": []}

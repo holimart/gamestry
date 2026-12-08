@@ -1,0 +1,61 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 24,
+    "note:0:RAW: stress comes from push, assist, resist and flashbacks; as a consequence use harm, a complication, worse position or a clock tick instead.": 3,
+    "armor_ready:Ledger House counting house": 26,
+    "load:Ledger House counting house": 26,
+    "position:desperate:standard": 14,
+    "position:risky:standard": 15,
+    "session_xp:ash": 27,
+    "stress:ash:7": 28,
+    "frozen:ledger_house_finds_the_source": 27,
+    "frozen_hit:ledger_house_finds_the_source": 28,
+    "near_full:ledger_house_falls": 31
+  },
+  "reminder_n": 35,
+  "hook_last": {
+    "npc:darmot": 28,
+    "npc:greyfen": 2,
+    "npc:mira": 3,
+    "npc:ledger_house": 25,
+    "clock:ledger_house_expects_the_bolt": 5,
+    "fact:old_marr:0": 20,
+    "npc:lt_corve": 7,
+    "npc:pell_ines": 8,
+    "fact:pell_ines:0": 32,
+    "thread:t10": 10,
+    "asset:0": 11,
+    "fact:pell_ines:1": 12,
+    "thread:t11": 22,
+    "thread:t1": 21,
+    "clock:ledger_house_falls": 23,
+    "thread:t9": 24,
+    "npc:rival_smugglers": 26,
+    "npc:nyelle": 26,
+    "fact:ledger_house:0": 27,
+    "thread:t3": 29,
+    "clock:ilaria_publish_the_proof": 30,
+    "npc:mother_kestrel": 31,
+    "npc:corin": 31
+  },
+  "n": 33,
+  "hook_keys": [
+    [
+      "clock:ilaria_publish_the_proof|[clock] Ilaria: Publish the proof 6/8"
+    ],
+    [
+      "npc:mother_kestrel|Mother Kestrel [she/her] (+2): ally; Baron Glass exposed",
+      "npc:corin|Corin (dealer) (ally): debt cleared by Kestrel"
+    ],
+    [
+      "fact:pell_ines:0|Pell + Sister Ines [Pell he/him; Sister Ines she/her]: Holds black-book page on Lt. Corve. Agreed to wait one night; copy to be made; Sister Ines may be brought in. Wants Edric's trap safeguarded before moving on Corve. Owes Ilaria no favour, but is angry and tight-wound."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 27,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 30,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 30
+  },
+  "warn_n": 32,
+  "last_rotation": 31
+}

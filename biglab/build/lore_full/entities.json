@@ -1,0 +1,1805 @@
+{
+"a_ghost_in_the_bellhouse": {
+"aliases": [],
+"name": "a ghost in the Bellhouse",
+"type": "npc"
+},
+"abel_ivers": {
+"aliases": [],
+"name": "Abel Ivers",
+"type": "npc"
+},
+"ada_veck": {
+"aliases": [],
+"name": "Ada Veck",
+"type": "npc"
+},
+"alder_ashgrove": {
+"aliases": [],
+"name": "Alder Ashgrove",
+"type": "npc"
+},
+"ansel_kell": {
+"aliases": [],
+"name": "Ansel Kell",
+"type": "npc"
+},
+"archive": {
+"aliases": [],
+"name": "The Quiet Archive",
+"type": "faction"
+},
+"ashen_hand": {
+"aliases": [],
+"name": "The Ashen Hand",
+"type": "faction"
+},
+"ashen_hand_contract_on_ash_clock": {
+"aliases": [],
+"name": "Ashen Hand contract on Ash clock",
+"type": "npc"
+},
+"aurek_dray": {
+"aliases": [],
+"name": "Aurek Dray",
+"type": "npc"
+},
+"barnaby_greaves": {
+"aliases": [],
+"name": "Barnaby Greaves",
+"type": "npc"
+},
+"bastien_orme": {
+"aliases": [],
+"name": "Bastien Orme",
+"type": "npc"
+},
+"berit_redmane": {
+"aliases": [],
+"name": "Berit Redmane",
+"type": "npc"
+},
+"bitter_gallery_patrons_unnamed": {
+"aliases": [],
+"name": "Bitter Gallery patrons (unnamed)",
+"type": "npc"
+},
+"bitter_wharf_fire": {
+"aliases": [],
+"name": "Bitter Wharf fire",
+"type": "npc"
+},
+"black_eel_lampblack": {
+"aliases": [],
+"name": "Black Eel (Lampblack)",
+"type": "npc"
+},
+"black_stair": {
+"aliases": [],
+"name": "Black Stair",
+"type": "npc"
+},
+"blue_arch_kettle_ward": {
+"aliases": [],
+"name": "Blue Arch (Kettle Ward)",
+"type": "npc"
+},
+"blue_bridge": {
+"aliases": [],
+"name": "Blue Bridge",
+"type": "npc"
+},
+"blue_gallery_drownmarket": {
+"aliases": [],
+"name": "Blue Gallery (Drownmarket)",
+"type": "npc"
+},
+"bram_umber": {
+"aliases": [],
+"name": "Bram Umber",
+"type": "npc"
+},
+"brass_lantern": {
+"aliases": [],
+"name": "The Brass Lantern Society",
+"type": "faction"
+},
+"brennick_jarrow": {
+"aliases": [],
+"name": "Brennick Jarrow",
+"type": "npc"
+},
+"brigid_skerry": {
+"aliases": [],
+"name": "Brigid Skerry",
+"type": "npc"
+},
+"brine_ember": {
+"aliases": [],
+"name": "Brine & Ember",
+"type": "npc"
+},
+"bryony_vane": {
+"aliases": [],
+"name": "Bryony Vane",
+"type": "npc"
+},
+"burnt_cellar": {
+"aliases": [],
+"name": "Burnt Cellar",
+"type": "npc"
+},
+"burnt_cellar_weepers_quay": {
+"aliases": [],
+"name": "Burnt Cellar (Weepers' Quay)",
+"type": "npc"
+},
+"calla_upshaw": {
+"aliases": [],
+"name": "Calla Upshaw",
+"type": "npc"
+},
+"cartographers": {
+"aliases": [],
+"name": "The Night Cartographers",
+"type": "faction"
+},
+"caspian_jessop": {
+"aliases": [],
+"name": "Caspian Jessop",
+"type": "npc"
+},
+"cato_galloway": {
+"aliases": [],
+"name": "Cato Galloway",
+"type": "npc"
+},
+"cinder_kids": {
+"aliases": [],
+"name": "The Cinder Kids",
+"type": "faction"
+},
+"clock_ashen_hand_contract_on_ash": {
+"aliases": [],
+"name": "Ashen Hand contract on Ash",
+"type": "clock"
+},
+"clock_coil_s_investigation": {
+"aliases": [],
+"name": "Coil's investigation",
+"type": "clock"
+},
+"clock_crowfeather_manor_haunting": {
+"aliases": [],
+"name": "Crowfeather manor haunting",
+"type": "clock"
+},
+"clock_gondolier_toll_war": {
+"aliases": [],
+"name": "Gondolier toll war",
+"type": "clock"
+},
+"clock_hollow_oak_turf_grab": {
+"aliases": [],
+"name": "Hollow Oak turf grab",
+"type": "clock"
+},
+"clock_ilaria_s_proof_of_soul_binding": {
+"aliases": [],
+"name": "Ilaria's proof of soul-binding",
+"type": "clock"
+},
+"clock_ninefold_bank_forecloses_on_the_weavers": {
+"aliases": [],
+"name": "Ninefold Bank forecloses on the Weavers",
+"type": "clock"
+},
+"clock_plague_ship_breaks_quarantine": {
+"aliases": [],
+"name": "Plague ship breaks quarantine",
+"type": "clock"
+},
+"clock_red_tallies_collect_the_crew_s_debt": {
+"aliases": [],
+"name": "Red Tallies collect the crew's debt",
+"type": "clock"
+},
+"clock_saltpeter_yard_explosion": {
+"aliases": [],
+"name": "Saltpeter yard explosion",
+"type": "clock"
+},
+"clock_seawrack_fleet_raids_the_harbour": {
+"aliases": [],
+"name": "Seawrack Fleet raids the harbour",
+"type": "clock"
+},
+"clock_the_drowned_bell_rings": {
+"aliases": [],
+"name": "The Drowned Bell rings",
+"type": "clock"
+},
+"copper_eel_tallow_heights": {
+"aliases": [],
+"name": "Copper Eel (Tallow Heights)",
+"type": "npc"
+},
+"cormac_hemlock": {
+"aliases": [],
+"name": "Cormac Hemlock",
+"type": "npc"
+},
+"cosima_saltonstall": {
+"aliases": [],
+"name": "Cosima Saltonstall",
+"type": "npc"
+},
+"cressida_callow": {
+"aliases": [],
+"name": "Cressida Callow",
+"type": "npc"
+},
+"crowfeather": {
+"aliases": [],
+"name": "House Crowfeather",
+"type": "faction"
+},
+"crowfeather_ghosts_arc": {
+"aliases": [],
+"name": "Crowfeather Ghosts arc",
+"type": "npc"
+},
+"crowfeather_heir": {
+"aliases": [],
+"name": "Crowfeather heir",
+"type": "npc"
+},
+"dace_juniper": {
+"aliases": [],
+"name": "Dace Juniper",
+"type": "npc"
+},
+"dagny_abernathy": {
+"aliases": [],
+"name": "Dagny Abernathy",
+"type": "npc"
+},
+"delphine_sorrow": {
+"aliases": [],
+"name": "Delphine Sorrow",
+"type": "npc"
+},
+"dockers_at_the_blue_arch": {
+"aliases": [],
+"name": "dockers at The Blue Arch",
+"type": "npc"
+},
+"dorit_ostrander": {
+"aliases": [],
+"name": "Dorit Ostrander",
+"type": "npc"
+},
+"dorran_underhill": {
+"aliases": [],
+"name": "Dorran Underhill",
+"type": "npc"
+},
+"drowned_bell": {
+"aliases": [],
+"name": "Chapel of the Drowned Bell",
+"type": "faction"
+},
+"drowned_eel_plague_ship": {
+"aliases": [],
+"name": "Drowned Eel plague ship",
+"type": "npc"
+},
+"drowned_market_cinderfall": {
+"aliases": [],
+"name": "Drowned Market (Cinderfall)",
+"type": "npc"
+},
+"drowned_mill_kettle_ward": {
+"aliases": [],
+"name": "Drowned Mill (Kettle Ward)",
+"type": "npc"
+},
+"drowned_tower_tallow_heights": {
+"aliases": [],
+"name": "Drowned Tower (Tallow Heights)",
+"type": "npc"
+},
+"drusa_fitch": {
+"aliases": [],
+"name": "Drusa Fitch",
+"type": "npc"
+},
+"edda_varga": {
+"aliases": [],
+"name": "Edda Varga",
+"type": "npc"
+},
+"eel_prices": {
+"aliases": [],
+"name": "eel prices",
+"type": "npc"
+},
+"eelmongers": {
+"aliases": [],
+"name": "The Eelmongers' Combine",
+"type": "faction"
+},
+"emeric_wexley": {
+"aliases": [],
+"name": "Emeric Wexley",
+"type": "npc"
+},
+"esko_whitlock": {
+"aliases": [],
+"name": "Esko Whitlock",
+"type": "npc"
+},
+"evander_hask": {
+"aliases": [],
+"name": "Evander Hask",
+"type": "npc"
+},
+"faye_whitlock": {
+"aliases": [],
+"name": "Faye Whitlock",
+"type": "npc"
+},
+"fenwick_thorne": {
+"aliases": [],
+"name": "Fenwick Thorne",
+"type": "npc"
+},
+"fire_in_the_saltpeter_yards": {
+"aliases": [],
+"name": "Fire in the Saltpeter yards",
+"type": "npc"
+},
+"fitch_brine": {
+"aliases": [],
+"name": "Fitch Brine",
+"type": "npc"
+},
+"florian_hollin": {
+"aliases": [],
+"name": "Florian Hollin",
+"type": "npc"
+},
+"follow_up_on_a_leviathan_blood_shipment": {
+"aliases": [],
+"name": "Follow up on a leviathan blood shipment",
+"type": "npc"
+},
+"freya_rook": {
+"aliases": [],
+"name": "Freya Rook",
+"type": "npc"
+},
+"garrick_quaile": {
+"aliases": [],
+"name": "Garrick Quaile",
+"type": "npc"
+},
+"ghost_in_the_bellhouse": {
+"aliases": [],
+"name": "ghost in the Bellhouse",
+"type": "npc"
+},
+"gideon_quillon": {
+"aliases": [],
+"name": "Gideon Quillon",
+"type": "npc"
+},
+"gisela_rusk": {
+"aliases": [],
+"name": "Gisela Rusk",
+"type": "npc"
+},
+"glass_choir": {
+"aliases": [],
+"name": "The Glass Choir",
+"type": "faction"
+},
+"glass_market_brightstone": {
+"aliases": [],
+"name": "Glass Market (Brightstone)",
+"type": "npc"
+},
+"godric_nock": {
+"aliases": [],
+"name": "Godric Nock",
+"type": "npc"
+},
+"gondoliers": {
+"aliases": [],
+"name": "The Gondoliers",
+"type": "faction"
+},
+"greer_ravel": {
+"aliases": [],
+"name": "Greer Ravel",
+"type": "npc"
+},
+"gustav_dunmore": {
+"aliases": [],
+"name": "Gustav Dunmore",
+"type": "npc"
+},
+"hale_gallow": {
+"aliases": [],
+"name": "Hale Gallow",
+"type": "npc"
+},
+"hamish_harrow": {
+"aliases": [],
+"name": "Hamish Harrow",
+"type": "npc"
+},
+"hedda_mullion": {
+"aliases": [],
+"name": "Hedda Mullion",
+"type": "npc"
+},
+"hesketh_eskarn": {
+"aliases": [],
+"name": "Hesketh Eskarn",
+"type": "npc"
+},
+"hesper_coil": {
+"aliases": [],
+"name": "Hesper Coil",
+"type": "npc"
+},
+"hilde_tallow": {
+"aliases": [],
+"name": "Hilde Tallow",
+"type": "npc"
+},
+"hollis_inkwell": {
+"aliases": [],
+"name": "Hollis Inkwell",
+"type": "npc"
+},
+"hollow_cellar_drownmarket": {
+"aliases": [],
+"name": "Hollow Cellar (Drownmarket)",
+"type": "npc"
+},
+"hollow_oak": {
+"aliases": [],
+"name": "The Hollow Oak Runners",
+"type": "faction"
+},
+"hollow_oak_turf_grab_clock": {
+"aliases": [],
+"name": "Hollow Oak turf grab clock",
+"type": "npc"
+},
+"hollowgate_collapse": {
+"aliases": [],
+"name": "Hollowgate collapse",
+"type": "npc"
+},
+"house_crowfeather_heir": {
+"aliases": [],
+"name": "House Crowfeather heir",
+"type": "npc"
+},
+"ilaria_s_proof_of_soul_binding_clock": {
+"aliases": [],
+"name": "Ilaria's proof of soul-binding clock",
+"type": "npc"
+},
+"ilse_bellweather": {
+"aliases": [],
+"name": "Ilse Bellweather",
+"type": "npc"
+},
+"imre_mullion": {
+"aliases": [],
+"name": "Imre Mullion",
+"type": "npc"
+},
+"ingram_tolland": {
+"aliases": [],
+"name": "Ingram Tolland",
+"type": "npc"
+},
+"ione_oriel": {
+"aliases": [],
+"name": "Ione Oriel",
+"type": "npc"
+},
+"iron_lantern_weepers_quay": {
+"aliases": [],
+"name": "Iron Lantern (Weepers' Quay)",
+"type": "npc"
+},
+"iron_rope_old_canal": {
+"aliases": [],
+"name": "Iron Rope (Old Canal)",
+"type": "npc"
+},
+"ironwharf_union": {
+"aliases": [],
+"name": "The Ironwharf Dockers' Union",
+"type": "faction"
+},
+"isra_embry": {
+"aliases": [],
+"name": "Isra Embry",
+"type": "npc"
+},
+"ivo_sorrow": {
+"aliases": [],
+"name": "Ivo Sorrow",
+"type": "npc"
+},
+"jarl_netherby": {
+"aliases": [],
+"name": "Jarl Netherby",
+"type": "npc"
+},
+"jasper_oakum": {
+"aliases": [],
+"name": "Jasper Oakum",
+"type": "npc"
+},
+"jessamy_wick": {
+"aliases": [],
+"name": "Jessamy Wick",
+"type": "npc"
+},
+"jonas_cinder": {
+"aliases": [],
+"name": "Jonas Cinder",
+"type": "npc"
+},
+"jory_mossop": {
+"aliases": [],
+"name": "Jory Mossop",
+"type": "npc"
+},
+"juno_ledger": {
+"aliases": [],
+"name": "Juno Ledger",
+"type": "npc"
+},
+"kaia_hollin": {
+"aliases": [],
+"name": "Kaia Hollin",
+"type": "npc"
+},
+"katrin_stave": {
+"aliases": [],
+"name": "Katrin Stave",
+"type": "npc"
+},
+"kerstin_pallant": {
+"aliases": [],
+"name": "Kerstin Pallant",
+"type": "npc"
+},
+"kesh_nettle": {
+"aliases": [],
+"name": "Kesh Nettle",
+"type": "npc"
+},
+"lantern_gate_old_canal": {
+"aliases": [],
+"name": "Lantern Gate (Old Canal)",
+"type": "npc"
+},
+"leaden_gate": {
+"aliases": [],
+"name": "Wardens of the Leaden Gate",
+"type": "faction"
+},
+"lenz_warrender": {
+"aliases": [],
+"name": "Lenz Warrender",
+"type": "npc"
+},
+"leopold_umber": {
+"aliases": [],
+"name": "Leopold Umber",
+"type": "npc"
+},
+"leviathan_blood_shipment": {
+"aliases": [],
+"name": "leviathan blood shipment",
+"type": "npc"
+},
+"liesl_ember": {
+"aliases": [],
+"name": "Liesl Ember",
+"type": "npc"
+},
+"lirien_lusk": {
+"aliases": [],
+"name": "Lirien Lusk",
+"type": "npc"
+},
+"lorcan_lantry": {
+"aliases": [],
+"name": "Lorcan Lantry",
+"type": "npc"
+},
+"lucan_lark": {
+"aliases": [],
+"name": "Lucan Lark",
+"type": "npc"
+},
+"ludo_pickering": {
+"aliases": [],
+"name": "Ludo Pickering",
+"type": "npc"
+},
+"mabyn_blackwood": {
+"aliases": [],
+"name": "Mabyn Blackwood",
+"type": "npc"
+},
+"marek_ledger": {
+"aliases": [],
+"name": "Marek Ledger",
+"type": "npc"
+},
+"marta_vell": {
+"aliases": [],
+"name": "Marta Vell",
+"type": "npc"
+},
+"mirela_brack": {
+"aliases": [],
+"name": "Mirela Brack",
+"type": "npc"
+},
+"mirrorwrights": {
+"aliases": [],
+"name": "The Mirrorwrights",
+"type": "faction"
+},
+"missing_crowfeather_heir": {
+"aliases": [],
+"name": "missing Crowfeather heir",
+"type": "npc"
+},
+"nadia_fosse": {
+"aliases": [],
+"name": "Nadia Fosse",
+"type": "npc"
+},
+"nell_keel": {
+"aliases": [],
+"name": "Nell Keel",
+"type": "npc"
+},
+"nestor_hemlock": {
+"aliases": [],
+"name": "Nestor Hemlock",
+"type": "npc"
+},
+"niko_strand": {
+"aliases": [],
+"name": "Niko Strand",
+"type": "npc"
+},
+"ninefold": {
+"aliases": [],
+"name": "The Ninefold Bank",
+"type": "faction"
+},
+"ninefold_bank_foreclosure_on_the_weavers_clock": {
+"aliases": [],
+"name": "Ninefold Bank foreclosure on the Weavers clock",
+"type": "npc"
+},
+"norrie_prentice": {
+"aliases": [],
+"name": "Norrie Prentice",
+"type": "npc"
+},
+"odo_chalk": {
+"aliases": [],
+"name": "Odo Chalk",
+"type": "npc"
+},
+"olwen_kell": {
+"aliases": [],
+"name": "Olwen Kell",
+"type": "npc"
+},
+"ophra_kettleby": {
+"aliases": [],
+"name": "Ophra Kettleby",
+"type": "npc"
+},
+"orrin_knell": {
+"aliases": [],
+"name": "Orrin Knell",
+"type": "npc"
+},
+"oswy_quarry": {
+"aliases": [],
+"name": "Oswy Quarry",
+"type": "npc"
+},
+"pale_doctors": {
+"aliases": [],
+"name": "The Pale Doctors",
+"type": "faction"
+},
+"pascal_corrigan": {
+"aliases": [],
+"name": "Pascal Corrigan",
+"type": "npc"
+},
+"pell_inkwell": {
+"aliases": [],
+"name": "Pell Inkwell",
+"type": "npc"
+},
+"perrin_pyke": {
+"aliases": [],
+"name": "Perrin Pyke",
+"type": "npc"
+},
+"petra_dusk": {
+"aliases": [],
+"name": "Petra Dusk",
+"type": "npc"
+},
+"piet_orme": {
+"aliases": [],
+"name": "Piet Orme",
+"type": "npc"
+},
+"plague_ship": {
+"aliases": [],
+"name": "plague ship",
+"type": "npc"
+},
+"plague_ship_in_quarantine": {
+"aliases": [],
+"name": "Plague ship in quarantine",
+"type": "npc"
+},
+"quentin_jorvik": {
+"aliases": [],
+"name": "Quentin Jorvik",
+"type": "npc"
+},
+"quentin_jorvik_s_cousin": {
+"aliases": [],
+"name": "Quentin Jorvik's cousin",
+"type": "npc"
+},
+"quill_dorne": {
+"aliases": [],
+"name": "Quill Dorne",
+"type": "npc"
+},
+"ragna_rusk": {
+"aliases": [],
+"name": "Ragna Rusk",
+"type": "npc"
+},
+"red_tallies": {
+"aliases": [],
+"name": "The Red Tallies",
+"type": "faction"
+},
+"red_tallies_debt_collection_clock": {
+"aliases": [],
+"name": "Red Tallies debt collection clock",
+"type": "npc"
+},
+"reva_nail": {
+"aliases": [],
+"name": "Reva Nail",
+"type": "npc"
+},
+"rook_harrow": {
+"aliases": [],
+"name": "Rook Harrow",
+"type": "npc"
+},
+"rosalind_thane": {
+"aliases": [],
+"name": "Rosalind Thane",
+"type": "npc"
+},
+"rosamund_quaile": {
+"aliases": [],
+"name": "Rosamund Quaile",
+"type": "npc"
+},
+"runa_ivers": {
+"aliases": [],
+"name": "Runa Ivers",
+"type": "npc"
+},
+"rustmen": {
+"aliases": [],
+"name": "The Rustmen",
+"type": "faction"
+},
+"salt_cistern_lampblack": {
+"aliases": [],
+"name": "Salt Cistern (Lampblack)",
+"type": "npc"
+},
+"salt_gallery_gallowmere": {
+"aliases": [],
+"name": "Salt Gallery (Gallowmere)",
+"type": "npc"
+},
+"saltpeter_guild": {
+"aliases": [],
+"name": "The Saltpeter Guild",
+"type": "faction"
+},
+"saltpeter_yard": {
+"aliases": [],
+"name": "Saltpeter yard",
+"type": "npc"
+},
+"saltpeter_yards": {
+"aliases": [],
+"name": "Saltpeter yards",
+"type": "npc"
+},
+"saskia_thane": {
+"aliases": [],
+"name": "Saskia Thane",
+"type": "npc"
+},
+"scene_2_the_burnt_cellar": {
+"aliases": [],
+"name": "Scene 2 (The Burnt Cellar)",
+"type": "npc"
+},
+"seawrack": {
+"aliases": [],
+"name": "The Seawrack Fleet",
+"type": "faction"
+},
+"seawrack_fleet_raids_the_harbour_clock": {
+"aliases": [],
+"name": "Seawrack Fleet raids the harbour (clock)",
+"type": "npc"
+},
+"session_10": {
+"aliases": [],
+"name": "Session 10",
+"type": "npc"
+},
+"session_10_scene_2_the_blue_arch": {
+"aliases": [],
+"name": "Session 10 scene 2 (The Blue Arch)",
+"type": "npc"
+},
+"session_14": {
+"aliases": [],
+"name": "Session 14",
+"type": "npc"
+},
+"session_15": {
+"aliases": [],
+"name": "Session 15",
+"type": "npc"
+},
+"session_17_part_3": {
+"aliases": [],
+"name": "Session 17 part 3",
+"type": "npc"
+},
+"session_18": {
+"aliases": [],
+"name": "Session 18",
+"type": "npc"
+},
+"session_2": {
+"aliases": [],
+"name": "Session 2",
+"type": "npc"
+},
+"session_20": {
+"aliases": [],
+"name": "Session 20",
+"type": "npc"
+},
+"session_21": {
+"aliases": [],
+"name": "Session 21",
+"type": "npc"
+},
+"session_22": {
+"aliases": [],
+"name": "Session 22",
+"type": "npc"
+},
+"session_24": {
+"aliases": [],
+"name": "Session 24",
+"type": "npc"
+},
+"session_25": {
+"aliases": [],
+"name": "Session 25",
+"type": "npc"
+},
+"session_26_plague_ship_arc": {
+"aliases": [],
+"name": "Session 26 (Plague Ship arc)",
+"type": "npc"
+},
+"session_27": {
+"aliases": [],
+"name": "Session 27",
+"type": "npc"
+},
+"session_30": {
+"aliases": [],
+"name": "Session 30",
+"type": "npc"
+},
+"session_34": {
+"aliases": [],
+"name": "Session 34",
+"type": "npc"
+},
+"session_4": {
+"aliases": [],
+"name": "Session 4",
+"type": "npc"
+},
+"session_5_the_ninefold_ledger_part_2": {
+"aliases": [],
+"name": "Session 5 (The Ninefold Ledger, part 2)",
+"type": "npc"
+},
+"session_6_part_3": {
+"aliases": [],
+"name": "Session 6 part 3",
+"type": "npc"
+},
+"session_7_part_3": {
+"aliases": [],
+"name": "Session 7 part 3",
+"type": "npc"
+},
+"session_8": {
+"aliases": [],
+"name": "Session 8",
+"type": "npc"
+},
+"severin_pickering": {
+"aliases": [],
+"name": "Severin Pickering",
+"type": "npc"
+},
+"sigrun_mossop": {
+"aliases": [],
+"name": "Sigrun Mossop",
+"type": "npc"
+},
+"silas_ibbot": {
+"aliases": [],
+"name": "Silas Ibbot",
+"type": "npc"
+},
+"sten_morrow": {
+"aliases": [],
+"name": "Sten Morrow",
+"type": "npc"
+},
+"sunken_eel_drownmarket": {
+"aliases": [],
+"name": "Sunken Eel (Drownmarket)",
+"type": "npc"
+},
+"sunken_rope_weepers_quay": {
+"aliases": [],
+"name": "Sunken Rope (Weepers' Quay)",
+"type": "npc"
+},
+"sunken_yard_hollowgate": {
+"aliases": [],
+"name": "Sunken Yard (Hollowgate)",
+"type": "npc"
+},
+"talia_flint": {
+"aliases": [],
+"name": "Talia Flint",
+"type": "npc"
+},
+"tamsin_kettleby": {
+"aliases": [],
+"name": "Tamsin Kettleby",
+"type": "npc"
+},
+"teodor_underhill": {
+"aliases": [],
+"name": "Teodor Underhill",
+"type": "npc"
+},
+"the_amber_compass": {
+"aliases": [],
+"name": "The Amber Compass",
+"type": "npc"
+},
+"the_amber_locket": {
+"aliases": [
+"the Amber Locket"
+],
+"name": "The Amber Locket",
+"type": "item"
+},
+"the_amber_scale": {
+"aliases": [
+"the Amber Scale"
+],
+"name": "The Amber Scale",
+"type": "item"
+},
+"the_bitter_gallery": {
+"aliases": [],
+"name": "The Bitter Gallery",
+"type": "npc"
+},
+"the_black_baths": {
+"aliases": [],
+"name": "The Black Baths",
+"type": "npc"
+},
+"the_black_baths_weepers_quay": {
+"aliases": [],
+"name": "The Black Baths (Weepers' Quay)",
+"type": "npc"
+},
+"the_black_eel": {
+"aliases": [
+"the Black Eel"
+],
+"name": "The Black Eel",
+"type": "location"
+},
+"the_black_stair_brightstone": {
+"aliases": [],
+"name": "The Black Stair (Brightstone)",
+"type": "npc"
+},
+"the_blue_arch": {
+"aliases": [],
+"name": "The Blue Arch",
+"type": "npc"
+},
+"the_blue_arch_regulars_unnamed": {
+"aliases": [],
+"name": "The Blue Arch regulars (unnamed)",
+"type": "npc"
+},
+"the_blue_baths": {
+"aliases": [
+"the Blue Baths"
+],
+"name": "The Blue Baths",
+"type": "location"
+},
+"the_blue_bridge_lampblack": {
+"aliases": [],
+"name": "The Blue Bridge (Lampblack)",
+"type": "npc"
+},
+"the_blue_gallery": {
+"aliases": [
+"the Blue Gallery"
+],
+"name": "The Blue Gallery",
+"type": "location"
+},
+"the_blue_gate": {
+"aliases": [],
+"name": "The Blue Gate",
+"type": "npc"
+},
+"the_blue_gate_weepers_quay": {
+"aliases": [],
+"name": "The Blue Gate (Weepers' Quay)",
+"type": "npc"
+},
+"the_blue_stair": {
+"aliases": [
+"the Blue Stair"
+],
+"name": "The Blue Stair",
+"type": "location"
+},
+"the_bone_hourglass": {
+"aliases": [],
+"name": "the Bone Hourglass",
+"type": "npc"
+},
+"the_bone_ledger": {
+"aliases": [
+"the Bone Ledger"
+],
+"name": "The Bone Ledger",
+"type": "item"
+},
+"the_bone_spyglass": {
+"aliases": [
+"the Bone Spyglass"
+],
+"name": "The Bone Spyglass",
+"type": "item"
+},
+"the_brass_dagger": {
+"aliases": [],
+"name": "The Brass Dagger",
+"type": "npc"
+},
+"the_brass_key": {
+"aliases": [
+"the Brass Key"
+],
+"name": "The Brass Key",
+"type": "item"
+},
+"the_brass_seal": {
+"aliases": [],
+"name": "The Brass Seal",
+"type": "npc"
+},
+"the_burnt_cellar_patrons": {
+"aliases": [],
+"name": "The Burnt Cellar patrons",
+"type": "npc"
+},
+"the_burnt_eel": {
+"aliases": [],
+"name": "The Burnt Eel",
+"type": "npc"
+},
+"the_burnt_eel_drownmarket": {
+"aliases": [],
+"name": "The Burnt Eel (Drownmarket)",
+"type": "npc"
+},
+"the_copper_bellhouse": {
+"aliases": [
+"the Copper Bellhouse"
+],
+"name": "The Copper Bellhouse",
+"type": "location"
+},
+"the_copper_cellar": {
+"aliases": [
+"the Copper Cellar"
+],
+"name": "The Copper Cellar",
+"type": "location"
+},
+"the_copper_cellar_drownmarket": {
+"aliases": [],
+"name": "The Copper Cellar (Drownmarket)",
+"type": "npc"
+},
+"the_copper_eel": {
+"aliases": [],
+"name": "The Copper Eel",
+"type": "npc"
+},
+"the_copper_hourglass": {
+"aliases": [
+"the Copper Hourglass"
+],
+"name": "The Copper Hourglass",
+"type": "item"
+},
+"the_copper_mirror": {
+"aliases": [
+"the Copper Mirror"
+],
+"name": "The Copper Mirror",
+"type": "item"
+},
+"the_copper_tower": {
+"aliases": [
+"the Copper Tower"
+],
+"name": "The Copper Tower",
+"type": "location"
+},
+"the_copper_tower_saltmarsh_row": {
+"aliases": [],
+"name": "The Copper Tower (Saltmarsh Row)",
+"type": "npc"
+},
+"the_copper_wharf": {
+"aliases": [
+"the Copper Wharf"
+],
+"name": "The Copper Wharf",
+"type": "location"
+},
+"the_crowd_at_the_burnt_eel": {
+"aliases": [],
+"name": "the crowd at The Burnt Eel",
+"type": "npc"
+},
+"the_dice_table_operator_at_the_hollow_cellar": {
+"aliases": [],
+"name": "the dice table operator at The Hollow Cellar",
+"type": "npc"
+},
+"the_drowned_bell": {
+"aliases": [],
+"name": "The Drowned Bell",
+"type": "npc"
+},
+"the_drowned_chapel": {
+"aliases": [
+"the Drowned Chapel"
+],
+"name": "The Drowned Chapel",
+"type": "location"
+},
+"the_drowned_chapel_brightstone": {
+"aliases": [],
+"name": "The Drowned Chapel (Brightstone)",
+"type": "npc"
+},
+"the_drowned_cistern": {
+"aliases": [
+"the Drowned Cistern"
+],
+"name": "The Drowned Cistern",
+"type": "location"
+},
+"the_drowned_eel": {
+"aliases": [
+"the Drowned Eel"
+],
+"name": "The Drowned Eel",
+"type": "location"
+},
+"the_drowned_market": {
+"aliases": [
+"the Drowned Market"
+],
+"name": "The Drowned Market",
+"type": "location"
+},
+"the_drowned_mill": {
+"aliases": [
+"the Drowned Mill"
+],
+"name": "The Drowned Mill",
+"type": "location"
+},
+"the_drowned_stair": {
+"aliases": [
+"the Drowned Stair"
+],
+"name": "The Drowned Stair",
+"type": "location"
+},
+"the_drowned_tower": {
+"aliases": [
+"the Drowned Tower"
+],
+"name": "The Drowned Tower",
+"type": "location"
+},
+"the_gilded_mill": {
+"aliases": [
+"the Gilded Mill"
+],
+"name": "The Gilded Mill",
+"type": "location"
+},
+"the_gilded_mill_brightstone": {
+"aliases": [],
+"name": "The Gilded Mill (Brightstone)",
+"type": "npc"
+},
+"the_glass_choir_duel": {
+"aliases": [],
+"name": "The Glass Choir duel",
+"type": "npc"
+},
+"the_glass_dagger": {
+"aliases": [
+"the Glass Dagger"
+],
+"name": "The Glass Dagger",
+"type": "item"
+},
+"the_glass_key": {
+"aliases": [
+"the Glass Key"
+],
+"name": "The Glass Key",
+"type": "item"
+},
+"the_glass_lantern": {
+"aliases": [
+"the Glass Lantern"
+],
+"name": "The Glass Lantern",
+"type": "location"
+},
+"the_glass_lantern_lampblack": {
+"aliases": [],
+"name": "The Glass Lantern (Lampblack)",
+"type": "npc"
+},
+"the_glass_market": {
+"aliases": [
+"the Glass Market"
+],
+"name": "The Glass Market",
+"type": "location"
+},
+"the_glass_mask": {
+"aliases": [
+"the Glass Mask"
+],
+"name": "The Glass Mask",
+"type": "item"
+},
+"the_hollow_cellar": {
+"aliases": [
+"the Hollow Cellar"
+],
+"name": "The Hollow Cellar",
+"type": "location"
+},
+"the_iron_lantern": {
+"aliases": [
+"the Iron Lantern"
+],
+"name": "The Iron Lantern",
+"type": "item"
+},
+"the_iron_ledger": {
+"aliases": [
+"the Iron Ledger"
+],
+"name": "The Iron Ledger",
+"type": "item"
+},
+"the_iron_rope": {
+"aliases": [
+"the Iron Rope"
+],
+"name": "The Iron Rope",
+"type": "location"
+},
+"the_iron_spyglass": {
+"aliases": [
+"the Iron Spyglass"
+],
+"name": "The Iron Spyglass",
+"type": "item"
+},
+"the_ivory_bell": {
+"aliases": [
+"the Ivory Bell"
+],
+"name": "The Ivory Bell",
+"type": "item"
+},
+"the_ivory_crown": {
+"aliases": [
+"the Ivory Crown"
+],
+"name": "The Ivory Crown",
+"type": "item"
+},
+"the_jade_lantern": {
+"aliases": [
+"the Jade Lantern"
+],
+"name": "The Jade Lantern",
+"type": "item"
+},
+"the_jade_mirror": {
+"aliases": [],
+"name": "The Jade Mirror",
+"type": "npc"
+},
+"the_lantern_baths": {
+"aliases": [],
+"name": "The Lantern Baths",
+"type": "npc"
+},
+"the_lantern_bridge": {
+"aliases": [
+"the Lantern Bridge"
+],
+"name": "The Lantern Bridge",
+"type": "location"
+},
+"the_lantern_gate": {
+"aliases": [
+"the Lantern Gate"
+],
+"name": "The Lantern Gate",
+"type": "location"
+},
+"the_lead_bell": {
+"aliases": [
+"the Lead Bell"
+],
+"name": "The Lead Bell",
+"type": "item"
+},
+"the_lead_locket": {
+"aliases": [],
+"name": "the Lead Locket",
+"type": "npc"
+},
+"the_leaden_gate": {
+"aliases": [],
+"name": "The Leaden Gate",
+"type": "npc"
+},
+"the_ninefold_ledger": {
+"aliases": [],
+"name": "The Ninefold Ledger",
+"type": "npc"
+},
+"the_ninth_bridge": {
+"aliases": [],
+"name": "The Ninth Bridge",
+"type": "npc"
+},
+"the_ninth_bridge_toll": {
+"aliases": [],
+"name": "The Ninth Bridge toll",
+"type": "npc"
+},
+"the_obsidian_compass": {
+"aliases": [
+"the Obsidian Compass"
+],
+"name": "The Obsidian Compass",
+"type": "item"
+},
+"the_patrons_at_the_drowned_stair": {
+"aliases": [],
+"name": "the patrons at The Drowned Stair",
+"type": "npc"
+},
+"the_pearl_flute": {
+"aliases": [
+"the Pearl Flute"
+],
+"name": "The Pearl Flute",
+"type": "item"
+},
+"the_pearl_mask": {
+"aliases": [
+"the Pearl Mask"
+],
+"name": "The Pearl Mask",
+"type": "item"
+},
+"the_plague_ship_arc": {
+"aliases": [],
+"name": "The Plague Ship arc",
+"type": "npc"
+},
+"the_salt_cistern": {
+"aliases": [],
+"name": "The Salt Cistern",
+"type": "npc"
+},
+"the_salt_gallery": {
+"aliases": [],
+"name": "The Salt Gallery",
+"type": "npc"
+},
+"the_silent_baths": {
+"aliases": [],
+"name": "The Silent Baths",
+"type": "npc"
+},
+"the_silent_cistern": {
+"aliases": [],
+"name": "The Silent Cistern",
+"type": "npc"
+},
+"the_silent_cistern_gallowmere": {
+"aliases": [],
+"name": "The Silent Cistern (Gallowmere)",
+"type": "npc"
+},
+"the_silent_stair": {
+"aliases": [
+"the Silent Stair"
+],
+"name": "The Silent Stair",
+"type": "location"
+},
+"the_silent_stair_brightstone": {
+"aliases": [],
+"name": "The Silent Stair (Brightstone)",
+"type": "npc"
+},
+"the_silent_stair_scene": {
+"aliases": [],
+"name": "The Silent Stair scene",
+"type": "npc"
+},
+"the_silent_wharf": {
+"aliases": [],
+"name": "The Silent Wharf",
+"type": "npc"
+},
+"the_silent_wharf_weepers_quay": {
+"aliases": [],
+"name": "The Silent Wharf (Weepers' Quay)",
+"type": "npc"
+},
+"the_silver_flute": {
+"aliases": [
+"the Silver Flute"
+],
+"name": "The Silver Flute",
+"type": "item"
+},
+"the_sunken_eel": {
+"aliases": [],
+"name": "The Sunken Eel",
+"type": "npc"
+},
+"the_sunken_rope": {
+"aliases": [
+"the Sunken Rope"
+],
+"name": "The Sunken Rope",
+"type": "location"
+},
+"the_sunken_yard": {
+"aliases": [
+"the Sunken Yard"
+],
+"name": "The Sunken Yard",
+"type": "location"
+},
+"the_tallow_bridge": {
+"aliases": [],
+"name": "The Tallow Bridge",
+"type": "npc"
+},
+"the_tallow_cistern": {
+"aliases": [
+"the Tallow Cistern"
+],
+"name": "The Tallow Cistern",
+"type": "location"
+},
+"the_tallow_mill": {
+"aliases": [],
+"name": "The Tallow Mill",
+"type": "npc"
+},
+"the_toll_war": {
+"aliases": [],
+"name": "The Toll War",
+"type": "npc"
+},
+"the_velvet_market": {
+"aliases": [
+"the Velvet Market"
+],
+"name": "The Velvet Market",
+"type": "location"
+},
+"the_weeping_cistern": {
+"aliases": [],
+"name": "The Weeping Cistern",
+"type": "npc"
+},
+"the_weeping_kettle": {
+"aliases": [
+"the Weeping Kettle"
+],
+"name": "The Weeping Kettle",
+"type": "location"
+},
+"tilde_gant": {
+"aliases": [],
+"name": "Tilde Gant",
+"type": "npc"
+},
+"tobiah_juniper": {
+"aliases": [],
+"name": "Tobiah Juniper",
+"type": "npc"
+},
+"tollkeepers": {
+"aliases": [],
+"name": "The Bridge Tollkeepers",
+"type": "faction"
+},
+"ugo_yarrow": {
+"aliases": [],
+"name": "Ugo Yarrow",
+"type": "npc"
+},
+"ulric_thorne": {
+"aliases": [],
+"name": "Ulric Thorne",
+"type": "npc"
+},
+"una_tarrant": {
+"aliases": [],
+"name": "Una Tarrant",
+"type": "npc"
+},
+"unnamed_patrons_at_the_lantern_gate": {
+"aliases": [],
+"name": "unnamed patrons at The Lantern Gate",
+"type": "npc"
+},
+"unnamed_salt_gallery_patrons": {
+"aliases": [],
+"name": "unnamed Salt Gallery patrons",
+"type": "npc"
+},
+"unnamed_seller_at_the_drowned_eel": {
+"aliases": [],
+"name": "Unnamed seller at The Drowned Eel",
+"type": "npc"
+},
+"unnamed_seller_at_the_sunken_yard": {
+"aliases": [],
+"name": "Unnamed seller at The Sunken Yard",
+"type": "npc"
+},
+"unnamed_stout_docker_seller": {
+"aliases": [],
+"name": "Unnamed stout docker seller",
+"type": "npc"
+},
+"uriah_ironside": {
+"aliases": [],
+"name": "Uriah Ironside",
+"type": "npc"
+},
+"ursa_oriel": {
+"aliases": [],
+"name": "Ursa Oriel",
+"type": "npc"
+},
+"valko_gallow": {
+"aliases": [],
+"name": "Valko Gallow",
+"type": "npc"
+},
+"varro_hatch": {
+"aliases": [],
+"name": "Varro Hatch",
+"type": "npc"
+},
+"vashti_bilge": {
+"aliases": [],
+"name": "Vashti Bilge",
+"type": "npc"
+},
+"verity_vantress": {
+"aliases": [],
+"name": "Verity Vantress",
+"type": "npc"
+},
+"vesna_gant": {
+"aliases": [],
+"name": "Vesna Gant",
+"type": "npc"
+},
+"vidar_dusk": {
+"aliases": [],
+"name": "Vidar Dusk",
+"type": "npc"
+},
+"vigil": {
+"aliases": [],
+"name": "The Lamplight Vigil",
+"type": "faction"
+},
+"watch": {
+"aliases": [],
+"name": "The City Watch",
+"type": "faction"
+},
+"weavers": {
+"aliases": [],
+"name": "The Mulberry Weavers",
+"type": "faction"
+},
+"weeping_cistern_gallowmere": {
+"aliases": [],
+"name": "Weeping Cistern (Gallowmere)",
+"type": "npc"
+},
+"weeping_kettle_old_canal": {
+"aliases": [],
+"name": "Weeping Kettle (Old Canal)",
+"type": "npc"
+},
+"wendel_elbridge": {
+"aliases": [],
+"name": "Wendel Elbridge",
+"type": "npc"
+},
+"wilhelmina_marrow": {
+"aliases": [],
+"name": "Wilhelmina Marrow",
+"type": "npc"
+},
+"willa_ullage": {
+"aliases": [],
+"name": "Willa Ullage",
+"type": "npc"
+},
+"winnie_knell": {
+"aliases": [],
+"name": "Winnie Knell",
+"type": "npc"
+},
+"wolfe_mardock": {
+"aliases": [],
+"name": "Wolfe Mardock",
+"type": "npc"
+},
+"wren_fallow": {
+"aliases": [],
+"name": "Wren Fallow",
+"type": "npc"
+},
+"xan_pallant": {
+"aliases": [],
+"name": "Xan Pallant",
+"type": "npc"
+},
+"yara_hatch": {
+"aliases": [],
+"name": "Yara Hatch",
+"type": "npc"
+},
+"ysbel_hask": {
+"aliases": [],
+"name": "Ysbel Hask",
+"type": "npc"
+},
+"ysolde_ullage": {
+"aliases": [],
+"name": "Ysolde Ullage",
+"type": "npc"
+},
+"yusuf_lusk": {
+"aliases": [],
+"name": "Yusuf Lusk",
+"type": "npc"
+},
+"zeb_abernathy": {
+"aliases": [],
+"name": "Zeb Abernathy",
+"type": "npc"
+},
+"zelda_saltonstall": {
+"aliases": [],
+"name": "Zelda Saltonstall",
+"type": "npc"
+}
+}

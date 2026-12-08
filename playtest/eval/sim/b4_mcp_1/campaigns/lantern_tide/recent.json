@@ -1,0 +1,67 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 24,
+    "decision:t7": 7,
+    "consequence:c1": 2,
+    "decision:t8": 6,
+    "armor_ready:Counting house ledgers": 29,
+    "load:Counting house ledgers": 35,
+    "position:desperate:standard": 11,
+    "session_xp:ash": 42,
+    "consequence:c2": 18,
+    "session_xp:ilaria": 43,
+    "consequence:c3": 21,
+    "position:risky:standard": 23,
+    "consequence:c4": 25,
+    "position:controlled:standard": 28,
+    "consequence:c5": 29,
+    "note:0:RAW: stress comes from push, assist, resist and flashbacks; as a consequence use harm, a complication, worse position or a clock tick instead.": 30,
+    "stress:ash:7": 36,
+    "consequence:c6": 32,
+    "frozen:ledger_house_finds_the_source": 36,
+    "consequence:c7": 38
+  },
+  "reminder_n": 45,
+  "hook_last": {
+    "thread:t7": 0,
+    "thread:t2": 36,
+    "npc:greyfen": 2,
+    "npc:rival_smugglers": 39,
+    "npc:lt_corve": 4,
+    "npc:spirit_wardens": 5,
+    "npc:pell_ines": 6,
+    "fact:pell_ines:0": 35,
+    "fact:rival_smugglers:0": 37,
+    "npc:ledger_house": 28,
+    "fact:lt_corve:0": 29,
+    "thread:t1": 19,
+    "thread:t3": 20,
+    "clock:guards_break_the_door": 32,
+    "npc:aldo_fenn": 30,
+    "asset:6": 34,
+    "npc:nyelle": 34,
+    "clock:ledger_house_watches_the_docks": 38,
+    "npc:mother_kestrel": 39,
+    "npc:corin": 40,
+    "fact:rival_smugglers:1": 41
+  },
+  "n": 42,
+  "hook_keys": [
+    [
+      "npc:rival_smugglers|Rival smugglers [Old Marr he/him] (-1): paid weekly",
+      "npc:mother_kestrel|Mother Kestrel [she/her] (+2): ally; Baron Glass exposed"
+    ],
+    [
+      "npc:corin|Corin (dealer) (ally): debt cleared by Kestrel"
+    ],
+    [
+      "fact:rival_smugglers:1|Rival smugglers [Old Marr he/him]: Took a 2-coin \"dock fee\" from Ash and heard the Severos lie a second time, plus \"another crew did the Ledger House job\". Half-believes it: told his Ledger House friends the barge is leaving, and they are watching the docks for it. Linked the by-hand payments to the counting-house job."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 33,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 39
+  },
+  "warn_n": 41,
+  "last_rotation": 39
+}

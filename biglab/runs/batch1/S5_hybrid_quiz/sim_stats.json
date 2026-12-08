@@ -1,0 +1,170 @@
+{
+ "strategy": "S5_hybrid",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.7894,
+ "player_cost": 0.0067,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1579,
+   "num_turns": 18,
+   "secs": 33,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0595,
+   "num_turns": 3,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0437,
+   "num_turns": 3,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0584,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.041,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0433,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0487,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0559,
+   "num_turns": 3,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0569,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0488,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0587,
+   "num_turns": 2,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0607,
+   "num_turns": 2,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0559,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  }
+ ],
+ "session_id": "089466d0-6aa1-47b1-a985-3f2490d5eb2f",
+ "session": {
+  "tool_calls": 32,
+  "tools": {
+   "Bash:just lore": 3,
+   "Bash:cat wiki/index.md": 1,
+   "Bash:cd corpus;": 1,
+   "Bash:ls corpus/sessions": 1,
+   "Bash:cat wiki/clocks/*.md": 1,
+   "Bash:ls -R": 1,
+   "Bash:cat corpus/sessions/s34/log.md": 1,
+   "Bash:tail -c": 3,
+   "Grep": 5,
+   "Bash:cat corpus/table/campaign-pitch.md": 1,
+   "Bash:cat wiki/npcs/cosima_saltonstall.md": 1,
+   "Bash:cat wiki/npcs/severin_pickering.md": 1,
+   "Bash:cat wiki/npcs/berit_redmane.md": 1,
+   "Bash:cat wiki/npcs/fenwick_thorne.md": 1,
+   "Bash:cat wiki/npcs/varro_hatch.md": 1,
+   "Bash:cat wiki/npcs/ragna_rusk.md": 1,
+   "Bash:cat wiki/npcs/lorcan_lantry.md": 1,
+   "Bash:cat wiki/npcs/rosamund_quaile.md": 1,
+   "Bash:cat wiki/npcs/niko_strand.md": 1,
+   "Bash:cat wiki/npcs/kaia_hollin.md": 1,
+   "Bash:cat wiki/npcs/dace_juniper.md": 1,
+   "Bash:cat wiki/npcs/imre_mullion.md": 1,
+   "Bash:cat wiki/npcs/lenz_warrender.md": 1,
+   "Bash:cat wiki/npcs/norrie_prentice.md": 1
+  },
+  "api_calls": 36,
+  "ctx": [
+   5758,
+   6544,
+   9444,
+   9602,
+   12547,
+   12916,
+   20465,
+   20690,
+   23843,
+   26850,
+   30519,
+   33910,
+   39487,
+   42259,
+   45020,
+   48063,
+   53143,
+   56606,
+   58090,
+   60759,
+   62561,
+   65381,
+   68063,
+   70860,
+   72514,
+   73678,
+   76798,
+   80277,
+   83117,
+   84541,
+   87901,
+   90343,
+   94205,
+   96131,
+   99524,
+   101376
+  ],
+  "out_of_view": []
+ }
+}

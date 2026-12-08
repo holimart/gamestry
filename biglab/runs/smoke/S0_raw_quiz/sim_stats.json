@@ -1,0 +1,56 @@
+{
+ "strategy": "S0_raw",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.2381,
+ "player_cost": 0.0013,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1124,
+   "num_turns": 18,
+   "secs": 28,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.085,
+   "num_turns": 5,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0406,
+   "num_turns": 4,
+   "secs": 11,
+   "error": false
+  }
+ ],
+ "session_id": "a762c6e0-3101-483b-bedd-69ef062d1555",
+ "session": {
+  "tool_calls": 24,
+  "tools": {
+   "Bash:cd corpus;": 2,
+   "Read": 8,
+   "Glob": 2,
+   "Grep": 12
+  },
+  "api_calls": 12,
+  "ctx": [
+   5530,
+   5838,
+   9228,
+   10363,
+   12692,
+   14896,
+   17375,
+   18706,
+   30665,
+   32145,
+   32930,
+   37045
+  ],
+  "out_of_view": []
+ }
+}

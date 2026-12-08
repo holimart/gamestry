@@ -1,0 +1,139 @@
+{
+ "strategy": "S7_recommended",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.5733,
+ "player_cost": 0.0066,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1028,
+   "num_turns": 6,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0396,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0467,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.028,
+   "num_turns": 1,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0366,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0268,
+   "num_turns": 1,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0423,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0371,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0486,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.048,
+   "num_turns": 2,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0441,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0449,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0278,
+   "num_turns": 1,
+   "secs": 9,
+   "error": false
+  }
+ ],
+ "session_id": "c8b0b9ec-5f9c-407f-b878-84f73a4624f5",
+ "session": {
+  "tool_calls": 14,
+  "tools": {
+   "Bash:just timeline;": 1,
+   "Bash:just related;": 1,
+   "Bash:just search": 4,
+   "Bash:just who": 8
+  },
+  "api_calls": 25,
+  "ctx": [
+   3406,
+   15165,
+   20422,
+   22263,
+   24774,
+   27587,
+   30496,
+   34559,
+   37520,
+   40526,
+   41810,
+   44553,
+   47722,
+   49498,
+   52155,
+   53358,
+   56345,
+   59415,
+   62196,
+   64319,
+   67376,
+   68922,
+   71442,
+   73538,
+   76321
+  ],
+  "out_of_view": []
+ }
+}

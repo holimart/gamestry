@@ -1,0 +1,3 @@
+# Blades table: game commands (`just help`) + extras (`just oracle`, `just handoff`).
+import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/play.just'
+import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/extras.just'

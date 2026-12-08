@@ -1,0 +1,14 @@
+[S3_inject/quiz] turn 0 cost 0.081 cum 0.081 tools 7 22s
+[S3_inject/quiz] turn 1 cost 0.049 cum 0.130 tools 2 16s
+[S3_inject/quiz] turn 2 cost 0.047 cum 0.176 tools 2 16s
+[S3_inject/quiz] turn 3 cost 0.044 cum 0.220 tools 2 12s
+[S3_inject/quiz] turn 4 cost 0.044 cum 0.264 tools 2 13s
+[S3_inject/quiz] turn 5 cost 0.044 cum 0.308 tools 2 12s
+[S3_inject/quiz] turn 6 cost 0.053 cum 0.361 tools 2 14s
+[S3_inject/quiz] turn 7 cost 0.050 cum 0.412 tools 2 13s
+[S3_inject/quiz] turn 8 cost 0.051 cum 0.463 tools 2 14s
+[S3_inject/quiz] turn 9 cost 0.052 cum 0.514 tools 2 14s
+[S3_inject/quiz] turn 10 cost 0.054 cum 0.569 tools 2 15s
+[S3_inject/quiz] turn 11 cost 0.059 cum 0.628 tools 2 14s
+[S3_inject/quiz] turn 12 cost 0.060 cum 0.688 tools 2 17s
+{"strategy": "S3_inject", "mode": "quiz", "model": "sonnet", "gm_cost": 0.6881, "player_cost": 0.0068, "session_id": "4f2433cd-3cb6-4d27-8537-422f03cb2246", "tool_calls": 18, "api_calls": 29, "max_ctx": 88387, "out_of_view": []}

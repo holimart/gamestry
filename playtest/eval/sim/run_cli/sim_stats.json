@@ -1,0 +1,126 @@
+{
+ "variant": "cli",
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0316179,
+   "num_turns": 3,
+   "secs": 10,
+   "gm_chars": 1651,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0510638,
+   "num_turns": 2,
+   "secs": 16,
+   "gm_chars": 1410,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0734278,
+   "num_turns": 2,
+   "secs": 18,
+   "gm_chars": 1904,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0973556,
+   "num_turns": 2,
+   "secs": 18,
+   "gm_chars": 1764,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.11774090000000001,
+   "num_turns": 2,
+   "secs": 15,
+   "gm_chars": 2255,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.15033420000000003,
+   "num_turns": 3,
+   "secs": 22,
+   "gm_chars": 2688,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.18809540000000002,
+   "num_turns": 4,
+   "secs": 23,
+   "gm_chars": 2233,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.2102324,
+   "num_turns": 2,
+   "secs": 15,
+   "gm_chars": 1894,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.23186600000000002,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 1959,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.2553442,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 1883,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.2836578,
+   "num_turns": 3,
+   "secs": 17,
+   "gm_chars": 2048,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.3268343,
+   "num_turns": 4,
+   "secs": 23,
+   "gm_chars": 2262,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.3678298000000001,
+   "num_turns": 3,
+   "secs": 21,
+   "gm_chars": 2943,
+   "error": false
+  },
+  {
+   "turn": 13,
+   "gm_cost": 0.3963938000000001,
+   "num_turns": 2,
+   "secs": 13,
+   "gm_chars": 1696,
+   "error": false
+  },
+  {
+   "turn": "wrapup",
+   "gm_cost": 0.45946220000000004,
+   "num_turns": 4
+  }
+ ],
+ "gm_cost": 3.241,
+ "player_cost": 0.266,
+ "ended": true,
+ "session_id": "e2ef9257-07a6-42f4-91e6-038c080f9832"
+}

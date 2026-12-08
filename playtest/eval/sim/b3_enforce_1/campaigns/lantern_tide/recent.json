@@ -1,0 +1,85 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 64,
+    "decision:t7": 1,
+    "decision:t8": 1,
+    "consequence:c1": 2,
+    "queued:New names not in the campaign: Move. Record them: blades note npc \"<Name>\" \"<who they are>\".": 7,
+    "consequence:c2": 8,
+    "session_xp:ash": 58,
+    "consequence:c3": 11,
+    "queued:New names not in the campaign: Hollis. Record them: blades note npc \"<Name>\" \"<who they are>\".": 13,
+    "armor_ready:Hollis & Son ledger raid": 45,
+    "load:Hollis & Son ledger raid": 45,
+    "position:controlled:standard": 27,
+    "queued:[GM-only, never mention to the player] fill narration for log #13 (`just journal fill <N> \"...\"`, a full paragraph each)": 16,
+    "consequence:c4": 19,
+    "consequence:c5": 23,
+    "consequence:c6": 28,
+    "position:risky:standard": 42,
+    "session_xp:ilaria": 63,
+    "consequence:c7": 33,
+    "note:0:Ilaria's Fortitude special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 34,
+    "pending:ilaria:trauma:": 34,
+    "queued:[GM-only, never mention to the player] fill narration for log #34 (`just journal fill <N> \"...\"`, a full paragraph each)": 36,
+    "stress:ash:7": 49,
+    "consequence:c8": 39,
+    "consequence:c9": 42,
+    "heat:4-5": 71,
+    "frozen:ledger_house_finds_the_source": 59,
+    "queued:[GM-only, never mention to the player] you stated outcomes but showed no dice: put the dice next to each outcome (e.g. 'Ash indulges [4] - clears 4 stress')": 50,
+    "queued:[GM-only, never mention to the player] fill narration for log #46 (`just journal fill <N> \"...\"`, a full paragraph each)": 50,
+    "pending:ilaria:overindulge:": 50,
+    "near_full:ledger_house_falls": 69,
+    "note:0:RAW: stress comes from push, assist, resist and flashbacks; as a consequence use harm, a complication, worse position or a clock tick instead.": 55,
+    "queued:New names not in the campaign: Beliefs, Total. Record them: blades note npc \"<Name>\" \"<who they are>\".": 72
+  },
+  "reminder_n": 74,
+  "hook_last": {
+    "npc:greyfen": 0,
+    "npc:darmot": 1,
+    "thread:t2": 64,
+    "npc:mira": 56,
+    "npc:lt_corve": 42,
+    "asset:1": 5,
+    "npc:ledger_house": 44,
+    "thread:t1": 41,
+    "thread:t3": 43,
+    "npc:pip_mott": 12,
+    "clock:ledger_house_falls": 47,
+    "clock:ledger_house_finds_the_source": 27,
+    "asset:6": 55,
+    "npc:nyelle": 66,
+    "clock:ilaria_publish_the_proof": 48,
+    "npc:aldo_fenn": 65,
+    "npc:mother_kestrel": 50,
+    "thread:t6": 51,
+    "npc:corin": 52,
+    "asset:7": 53,
+    "npc:pell_ines": 55,
+    "fact:ledger_house:0": 62,
+    "npc:edric_kellis": 58,
+    "fact:mother_kestrel:0": 63,
+    "npc:rival_smugglers": 61
+  },
+  "n": 67,
+  "hook_keys": [
+    [
+      "thread:t2|[thread t2] Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring."
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ],
+    [
+      "npc:nyelle|Nyelle (spirit trader) [she/her] (-1): Flipped after the Hollis & Son raid: heard the crew is the Ledger House's problem and is selling what she knows to its collectors."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 47,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 45,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 54,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 57
+  },
+  "warn_n": 67,
+  "last_rotation": 55
+}

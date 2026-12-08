@@ -1,0 +1,14 @@
+[S1_wiki/play] turn 0 cost 0.127 cum 0.127 tools 15 24s
+[S1_wiki/play] turn 1 cost 0.046 cum 0.173 tools 5 17s
+[S1_wiki/play] turn 2 cost 0.032 cum 0.205 tools 3 13s
+[S1_wiki/play] turn 3 cost 0.040 cum 0.245 tools 4 18s
+[S1_wiki/play] turn 4 cost 0.058 cum 0.304 tools 6 15s
+[S1_wiki/play] turn 5 cost 0.017 cum 0.321 tools 1 10s
+[S1_wiki/play] turn 6 cost 0.019 cum 0.340 tools 1 11s
+[S1_wiki/play] turn 7 cost 0.048 cum 0.388 tools 5 16s
+[S1_wiki/play] turn 8 cost 0.045 cum 0.433 tools 4 16s
+[S1_wiki/play] turn 9 cost 0.041 cum 0.474 tools 5 16s
+[S1_wiki/play] turn 10 cost 0.040 cum 0.515 tools 3 14s
+[S1_wiki/play] turn 11 cost 0.043 cum 0.558 tools 5 15s
+[S1_wiki/play] turn 12 cost 0.046 cum 0.603 tools 4 16s
+{"strategy": "S1_wiki", "mode": "play", "model": "sonnet", "gm_cost": 0.6034, "player_cost": 0.0047, "session_id": "e8cead88-d6ed-4782-9705-a8c8e3115440", "tool_calls": 48, "api_calls": 29, "max_ctx": 72366, "out_of_view": []}

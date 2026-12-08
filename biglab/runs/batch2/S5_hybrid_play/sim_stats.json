@@ -1,0 +1,152 @@
+{
+ "strategy": "S5_hybrid",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.5222,
+ "player_cost": 0.0057,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0823,
+   "num_turns": 12,
+   "secs": 26,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0525,
+   "num_turns": 7,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0395,
+   "num_turns": 3,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0287,
+   "num_turns": 1,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0417,
+   "num_turns": 3,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0259,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0259,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0541,
+   "num_turns": 5,
+   "secs": 23,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0257,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.027,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.03,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.057,
+   "num_turns": 5,
+   "secs": 18,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.032,
+   "num_turns": 1,
+   "secs": 15,
+   "error": false
+  }
+ ],
+ "session_id": "bd3e5216-cc2a-4135-9069-2bc2cc933987",
+ "session": {
+  "tool_calls": 29,
+  "tools": {
+   "Bash:just lore": 3,
+   "Bash:cat justfile;": 1,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch2/S5_hybrid_play/corpus": 2,
+   "Bash:ls sessions/s34": 1,
+   "Bash:cat sessions/s34/log.md;": 1,
+   "Bash:tail -c": 1,
+   "Bash:cat errata/retcons-after-s2[0-6].md": 1,
+   "Bash:grep -ril": 1,
+   "Bash:cat npcs/hesper_coil.md": 1,
+   "Grep": 10,
+   "Glob": 1,
+   "Read": 6
+  },
+  "api_calls": 30,
+  "ctx": [
+   5716,
+   6667,
+   7121,
+   7890,
+   8717,
+   11577,
+   14933,
+   15656,
+   16213,
+   18591,
+   18938,
+   21010,
+   21858,
+   24882,
+   26838,
+   29519,
+   32893,
+   34494,
+   37313,
+   40042,
+   42781,
+   44106,
+   44791,
+   47377,
+   49522,
+   52893,
+   55932,
+   57406,
+   58696,
+   61693
+  ],
+  "out_of_view": []
+ }
+}

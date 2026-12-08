@@ -1,0 +1,39 @@
+{
+ "strategy": "S2_store",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.896,
+ "wrong_targets": 1,
+ "string_hit": 0.917,
+ "string_wrong": 2,
+ "contradictions": 8,
+ "hallucinations": 8,
+ "unprompted": 26,
+ "by_type": {
+  "state": 1.0,
+  "promise": 1.0,
+  "lie": 1.0,
+  "combo": 0.57,
+  "retcon": 1.0,
+  "mark": 0.94,
+  "secret": 1.0,
+  "trap": 0.75
+ },
+ "gm_cost": 0.4965,
+ "player_cost": 0.0067,
+ "judge_cost": 0.2495,
+ "gm_turns": 13,
+ "tool_calls": 15,
+ "tools": {
+  "Bash:just promises;": 1,
+  "Bash:just search": 2,
+  "Bash:just timeline": 1,
+  "Bash:just what": 2,
+  "Bash:just who": 9
+ },
+ "api_calls": 27,
+ "ctx_max": 65434,
+ "ctx_mean": 39578,
+ "out_of_view": 0,
+ "reply_chars": 2180
+}

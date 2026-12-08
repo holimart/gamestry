@@ -1,0 +1,138 @@
+{
+ "strategy": "S4_summary",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.3691,
+ "player_cost": 0.0065,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0477,
+   "num_turns": 3,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.03,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0248,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.018,
+   "num_turns": 1,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0281,
+   "num_turns": 3,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0239,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0259,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0302,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0322,
+   "num_turns": 2,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0278,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0235,
+   "num_turns": 2,
+   "secs": 8,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0274,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0296,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  }
+ ],
+ "session_id": "120f6f45-a802-461d-afd4-5fc6c9b27299",
+ "session": {
+  "tool_calls": 14,
+  "tools": {
+   "Read": 1,
+   "Grep": 13
+  },
+  "api_calls": 26,
+  "ctx": [
+   5133,
+   10391,
+   12319,
+   13907,
+   15530,
+   16824,
+   18264,
+   19362,
+   20727,
+   22373,
+   23406,
+   24103,
+   25336,
+   26645,
+   27667,
+   29748,
+   30911,
+   32745,
+   34102,
+   35330,
+   36377,
+   37369,
+   38124,
+   39268,
+   40439,
+   41719
+  ],
+  "out_of_view": []
+ }
+}

@@ -1,0 +1,242 @@
+"""LoreStore: narrative facts about a big campaign, with provenance and supersession.
+
+Layout of a lore dir (default $LORE_DIR or ./lore):
+  entities.json   {id: {name, type, aliases[], blades_id?}}
+  facts.jsonl     one fact per line (see Fact fields below)
+  pending.jsonl   facts captured from GM replies, awaiting `lore accept`
+  chunks.sqlite   FTS5 index of raw text chunks (file, session, text) for `lore search`
+
+Fact fields: id, entity, attr, value, kind, obj, session, source, origin, quote,
+             status (current|superseded|claim|conflict), superseded_by, retcon (bool)
+kinds: trait | mark | relation | event | promise | debt | lie | secret | claim | status | mention
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sqlite3
+from pathlib import Path
+
+# attributes that hold one value at a time: a newer fact supersedes an older one
+SINGLE = {"pronouns", "eyes", "hair", "build", "role", "faction", "hometown", "status", "leader", "safehouse",
+          "holder", "property", "date", "value", "location", "owner", "attire", "voice", "age", "district", "real_name"}
+ATTR_ALIASES = {"pronoun": "pronouns", "eye_color": "eyes", "eye colour": "eyes", "eye_colour": "eyes", "eye color": "eyes",
+                "leadership": "leader", "origin": "hometown", "from": "hometown", "alive": "status", "clock": "value",
+                "home": "location", "where": "location", "occupation": "role", "job": "role", "affiliation": "faction",
+                "family": "relation", "sibling": "relation", "appearance": "mark", "feature": "mark"}
+PCS = {"ash": "Ash", "ilaria": "Ilaria", "crew": "the crew"}
+
+
+def norm(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9/ ]+", "", re.sub(r"'s\b", "", str(s).lower()))).strip()
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", str(s).lower()).strip("_")
+
+
+class LoreStore:
+    def __init__(self, root: str | os.PathLike | None = None):
+        self.root = Path(root or os.environ.get("LORE_DIR", "lore"))
+        self.root.mkdir(parents=True, exist_ok=True)
+        self._entities = None
+        self._facts = None
+
+    # ---------- entities ----------
+    @property
+    def entities(self) -> dict:
+        if self._entities is None:
+            p = self.root / "entities.json"
+            self._entities = json.loads(p.read_text()) if p.exists() else {}
+        return self._entities
+
+    def save_entities(self):
+        (self.root / "entities.json").write_text(json.dumps(self.entities, indent=0, sort_keys=True))
+
+    def add_entity(self, name: str, type_: str = "npc", aliases=(), eid: str | None = None) -> str:
+        eid = eid or slug(name)
+        e = self.entities.setdefault(eid, {"name": name, "type": type_, "aliases": []})
+        if type_ != "npc" and e.get("type") == "npc":
+            e["type"] = type_
+        for a in aliases:
+            if a and a not in e["aliases"] and a != e["name"]:
+                e["aliases"].append(a)
+        self._index = None
+        return eid
+
+    def _name_index(self):
+        if getattr(self, "_index", None) is None:
+            idx, firsts, lasts = {}, {}, {}
+            for eid, e in self.entities.items():
+                names = [e["name"]] + e.get("aliases", [])
+                for n in names:
+                    idx[norm(n)] = eid
+                    idx[norm(re.sub(r"^the ", "", n, flags=re.I))] = eid
+                parts = re.sub(r"^(the|inspector|captain|lt\.?|sister|brother|old|mother|father) ", "", e["name"], flags=re.I).split()
+                if e.get("type") == "npc" and len(parts) >= 2:
+                    firsts.setdefault(norm(parts[0]), set()).add(eid)
+                    lasts.setdefault(norm(parts[-1]), set()).add(eid)
+                idx[eid] = eid
+            for d in (firsts, lasts):
+                for k, v in d.items():
+                    if len(v) == 1 and k not in idx and len(k) > 2:
+                        idx[k] = next(iter(v))
+            for pc in PCS:  # PC names never resolve to an NPC entity
+                idx[pc] = pc
+            self._index = idx
+        return self._index
+
+    def resolve(self, name: str) -> str | None:
+        if not name:
+            return None
+        n = norm(name)
+        idx = self._name_index()
+        if n in idx:
+            return idx[n]
+        n2 = norm(re.sub(r"^(the|inspector|captain) ", "", name, flags=re.I))
+        if n2 in idx:
+            return idx[n2]
+        s = slug(name)
+        return s if s in self.entities else None
+
+    def find_mentions(self, text: str, limit: int = 30) -> list[str]:
+        """entity ids named in free text, in order of first mention"""
+        idx = self._name_index()
+        low = " " + re.sub(r"[^a-z0-9' ]+", " ", re.sub(r"'s\b", "", text.lower())).replace("'", "") + " "
+        spans = []
+        for key, eid in idx.items():
+            if len(key) < 3 or key == eid and "_" in key:
+                continue
+            k = " " + key + " "
+            start = low.find(k)
+            while start >= 0:
+                spans.append((start + 1, start + len(k) - 1, eid))
+                start = low.find(k, start + 1)
+        # longest match wins; shorter matches inside a taken span are dropped ("Tallow Mill" is not "Hilde Tallow")
+        spans.sort(key=lambda x: (-(x[1] - x[0]), x[0]))
+        taken, hits = [], {}
+        for a_, b_, eid in spans:
+            if any(a_ < tb and ta < b_ for ta, tb in taken):
+                continue
+            taken.append((a_, b_))
+            if eid not in hits or a_ < hits[eid]:
+                hits[eid] = a_
+        return [e for e, _ in sorted(hits.items(), key=lambda x: x[1])][:limit]
+
+    def name(self, eid: str) -> str:
+        if eid in PCS:
+            return PCS[eid]
+        return self.entities.get(eid, {}).get("name", eid)
+
+    # ---------- facts ----------
+    @property
+    def facts(self) -> list[dict]:
+        if self._facts is None:
+            p = self.root / "facts.jsonl"
+            self._facts = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+        return self._facts
+
+    def save_facts(self):
+        tmp = self.root / "facts.jsonl.tmp"
+        tmp.write_text("".join(json.dumps(f, ensure_ascii=False) + "\n" for f in self.facts))
+        tmp.replace(self.root / "facts.jsonl")
+
+    def next_id(self) -> str:
+        n = max([int(f["id"][1:]) for f in self.facts if f["id"][1:].isdigit()] or [0]) + 1
+        return f"F{n}"
+
+    def add_fact(self, entity: str, attr: str, value: str, kind: str = "trait", session: int | None = None,
+                 source: str = "", origin: str = "manual", obj: str | None = None, quote: str = "",
+                 retcon: bool = False, dedupe: bool = True) -> dict | None:
+        attr = ATTR_ALIASES.get(attr.lower().strip(), attr.lower().strip().replace(" ", "_"))
+        if kind == "trait" and attr == "mark":
+            kind = "mark"
+        f = dict(id=self.next_id(), entity=entity, attr=attr, value=str(value).strip(), kind=kind, obj=obj,
+                 session=session, source=source, origin=origin, quote=quote[:300], retcon=bool(retcon),
+                 status="claim" if kind == "claim" else "current", superseded_by=None)
+        if dedupe:
+            for g in self.facts:
+                if g["entity"] == entity and g["attr"] == attr and norm(g["value"]) == norm(f["value"]) and g["kind"] == kind:
+                    if session and (g.get("session") or 0) < session and attr in SINGLE:
+                        g["session"] = session  # restated later: still current
+                    return None
+        self.facts.append(f)
+        return f
+
+    def recompute(self) -> list[dict]:
+        """Apply supersession for single-valued attributes; return conflicts."""
+        groups = {}
+        for f in self.facts:
+            if f["kind"] in ("trait", "status") and f["attr"] in SINGLE and f["status"] != "rejected":
+                groups.setdefault((f["entity"], f["attr"]), []).append(f)
+        conflicts = []
+        for (ent, attr), fs in groups.items():
+            fs.sort(key=lambda f: (f.get("retcon", False) and 1 or 0, f.get("session") or 0, int(f["id"][1:]) if f["id"][1:].isdigit() else 0))
+            # retcons always win; then later session wins
+            fs.sort(key=lambda f: (f.get("session") or 0) + (1000 if f.get("retcon") else 0) + (2000 if f.get("origin") == "blades" else 0))
+            top = fs[-1]
+            for f in fs:
+                if f is top:
+                    f["status"] = "current"; f["superseded_by"] = None
+                elif norm(f["value"]) != norm(top["value"]):
+                    f["status"] = "superseded"; f["superseded_by"] = top["id"]
+                else:
+                    f["status"] = "current"
+            same = [f for f in fs if f is not top and (f.get("session") or 0) == (top.get("session") or 0)
+                    and not top.get("retcon") and norm(f["value"]) != norm(top["value"])]
+            if same:
+                conflicts.append(dict(entity=ent, attr=attr, values=[(g["value"], g["source"]) for g in same + [top]],
+                                      why="same session, different values"))
+        # claims vs current facts on the same attribute
+        cur = {(f["entity"], f["attr"]): f for f in self.facts if f["status"] == "current" and f["kind"] in ("trait", "status")}
+        for f in self.facts:
+            if f["kind"] == "claim" and (f["entity"], f["attr"]) in cur and norm(cur[(f["entity"], f["attr"])]["value"]) != norm(f["value"]):
+                conflicts.append(dict(entity=f["entity"], attr=f["attr"], values=[(f["value"], f["source"] + " (claim)"),
+                                      (cur[(f["entity"], f["attr"])]["value"], cur[(f["entity"], f["attr"])]["source"])],
+                                      why="an NPC's claim contradicts the record (possible lie)"))
+            if f["kind"] == "claim":
+                f["status"] = "claim"
+        for f in self.facts:
+            if f.get("retcon") and f["status"] == "current":
+                old = [g for g in groups.get((f["entity"], f["attr"]), []) if g["superseded_by"] == f["id"]]
+                for g in old:
+                    conflicts.append(dict(entity=f["entity"], attr=f["attr"], values=[(g["value"], g["source"]), (f["value"], f["source"])],
+                                          why="retconned (resolved: newest wins)", resolved=True))
+        (self.root / "conflicts.json").write_text(json.dumps(conflicts, indent=0))
+        return conflicts
+
+    def about(self, eid: str, include_superseded=False) -> list[dict]:
+        return [f for f in self.facts if (f["entity"] == eid or f.get("obj") == eid)
+                and (include_superseded or f["status"] not in ("superseded", "rejected"))]
+
+    # ---------- pending ----------
+    def pending(self) -> list[dict]:
+        p = self.root / "pending.jsonl"
+        return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+    def save_pending(self, items: list[dict]):
+        (self.root / "pending.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items))
+
+    # ---------- chunks / FTS ----------
+    def db(self) -> sqlite3.Connection:
+        c = sqlite3.connect(self.root / "chunks.sqlite")
+        c.execute("create virtual table if not exists chunks using fts5(file, session unindexed, text, tokenize='porter')")
+        return c
+
+    def search_chunks(self, query: str, k: int = 6) -> list[tuple]:
+        words = [w for w in re.findall(r"[A-Za-z0-9']+", query) if len(w) > 2 and w.lower() not in STOP]
+        if not words:
+            return []
+        q = " OR ".join(f'"{w}"' for w in words)
+        c = self.db()
+        try:
+            rows = c.execute("select file, session, snippet(chunks, 2, '[', ']', ' … ', 40), text, bm25(chunks) as r "
+                             "from chunks where chunks match ? order by r limit ?", (q, k)).fetchall()
+        finally:
+            c.close()
+        return rows
+
+
+STOP = set("the and for are was were with that this what who where when how did does our we you they them their his her she "
+           "him its about from into have has had any anything there here then than just like old back way go get got let".split())

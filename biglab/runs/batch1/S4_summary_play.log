@@ -1,0 +1,14 @@
+[S4_summary/play] turn 0 cost 0.036 cum 0.036 tools 2 13s
+[S4_summary/play] turn 1 cost 0.028 cum 0.063 tools 3 11s
+[S4_summary/play] turn 2 cost 0.014 cum 0.077 tools 1 10s
+[S4_summary/play] turn 3 cost 0.028 cum 0.105 tools 3 16s
+[S4_summary/play] turn 4 cost 0.035 cum 0.140 tools 3 12s
+[S4_summary/play] turn 5 cost 0.016 cum 0.156 tools 1 10s
+[S4_summary/play] turn 6 cost 0.016 cum 0.172 tools 1 10s
+[S4_summary/play] turn 7 cost 0.029 cum 0.201 tools 2 17s
+[S4_summary/play] turn 8 cost 0.022 cum 0.223 tools 2 11s
+[S4_summary/play] turn 9 cost 0.021 cum 0.243 tools 2 11s
+[S4_summary/play] turn 10 cost 0.021 cum 0.264 tools 2 10s
+[S4_summary/play] turn 11 cost 0.022 cum 0.286 tools 2 11s
+[S4_summary/play] turn 12 cost 0.025 cum 0.311 tools 2 13s
+{"strategy": "S4_summary", "mode": "play", "model": "sonnet", "gm_cost": 0.3109, "player_cost": 0.0062, "session_id": "18caf9c8-8427-4484-8cee-88c07c5ba10d", "tool_calls": 13, "api_calls": 25, "max_ctx": 32326, "out_of_view": []}

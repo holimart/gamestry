@@ -1,0 +1,61 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 72,
+    "decision:t7": 2,
+    "decision:t8": 8,
+    "consequence:c1": 4,
+    "consequence:c2": 10,
+    "armor_ready:Ledger House counting vault": 76,
+    "load:Ledger House counting vault": 83,
+    "position:desperate:standard": 54,
+    "position:risky:standard": 72,
+    "session_xp:ash": 84,
+    "consequence:c3": 28,
+    "session_xp:ilaria": 86,
+    "consequence:c4": 33,
+    "consequence:c5": 40,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 42,
+    "pending:ash:trauma:": 42,
+    "consequence:c6": 48,
+    "consequence:c7": 57,
+    "pending:ilaria:trauma:": 59,
+    "consequence:c8": 65,
+    "consequence:c9": 76,
+    "consequence:c10": 76,
+    "frozen:ledger_house_finds_the_source": 84
+  },
+  "reminder_n": 87,
+  "hook_last": {
+    "npc:lt_corve": 15,
+    "npc:greyfen": 6,
+    "npc:mira": 3,
+    "thread:t8": 4,
+    "thread:t2": 5,
+    "thread:t3": 75,
+    "npc:aldo_fenn": 19,
+    "clock:ledger_house_falls": 80,
+    "thread:t6": 11,
+    "clock:corve_suspects": 18,
+    "npc:ledger_house": 76,
+    "thread:t1": 77,
+    "clock:ledger_house_finds_the_source": 54,
+    "asset:6": 79,
+    "npc:nyelle": 79
+  },
+  "n": 82,
+  "hook_keys": [
+    [
+      "asset:6|[asset] two Ledger House debtor books (tonic names) - loot from Ledger House counting vault",
+      "npc:nyelle|Nyelle (spirit trader) [she/her] (+1): friendly; bill of sale burned"
+    ],
+    [
+      "clock:ledger_house_falls|[clock] Ledger House falls 5/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence."
+    ],
+    []
+  ],
+  "warn_last": {
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 53
+  },
+  "warn_n": 56,
+  "last_rotation": 79
+}

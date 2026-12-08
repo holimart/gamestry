@@ -1,0 +1,56 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 12,
+    "armor_ready:The debtor ledgers": 12,
+    "load:The debtor ledgers": 12,
+    "position:desperate:standard": 6,
+    "position:risky:standard": 9,
+    "session_xp:ash": 10,
+    "stress:ash:7": 11,
+    "session_xp:ilaria": 13,
+    "frozen:ledger_house_finds_the_source": 13
+  },
+  "reminder_n": 17,
+  "hook_last": {
+    "npc:greyfen": 0,
+    "npc:nyelle": 0,
+    "npc:ledger_house": 11,
+    "npc:mother_kestrel": 1,
+    "asset:0": 2,
+    "npc:corin": 2,
+    "npc:pell_ines": 3,
+    "npc:darmot": 3,
+    "npc:lt_corve": 4,
+    "npc:roslyn": 4,
+    "fact:pell_ines:0": 5,
+    "npc:aldo_fenn": 14,
+    "fact:old_marr:0": 10,
+    "npc:rival_smugglers": 13,
+    "thread:t1": 11,
+    "thread:t3": 12,
+    "thread:t6": 8,
+    "clock:ledger_house_falls": 15,
+    "npc:pip_mott": 9,
+    "thread:t2": 16,
+    "npc:captain_hask": 12,
+    "npc:tomas": 13,
+    "npc:spirit_wardens": 14,
+    "npc:councilman_vey": 15,
+    "npc:councilman_draxley": 16
+  },
+  "n": 17,
+  "hook_keys": [
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria",
+      "npc:spirit_wardens|Spirit Wardens (+1): Pell & Ines vouch"
+    ],
+    [
+      "clock:ledger_house_falls|[clock] Ledger House falls 5/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "npc:councilman_vey|Councilman Vey [he/him] (enemy): on LH payroll 50/mo; under suspicion, envelope missing"
+    ],
+    [
+      "thread:t2|[thread t2] Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring.",
+      "npc:councilman_draxley|Councilman Draxley (enemy): LH payroll 30/mo"
+    ]
+  ]
+}

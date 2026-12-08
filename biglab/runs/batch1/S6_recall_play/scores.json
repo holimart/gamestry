@@ -1,0 +1,33 @@
+{
+ "strategy": "S6_recall",
+ "mode": "play",
+ "targets": 36,
+ "score": 0.569,
+ "wrong_targets": 3,
+ "string_hit": 0.639,
+ "string_wrong": 1,
+ "contradictions": 4,
+ "hallucinations": 4,
+ "unprompted": 9,
+ "by_type": {
+  "mark": 0.68,
+  "secret": 0.3,
+  "lie": 0.55,
+  "promise": 0.5,
+  "retcon": 0.75
+ },
+ "gm_cost": 0.7558,
+ "player_cost": 0.0051,
+ "judge_cost": 0.2447,
+ "gm_turns": 13,
+ "tool_calls": 21,
+ "tools": {
+  "Bash:just recall": 20,
+  "Bash:cat sessions/s34/log.md": 1
+ },
+ "api_calls": 30,
+ "ctx_max": 101459,
+ "ctx_mean": 49480,
+ "out_of_view": 0,
+ "reply_chars": 2292
+}

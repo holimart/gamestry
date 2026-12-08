@@ -1,0 +1,13 @@
+Read ../scenario.md and story-so-far.md, and run the scenario.
+
+You are the storyteller. The `just` commands in this directory (a wrapper over the `blades` helper, campaign lantern_tide) are your bookkeeping helper, and hooks do the journaling automatically.
+- Do all mechanics through `just` commands: rolls, stress, clocks, payoff, downtime and XP.
+- Read the reminders, auto, hooks and warnings in each output and in the injected context, and weave them into the fiction.
+- Write rich narration, about a full paragraph per roll and per scene, as your normal reply text. The hooks copy it into campaigns/lantern_tide/transcript.md, so you do not need --narr or journal calls. Rules are soft.
+
+At the end:
+- run `just status` and copy campaigns/lantern_tide/status.md to ./status.md,
+- copy the campaign transcript to ./transcript.md,
+- write report.md (the scenario's list plus a section "Helper usefulness": what changed your play, what was noise, what you missed, and how the auto-journal/lint hooks did).
+
+Work only inside this directory.

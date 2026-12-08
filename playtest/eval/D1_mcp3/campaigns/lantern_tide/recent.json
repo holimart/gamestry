@@ -1,0 +1,65 @@
+{
+  "reminders": [
+    [],
+    [
+      "Upkeep: 1 coin/week to rival smugglers (Old Marr) - charged automatically at the next downtime start."
+    ],
+    []
+  ],
+  "hook_last": {
+    "thread:t3": 16,
+    "npc:ledger_house": 18,
+    "thread:t1": 14,
+    "npc:nyelle": 5,
+    "npc:greyfen": 15,
+    "npc:mira": 16,
+    "asset:2": 1,
+    "npc:mother_kestrel": 14,
+    "npc:darmot": 17,
+    "npc:rival_smugglers": 15,
+    "npc:corin": 17,
+    "npc:pell_ines": 18,
+    "npc:lt_corve": 20,
+    "thread:t8": 3,
+    "npc:roslyn": 19,
+    "npc:spirit_wardens": 4,
+    "asset:0": 4,
+    "npc:aldo_fenn": 17,
+    "npc:tomas": 4,
+    "asset:1": 5,
+    "thread:t4": 5,
+    "npc:captain_hask": 18,
+    "fact:old_marr:0": 15,
+    "npc:councilman_vey": 6,
+    "clock:ledger_house_falls": 18,
+    "clock:ledger_house_finds_the_source": 11,
+    "npc:councilman_draxley": 7,
+    "thread:t2": 20,
+    "npc:tam": 8,
+    "npc:pip_mott": 16,
+    "npc:eckerd": 15,
+    "npc:edric_kellis": 11,
+    "thread:t6": 20,
+    "clock:ilaria_publish_the_proof": 17,
+    "npc:old_marr": 12,
+    "thread:t5": 13,
+    "fact:lt_corve:0": 14
+  },
+  "n": 21,
+  "hooks": [
+    [
+      "[clock] Ledger House falls 6/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "Ledger House [Master Oswin Crane he/him] (enemy): Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence.",
+      "Captain Hask (Watch) [she/her] (+2): ALLY; has Crane's black book + Vey envelope; official investigation",
+      "Pell + Sister Ines [Pell he/him; Sister Ines she/her] (ally): Pell → cohort at crew advance"
+    ],
+    [
+      "Roslyn [she/her] (friend): widow, heir of Kellis estate"
+    ],
+    [
+      "[thread t2] Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring.",
+      "[thread t6] Ilaria has living proof of soul-transfer theory (her expulsion cause).",
+      "Lt. Corve (Spirit Wardens) (enemy): LH payroll 20/mo, 'bodies, no questions' — tell Pell"
+    ]
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "strategy": "S1_wiki",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.854,
+ "wrong_targets": 1,
+ "string_hit": 0.854,
+ "string_wrong": 3,
+ "contradictions": 4,
+ "hallucinations": 4,
+ "unprompted": 26,
+ "by_type": {
+  "state": 1.0,
+  "promise": 1.0,
+  "lie": 1.0,
+  "combo": 0.29,
+  "retcon": 1.0,
+  "mark": 1.0,
+  "secret": 1.0,
+  "trap": 0.67
+ },
+ "gm_cost": 0.6491,
+ "player_cost": 0.0062,
+ "judge_cost": 0.2452,
+ "gm_turns": 13,
+ "tool_calls": 49,
+ "tools": {
+  "Read": 39,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/wiki/clocks;": 1,
+  "Grep": 5,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/wiki/clocks": 1,
+  "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/wiki": 2,
+  "Bash:ls /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_quiz/": 1
+ },
+ "api_calls": 31,
+ "ctx_max": 79681,
+ "ctx_mean": 48711,
+ "out_of_view": 0,
+ "reply_chars": 2085
+}

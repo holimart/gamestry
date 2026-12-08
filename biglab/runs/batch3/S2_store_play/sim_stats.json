@@ -1,0 +1,142 @@
+{
+ "strategy": "S2_store",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.5608,
+ "player_cost": 0.0056,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1081,
+   "num_turns": 5,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0363,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0353,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0296,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0372,
+   "num_turns": 2,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0337,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0334,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.043,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0403,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.04,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0409,
+   "num_turns": 2,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0418,
+   "num_turns": 2,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.041,
+   "num_turns": 2,
+   "secs": 13,
+   "error": false
+  }
+ ],
+ "session_id": "5e0bed60-c19e-43a3-aa77-f038703cb205",
+ "session": {
+  "tool_calls": 16,
+  "tools": {
+   "Bash:just promises;": 1,
+   "Bash:just search": 2,
+   "Bash:just who": 12,
+   "Bash:just where": 1
+  },
+  "api_calls": 28,
+  "ctx": [
+   3216,
+   19219,
+   21957,
+   24479,
+   25867,
+   29399,
+   30418,
+   33616,
+   34744,
+   36613,
+   37694,
+   40634,
+   41967,
+   44303,
+   45386,
+   47548,
+   48683,
+   52856,
+   54046,
+   57244,
+   58424,
+   61338,
+   62535,
+   65035,
+   66412,
+   69034,
+   70261,
+   72752
+  ],
+  "out_of_view": []
+ }
+}

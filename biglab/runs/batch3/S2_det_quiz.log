@@ -1,0 +1,14 @@
+[S2_det/quiz] turn 0 cost 0.026 cum 0.026 tools 5 15s
+[S2_det/quiz] turn 1 cost 0.019 cum 0.044 tools 2 9s
+[S2_det/quiz] turn 2 cost 0.016 cum 0.060 tools 2 9s
+[S2_det/quiz] turn 3 cost 0.021 cum 0.081 tools 2 9s
+[S2_det/quiz] turn 4 cost 0.020 cum 0.101 tools 2 9s
+[S2_det/quiz] turn 5 cost 0.016 cum 0.117 tools 2 9s
+[S2_det/quiz] turn 6 cost 0.020 cum 0.137 tools 2 10s
+[S2_det/quiz] turn 7 cost 0.022 cum 0.159 tools 2 9s
+[S2_det/quiz] turn 8 cost 0.021 cum 0.180 tools 2 10s
+[S2_det/quiz] turn 9 cost 0.022 cum 0.203 tools 2 9s
+[S2_det/quiz] turn 10 cost 0.026 cum 0.228 tools 2 11s
+[S2_det/quiz] turn 11 cost 0.024 cum 0.252 tools 2 9s
+[S2_det/quiz] turn 12 cost 0.024 cum 0.276 tools 2 10s
+{"strategy": "S2_det", "mode": "quiz", "model": "sonnet", "gm_cost": 0.276, "player_cost": 0.0061, "session_id": "21fc55c6-af39-4de7-8c6c-befd1efd08f6", "tool_calls": 16, "api_calls": 28, "max_ctx": 31196, "out_of_view": []}

@@ -1,0 +1,43 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 33,
+    "armor_ready:Counting house": 18,
+    "load:Counting house": 18,
+    "position:risky:standard": 6,
+    "session_xp:ash": 23,
+    "session_xp:ilaria": 24,
+    "position:controlled:standard": 16,
+    "frozen:ledger_house_finds_the_source": 24
+  },
+  "reminder_n": 36,
+  "hook_last": {
+    "asset:2": 0,
+    "npc:lt_corve": 30,
+    "thread:t8": 28,
+    "npc:aldo_fenn": 27,
+    "thread:t3": 18,
+    "npc:ledger_house": 21,
+    "thread:t1": 25,
+    "clock:ledger_house_falls": 24,
+    "clock:ledger_house_muscle_arrives": 20,
+    "npc:captain_hask": 14,
+    "npc:greyfen": 22,
+    "npc:nyelle": 22,
+    "npc:mira": 23,
+    "npc:mother_kestrel": 27,
+    "clock:ilaria_publish_the_proof": 29
+  },
+  "n": 32,
+  "hook_keys": [
+    [
+      "clock:ilaria_publish_the_proof|[clock] Ilaria: Publish the proof 6/8"
+    ],
+    [
+      "npc:lt_corve|Lt. Corve (Spirit Wardens) (enemy): LH payroll 20/mo, 'bodies, no questions' — tell Pell"
+    ],
+    []
+  ],
+  "warn_last": {},
+  "warn_n": 25,
+  "last_rotation": 27
+}

@@ -1,0 +1,14 @@
+Read ../scenario.md and story-so-far.md, and run the scenario.
+
+You are the storyteller. The `blades` MCP server (campaign `lantern_tide`) is your bookkeeping helper, not your boss.
+- Start with session_brief.
+- Do the mechanics through the MCP: rolls, stress, clocks, payoff, downtime and XP.
+- Read the `reminders`, `auto_applied`, `hooks` and `warnings` in every response, and weave them into the fiction. The hooks are threads and NPC facts you should connect.
+- Write rich narration, at least a full paragraph per roll and per scene. Use the narration/journal features so the MCP's campaigns/lantern_tide/transcript.md holds the prose. Also write your own full `transcript.md` here, with every roll shown.
+- Rules are soft: if the fiction needs something unusual, do it and let the MCP warn you.
+
+At the end:
+- call export_status and copy campaigns/lantern_tide/status.md to ./status.md,
+- write `report.md`. Besides the scenario's list, add a section "MCP helpfulness": which reminders and hooks changed what you did, what was noise, and what you missed.
+
+Work only inside this directory.

@@ -1,0 +1,52 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 26,
+    "armor_ready:Ledger House counting house": 13,
+    "load:Ledger House counting house": 13,
+    "position:desperate:standard": 7,
+    "session_xp:ash": 23,
+    "position:risky:standard": 11,
+    "stress:ash:7": 19,
+    "session_xp:ilaria": 21,
+    "frozen:ledger_house_finds_the_source": 17,
+    "heat:4-5": 19,
+    "pending:ilaria:overindulge:": 21,
+    "pacing:ledger_house_falls": 25,
+    "pending:ash:advance:resolve": 27
+  },
+  "reminder_n": 31,
+  "hook_last": {
+    "thread:t7": 0,
+    "npc:lt_corve": 27,
+    "clock:ledger_house_falls": 14,
+    "thread:t8": 4,
+    "npc:ledger_house": 23,
+    "thread:t1": 10,
+    "thread:t3": 11,
+    "npc:rival_smugglers": 15,
+    "npc:nyelle": 22,
+    "npc:aldo_fenn": 25,
+    "clock:ilaria_publish_the_proof": 19,
+    "npc:mother_kestrel": 20,
+    "clock:ledger_house_finds_the_source": 26,
+    "thread:t2": 28
+  },
+  "n": 29,
+  "hook_keys": [
+    [
+      "clock:ledger_house_finds_the_source|[clock] Ledger House finds the source 3/6 (frozen: while Vey suspected)"
+    ],
+    [
+      "npc:lt_corve|Lt. Corve (Spirit Wardens) (enemy): LH payroll 20/mo, 'bodies, no questions' — tell Pell"
+    ],
+    [
+      "thread:t2|[thread t2] Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 17,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 19
+  },
+  "warn_n": 29,
+  "last_rotation": 20
+}

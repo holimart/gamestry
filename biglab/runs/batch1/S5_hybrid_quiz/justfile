@@ -1,0 +1,7 @@
+set positional-arguments
+# roll N d6: just roll 2
+roll n="2":
+    @python3 -c "import random,sys;d=[random.randint(1,6) for _ in range(int(sys.argv[1]) or 2)];print('dice',d,'-> highest',max(d) if int(sys.argv[1]) else min(d))" {{n}}
+
+import '/mnt/work4t/Projects/gamestry/biglab/blades_lore/lore.just'
+

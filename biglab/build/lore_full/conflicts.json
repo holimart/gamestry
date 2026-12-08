@@ -1,0 +1,1118 @@
+[
+{
+"entity": "abel_ivers",
+"attr": "voice",
+"values": [
+[
+"a harbour drawl",
+"npcs/abel_ivers.md"
+],
+[
+"harbour drawl",
+"sessions/s06/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "brennick_jarrow",
+"attr": "pronouns",
+"values": [
+[
+"he/him",
+"npcs/brennick_jarrow.md"
+],
+[
+"he/him (inferred from 'his')",
+"sessions/s34/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "cato_galloway",
+"attr": "voice",
+"values": [
+[
+"a soft, careful voice",
+"npcs/cato_galloway.md"
+],
+[
+"soft, careful",
+"sessions/s02/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "cosima_saltonstall",
+"attr": "pronouns",
+"values": [
+[
+"he/him",
+"npcs/cosima_saltonstall.md"
+],
+[
+"he/him (inferred from 'his')",
+"sessions/s34/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "dagny_abernathy",
+"attr": "voice",
+"values": [
+[
+"a flat, bored tone",
+"npcs/dagny_abernathy.md"
+],
+[
+"flat, bored tone",
+"sessions/s17/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "emeric_wexley",
+"attr": "voice",
+"values": [
+[
+"a sing-song lilt",
+"npcs/emeric_wexley.md"
+],
+[
+"sing-song lilt",
+"sessions/s21/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "esko_whitlock",
+"attr": "role",
+"values": [
+[
+"singer",
+"npcs/esko_whitlock.md"
+],
+[
+"singer, answering to no one",
+"sessions/s22/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "godric_nock",
+"attr": "voice",
+"values": [
+[
+"a booming laugh",
+"npcs/godric_nock.md"
+],
+[
+"booming laugh",
+"sessions/s02/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "gustav_dunmore",
+"attr": "voice",
+"values": [
+[
+"a clipped Brightstone accent",
+"npcs/gustav_dunmore.md"
+],
+[
+"clipped Brightstone accent",
+"sessions/s02/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "hamish_harrow",
+"attr": "pronouns",
+"values": [
+[
+"they/them",
+"npcs/hamish_harrow.md"
+],
+[
+"they/them (inferred from GM narration; unconfirmed)",
+"sessions/s33/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "imre_mullion",
+"attr": "voice",
+"values": [
+[
+"a booming laugh",
+"npcs/imre_mullion.md"
+],
+[
+"booming laugh",
+"sessions/s02/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "isra_embry",
+"attr": "voice",
+"values": [
+[
+"a rasping whisper",
+"npcs/isra_embry.md"
+],
+[
+"rasping whisper",
+"sessions/s01/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "jasper_oakum",
+"attr": "voice",
+"values": [
+[
+"a sing-song lilt",
+"npcs/jasper_oakum.md"
+],
+[
+"sing-song lilt",
+"sessions/s06/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "jory_mossop",
+"attr": "voice",
+"values": [
+[
+"a clipped Brightstone accent",
+"npcs/jory_mossop.md"
+],
+[
+"clipped Brightstone accent",
+"sessions/s13/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "leopold_umber",
+"attr": "role",
+"values": [
+[
+"clerk",
+"npcs/leopold_umber.md"
+],
+[
+"clerk, answers to no one",
+"sessions/s33/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "mabyn_blackwood",
+"attr": "voice",
+"values": [
+[
+"a nervous stammer",
+"npcs/mabyn_blackwood.md"
+],
+[
+"nervous stammer",
+"sessions/s05/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "olwen_kell",
+"attr": "role",
+"values": [
+[
+"fence",
+"npcs/olwen_kell.md"
+],
+[
+"fence, answering to no one",
+"sessions/s01/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "reva_nail",
+"attr": "role",
+"values": [
+[
+"scholar",
+"npcs/reva_nail.md"
+],
+[
+"Scholar with The Eelmongers' Combine",
+"sessions/s11/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "rosamund_quaile",
+"attr": "pronouns",
+"values": [
+[
+"she/her",
+"npcs/rosamund_quaile.md"
+],
+[
+"she",
+"sessions/s29/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "rosamund_quaile",
+"attr": "voice",
+"values": [
+[
+"a booming laugh",
+"npcs/rosamund_quaile.md"
+],
+[
+"booming laugh",
+"sessions/s06/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "severin_pickering",
+"attr": "voice",
+"values": [
+[
+"a sing-song lilt",
+"npcs/severin_pickering.md"
+],
+[
+"sing-song lilt",
+"sessions/s02/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "sigrun_mossop",
+"attr": "pronouns",
+"values": [
+[
+"she/her",
+"npcs/sigrun_mossop.md"
+],
+[
+"she/her (inferred from 'her')",
+"sessions/s34/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "xan_pallant",
+"attr": "role",
+"values": [
+[
+"ropewalker",
+"npcs/xan_pallant.md"
+],
+[
+"ropewalker with House Crowfeather",
+"sessions/s24/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "jessamy_wick",
+"attr": "role",
+"values": [
+[
+"ropewalker",
+"sessions/s03/log.md"
+],
+[
+"ropewalker, answers to no one",
+"sessions/s32/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "orrin_knell",
+"attr": "role",
+"values": [
+[
+"bookmaker",
+"sessions/s04/log.md"
+],
+[
+"bookmaker, answers to no one",
+"sessions/s34/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "vashti_bilge",
+"attr": "pronouns",
+"values": [
+[
+"they/them",
+"sessions/s04/log.md"
+],
+[
+"they/them (implied by GM narration)",
+"sessions/s21/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "ione_oriel",
+"attr": "role",
+"values": [
+[
+"scholar",
+"sessions/s06/log.md"
+],
+[
+"scholar, answering to no one",
+"sessions/s06/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "kaia_hollin",
+"attr": "pronouns",
+"values": [
+[
+"she/her",
+"sessions/s09/log.md"
+],
+[
+"she",
+"sessions/s29/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "bryony_vane",
+"attr": "role",
+"values": [
+[
+"dock boss",
+"sessions/s12/log.md"
+],
+[
+"dock boss with The City Watch",
+"sessions/s12/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "nadia_fosse",
+"attr": "pronouns",
+"values": [
+[
+"she/her",
+"sessions/s26/log.md"
+],
+[
+"she/her (inferred from 'her')",
+"sessions/s34/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "vesna_gant",
+"attr": "pronouns",
+"values": [
+[
+"he/him",
+"sessions/s31/log.md"
+],
+[
+"he/him (inferred from 'his')",
+"sessions/s34/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_blue_baths",
+"attr": "location",
+"values": [
+[
+"Brightstone",
+"locations/blue_baths.md"
+],
+[
+"Brightstone, a salon",
+"sessions/s33/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_drowned_stair",
+"attr": "location",
+"values": [
+[
+"Saltmarsh Row",
+"locations/drowned_stair.md"
+],
+[
+"warehouse in Saltmarsh Row, half empty, stove long dead",
+"sessions/s33/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_silent_stair",
+"attr": "location",
+"values": [
+[
+"Brightstone",
+"locations/silent_stair.md"
+],
+[
+"salon in Brightstone",
+"sessions/s08/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_sunken_rope",
+"attr": "location",
+"values": [
+[
+"Weepers' Quay",
+"locations/sunken_rope.md"
+],
+[
+"printing house in Weepers' Quay",
+"sessions/s05/transcript-1.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_tallow_cistern",
+"attr": "location",
+"values": [
+[
+"Cinderfall",
+"locations/tallow_cistern.md"
+],
+[
+"tavern in Cinderfall",
+"sessions/s15/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_weeping_kettle",
+"attr": "location",
+"values": [
+[
+"Old Canal",
+"locations/weeping_kettle.md"
+],
+[
+"Old Canal, a cistern",
+"sessions/s33/transcript-2.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "crew",
+"attr": "value",
+"values": [
+[
+"Coin 52 after session 29 (15 Deepwinter 847)",
+"sessions/s29/log.md"
+],
+[
+"Heat 6 after session 29 (15 Deepwinter 847)",
+"sessions/s29/log.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "burnt_cellar",
+"attr": "location",
+"values": [
+[
+"Weepers' Quay",
+"sessions/s26/log.md"
+],
+[
+"tavern in Weepers' Quay, lit by fish-oil lamps",
+"sessions/s33/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_tallow_bridge",
+"attr": "location",
+"values": [
+[
+"Hollowgate",
+"sessions/s06/transcript-2.md"
+],
+[
+"gambling den in Hollowgate",
+"sessions/s06/transcript-3.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_black_baths",
+"attr": "location",
+"values": [
+[
+"cistern in Weepers' Quay",
+"sessions/s15/transcript-1.md"
+],
+[
+"Weepers' Quay (session 26: plague ship in quarantine free play)",
+"sessions/s26/log.md"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "the_iron_lantern",
+"attr": "property",
+"values": [
+[
+"said to carry a curse of bad luck at cards",
+"items/iron_lantern.md (claim)"
+],
+[
+"known for watered gin",
+"locations/iron_lantern.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "gondoliers",
+"attr": "role",
+"values": [
+[
+"boatmen's guild who rule the canals and keep the old water-rites",
+"sessions/s01/transcript-3.md (claim)"
+],
+[
+"boatmen's guild that rules the canals and keeps the old water-rites",
+"sessions/s19/transcript-3.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "ashen_hand",
+"attr": "role",
+"values": [
+[
+"assassins' fraternity that signs its work with soot",
+"sessions/s01/transcript-3.md (claim)"
+],
+[
+"assassins' fraternity",
+"sessions/s23/transcript-1.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "kerstin_pallant",
+"attr": "status",
+"values": [
+[
+"dead, died in the Bitter Wharf fire (per Una Tarrant, who claims to have seen the body)",
+"sessions/s04/transcript-1.md (claim)"
+],
+[
+"alive",
+"sessions/s12/log.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "ursa_oriel",
+"attr": "status",
+"values": [
+[
+"dead, died in the Bitter Wharf fire",
+"sessions/s07/transcript-1.md (claim)"
+],
+[
+"alive; seen buying rope at the Ironwharf market",
+"sessions/s23/log.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "imre_mullion",
+"attr": "faction",
+"values": [
+[
+"former member of The Mulberry Weavers; claims to have left years ago, said flatly as if rehearsed (possibly untrue)",
+"sessions/s07/transcript-2.md (claim)"
+],
+[
+"The Night Cartographers",
+"factions/cartographers.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "ironwharf_union",
+"attr": "role",
+"values": [
+[
+"stevedores who strike when leviathan ships come in",
+"sessions/s08/transcript-2.md (claim)"
+],
+[
+"stevedores who strike when the leviathan ships come in",
+"sessions/s19/transcript-3.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "hollow_oak",
+"attr": "role",
+"values": [
+[
+"smuggling gang moving goods through the root-tunnels",
+"sessions/s08/transcript-2.md (claim)"
+],
+[
+"smuggling gang that moves goods through the root-tunnels",
+"sessions/s23/transcript-1.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "eelmongers",
+"attr": "role",
+"values": [
+[
+"fishmongers who control the eel trade and fish-oil lamps",
+"sessions/s08/transcript-2.md (claim)"
+],
+[
+"fishmongers who control the eel trade and the fish-oil lamps",
+"sessions/s26/transcript-2.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "vigil",
+"attr": "role",
+"values": [
+[
+"temperance charity running soup kitchens and informants",
+"sessions/s11/transcript-3.md (claim)"
+],
+[
+"temperance charity that runs soup kitchens and informants",
+"sessions/s22/transcript-1.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "vesna_gant",
+"attr": "role",
+"values": [
+[
+"The Pale Doctors are unlicensed surgeons who buy bodies at night",
+"sessions/s30/transcript-2.md (claim)"
+],
+[
+"cook",
+"sessions/s31/log.md"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "rosalind_thane",
+"attr": "pronouns",
+"values": [
+[
+"he/him",
+"npcs/rosalind_thane.md"
+],
+[
+"Rosalind Thane uses they/them from now on (came out in-scene in s13; player asked us to keep it). Older notes say he.",
+"errata/retcons-after-s13.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "rosalind_thane",
+"attr": "pronouns",
+"values": [
+[
+"he/him as used in transcript scene 2 (conflicts with log they/them)",
+"sessions/s17/transcript-1.md"
+],
+[
+"Rosalind Thane uses they/them from now on (came out in-scene in s13; player asked us to keep it). Older notes say he.",
+"errata/retcons-after-s13.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "rosalind_thane",
+"attr": "pronouns",
+"values": [
+[
+"they/them",
+"sessions/s17/log.md"
+],
+[
+"Rosalind Thane uses they/them from now on (came out in-scene in s13; player asked us to keep it). Older notes say he.",
+"errata/retcons-after-s13.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "dace_juniper",
+"attr": "pronouns",
+"values": [
+[
+"she",
+"sessions/s14/transcript-3.md"
+],
+[
+"Dace Juniper uses they/them from now on (came out in-scene in s19; player asked us to keep it). Older notes say she.",
+"errata/retcons-after-s19.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "dace_juniper",
+"attr": "pronouns",
+"values": [
+[
+"she/her",
+"npcs/dace_juniper.md"
+],
+[
+"Dace Juniper uses they/them from now on (came out in-scene in s19; player asked us to keep it). Older notes say she.",
+"errata/retcons-after-s19.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "dace_juniper",
+"attr": "pronouns",
+"values": [
+[
+"they/them",
+"sessions/s25/log.md"
+],
+[
+"Dace Juniper uses they/them from now on (came out in-scene in s19; player asked us to keep it). Older notes say she.",
+"errata/retcons-after-s19.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "seawrack",
+"attr": "safehouse",
+"values": [
+[
+"the Salt Gallery",
+"factions/seawrack.md"
+],
+[
+"under The Drowned Market",
+"errata/retcons-after-s10.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "seawrack",
+"attr": "safehouse",
+"values": [
+[
+"The Seawrack Fleet's real safehouse is under the Drowned Market. The Salt Gallery (in the faction notes) was a decoy they let us find.",
+"errata/retcons-after-s10.md"
+],
+[
+"under The Drowned Market",
+"errata/retcons-after-s10.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "red_tallies",
+"attr": "leader",
+"values": [
+[
+"Severin Pickering",
+"factions/red_tallies.md"
+],
+[
+"Ysolde Ullage",
+"errata/retcons-after-s21.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "red_tallies",
+"attr": "leader",
+"values": [
+[
+"the Red Tallies are really run by Ysolde Ullage; Severin Pickering is only the face who takes meetings.",
+"errata/retcons-after-s21.md"
+],
+[
+"Ysolde Ullage",
+"errata/retcons-after-s21.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "severin_pickering",
+"attr": "role",
+"values": [
+[
+"fence, The Red Tallies",
+"sessions/s09/log.md"
+],
+[
+"face of the Red Tallies who takes meetings, not leader",
+"errata/retcons-after-s21.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "severin_pickering",
+"attr": "role",
+"values": [
+[
+"fence with The Red Tallies",
+"sessions/s12/transcript-3.md"
+],
+[
+"face of the Red Tallies who takes meetings, not leader",
+"errata/retcons-after-s21.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "severin_pickering",
+"attr": "role",
+"values": [
+[
+"fence",
+"npcs/severin_pickering.md"
+],
+[
+"face of the Red Tallies who takes meetings, not leader",
+"errata/retcons-after-s21.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "cosima_saltonstall",
+"attr": "eyes",
+"values": [
+[
+"brown",
+"npcs/cosima_saltonstall.md"
+],
+[
+"grey",
+"errata/retcons-after-s22.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "cosima_saltonstall",
+"attr": "eyes",
+"values": [
+[
+"Cosima Saltonstall's eyes are grey, not brown as the NPC note says (we described them as grey in s22 and liked it).",
+"errata/retcons-after-s22.md"
+],
+[
+"grey",
+"errata/retcons-after-s22.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "severin_pickering",
+"attr": "eyes",
+"values": [
+[
+"green",
+"npcs/severin_pickering.md"
+],
+[
+"violet",
+"errata/retcons-after-s23.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "severin_pickering",
+"attr": "eyes",
+"values": [
+[
+"Severin Pickering's eyes are violet, not green as the NPC note says (we described them as violet in s23 and liked it).",
+"errata/retcons-after-s23.md"
+],
+[
+"violet",
+"errata/retcons-after-s23.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "hollow_oak",
+"attr": "safehouse",
+"values": [
+[
+"the Burnt Eel",
+"factions/hollow_oak.md"
+],
+[
+"under the Blue Baths",
+"errata/retcons-after-s23.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "hollow_oak",
+"attr": "safehouse",
+"values": [
+[
+"The Hollow Oak Runners's real safehouse is under the Blue Baths. The Burnt Eel (in the faction notes) was a decoy they let us find.",
+"errata/retcons-after-s23.md"
+],
+[
+"under the Blue Baths",
+"errata/retcons-after-s23.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "ludo_pickering",
+"attr": "hometown",
+"values": [
+[
+"Doskvol",
+"npcs/ludo_pickering.md"
+],
+[
+"Varrow",
+"errata/retcons-after-s26.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+},
+{
+"entity": "ludo_pickering",
+"attr": "hometown",
+"values": [
+[
+"Ludo Pickering is from Varrow, not Doskvol. She lied on the papers we saw.",
+"errata/retcons-after-s26.md"
+],
+[
+"Varrow",
+"errata/retcons-after-s26.md"
+]
+],
+"why": "retconned (resolved: newest wins)",
+"resolved": true
+}
+]

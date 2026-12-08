@@ -1,0 +1,142 @@
+{
+ "strategy": "S2_det",
+ "mode": "quiz",
+ "model": "sonnet",
+ "gm_cost": 0.276,
+ "player_cost": 0.0061,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0258,
+   "num_turns": 5,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0186,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0159,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0206,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0201,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0159,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0202,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0223,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.021,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0223,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0256,
+   "num_turns": 2,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0239,
+   "num_turns": 2,
+   "secs": 9,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0238,
+   "num_turns": 2,
+   "secs": 10,
+   "error": false
+  }
+ ],
+ "session_id": "21fc55c6-af39-4de7-8c6c-befd1efd08f6",
+ "session": {
+  "tool_calls": 16,
+  "tools": {
+   "Bash:just promises;": 1,
+   "Bash:just search": 1,
+   "Bash:just who": 10,
+   "Bash:just what": 4
+  },
+  "api_calls": 28,
+  "ctx": [
+   3218,
+   3931,
+   4476,
+   5431,
+   6445,
+   7932,
+   8658,
+   9485,
+   10393,
+   11948,
+   12714,
+   14523,
+   15185,
+   15871,
+   16579,
+   17709,
+   18558,
+   20005,
+   20900,
+   21925,
+   22778,
+   24103,
+   24969,
+   26685,
+   27691,
+   29088,
+   29895,
+   31196
+  ],
+  "out_of_view": []
+ }
+}

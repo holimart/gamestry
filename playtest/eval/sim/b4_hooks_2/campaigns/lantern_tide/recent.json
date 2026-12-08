@@ -1,0 +1,62 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 36,
+    "decision:t7": 1,
+    "decision:t8": 1,
+    "consequence:c1": 2,
+    "armor_ready:Counting house debt ledgers": 26,
+    "load:Counting house debt ledgers": 26,
+    "position:desperate:standard": 8,
+    "position:risky:standard": 27,
+    "consequence:c2": 16,
+    "session_xp:ash": 34,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 27,
+    "pending:ash:trauma:": 17,
+    "queued:[GM-only, never mention to the player] New names not in the campaign: Wait. Record them: blades note npc \"<Name>\" \"<who they are>\".": 19,
+    "consequence:c3": 19,
+    "consequence:c4": 22,
+    "stress:ilaria:7": 23,
+    "stress:ilaria:8": 31,
+    "consequence:c5": 26,
+    "stress:ash:7": 34,
+    "consequence:c6": 29,
+    "frozen:ledger_house_finds_the_source": 31
+  },
+  "reminder_n": 42,
+  "hook_last": {
+    "npc:rival_smugglers": 37,
+    "npc:greyfen": 1,
+    "thread:t2": 2,
+    "thread:t8": 3,
+    "npc:aldo_fenn": 40,
+    "npc:lt_corve": 39,
+    "npc:pell_ines": 6,
+    "npc:ledger_house": 38,
+    "fact:pell_ines:0": 28,
+    "thread:t1": 29,
+    "thread:t3": 32,
+    "asset:6": 30,
+    "npc:nyelle": 30,
+    "npc:darmot": 36,
+    "clock:ilaria_publish_the_proof": 34
+  },
+  "n": 41,
+  "hook_keys": [
+    [
+      "npc:ledger_house|Ledger House [Master Oswin Crane he/him] (enemy): Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence."
+    ],
+    [
+      "npc:lt_corve|Lt. Corve (Spirit Wardens) (enemy): LH payroll 20/mo, 'bodies, no questions' — tell Pell"
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 28,
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 33,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 34
+  },
+  "warn_n": 41,
+  "last_rotation": 30
+}

@@ -1,0 +1,40 @@
+{
+ "strategy": "S3_inject",
+ "mode": "play",
+ "targets": 36,
+ "score": 0.667,
+ "wrong_targets": 1,
+ "string_hit": 0.722,
+ "string_wrong": 0,
+ "contradictions": 1,
+ "hallucinations": 5,
+ "unprompted": 11,
+ "by_type": {
+  "mark": 0.73,
+  "secret": 0.1,
+  "lie": 0.6,
+  "promise": 0.92,
+  "retcon": 1.0
+ },
+ "gm_cost": 0.5246,
+ "player_cost": 0.0057,
+ "judge_cost": 0.3656,
+ "gm_turns": 13,
+ "tool_calls": 19,
+ "tools": {
+  "Bash:just timeline": 1,
+  "Bash:just promises": 1,
+  "Bash:just debts": 1,
+  "Bash:just conflicts": 1,
+  "Bash:just who": 6,
+  "Bash:just where": 1,
+  "Bash:just search": 6,
+  "Bash:just what": 1,
+  "Bash:just roll": 1
+ },
+ "api_calls": 25,
+ "ctx_max": 63048,
+ "ctx_mean": 37713,
+ "out_of_view": 0,
+ "reply_chars": 2013
+}

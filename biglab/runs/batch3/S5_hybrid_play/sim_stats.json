@@ -1,0 +1,145 @@
+{
+ "strategy": "S5_hybrid",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.4999,
+ "player_cost": 0.0049,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0986,
+   "num_turns": 16,
+   "secs": 28,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0372,
+   "num_turns": 3,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0292,
+   "num_turns": 1,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.03,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.038,
+   "num_turns": 3,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0237,
+   "num_turns": 1,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0257,
+   "num_turns": 1,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.046,
+   "num_turns": 2,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0491,
+   "num_turns": 3,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0261,
+   "num_turns": 1,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0294,
+   "num_turns": 1,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.0327,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0341,
+   "num_turns": 1,
+   "secs": 14,
+   "error": false
+  }
+ ],
+ "session_id": "87f3ffa4-303c-49df-a1e2-49ca9a08c50c",
+ "session": {
+  "tool_calls": 22,
+  "tools": {
+   "Bash:just lore": 3,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play;": 3,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play/corpus;": 2,
+   "Bash:ls /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play/corpus/sessions/s34": 1,
+   "Read": 5,
+   "Grep": 4,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch3/S5_hybrid_play/wiki;": 3,
+   "Bash:python3 -c": 1
+  },
+  "api_calls": 27,
+  "ctx": [
+   5716,
+   6573,
+   6820,
+   8908,
+   9279,
+   10479,
+   11738,
+   12077,
+   15938,
+   19407,
+   22788,
+   23432,
+   23637,
+   26269,
+   29762,
+   32811,
+   34072,
+   36825,
+   39178,
+   41872,
+   44276,
+   47259,
+   50155,
+   52810,
+   55659,
+   58880,
+   62204
+  ],
+  "out_of_view": []
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 12,
+    "armor_ready:Ledger House counting house": 14,
+    "load:Ledger House counting house": 21,
+    "position:desperate:standard": 8,
+    "position:risky:standard": 11,
+    "session_xp:ash": 28,
+    "note:0:Ash's Shadow special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 14,
+    "stress:ash:7": 26,
+    "session_xp:ilaria": 28,
+    "frozen:ledger_house_finds_the_source": 22
+  },
+  "reminder_n": 31,
+  "hook_last": {
+    "npc:greyfen": 0,
+    "npc:nyelle": 0,
+    "thread:t7": 1,
+    "npc:mother_kestrel": 1,
+    "fact:old_marr:0": 2,
+    "npc:corin": 2,
+    "npc:lt_corve": 3,
+    "npc:darmot": 3,
+    "npc:pell_ines": 4,
+    "npc:roslyn": 4,
+    "npc:spirit_wardens": 5,
+    "npc:aldo_fenn": 27,
+    "npc:ledger_house": 18,
+    "npc:captain_hask": 26,
+    "thread:t1": 19,
+    "thread:t3": 16,
+    "clock:ledger_house_falls": 21,
+    "clock:ledger_house_finds_the_source": 19,
+    "npc:rival_smugglers": 20,
+    "npc:pip_mott": 10,
+    "thread:t2": 15,
+    "npc:tam": 17,
+    "npc:tomas": 20,
+    "npc:councilman_vey": 21,
+    "npc:councilman_draxley": 22,
+    "npc:mira": 23,
+    "npc:eckerd": 24,
+    "clock:ilaria_publish_the_proof": 25,
+    "npc:edric_kellis": 25,
+    "thread:t4": 26,
+    "thread:t5": 27,
+    "thread:t6": 28
+  },
+  "n": 29,
+  "hook_keys": [
+    [
+      "npc:captain_hask|Captain Hask (Watch) [she/her] (+2): ALLY; has Crane's black book + Vey envelope; official investigation",
+      "thread:t4|[thread t4] Lantern ghost = Kellis servant boy (Edric's victim) — with Wardens."
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria",
+      "thread:t5|[thread t5] Aldo Fenn restored to his body (51 yrs, mind of 20). Edric's memories only in Warden vault now."
+    ],
+    [
+      "thread:t6|[thread t6] Ilaria has living proof of soul-transfer theory (her expulsion cause)."
+    ]
+  ]
+}

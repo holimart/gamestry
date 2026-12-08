@@ -1,0 +1,737 @@
+{
+  "meta": {
+    "schema_version": 3,
+    "campaign": "lantern_tide",
+    "seq": 41,
+    "title": "Blades Playtest — Status",
+    "source": "status.md + playtest/story-so-far.md, transcribed 2026-12-07",
+    "created": "2026-12-07T08:42:40+00:00",
+    "updated": "2026-12-07T11:51:10+00:00",
+    "cons_n": 3
+  },
+  "config": {
+    "entanglement_dice": "raw"
+  },
+  "phase": "free_play",
+  "characters": {
+    "ash": {
+      "id": "ash",
+      "name": "Ash",
+      "alias": "Marisol Teve",
+      "playbook": "Lurk",
+      "player": null,
+      "heritage": "Dagger Isles",
+      "background": "Noble (fled to pirates)",
+      "abilities": [
+        {
+          "name": "Infiltrator"
+        },
+        {
+          "name": "Shadow"
+        },
+        {
+          "name": "Ghost Veil"
+        }
+      ],
+      "friend": "Roslyn Kellis (sister)",
+      "rival": "Darmot (watchman)",
+      "vice": {
+        "type": "Gambling",
+        "purveyor": "Mother Kestrel's card room"
+      },
+      "actions": {
+        "hunt": 0,
+        "study": 0,
+        "survey": 2,
+        "tinker": 0,
+        "finesse": 2,
+        "prowl": 3,
+        "skirmish": 0,
+        "wreck": 0,
+        "attune": 0,
+        "command": 0,
+        "consort": 1,
+        "sway": 0
+      },
+      "stress": 3,
+      "trauma": 0,
+      "traumas": [],
+      "harm": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": []
+      },
+      "healing": 0,
+      "armor": {
+        "armor_used": false,
+        "heavy_used": false,
+        "special_used": true
+      },
+      "xp": {
+        "insight": 0,
+        "prowess": 4,
+        "resolve": 5,
+        "playbook": 2
+      },
+      "pending": [],
+      "stash": 0,
+      "owes": "nothing (Darmot debt paid)",
+      "joined": null,
+      "status": "active",
+      "pronouns": "she/her",
+      "facts": []
+    },
+    "ilaria": {
+      "id": "ilaria",
+      "name": "Ilaria",
+      "alias": null,
+      "playbook": "Leech",
+      "player": "player 2",
+      "heritage": "Iruvia",
+      "background": "Academic (expelled)",
+      "abilities": [
+        {
+          "name": "Physicker",
+          "note": "crew +1d healing"
+        },
+        {
+          "name": "Fortitude"
+        }
+      ],
+      "friend": "Veldren (psychonaut, also vice purveyor)",
+      "rival": "Eckerd (corpse thief)",
+      "vice": {
+        "type": "Stupor",
+        "purveyor": "Veldren's vapour den"
+      },
+      "actions": {
+        "hunt": 0,
+        "study": 1,
+        "survey": 0,
+        "tinker": 2,
+        "finesse": 0,
+        "prowl": 0,
+        "skirmish": 0,
+        "wreck": 2,
+        "attune": 2,
+        "command": 0,
+        "consort": 0,
+        "sway": 0
+      },
+      "stress": 0,
+      "trauma": 0,
+      "traumas": [],
+      "harm": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": []
+      },
+      "healing": 0,
+      "armor": {
+        "armor_used": false,
+        "heavy_used": false,
+        "special_used": false
+      },
+      "xp": {
+        "insight": 1,
+        "prowess": 0,
+        "resolve": 1,
+        "playbook": 3
+      },
+      "pending": [],
+      "stash": 0,
+      "owes": null,
+      "joined": "hired by Roslyn to examine Edric's body (Aldo Fenn)",
+      "status": "active",
+      "pronouns": "she/her",
+      "facts": []
+    }
+  },
+  "crew": {
+    "name": "Lantern Tide",
+    "type": "Smugglers",
+    "tier": 1,
+    "hold": "weak",
+    "rep": 10,
+    "turf": 0,
+    "heat": 1,
+    "wanted": 0,
+    "coin": 1,
+    "xp": 3,
+    "advances": 1,
+    "upgrade_boxes": 0,
+    "abilities": [
+      "Just Passing Through"
+    ],
+    "reputation": "Strange",
+    "lair": {
+      "description": "hidden floating teahouse barge, Silkshore",
+      "status": "Watch: 'searched and cleared' by Hask"
+    },
+    "upgrades": [
+      "Hidden lair",
+      "Quarters",
+      "Workshop",
+      "Secure lair"
+    ],
+    "vehicle": "smuggling boat",
+    "cohorts": [],
+    "claims": [],
+    "upkeep": [
+      {
+        "to": "rival smugglers (Old Marr)",
+        "coin": 1,
+        "per": "week",
+        "note": "status −1",
+        "auto": true,
+        "owed": 0
+      }
+    ],
+    "notes": [
+      "**Marr is LH spy (10/mo)** — crew knows"
+    ],
+    "pending": []
+  },
+  "factions": {
+    "nyelle": {
+      "id": "nyelle",
+      "name": "Nyelle (spirit trader)",
+      "status": 1,
+      "label": null,
+      "notes": "friendly; bill of sale burned",
+      "facts": [],
+      "pronouns": "she/her"
+    },
+    "mother_kestrel": {
+      "id": "mother_kestrel",
+      "name": "Mother Kestrel",
+      "status": 2,
+      "label": null,
+      "notes": "ally; Baron Glass exposed",
+      "facts": [
+        "Ilaria treated the bouncers, Kestrel stays an ally. Baron Glass was exposed. Corin's debt was cleared."
+      ],
+      "pronouns": "she/her"
+    },
+    "corin": {
+      "id": "corin",
+      "name": "Corin (dealer)",
+      "status": null,
+      "label": "ally",
+      "notes": "debt cleared by Kestrel",
+      "facts": []
+    },
+    "darmot": {
+      "id": "darmot",
+      "name": "Darmot / City Watch",
+      "status": 3,
+      "label": null,
+      "notes": "true friend; protects crew by choice",
+      "facts": [
+        "Hask is an ally. Darmot charged Crane with 22 murders."
+      ],
+      "pronouns": "Darmot he/him"
+    },
+    "pell_ines": {
+      "id": "pell_ines",
+      "name": "Pell + Sister Ines",
+      "status": null,
+      "label": "ally",
+      "notes": "Pell → cohort at crew advance",
+      "facts": [
+        "Holds the black book page on Lt. Corve. Asked for three days before acting. Warden ally."
+      ],
+      "pronouns": "Pell he/him; Sister Ines she/her"
+    },
+    "roslyn": {
+      "id": "roslyn",
+      "name": "Roslyn",
+      "status": null,
+      "label": "friend",
+      "notes": "widow, heir of Kellis estate",
+      "facts": [],
+      "pronouns": "she/her"
+    },
+    "aldo_fenn": {
+      "id": "aldo_fenn",
+      "name": "Aldo Fenn",
+      "status": null,
+      "label": "ally",
+      "notes": "original owner of Edric's body, restored by Ilaria",
+      "facts": [
+        "Restored, 51 years old with a 20-year-old mind. Possible help reading Crane's handwriting."
+      ],
+      "pronouns": "he/him"
+    },
+    "tomas": {
+      "id": "tomas",
+      "name": "Tomas",
+      "status": null,
+      "label": "ally",
+      "notes": "alive, Kellis steward",
+      "facts": [
+        "Saved in the raid, now lives at Roslyn's stables with Tam."
+      ],
+      "pronouns": "he/him"
+    },
+    "spirit_wardens": {
+      "id": "spirit_wardens",
+      "name": "Spirit Wardens",
+      "status": 1,
+      "label": null,
+      "notes": "Pell & Ines vouch",
+      "facts": []
+    },
+    "rival_smugglers": {
+      "id": "rival_smugglers",
+      "name": "Rival smugglers",
+      "status": -1,
+      "label": null,
+      "notes": "paid weekly",
+      "facts": [],
+      "pronouns": "Old Marr he/him"
+    },
+    "ledger_house": {
+      "id": "ledger_house",
+      "name": "Ledger House",
+      "status": null,
+      "label": "enemy",
+      "notes": "Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence.",
+      "facts": [
+        "Falls clock 6/8. Crane's debtor list shows crosses clustering at the workhouse."
+      ],
+      "pronouns": "Master Oswin Crane he/him"
+    },
+    "captain_hask": {
+      "id": "captain_hask",
+      "name": "Captain Hask (Watch)",
+      "status": 2,
+      "label": null,
+      "notes": "ALLY; has Crane's black book + Vey envelope; official investigation",
+      "facts": [],
+      "pronouns": "she/her"
+    },
+    "councilman_vey": {
+      "id": "councilman_vey",
+      "name": "Councilman Vey",
+      "status": null,
+      "label": "enemy",
+      "notes": "on LH payroll 50/mo; under suspicion, envelope missing",
+      "facts": [],
+      "pronouns": "he/him"
+    },
+    "councilman_draxley": {
+      "id": "councilman_draxley",
+      "name": "Councilman Draxley",
+      "status": null,
+      "label": "enemy",
+      "notes": "LH payroll 30/mo",
+      "facts": []
+    },
+    "lt_corve": {
+      "id": "lt_corve",
+      "name": "Lt. Corve (Spirit Wardens)",
+      "status": null,
+      "label": "enemy",
+      "notes": "LH payroll 20/mo, 'bodies, no questions' — tell Pell",
+      "facts": [
+        "Crane's payroll, 20 a month, bodies no questions. Page held by Pell."
+      ]
+    },
+    "greyfen": {
+      "id": "greyfen",
+      "name": "Greyfen",
+      "status": null,
+      "label": "ally",
+      "notes": "ex-poisoner apothecary, presumed dead, lives at barge lab; witness",
+      "facts": [],
+      "pronouns": "he/him"
+    },
+    "mira": {
+      "id": "mira",
+      "name": "Mira",
+      "status": null,
+      "label": "safe",
+      "notes": "Greyfen's granddaughter, lives on barge with him",
+      "facts": [
+        "Greyfen's granddaughter, safe on the barge."
+      ],
+      "pronouns": "she/her"
+    },
+    "tam": {
+      "id": "tam",
+      "name": "Tam",
+      "status": null,
+      "label": "ally",
+      "notes": "orphan from workhouse, now at Kellis estate (stables w/ Tomas)",
+      "facts": [],
+      "pronouns": "he/him"
+    },
+    "pip_mott": {
+      "id": "pip_mott",
+      "name": "Pip Mott",
+      "status": null,
+      "label": "contact → wants in",
+      "notes": "Jessa's daughter, ~10, street scout; wants to live on barge (future cohort?)",
+      "facts": [],
+      "pronouns": "she/her"
+    },
+    "eckerd": {
+      "id": "eckerd",
+      "name": "Eckerd",
+      "status": null,
+      "label": "rival",
+      "notes": "shipped as corpse to Ironhook alchemist",
+      "facts": [],
+      "pronouns": "he/him"
+    },
+    "edric_kellis": {
+      "id": "edric_kellis",
+      "name": "Edric Kellis",
+      "status": null,
+      "label": "trapped",
+      "notes": "soul in Warden vault",
+      "facts": [
+        "Soul sealed in the Warden vault after the mirror blew."
+      ],
+      "pronouns": "he/him"
+    },
+    "old_marr": {
+      "id": "old_marr",
+      "name": "Old Marr",
+      "status": null,
+      "label": null,
+      "notes": "",
+      "facts": [
+        "Crane's own ledger lists Marr as paid 'weekly, watch the barge'. Marr works for Crane. The Severos lie is still being fed to him."
+      ]
+    },
+    "both": {
+      "id": "both",
+      "name": "Both",
+      "status": null,
+      "label": null,
+      "notes": "",
+      "facts": [
+        "Not an NPC. Refers to Ash and Ilaria together."
+      ]
+    }
+  },
+  "clocks": {
+    "ledger_house_falls": {
+      "id": "ledger_house_falls",
+      "name": "Ledger House falls",
+      "size": 8,
+      "filled": 6,
+      "kind": "faction",
+      "owner": null,
+      "frozen": false,
+      "frozen_reason": null,
+      "completed": false,
+      "on_complete": "The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "links": []
+    },
+    "ledger_house_finds_the_source": {
+      "id": "ledger_house_finds_the_source",
+      "name": "Ledger House finds the source",
+      "size": 6,
+      "filled": 3,
+      "kind": "danger",
+      "owner": null,
+      "frozen": true,
+      "frozen_reason": "while Vey suspected",
+      "completed": false,
+      "on_complete": "",
+      "links": []
+    },
+    "ilaria_publish_the_proof": {
+      "id": "ilaria_publish_the_proof",
+      "name": "Ilaria: Publish the proof",
+      "size": 8,
+      "filled": 6,
+      "kind": "project",
+      "owner": "ilaria",
+      "frozen": false,
+      "frozen_reason": null,
+      "completed": false,
+      "on_complete": "",
+      "links": []
+    }
+  },
+  "assets": [
+    {
+      "name": "Ghost-trap",
+      "notes": "used (Edric inside, taken to Warden vault)"
+    },
+    {
+      "name": "Pell (Spirit Warden)",
+      "notes": "future cohort (needs 2 upgrade boxes)"
+    },
+    {
+      "name": "Workshop lab in barge hold",
+      "notes": "real lab, no penalty"
+    },
+    {
+      "name": "Greyfen's recipe notebook + ANTIDOTE (p.40), poison vial, Mira's drawing",
+      "notes": ""
+    },
+    {
+      "name": "Evidence: Tomas's contract, plaque notes (Celene + Edric the Elder)",
+      "notes": ""
+    },
+    {
+      "name": "Vesper's real letter",
+      "notes": "leverage"
+    },
+    {
+      "name": "Ledger House debtor ledgers",
+      "notes": "loot from Ledger House counting house",
+      "tags": [
+        "loot"
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "id": "t1",
+      "text": "'Lantern Angel' rumor in Crow's Foot (antidote deliveries). Ledger House knows someone cures debtors.",
+      "status": "open"
+    },
+    {
+      "id": "t2",
+      "text": "Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring.",
+      "status": "open"
+    },
+    {
+      "id": "t3",
+      "text": "Ledger House hunt dropped (busy with Watch). Promise: Jessa's body to Pip for burial after autopsy.",
+      "status": "open"
+    },
+    {
+      "id": "t4",
+      "text": "Lantern ghost = Kellis servant boy (Edric's victim) — with Wardens.",
+      "status": "open"
+    },
+    {
+      "id": "t5",
+      "text": "Aldo Fenn restored to his body (51 yrs, mind of 20). Edric's memories only in Warden vault now.",
+      "status": "open"
+    },
+    {
+      "id": "t6",
+      "text": "Ilaria has living proof of soul-transfer theory (her expulsion cause).",
+      "status": "open"
+    },
+    {
+      "id": "t7",
+      "text": "PENDING DECISION — Marr: keep paying and feed him false info, or stop paying (tells him the crew knows).",
+      "status": "closed",
+      "tags": [
+        "decision"
+      ],
+      "resolution": "Kept paying Marr; Ash's Severos lie failed, runner now watching the dock"
+    },
+    {
+      "id": "t8",
+      "text": "Tell Pell about Lt. Corve.",
+      "status": "closed",
+      "tags": [
+        "decision"
+      ],
+      "resolution": "Ilaria told Pell about Corve; Pell holds the page and is cautious"
+    },
+    {
+      "id": "t9",
+      "text": "Marr's runner watches the barge dock for Severos ships. Ash can feed him a better lie later.",
+      "status": "open",
+      "tags": []
+    },
+    {
+      "id": "t10",
+      "text": "Pell holds the black book page on Lt. Corve. He wants three days before acting. Corve's allies may come sniffing.",
+      "status": "open",
+      "tags": []
+    }
+  ],
+  "notes": [],
+  "sections": [
+    {
+      "title": "Raid plan (DONE — see log 10)",
+      "body": "1. Tomas seated in chair; Roslyn inside.\n2. Edric steps into mirror → Watch + Pell break in.\n3. Ash pulls Tomas out of circle.\n4. Mirror blows (Celene's ghost already in \"chair\"); ghost-trap catches Edric's soul.\n5. Darmot arrests / finds evidence. Debt paid.\n6. NEW: take Celene's ring from Edric → free her / she may help hold his soul.\n- Mirror bell-ward muffled (leather wedge in pulley).\n- Ash's hair swapped for Roslyn's in Edric's box (\"R. — the next\").\n\n- Scouting: servants dismissed 10pm, 2 guards front gate only, water gate unguarded (Roslyn's key), ritual at midnight. Tomas faking sleep (poured draught away). Edric puts Celene's ring ON his finger before ritual."
+    }
+  ],
+  "session_log": [
+    {
+      "n": 1,
+      "text": "Ghost bottles job — fake delivery to Edric (+4 coin)"
+    },
+    {
+      "n": 2,
+      "text": "Vesper's letter swapped — Teve clock cleared"
+    },
+    {
+      "n": 3,
+      "text": "Crypt — mirror sabotaged, bill of sale, Tomas recruited"
+    },
+    {
+      "n": 4,
+      "text": "Bone-dust to Coalridge (+6 coin)"
+    },
+    {
+      "n": 5,
+      "text": "Lady Vanna fake funeral / vampire escape (+6 coin)"
+    },
+    {
+      "n": 6,
+      "text": "Downtime: Shadow ability, trap+Pell upgraded, Unquiet Dead resolved via ring promise"
+    },
+    {
+      "n": 7,
+      "text": "Extra downtime (2 coin): recover 3/4, raid prep 3/4"
+    },
+    {
+      "n": 8,
+      "text": "Kestrel's card cheat — Baron Glass exposed via dealer Corin (+2 coin)"
+    },
+    {
+      "n": 9,
+      "text": "Downtime: chill healed, raid prep done, paid rivals"
+    },
+    {
+      "n": 10,
+      "text": "RAID — mirror blew, Edric's soul trapped, Celene testified & freed (ring broken), Tomas saved, Darmot debt paid (+6 coin from Roslyn)"
+    },
+    {
+      "n": 11,
+      "text": "Downtime: Marr negotiation (1 coin/wk held), Ilaria (Leech) joins"
+    },
+    {
+      "n": 12,
+      "text": "Ilaria found Aldo Fenn's soul in bead under tongue → restored him to his body"
+    },
+    {
+      "n": 13,
+      "text": "Downtime: Ash indulge+train, Ilaria makeshift lab + started publishing proof"
+    },
+    {
+      "n": 14,
+      "text": "Corpse cart — manifest + poison evidence stolen, 5 bodies to families, Jessa to lab, Eckerd shipped instead (+4 coin)"
+    },
+    {
+      "n": 15,
+      "text": "Tier 1 bought (8 coin). Evidence to Darmot (+2, hunt cleared). Told Pip; she joins as contact."
+    },
+    {
+      "n": 16,
+      "text": "Downtime: Hask questioned Ilaria (+1 heat), Ash Prowl 3, autopsy 1/4, proof 3/8, paid Marr"
+    },
+    {
+      "n": 17,
+      "text": "Greyfen's still — Greyfen turned (crit), antidote recipe, still blown up, Greyfen presumed dead (+4 coin). Crew advance: Workshop + Secure lair."
+    },
+    {
+      "n": 18,
+      "text": "Downtime: antidote brewed & delivered (3 families saved), workhouse scouted, autopsy 3/4, Marr hush paid 2"
+    },
+    {
+      "n": 19,
+      "text": "Workhouse rescue — Mira + Tam out via laundry chute, matron's keys stolen. Greyfen gave 3 coin. Ash: Ghost Veil. Tam → Roslyn."
+    },
+    {
+      "n": 20,
+      "text": "Downtime: Hask search failed (lair crit) → barge 'cleared'. Autopsy done. Ilaria indulged. Ash trained Resolve ×2."
+    },
+    {
+      "n": 21,
+      "text": "Free play: Darmot charged Oswin Crane (LH falls clock). Jessa buried, ghost at peace. Pip wants to join."
+    },
+    {
+      "n": 22,
+      "text": "Free play: told Darmot 'it's a gift' (+3). Learned: Hask clean, pushed by Councilman Vey (Crane's friend)."
+    },
+    {
+      "n": 23,
+      "text": "Gilded Quill — Crane's black book + Vey's sealed envelope stolen, 'gas leak' evacuation, Hask turned. Ilaria: Fortitude."
+    },
+    {
+      "n": 24,
+      "text": "Downtime: LH enforcers hit Kestrel's (Ilaria treated bouncers), indulges, Marr exposed as LH spy."
+    },
+    {
+      "n": 25,
+      "text": "Entanglement: Gang Trouble. Pell's Wardens' people press the crew after the Ledger House job. Paid 1 coin."
+    }
+  ],
+  "score": null,
+  "downtime": null,
+  "last_roll": {
+    "roll_type": "action",
+    "character": "ash",
+    "action": "prowl",
+    "attribute": "prowess",
+    "position": "risky",
+    "effect": "standard",
+    "pool": 4,
+    "dice": [
+      5,
+      5,
+      6,
+      1
+    ],
+    "zero_d": false,
+    "result": 6,
+    "crit": false,
+    "outcome": "success",
+    "amended": []
+  },
+  "history": [
+    {
+      "type": "score",
+      "name": "Ledger House counting house",
+      "coin": 2,
+      "rep": 2,
+      "heat": 0
+    },
+    {
+      "type": "downtime",
+      "actions": {
+        "ash": [
+          "indulge",
+          "train"
+        ],
+        "ilaria": [
+          "long_term_project",
+          "indulge",
+          "long_term_project"
+        ]
+      }
+    },
+    {
+      "type": "session",
+      "n": 1,
+      "rolls": 4,
+      "desperate": {
+        "ash": 1
+      },
+      "actions": {
+        "ash": {
+          "sway": 1,
+          "prowl": 2
+        },
+        "ilaria": {
+          "sway": 1
+        }
+      }
+    }
+  ],
+  "session": {
+    "n": 2,
+    "desperate": {},
+    "actions": {},
+    "rolls": 0,
+    "clock_ticks": {}
+  },
+  "pending_consequences": []
+}

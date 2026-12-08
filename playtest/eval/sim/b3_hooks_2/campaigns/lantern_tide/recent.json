@@ -1,0 +1,58 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 27,
+    "decision:t7": 1,
+    "decision:t8": 7,
+    "consequence:c1": 3,
+    "stress:ash:7": 16,
+    "session_xp:ash": 24,
+    "consequence:c2": 9,
+    "armor_ready:Ledger House counting house: debt ledgers": 19,
+    "load:Ledger House counting house: debt ledgers": 19,
+    "position:desperate:standard": 13,
+    "consequence:c3": 14,
+    "position:risky:standard": 16,
+    "stress:ash:8": 21,
+    "frozen:ledger_house_finds_the_source": 23,
+    "queued:New names not in the campaign: Hessa. Record them: blades note npc \"<Name>\" \"<who they are>\".": 25,
+    "queued:New names not in the campaign: Academy. Record them: blades note npc \"<Name>\" \"<who they are>\".": 27
+  },
+  "reminder_n": 34,
+  "hook_last": {
+    "thread:t7": 0,
+    "thread:t8": 1,
+    "npc:ledger_house": 19,
+    "thread:t2": 3,
+    "npc:greyfen": 4,
+    "npc:lt_corve": 5,
+    "npc:pell_ines": 27,
+    "asset:1": 22,
+    "npc:aldo_fenn": 30,
+    "asset:0": 9,
+    "thread:t9": 26,
+    "thread:t1": 24,
+    "thread:t3": 17,
+    "clock:ledger_house_falls": 18,
+    "asset:6": 28,
+    "npc:nyelle": 21,
+    "clock:ilaria_publish_the_proof": 23,
+    "fact:ledger_house:0": 29
+  },
+  "n": 31,
+  "hook_keys": [
+    [
+      "asset:6|[asset] Crane's tonic-victim list - loot from Ledger House counting house: debt ledgers"
+    ],
+    [
+      "fact:ledger_house:0|Ledger House [Master Oswin Crane he/him]: Counting house robbed of the tonic-victim list and two debt ledgers; clock 6 of 8."
+    ],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 21
+  },
+  "warn_n": 31,
+  "last_rotation": 21
+}

@@ -1,0 +1,58 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 29,
+    "decision:t7": 1,
+    "decision:t8": 1,
+    "frozen_hit:ledger_house_finds_the_source": 32,
+    "armor_ready:Counting house ledgers": 18,
+    "load:Counting house ledgers": 18,
+    "position:desperate:standard": 6,
+    "position:risky:standard": 12,
+    "consequence:c1": 13,
+    "session_xp:ash": 35,
+    "consequence:c2": 16,
+    "queued:[GM-only, never mention to the player] New names not in the campaign: Lamplighter, Leave. Record them: blades note npc \"<Name>\" \"<who they are>\".": 19,
+    "stress:ash:7": 20,
+    "position:controlled:standard": 20,
+    "consequence:c3": 21,
+    "stress:ilaria:7": 21,
+    "frozen:ledger_house_finds_the_source": 23
+  },
+  "reminder_n": 39,
+  "hook_last": {
+    "npc:aldo_fenn": 31,
+    "thread:t8": 1,
+    "npc:rival_smugglers": 32,
+    "npc:lt_corve": 3,
+    "npc:ledger_house": 21,
+    "thread:t1": 18,
+    "thread:t3": 19,
+    "clock:ledger_house_falls": 20,
+    "asset:7": 34,
+    "npc:nyelle": 28,
+    "npc:darmot": 23,
+    "clock:ilaria_publish_the_proof": 26,
+    "npc:mother_kestrel": 29,
+    "fact:nyelle:0": 30,
+    "asset:6": 33,
+    "fact:aldo_fenn:0": 35
+  },
+  "n": 36,
+  "hook_keys": [
+    [
+      "asset:6|[asset] 31 red-dotted debtor files - loot from Counting house ledgers"
+    ],
+    [
+      "asset:7|[asset] Corve delivery date (Lamplighter's Stair - loot from Counting house ledgers"
+    ],
+    [
+      "fact:aldo_fenn:0|Aldo Fenn [he/him]: Helps Ilaria draft the soul-transfer proof as living evidence."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 19,
+    "⚠ Ilaria #/#: a push (+#), flashback or resist (# - highest ": 20
+  },
+  "warn_n": 36,
+  "last_rotation": 22
+}

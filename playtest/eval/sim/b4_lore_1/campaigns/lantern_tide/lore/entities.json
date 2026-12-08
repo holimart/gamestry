@@ -1,0 +1,203 @@
+{
+"aldo_fenn": {
+"aliases": [],
+"blades_id": "aldo_fenn",
+"name": "Aldo Fenn",
+"type": "npc"
+},
+"baron_glass": {
+"aliases": [],
+"name": "Baron Glass",
+"type": "npc"
+},
+"captain_hask": {
+"aliases": [],
+"blades_id": "captain_hask",
+"name": "Captain Hask",
+"type": "npc"
+},
+"celene": {
+"aliases": [],
+"name": "Celene",
+"type": "npc"
+},
+"clock_ilaria_publish_the_proof": {
+"aliases": [],
+"name": "Ilaria: Publish the proof",
+"type": "clock"
+},
+"clock_ledger_house_falls": {
+"aliases": [],
+"name": "Ledger House falls",
+"type": "clock"
+},
+"clock_ledger_house_finds_the_source": {
+"aliases": [],
+"name": "Ledger House finds the source",
+"type": "clock"
+},
+"corin": {
+"aliases": [],
+"blades_id": "corin",
+"name": "Corin",
+"type": "faction"
+},
+"councilman_draxley": {
+"aliases": [],
+"blades_id": "councilman_draxley",
+"name": "Councilman Draxley",
+"type": "faction"
+},
+"councilman_vey": {
+"aliases": [],
+"blades_id": "councilman_vey",
+"name": "Councilman Vey",
+"type": "npc"
+},
+"darmot": {
+"aliases": [],
+"blades_id": "darmot",
+"name": "Darmot",
+"type": "npc"
+},
+"eckerd": {
+"aliases": [],
+"blades_id": "eckerd",
+"name": "Eckerd",
+"type": "npc"
+},
+"edric_kellis": {
+"aliases": [],
+"blades_id": "edric_kellis",
+"name": "Edric Kellis",
+"type": "npc"
+},
+"greyfen": {
+"aliases": [],
+"blades_id": "greyfen",
+"name": "Greyfen",
+"type": "npc"
+},
+"insight_1": {
+"aliases": [],
+"name": "Insight 1",
+"type": "npc"
+},
+"insight_2": {
+"aliases": [],
+"name": "Insight 2",
+"type": "npc"
+},
+"ledger_house": {
+"aliases": [],
+"blades_id": "ledger_house",
+"name": "Ledger House",
+"type": "npc"
+},
+"lt_corve": {
+"aliases": [],
+"blades_id": "lt_corve",
+"name": "Lt. Corve",
+"type": "faction"
+},
+"master_oswin_crane": {
+"aliases": [],
+"name": "Master Oswin Crane",
+"type": "npc"
+},
+"mira": {
+"aliases": [],
+"blades_id": "mira",
+"name": "Mira",
+"type": "npc"
+},
+"mother_kestrel": {
+"aliases": [],
+"blades_id": "mother_kestrel",
+"name": "Mother Kestrel",
+"type": "npc"
+},
+"name": {
+"aliases": [],
+"name": "Name",
+"type": "npc"
+},
+"nyelle": {
+"aliases": [],
+"blades_id": "nyelle",
+"name": "Nyelle",
+"type": "npc"
+},
+"old_marr": {
+"aliases": [],
+"name": "Old Marr",
+"type": "npc"
+},
+"pell_sister_ines": {
+"aliases": [],
+"blades_id": "pell_ines",
+"name": "Pell + Sister Ines",
+"type": "npc"
+},
+"pip_mott": {
+"aliases": [],
+"blades_id": "pip_mott",
+"name": "Pip Mott",
+"type": "npc"
+},
+"rival_smugglers": {
+"aliases": [],
+"blades_id": "rival_smugglers",
+"name": "Rival smugglers",
+"type": "npc"
+},
+"roslyn": {
+"aliases": [],
+"blades_id": "roslyn",
+"name": "Roslyn",
+"type": "npc"
+},
+"roslyn_kellis": {
+"aliases": [],
+"name": "Roslyn Kellis",
+"type": "npc"
+},
+"spirit_wardens": {
+"aliases": [],
+"blades_id": "spirit_wardens",
+"name": "Spirit Wardens",
+"type": "faction"
+},
+"study": {
+"aliases": [],
+"name": "Study \u25cf",
+"type": "npc"
+},
+"survey": {
+"aliases": [],
+"name": "Survey \u25cf\u25cf",
+"type": "npc"
+},
+"tam": {
+"aliases": [],
+"blades_id": "tam",
+"name": "Tam",
+"type": "npc"
+},
+"tinker": {
+"aliases": [],
+"name": "Tinker \u25cf\u25cf",
+"type": "npc"
+},
+"tomas": {
+"aliases": [],
+"blades_id": "tomas",
+"name": "Tomas",
+"type": "npc"
+},
+"veldren": {
+"aliases": [],
+"name": "Veldren",
+"type": "npc"
+}
+}

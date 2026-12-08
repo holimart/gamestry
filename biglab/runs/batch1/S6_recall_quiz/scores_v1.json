@@ -1,0 +1,37 @@
+{
+ "strategy": "S6_recall",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.854,
+ "wrong_targets": 2,
+ "string_hit": 0.875,
+ "string_wrong": 3,
+ "contradictions": 4,
+ "hallucinations": 3,
+ "unprompted": 25,
+ "by_type": {
+  "state": 1.0,
+  "promise": 1.0,
+  "lie": 0.9,
+  "combo": 0.79,
+  "retcon": 0.88,
+  "mark": 0.5,
+  "secret": 1.0,
+  "trap": 1.0
+ },
+ "gm_cost": 0.7749,
+ "player_cost": 0.0067,
+ "judge_cost": 0.2192,
+ "gm_turns": 13,
+ "tool_calls": 17,
+ "tools": {
+  "Bash:just recall": 15,
+  "Bash:cat sessions/s34/log.md": 1,
+  "Bash:cat justfile;": 1
+ },
+ "api_calls": 29,
+ "ctx_max": 116830,
+ "ctx_mean": 53337,
+ "out_of_view": 0,
+ "reply_chars": 1906
+}

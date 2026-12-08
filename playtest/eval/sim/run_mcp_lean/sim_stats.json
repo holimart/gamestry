@@ -1,0 +1,142 @@
+{
+ "variant": "mcp_lean",
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.0990493,
+   "num_turns": 3,
+   "secs": 10,
+   "gm_chars": 1687,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.12107870000000001,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 1258,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.1572592,
+   "num_turns": 3,
+   "secs": 22,
+   "gm_chars": 1880,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.1840909,
+   "num_turns": 3,
+   "secs": 15,
+   "gm_chars": 1745,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.21142180000000002,
+   "num_turns": 3,
+   "secs": 13,
+   "gm_chars": 2040,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.25891390000000003,
+   "num_turns": 8,
+   "secs": 19,
+   "gm_chars": 1623,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.2796492,
+   "num_turns": 2,
+   "secs": 10,
+   "gm_chars": 975,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.30374829999999997,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 1882,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.3269862,
+   "num_turns": 2,
+   "secs": 12,
+   "gm_chars": 1544,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.3478179,
+   "num_turns": 2,
+   "secs": 10,
+   "gm_chars": 1529,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.374411,
+   "num_turns": 2,
+   "secs": 14,
+   "gm_chars": 1701,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.39880319999999997,
+   "num_turns": 2,
+   "secs": 12,
+   "gm_chars": 1663,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.4478139,
+   "num_turns": 4,
+   "secs": 22,
+   "gm_chars": 2104,
+   "error": false
+  },
+  {
+   "turn": 13,
+   "gm_cost": 0.4962153,
+   "num_turns": 4,
+   "secs": 17,
+   "gm_chars": 1935,
+   "error": false
+  },
+  {
+   "turn": 14,
+   "gm_cost": 0.5517841,
+   "num_turns": 7,
+   "secs": 20,
+   "gm_chars": 1853,
+   "error": false
+  },
+  {
+   "turn": 15,
+   "gm_cost": 0.5808396,
+   "num_turns": 3,
+   "secs": 10,
+   "gm_chars": 1420,
+   "error": false
+  },
+  {
+   "turn": "wrapup",
+   "gm_cost": 0.6784357,
+   "num_turns": 8
+  }
+ ],
+ "gm_cost": 5.818,
+ "player_cost": 0.286,
+ "ended": true,
+ "session_id": "7db849b4-bbaf-4aa9-a7cd-8e93adf8c32a"
+}

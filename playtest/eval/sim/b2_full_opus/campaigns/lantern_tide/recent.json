@@ -1,0 +1,66 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 61,
+    "decision:t7": 2,
+    "decision:t8": 2,
+    "consequence:c1": 3,
+    "armor_ready:Counting house ledgers": 33,
+    "load:Counting house ledgers": 33,
+    "position:desperate:standard": 21,
+    "position:risky:standard": 28,
+    "session_xp:ash": 56,
+    "consequence:c2": 32,
+    "stress:ash:7": 42,
+    "frozen:ledger_house_finds_the_source": 38,
+    "near_full:ledger_house_falls": 56,
+    "pacing:pell_s_case_against_corve": 54,
+    "frozen_hit:ledger_house_finds_the_source": 56
+  },
+  "reminder_n": 62,
+  "hook_last": {
+    "npc:lt_corve": 11,
+    "thread:t2": 7,
+    "thread:t8": 3,
+    "npc:pell_ines": 8,
+    "npc:aldo_fenn": 55,
+    "clock:pell_s_case_against_corve": 45,
+    "fact:lt_corve:0": 51,
+    "thread:t9": 47,
+    "npc:ledger_house": 31,
+    "thread:t1": 43,
+    "thread:t3": 33,
+    "clock:ledger_house_falls": 34,
+    "clock:smoke_clears_clerk_returns": 30,
+    "clock:ledger_house_finds_the_source": 29,
+    "asset:6": 35,
+    "npc:nyelle": 35,
+    "npc:darmot": 37,
+    "npc:captain_hask": 53,
+    "asset:7": 39,
+    "npc:mother_kestrel": 40,
+    "clock:ilaria_publish_the_proof": 41,
+    "fact:lt_corve:1": 42,
+    "npc:corin": 45,
+    "fact:black_red_cross_ledger:0": 48,
+    "fact:darmot:0": 49,
+    "fact:mother_kestrel:0": 52,
+    "asset:0": 54,
+    "fact:ledger_house:0": 57
+  },
+  "n": 58,
+  "hook_keys": [
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ],
+    [],
+    [
+      "fact:ledger_house:0|Ledger House [Master Oswin Crane he/him]: Burning ledgers since Crane's charge; crew stole Crow's Foot + red-cross ledgers (clerk likely thinks they burned). Old Marr knows Ash's name Teve."
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 31,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 32
+  },
+  "warn_n": 46,
+  "last_rotation": 45
+}

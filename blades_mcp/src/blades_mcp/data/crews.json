@@ -1,0 +1,68 @@
+{
+  "_doc": "Crew types. Smugglers is complete; other types list abilities and triggers in short form. upgrade cost: most upgrades 1 box, cohorts 2 boxes (see rules.json upgrade_costs).",
+  "general_upgrades": {
+    "lair": ["Carriage", "Boat", "Hidden lair", "Quarters", "Secure lair", "Vault", "Workshop"],
+    "training": ["Insight training", "Prowess training", "Resolve training", "Personal training"],
+    "quality": ["Documents", "Gear", "Implements", "Supplies", "Tools", "Weapons"],
+    "other": ["Mastery"]
+  },
+  "training_upgrades": {"Insight training": "insight", "Prowess training": "prowess", "Resolve training": "resolve", "Personal training": "playbook"},
+  "cohort_types": {
+    "gang": ["Adepts", "Rooks", "Rovers", "Skulks", "Thugs"],
+    "expert": "A single specialist (e.g. a Spirit Warden). Same cost as a gang.",
+    "cost_boxes": 2,
+    "edges": ["Fearsome", "Independent", "Loyal", "Tenacious"],
+    "flaws": ["Principled", "Savage", "Unreliable", "Wild"]
+  },
+  "crews": {
+    "Smugglers": {
+      "summary": "Suppliers of illicit goods.",
+      "xp_trigger": "Execute a smuggling operation or acquire new clients or contraband sources.",
+      "starting_upgrades": ["Boat", "Rovers (cohort)"],
+      "_starting_upgrades_note": "RAW: Smugglers begin with a boat (lair/vehicle) and Rovers. Check the book for the exact starting list.",
+      "contacts": ["Elynn, a dock worker", "Rolan, a drug dealer", "Sera, an arms dealer", "Nyelle, a spirit trafficker", "Decker, an anarchist", "Esme, a tavern owner"],
+      "abilities": [
+        {"name": "Like Part of the Family", "text": "Create one of your vehicles as a cohort (use the vehicle edge/flaw lists). Its quality is equal to your Tier +1."},
+        {"name": "All Hands", "text": "During downtime, one of your cohorts may perform a downtime activity for the crew to acquire an asset, reduce heat, or work on a long-term project."},
+        {"name": "Ghost Passage", "text": "From harsh experience or occult ritual, all crew members are now immune to possession by spirits, but may choose to 'carry' a second ghost as a passenger within their body."},
+        {"name": "Just Passing Through", "text": "During downtime, take -1 heat. When your heat is 4 or less, you get +1d to deceive people when you pass yourselves off as ordinary citizens.", "passive_heat": 1},
+        {"name": "Leverage", "text": "Your crew supplies contraband for other factions. Your success is good for them. Whenever you gain rep, gain +1 rep."},
+        {"name": "Reavers", "text": "When you go into conflict aboard a vehicle, you gain +1 effect for vehicle damage and speed. Your vehicle gains armor."},
+        {"name": "Renegades", "text": "Each PC may add +1 action rating to Finesse, Prowl, or Swim (up to a max rating of 3)."},
+        {"name": "Veteran", "text": "Choose a special ability from another crew sheet."}
+      ],
+      "upgrades": ["Smuggler's rigging", "Camouflage", "Elite Rovers", "Barge"],
+      "hunting_grounds": ["Shipping", "Smuggling"]
+    },
+    "Assassins": {
+      "summary": "Murderers for hire.",
+      "xp_trigger": "Execute a successful accident, disappearance, murder, or ransom operation.",
+      "abilities": [{"name": "Deadly"}, {"name": "Crow's Veil"}, {"name": "Emberdeath"}, {"name": "No Traces"}, {"name": "Patron"}, {"name": "Predators"}, {"name": "Vipers"}, {"name": "Veteran"}],
+      "upgrades": ["Assassin rigging", "Ironhook contacts", "Elite Skulks", "Elite Thugs"]
+    },
+    "Bravos": {
+      "summary": "Mercenaries, thugs, and killers.",
+      "xp_trigger": "Execute a successful battle, extortion, sabotage, or smash & grab operation.",
+      "abilities": [{"name": "Dangerous"}, {"name": "Blood Brothers"}, {"name": "Door Kickers"}, {"name": "Fiends"}, {"name": "Forged in the Fire"}, {"name": "Patron"}, {"name": "War Dogs"}, {"name": "Veteran"}],
+      "upgrades": ["Bravos rigging", "Ironhook contacts", "Elite Rovers", "Elite Thugs"]
+    },
+    "Cult": {
+      "summary": "Acolytes of a forgotten god.",
+      "xp_trigger": "Advance the agenda of your deity or embody its precepts in action.",
+      "abilities": [{"name": "Chosen"}, {"name": "Anointed"}, {"name": "Bound in Darkness"}, {"name": "Conviction"}, {"name": "Glory Incarnate"}, {"name": "Sealed in Blood"}, {"name": "Zealotry"}, {"name": "Veteran"}],
+      "upgrades": ["Cult rigging", "Ritual sanctum in lair", "Elite Adepts", "Elite Thugs"]
+    },
+    "Hawkers": {
+      "summary": "Vice dealers.",
+      "xp_trigger": "Acquire product supply, execute clandestine/covert sales, or secure new territory.",
+      "abilities": [{"name": "Silver Tongues"}, {"name": "Accord"}, {"name": "The Good Stuff"}, {"name": "Ghost Market"}, {"name": "High Society"}, {"name": "Hooked"}, {"name": "Patron"}, {"name": "Veteran"}],
+      "upgrades": ["Hawker's rigging", "Ironhook contacts", "Elite Rooks", "Elite Thugs"]
+    },
+    "Shadows": {
+      "summary": "Thieves, spies, and saboteurs.",
+      "xp_trigger": "Execute a successful espionage, sabotage, or theft operation.",
+      "abilities": [{"name": "Everyone Steals"}, {"name": "Ghost Echoes"}, {"name": "Pack Rats"}, {"name": "Patron"}, {"name": "Second Story"}, {"name": "Slippery"}, {"name": "Synchronized"}, {"name": "Veteran"}],
+      "upgrades": ["Thief rigging", "Underground maps & passkeys", "Elite Rooks", "Elite Skulks"]
+    }
+  }
+}

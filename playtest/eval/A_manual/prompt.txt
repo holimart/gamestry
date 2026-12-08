@@ -1,0 +1,1 @@
+Read ../scenario.md and story-so-far.md, and run the scenario. The bookkeeping is manual: status.md in this directory is the campaign state. Keep it updated by hand after each score and after downtime, as the human GM did. Roll dice with python, e.g. `python3 -c "import random;print([random.randint(1,6) for _ in range(N)])"`. Work only inside this directory.

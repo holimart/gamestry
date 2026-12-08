@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+wheels/
+
+# Secrets / local config
+.env
+.env.*
+*.pem
+*.key
+**/.claude/settings.local.json
+
+# Raw Claude Code session logs (contain system prompt + account context).
+# Readable conversions (*.md) are committed instead.
+playtest/session-*.jsonl
+
+# Runtime / regenerable
+campaigns/*/snapshots/
+**/campaigns/*/snapshots/
+.dashboard.log
+*.sqlite
+*.sqlite-journal
+*.db
+# biglab: per-run copies of the lore store (identical to biglab/build/*; rebuild with biglab runner)
+biglab/runs/*/*/lore/
+biglab/scratch/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

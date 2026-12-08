@@ -1,0 +1,47 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 12,
+    "armor_ready:Ledger House counting house": 11,
+    "load:Ledger House counting house": 11,
+    "position:desperate:standard": 5,
+    "position:risky:standard": 8,
+    "session_xp:ash": 15,
+    "stress:ash:7": 16,
+    "session_xp:ilaria": 18,
+    "frozen:ledger_house_finds_the_source": 13,
+    "near_full:ledger_house_falls": 18
+  },
+  "reminder_n": 21,
+  "hook_last": {
+    "npc:ledger_house": 13,
+    "npc:greyfen": 1,
+    "asset:0": 2,
+    "npc:lt_corve": 3,
+    "thread:t1": 9,
+    "thread:t3": 10,
+    "clock:ledger_house_falls": 17,
+    "npc:rival_smugglers": 12,
+    "npc:nyelle": 12,
+    "npc:mira": 14,
+    "clock:ilaria_publish_the_proof": 16,
+    "npc:mother_kestrel": 17,
+    "npc:aldo_fenn": 19
+  },
+  "n": 20,
+  "hook_keys": [
+    [
+      "clock:ledger_house_falls|[clock] Ledger House falls 7/8 -> The Ledger House collapses. Ticks with trial, arrests and evidence.",
+      "npc:mother_kestrel|Mother Kestrel [she/her] (+2): ally; Baron Glass exposed"
+    ],
+    [],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 7,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 13
+  },
+  "warn_n": 17,
+  "last_rotation": 17
+}

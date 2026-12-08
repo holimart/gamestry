@@ -1,0 +1,54 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 28,
+    "stress:ash:7": 20,
+    "session_xp:ash": 23,
+    "note:0:Ilaria's Fortitude special armor is unused: it could resist a fitting consequence for 0 stress (undo_last + resist armor='special').": 3,
+    "pending:ilaria:trauma:": 3,
+    "armor_ready:Counting house ledgers": 19,
+    "load:Counting house ledgers": 19,
+    "position:desperate:standard": 7,
+    "position:risky:standard": 15,
+    "session_xp:ilaria": 25,
+    "frozen:ledger_house_finds_the_source": 23,
+    "pending:ilaria:overindulge:": 24
+  },
+  "reminder_n": 37,
+  "hook_last": {
+    "npc:darmot": 0,
+    "npc:pip_mott": 1,
+    "npc:lt_corve": 2,
+    "npc:aldo_fenn": 29,
+    "asset:0": 4,
+    "npc:pell_ines": 33,
+    "npc:ledger_house": 18,
+    "thread:t1": 23,
+    "thread:t3": 27,
+    "clock:ledger_house_falls": 30,
+    "npc:rival_smugglers": 22,
+    "npc:nyelle": 22,
+    "thread:t6": 25,
+    "thread:t9": 31,
+    "fact:pell_ines:0": 32
+  },
+  "n": 34,
+  "hook_keys": [
+    [
+      "thread:t9|[thread t9] Ledger House scout (Marr's eye, grey coat, notebook) tailed Ilaria from Veldren's stupor den. Scout learned a bad amount (fortune 3). Veldren questioned and talked (+1 heat). Marr knows Pip's name; rooftop watcher saw Ash and Pip. Ledger House falls 6/8; twelve victim names leaked."
+    ],
+    [
+      "fact:pell_ines:0|Pell + Sister Ines [Pell he/him; Sister Ines she/her]: Refused to spare a Warden to tail Marr; holds Corve page; Ines to check vault via proper channel (Corve may hear). Resents Ash hiding rest of book."
+    ],
+    [
+      "npc:pell_ines|Pell + Sister Ines [Pell he/him; Sister Ines she/her] (-1): Pell → cohort at crew advance"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 19,
+    "⚠ Ilaria has # stress: an indulge roll above # overindulges ": 22,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 23,
+    "⚠ Ilaria has # stress: indulging now will overindulge": 23
+  },
+  "warn_n": 33,
+  "last_rotation": 22
+}

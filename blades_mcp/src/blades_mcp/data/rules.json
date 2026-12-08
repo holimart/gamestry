@@ -1,0 +1,423 @@
+{
+  "_doc": "Default rules config. A campaign may override any top-level key in state.config. Edit freely; the engine reads these values instead of hard-coding them.",
+  "strict": false,
+  "_strict_note": "false (default): rule violations are applied anyway and returned as warnings. true: violations raise errors unless override=true.",
+  "attributes": {
+    "insight": [
+      "hunt",
+      "study",
+      "survey",
+      "tinker"
+    ],
+    "prowess": [
+      "finesse",
+      "prowl",
+      "skirmish",
+      "wreck"
+    ],
+    "resolve": [
+      "attune",
+      "command",
+      "consort",
+      "sway"
+    ]
+  },
+  "stress_max": 9,
+  "trauma_max": 4,
+  "action_max": 3,
+  "action_max_with_mastery": 4,
+  "action_max_at_creation": 2,
+  "creation_extra_dots": 4,
+  "xp_track": {
+    "insight": 6,
+    "prowess": 6,
+    "resolve": 6,
+    "playbook": 8
+  },
+  "xp_overflow_carries": true,
+  "crew_xp_track": 8,
+  "crew_advance_upgrade_boxes": 2,
+  "heat_max": 9,
+  "wanted_max": 4,
+  "rep_track": 12,
+  "tier_max": 4,
+  "tier_up_cost_per_new_tier": 8,
+  "hold_strengthen_cost_per_tier": 0,
+  "_hold_note": "RAW ambiguity: strengthening hold from weak to strong is triggered by a full rep track. Coin cost per (tier) is configurable here; 0 = free.",
+  "faction_status_min": -3,
+  "faction_status_max": 3,
+  "load_levels": {
+    "light": 3,
+    "normal": 5,
+    "heavy": 6
+  },
+  "flashback_costs": [
+    0,
+    1,
+    2
+  ],
+  "push_stress": 2,
+  "assist_stress": 1,
+  "allow_push_and_bargain_dice": false,
+  "_push_note": "RAW: +1d from push OR devil's bargain, not both. Set true to let them stack.",
+  "positions": [
+    "controlled",
+    "risky",
+    "desperate"
+  ],
+  "effects": [
+    "zero",
+    "limited",
+    "standard",
+    "great",
+    "extreme"
+  ],
+  "harm_slots": {
+    "1": 2,
+    "2": 2,
+    "3": 1,
+    "4": 1
+  },
+  "harm_names": {
+    "1": "lesser",
+    "2": "moderate",
+    "3": "severe",
+    "4": "fatal"
+  },
+  "healing_clock_size": 4,
+  "clock_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "downtime_free_actions": 2,
+  "downtime_extra_action_cost": 1,
+  "downtime_extra_action_currencies": [
+    "coin",
+    "rep"
+  ],
+  "downtime_coin_bonus": "dice",
+  "_downtime_coin_note": "Table house rule: each coin spent on a downtime roll gives +1d (RAW: +1 result level after the roll).",
+  "train_same_track_once_per_downtime": false,
+  "_train_note": "RAW forbids training the same XP track twice in one downtime; the table trained Resolve x2 (log 20). Set true for RAW.",
+  "downtime_ticks": {
+    "1-3": 1,
+    "4-5": 2,
+    "6": 3,
+    "crit": 5
+  },
+  "entanglement_dice": "raw",
+  "_entanglement_note": "raw: dice = wanted level (wanted 0 -> 2d keep lowest). min_1: dice = max(1, wanted). wanted_plus_1: dice = wanted + 1. The table found raw skews bad at Wanted 0.",
+  "entanglement_before_downtime": true,
+  "passive_heat_reduction": [
+    {
+      "source": "crew_ability",
+      "name": "Just Passing Through",
+      "amount": 1
+    },
+    {
+      "source": "upgrade",
+      "name": "Hidden lair",
+      "amount": 1
+    }
+  ],
+  "_passive_heat_note": "Applied once per downtime, after the entanglement roll. Hidden lair -1 is a table house rule.",
+  "payoff_heat": {
+    "quiet": 0,
+    "standard": 2,
+    "loud": 4,
+    "chaos": 6
+  },
+  "payoff_heat_extras": {
+    "high_profile": 1,
+    "hostile_turf": 1,
+    "war": 2,
+    "bodies": 2
+  },
+  "payoff_coin_by_size": {
+    "minor": 2,
+    "small": 4,
+    "standard": 6,
+    "large": 8,
+    "major": 10
+  },
+  "special_armor_abilities": {
+    "Shadow": "detection, stealth or athletics",
+    "Fortitude": "fatigue, weakness, chemicals",
+    "Battleborn": "damage in melee",
+    "Ghost Mind": "",
+    "Not to Be Trifled With": "",
+    "Compel": ""
+  },
+  "trauma_conditions": [
+    "Cold",
+    "Haunted",
+    "Obsessed",
+    "Paranoid",
+    "Reckless",
+    "Soft",
+    "Unstable",
+    "Vicious"
+  ],
+  "overindulge_options": [
+    "Attract trouble: roll an extra entanglement.",
+    "Brag about your exploits: +2 heat.",
+    "Lost: vanish for a few weeks; play a different character until this one returns. When they return, also clear all harm.",
+    "Tapped: your current purveyor cuts you off; find a new source for your vice."
+  ],
+  "upgrade_costs": {
+    "default": 1,
+    "cohort": 2,
+    "Elite": 2
+  },
+  "session_xp_triggers": {
+    "playbook": "Playbook trigger (see playbook xp_trigger): 1 XP, or 2 if it happened a lot.",
+    "beliefs": "You expressed your beliefs, drives, heritage or background: 1 or 2 XP.",
+    "vice_trauma": "You struggled with issues from your vice or traumas: 1 or 2 XP."
+  },
+  "crew_xp_triggers": {
+    "crew_type": "Crew type trigger (see crew xp_trigger): 1 or 2 XP.",
+    "above_station": "Contended with challenges above your current station: 1 or 2 XP.",
+    "reputation": "Bolstered your crew's reputation or developed a new one: 1 or 2 XP.",
+    "goals": "Expressed the goals, drives, inner conflict or essential nature of the crew: 1 or 2 XP."
+  },
+  "reminder_stress_at": 7,
+  "features": {
+    "preset": "helper_terse"
+  },
+  "max_reminders": 6,
+  "max_hooks": 4,
+  "engagement_tier_delta": true,
+  "_resist_note": "Consequence types -> resist attribute (pending consequences show the matching attribute and real pool). Keywords classify the consequence text; harm with no match counts as physical. Detection offers Prowess or Insight (the player picks). Poison/vapour/drug text also types as poison, so Fortitude-style armor is offered even when type=physical is passed.",
+  "resist_attribute_by_type": {
+    "physical": "prowess",
+    "fatigue": "prowess",
+    "poison": [
+      "prowess"
+    ],
+    "weakness": "prowess",
+    "detection": [
+      "prowess",
+      "insight"
+    ],
+    "security": "prowess",
+    "mental": "resolve",
+    "social": "resolve",
+    "supernatural": "resolve",
+    "persuasion": "resolve",
+    "suspicion": "insight",
+    "perception": "insight",
+    "deception": "insight",
+    "surprise": "insight"
+  },
+  "consequence_keywords": {
+    "physical": [
+      "blade",
+      "knife",
+      "sword",
+      "club",
+      "cudgel",
+      "cut",
+      "stab",
+      "slash",
+      "blow",
+      "punch",
+      "kick",
+      "bolt",
+      "crossbow",
+      "shot",
+      "bullet",
+      "pistol",
+      "arrow",
+      "fall",
+      "burn",
+      "wound",
+      "graze",
+      "bruise",
+      "broken",
+      "crush",
+      "bite",
+      "strike",
+      "harm",
+      "injur",
+      "beaten",
+      "grab",
+      "shove",
+      "tackle"
+    ],
+    "fatigue": [
+      "exhaust",
+      "tired",
+      "fatigue",
+      "winded",
+      "drained",
+      "sleepless"
+    ],
+    "weakness": [
+      "weak",
+      "sick",
+      "fever",
+      "ill"
+    ],
+    "poison": [
+      "poison",
+      "gas",
+      "fumes",
+      "chemical",
+      "toxin",
+      "drug",
+      "alchemical",
+      "venom",
+      "acid",
+      "smoke",
+      "vapour",
+      "vapor",
+      "sleep-gas",
+      "sleeping draught",
+      "dose",
+      "dosed",
+      "tonic",
+      "stupor",
+      "narcotic",
+      "blowback",
+      "fume",
+      "draught",
+      "inhal",
+      "breathe"
+    ],
+    "detection": [
+      "spotted",
+      "seen",
+      "noticed",
+      "detected",
+      "discovered",
+      "caught sight",
+      "recogni",
+      "witness",
+      "alarm raised",
+      "raise the alarm",
+      "spots",
+      "re:\\bsees\\b(?! through)",
+      "catches",
+      "glimps",
+      "notices",
+      "alerted",
+      "shouts for the guard"
+    ],
+    "security": [
+      "trap",
+      "alarm",
+      "tripwire",
+      "lock",
+      "bell",
+      "ward",
+      "needle",
+      "guard post",
+      "patrol"
+    ],
+    "mental": [
+      "fear",
+      "terror",
+      "horror",
+      "dread",
+      "despair",
+      "nightmare",
+      "panic",
+      "shaken",
+      "rattled",
+      "haunt",
+      "grief",
+      "shame"
+    ],
+    "social": [
+      "reputation",
+      "status",
+      "insult",
+      "offend",
+      "trust",
+      "angry",
+      "anger",
+      "refuse",
+      "rebuff",
+      "standing",
+      "favor",
+      "betray",
+      "face",
+      "embarrass",
+      "reputation",
+      "offended",
+      "cold",
+      "snub",
+      "rumor",
+      "gossip"
+    ],
+    "persuasion": [
+      "persuade",
+      "convince",
+      "sway",
+      "pressure",
+      "coerce",
+      "intimidat"
+    ],
+    "suspicion": [
+      "suspicio",
+      "suspect",
+      "doubt",
+      "see through",
+      "sees through",
+      "smells something",
+      "smell",
+      "digs",
+      "digging",
+      "off about",
+      "wary",
+      "questions"
+    ],
+    "deception": [
+      "lie",
+      "lied",
+      "trick",
+      "fooled",
+      "decoy",
+      "misled",
+      "deceiv",
+      "bluff",
+      "false",
+      "forged",
+      "fake",
+      "ruse"
+    ],
+    "perception": [
+      "miss",
+      "overlook",
+      "blind",
+      "ambush",
+      "unseen",
+      "hidden"
+    ],
+    "surprise": [
+      "surprise",
+      "ambush",
+      "sudden",
+      "jumped"
+    ],
+    "supernatural": [
+      "spirit",
+      "ghost",
+      "arcane",
+      "possess",
+      "electroplasm",
+      "ritual",
+      "curse",
+      "haunting",
+      "echo",
+      "witch"
+    ]
+  },
+  "_session_end_gate_note": "session_end lists blockers (open decision threads, narration placeholders, pending consequences/choices, open phase, NPCs named this session with no facts, unclaimed crew XP) and applies only with force."
+}

@@ -1,0 +1,142 @@
+{
+ "strategy": "S1_wiki",
+ "mode": "play",
+ "model": "sonnet",
+ "gm_cost": 0.6034,
+ "player_cost": 0.0047,
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1274,
+   "num_turns": 15,
+   "secs": 24,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.046,
+   "num_turns": 5,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.032,
+   "num_turns": 3,
+   "secs": 13,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0399,
+   "num_turns": 4,
+   "secs": 18,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0582,
+   "num_turns": 6,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0174,
+   "num_turns": 1,
+   "secs": 10,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0192,
+   "num_turns": 1,
+   "secs": 11,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0476,
+   "num_turns": 5,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0454,
+   "num_turns": 4,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0412,
+   "num_turns": 5,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0404,
+   "num_turns": 3,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.043,
+   "num_turns": 5,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0456,
+   "num_turns": 4,
+   "secs": 16,
+   "error": false
+  }
+ ],
+ "session_id": "e8cead88-d6ed-4782-9705-a8c8e3115440",
+ "session": {
+  "tool_calls": 48,
+  "tools": {
+   "Read": 42,
+   "Grep": 5,
+   "Bash:cd /mnt/work4t/Projects/gamestry/biglab/runs/batch1/S1_wiki_play/wiki/clocks": 1
+  },
+  "api_calls": 29,
+  "ctx": [
+   5442,
+   17046,
+   18714,
+   25669,
+   26030,
+   26783,
+   28131,
+   32267,
+   33652,
+   35570,
+   36285,
+   39054,
+   40701,
+   44251,
+   46287,
+   47197,
+   48174,
+   49307,
+   53263,
+   54677,
+   57796,
+   59073,
+   61154,
+   62421,
+   64664,
+   65941,
+   68260,
+   69521,
+   72366
+  ],
+  "out_of_view": []
+ }
+}

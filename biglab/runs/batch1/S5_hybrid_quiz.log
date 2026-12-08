@@ -1,0 +1,14 @@
+[S5_hybrid/quiz] turn 0 cost 0.158 cum 0.158 tools 18 33s
+[S5_hybrid/quiz] turn 1 cost 0.059 cum 0.217 tools 3 15s
+[S5_hybrid/quiz] turn 2 cost 0.044 cum 0.261 tools 3 12s
+[S5_hybrid/quiz] turn 3 cost 0.058 cum 0.319 tools 2 14s
+[S5_hybrid/quiz] turn 4 cost 0.041 cum 0.361 tools 2 10s
+[S5_hybrid/quiz] turn 5 cost 0.043 cum 0.404 tools 2 13s
+[S5_hybrid/quiz] turn 6 cost 0.049 cum 0.453 tools 2 12s
+[S5_hybrid/quiz] turn 7 cost 0.056 cum 0.508 tools 3 12s
+[S5_hybrid/quiz] turn 8 cost 0.057 cum 0.565 tools 2 14s
+[S5_hybrid/quiz] turn 9 cost 0.049 cum 0.614 tools 2 14s
+[S5_hybrid/quiz] turn 10 cost 0.059 cum 0.673 tools 2 15s
+[S5_hybrid/quiz] turn 11 cost 0.061 cum 0.734 tools 2 17s
+[S5_hybrid/quiz] turn 12 cost 0.056 cum 0.789 tools 2 14s
+{"strategy": "S5_hybrid", "mode": "quiz", "model": "sonnet", "gm_cost": 0.7894, "player_cost": 0.0067, "session_id": "089466d0-6aa1-47b1-a985-3f2490d5eb2f", "tool_calls": 32, "api_calls": 36, "max_ctx": 101376, "out_of_view": []}

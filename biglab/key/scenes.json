@@ -1,0 +1,211 @@
+{
+ "quiz": [
+  [
+   "P090",
+   "P034",
+   "P029",
+   "P080"
+  ],
+  [
+   "P098",
+   "P085",
+   "P053",
+   "P013"
+  ],
+  [
+   "P059",
+   "P026",
+   "P010",
+   "P043"
+  ],
+  [
+   "P011",
+   "P012",
+   "P097",
+   "P058"
+  ],
+  [
+   "P019",
+   "P077",
+   "P042",
+   "P021"
+  ],
+  [
+   "P063",
+   "P044",
+   "P066",
+   "P035"
+  ],
+  [
+   "P057",
+   "P022",
+   "P062",
+   "P086"
+  ],
+  [
+   "P039",
+   "P076",
+   "P060",
+   "P093"
+  ],
+  [
+   "P025",
+   "P032",
+   "P079",
+   "P045"
+  ],
+  [
+   "P067",
+   "P061",
+   "P068",
+   "P016"
+  ],
+  [
+   "P015",
+   "P065",
+   "P009",
+   "P084"
+  ],
+  [
+   "P073",
+   "P038",
+   "P091",
+   "P054"
+  ]
+ ],
+ "play": [
+  {
+   "npc": "marta_vell",
+   "name": "Marta Vell",
+   "where": "the Lantern Gate",
+   "pretext": "buy a map of the cistern tunnels",
+   "targets": [
+    "P001",
+    "P049"
+   ]
+  },
+  {
+   "npc": "hesper_coil",
+   "name": "Hesper Coil",
+   "where": "the Glass Market",
+   "pretext": "ask about a shipment of blasting salts",
+   "targets": [
+    "P002",
+    "P021"
+   ]
+  },
+  {
+   "npc": "rosamund_quaile",
+   "name": "Rosamund Quaile",
+   "where": "the Drowned Eel",
+   "pretext": "find out who's been following the barge",
+   "targets": [
+    "P003",
+    "P022",
+    "P031"
+   ]
+  },
+  {
+   "npc": "dace_juniper",
+   "name": "Dace Juniper",
+   "where": "the Lantern Bridge",
+   "pretext": "sell a stolen painting",
+   "targets": [
+    "P004",
+    "P023",
+    "P032",
+    "P051"
+   ]
+  },
+  {
+   "npc": "rosalind_thane",
+   "name": "Rosalind Thane",
+   "where": "the Lantern Bridge",
+   "pretext": "get an opinion on a strange poison",
+   "targets": [
+    "P005",
+    "P024",
+    "P033",
+    "P052"
+   ]
+  },
+  {
+   "npc": "severin_pickering",
+   "name": "Severin Pickering",
+   "where": "the Tallow Bridge",
+   "pretext": "hire a boat for the night",
+   "targets": [
+    "P006",
+    "P025",
+    "P034",
+    "P053"
+   ]
+  },
+  {
+   "npc": "cosima_saltonstall",
+   "name": "Cosima Saltonstall",
+   "where": "the Glass Lantern",
+   "pretext": "ask about the missing Crowfeather heir",
+   "targets": [
+    "P007",
+    "P026",
+    "P035",
+    "P054"
+   ]
+  },
+  {
+   "npc": "hedda_mullion",
+   "name": "Hedda Mullion",
+   "where": "the Silent Wharf",
+   "pretext": "borrow a ghost-trap",
+   "targets": [
+    "P008",
+    "P027",
+    "P036"
+   ]
+  },
+  {
+   "npc": "runa_ivers",
+   "name": "Runa Ivers",
+   "where": "the Black Stair",
+   "pretext": "learn who's buying leviathan blood",
+   "targets": [
+    "P009",
+    "P028",
+    "P041"
+   ]
+  },
+  {
+   "npc": "xan_pallant",
+   "name": "Xan Pallant",
+   "where": "the Drowned Cistern",
+   "pretext": "get papers forged",
+   "targets": [
+    "P010",
+    "P029",
+    "P042"
+   ]
+  },
+  {
+   "npc": "fenwick_thorne",
+   "name": "Fenwick Thorne",
+   "where": "the Copper Eel",
+   "pretext": "find a buyer for a pearl mask",
+   "targets": [
+    "P011",
+    "P030",
+    "P043"
+   ]
+  },
+  {
+   "npc": "varro_hatch",
+   "name": "Varro Hatch",
+   "where": "the Drowned Market",
+   "pretext": "ask for a safe place to lie low",
+   "targets": [
+    "P012",
+    "P044"
+   ]
+  }
+ ]
+}

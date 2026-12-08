@@ -1,0 +1,47 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 25,
+    "queued:New names not in the campaign: Severos. Record them: blades note npc \"<Name>\" \"<who they are>\".": 4,
+    "armor_ready:Counting House Ledgers": 19,
+    "load:Counting House Ledgers": 19,
+    "position:desperate:standard": 7,
+    "position:risky:standard": 8,
+    "session_xp:ash": 20,
+    "stress:ash:7": 23,
+    "near_full:ledger_house_falls": 24
+  },
+  "reminder_n": 28,
+  "hook_last": {
+    "npc:greyfen": 0,
+    "clock:ledger_house_finds_the_source": 2,
+    "npc:lt_corve": 3,
+    "asset:0": 4,
+    "npc:pell_ines": 5,
+    "npc:ledger_house": 18,
+    "thread:t3": 11,
+    "fact:pell_ines:0": 20,
+    "thread:t1": 15,
+    "clock:ledger_house_falls": 13,
+    "npc:mira": 17,
+    "npc:rival_smugglers": 19,
+    "npc:nyelle": 19,
+    "clock:ilaria_publish_the_proof": 22,
+    "npc:aldo_fenn": 24
+  },
+  "n": 25,
+  "hook_keys": [
+    [
+      "clock:ilaria_publish_the_proof|[clock] Ilaria: Publish the proof 6/8"
+    ],
+    [],
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ]
+  ],
+  "warn_last": {
+    "⚠ Ash #/#: a push (+#), flashback or resist (# - highest die": 16,
+    "⚠ Ash has # stress: an indulge roll above # overindulges (lo": 22
+  },
+  "warn_n": 25,
+  "last_rotation": 19
+}

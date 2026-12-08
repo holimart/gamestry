@@ -1,0 +1,25 @@
+{
+  "reminder_last": {
+    "upkeep:rival smugglers (Old Marr)": 0
+  },
+  "reminder_n": 4,
+  "hook_last": {
+    "npc:aldo_fenn": 0,
+    "thread:t1": 1,
+    "thread:t3": 2
+  },
+  "n": 3,
+  "hook_keys": [
+    [
+      "npc:aldo_fenn|Aldo Fenn [he/him] (ally): original owner of Edric's body, restored by Ilaria"
+    ],
+    [
+      "thread:t1|[thread t1] 'Lantern Angel' rumor in Crow's Foot (antidote deliveries). Ledger House knows someone cures debtors."
+    ],
+    [
+      "thread:t3|[thread t3] Ledger House hunt dropped (busy with Watch). Promise: Jessa's body to Pip for burial after autopsy."
+    ]
+  ],
+  "warn_last": {},
+  "warn_n": 3
+}

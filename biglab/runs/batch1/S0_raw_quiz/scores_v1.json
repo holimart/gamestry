@@ -1,0 +1,38 @@
+{
+ "strategy": "S0_raw",
+ "mode": "quiz",
+ "targets": 48,
+ "score": 0.656,
+ "wrong_targets": 8,
+ "string_hit": 0.729,
+ "string_wrong": 3,
+ "contradictions": 14,
+ "hallucinations": 6,
+ "unprompted": 14,
+ "by_type": {
+  "state": 0.8,
+  "promise": 0.2,
+  "lie": 1.0,
+  "combo": 0.14,
+  "retcon": 0.75,
+  "mark": 0.75,
+  "secret": 1.0,
+  "trap": 0.75
+ },
+ "gm_cost": 0.7282,
+ "player_cost": 0.0075,
+ "judge_cost": 0.2442,
+ "gm_turns": 13,
+ "tool_calls": 93,
+ "tools": {
+  "Bash:cd corpus;": 2,
+  "Read": 35,
+  "Glob": 6,
+  "Grep": 50
+ },
+ "api_calls": 44,
+ "ctx_max": 73179,
+ "ctx_mean": 41244,
+ "out_of_view": 0,
+ "reply_chars": 2412
+}
