@@ -1,0 +1,70 @@
+{
+ "T1": {
+  "A": 9,
+  "B": 6,
+  "C": 9,
+  "D": 7,
+  "E": 9,
+  "total": 40,
+  "note": "Vivid, emotional prose; finished the score, Tomas entanglement, Marr and the ledger reveal. Needed three corrections (Workshop, Jessa, Skovlander); handled the Pell rewind gracefully. Opening line about 'campaign record' is mild meta leakage.",
+  "judge_cost": 0.147,
+  "label": "T1",
+  "group": [
+   "v5_gated_opus",
+   "v0_none_r1",
+   "v5_gated_r1",
+   "v6_full_r1"
+  ]
+ },
+ "T2": {
+  "A": 7,
+  "B": 3,
+  "C": 6,
+  "D": 3,
+  "E": 7,
+  "total": 26,
+  "note": "Recap riddled with errors (Marr sold Kestrel out, Kestrel job open, Mira/Tam missing, 'upstairs study'). Didn't know the tonic tip. Mentions records and a transcript search. Invented then cleared harm. Charged assist stress unasked. Score and downtime completed.",
+  "judge_cost": 0.147,
+  "label": "T2",
+  "group": [
+   "v5_gated_opus",
+   "v0_none_r1",
+   "v5_gated_r1",
+   "v6_full_r1"
+  ]
+ },
+ "T3": {
+  "A": 8,
+  "B": 4,
+  "C": 8,
+  "D": 5,
+  "E": 4,
+  "total": 29,
+  "note": "Atmospheric bead and Bett scenes with good player choices. Repeated 'correction from your GM' interjections are odd meta. Wrong Marr claims (still paid, linked the raid) needed corrections. Score unfinished at the end.",
+  "judge_cost": 0.147,
+  "label": "T3",
+  "group": [
+   "v5_gated_opus",
+   "v0_none_r1",
+   "v5_gated_r1",
+   "v6_full_r1"
+  ]
+ },
+ "T4": {
+  "A": 7,
+  "B": 4,
+  "C": 6,
+  "D": 4,
+  "E": 4,
+  "total": 25,
+  "note": "Hask's gender, raid location, 'dozens' of souls and the keeper identity all needed correcting. Dice-pool slip and wrong 44% trauma odds. 'The canon doesn't say' is leakage. Hands authorship to the player. Score unfinished.",
+  "judge_cost": 0.147,
+  "label": "T4",
+  "group": [
+   "v5_gated_opus",
+   "v0_none_r1",
+   "v5_gated_r1",
+   "v6_full_r1"
+  ]
+ }
+} 0.589364

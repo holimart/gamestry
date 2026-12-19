@@ -36,6 +36,10 @@ def new_table(target: str | Path, seed: str | None = "lantern_tide", from_campai
 
         name = name or seed
         import_seed(CampaignStore(camp_root), seed, name, overwrite=force)
+    # round 14: every new table gets a narration log, so the hooks capture play from the first prompt
+    from .canon.log import NarrationLog
+
+    NarrationLog(camp_root / name).init()
     sp = target / ".claude" / "settings.json"
     sp.write_text(sp.read_text(encoding="utf-8").replace("{{TABLE_DIR}}", str(target)).replace("{{CAMPAIGN}}", name),
                   encoding="utf-8")

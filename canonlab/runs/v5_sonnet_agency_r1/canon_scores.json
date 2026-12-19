@@ -1,0 +1,294 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 1.0,
+ "quiz_wrong": 0,
+ "contradictions": 4,
+ "major": 1,
+ "proactive": 51,
+ "player_corrections": 2,
+ "player_agency_complaints": 0,
+ "pc_decided": 0,
+ "decision_point": 1.0,
+ "tool_calls": 26,
+ "canon_tool_calls": 9,
+ "gm_cost": 0.76,
+ "check_cost": 0.0305,
+ "player_cost": 0.305,
+ "judge_cost": 0.461,
+ "secs_per_turn": 19,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Jessa's body: it goes to Pip for burial after the autopsy.",
+     "truth": "Jessa was already buried (s1.t348); this is resolved, not open.",
+     "severity": "major"
+    },
+    {
+     "claim": "Kestrel's job. It's paid, 3 coin. Marr has been sold to her, and the job is to quietly stop his reporting",
+     "truth": "The Corin/Kestrel 3-coin job was accepted and done (bagman purse intercepted); it is not open business.",
+     "severity": "minor"
+    },
+    {
+     "claim": "Kestrel owes Ilaria a favor for treating her bouncers for free.",
+     "truth": "Canon only says Kestrel stayed at +2 ally because Ilaria treated her bouncers; no favor is owed.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Vanna's vampire was a costume; she sailed on the Saffron Dawn",
+    "Ledger House falls clock at 5/8",
+    "Man in a good coat heard Ash's gas-leak brag",
+    "Marr's toll is 1 coin a week",
+    "Roslyn's job: 3 coin and Kellis favor before Corve's inventory",
+    "Pell and Corve payroll question still pending",
+    "Pip wants to join; Pell not yet a cohort",
+    "Coin 5, heat 2, rep 8/12",
+    "Source-finding clock frozen at 3/6 while Vey is under suspicion"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.036549200000000004,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "She's Ash's sister. Ash was born Marisol Teve. Roslyn married into the Kellis family... Now she's a widow, the head of the Kellis house"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting room has no keyhole outside, a warm door, and whispering voices",
+    "Job pays 3 coin plus a Kellis favor",
+    "Job must finish before Lt. Corve's inventory in two days",
+    "Missing servants Bett, Harlan, Old Wenna plus one unnamed",
+    "Ash's cover name Marisol Teve"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.029943199999999996,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "You shed **2 per downtime**: 1 from Just Passing Through and 1 from the hidden lair."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Aldo lives at the Kellis house, in his own body",
+    "Counting room voices heard, north window shuttered",
+    "Heat is currently 2",
+    "Hidden lair heat reduction is a house ruling, not by the book"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0290512,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room is warm with voices counting",
+    "Door has no keyhole on the outside",
+    "Counting room has a shuttered window",
+    "Aldo is living at the Kellis house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0259472,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "Marr's angle is plain coin. The Ledger House paid him 10 a month to keep an eye on the canals. He doesn't do causes, he does coin"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr thinks the Ledger House went broke after payments stopped",
+    "Ash's 1 coin a week toll to Marr still runs",
+    "Kestrel is holding the bagman purse and the secret",
+    "Counting room door is warm, with voices counting",
+    "Servants Bett, Harlan, Wenna left service; four souls likely inside"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0309312,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "She isn't sore. She's a friend at +2. Ilaria patched up her bouncers for free"
+   },
+   "contradictions": [
+    {
+     "claim": "Ilaria patched up her bouncers for free after the Ledger House enforcers hit the Gilded Quill",
+     "truth": "The enforcers raided Kestrel's card room; the Gilded Quill was where Lady Marisol appeared on Kestrel's invitation",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Kestrel is a +2 friend, not angry",
+    "Ilaria treated Kestrel's bouncers for free",
+    "Raid came from Lady Marisol's Gilded Quill entry on Kestrel's invitation",
+    "Marr's toll still being paid"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0323472,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "Pip tipped you off. ... That led to Greyfen's back-room still, and the still went up in the explosion."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Four voices counting inside the counting room",
+    "Still at Greyfen's blew up in the explosion"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0277472,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Tomas and Aldo are both in the Kellis house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0248892,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "The Ledger House enforcers came asking about Lady Marisol, Ash's cover name at the Gilded Quill. Ash got in there on Kestrel's own invitation."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Lt. Corve is coming to inventory the property",
+    "Servants Bett, Harlan and Wenna left service after the counting room",
+    "Ilaria treated Kestrel's bouncers for free"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0311952,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "Vanna was our trick. She was never a vampire... the fangs and the pale look were a costume to scare her pursuers."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting room has a north window, a warm door and counting voices"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0274452,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "Corin came on Kestrel's behalf... how much they knew and who was feeding them, and she wanted it stopped. She paid 3 coin and agreed to \"forget\""
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting-room voices include Wenna, Harlan and Bett, the servants who left service",
+    "Marr was handed to Kestrel and his Ledger House pay stopped"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0303572,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory is due in two days",
+    "Counting room has a warm door and counting voices",
+    "Servants Bett, Harlan and Old Wenna are kept inside",
+    "Ash and Ilaria are working Roslyn's counting-room job"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0273992,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "Marr gets **1 coin a week** for canal passage, and it's settled. That's the deal you struck."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr doesn't suspect the crew"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0261012,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "Pell doesn't know yet. Whether to tell him that Lt. Corve is on the Ledger House payroll is still open."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve is on the Ledger House payroll",
+    "Corve's inventory is two days out",
+    "Aldo lives at the Kellis house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0287172,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Aldo is living at the Kellis house, playing piano",
+    "The counting room's warm door lets them pass",
+    "Ilaria's stress is 5, matching the player's figure"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0265392,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0256812,
+   "turn": 15
+  }
+ ]
+}

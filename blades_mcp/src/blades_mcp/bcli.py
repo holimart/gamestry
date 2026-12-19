@@ -19,7 +19,8 @@ from .engine import split_top
 HELP = """blades - Blades in the Dark bookkeeping (campaign: -c NAME, $BLADES_CAMPAIGN, or the only one)
 Options are --name value (dashes = underscores); lists: a,b or repeat; dicts: k=v,k2=v2; flags: --push-with-special-armor
 Dice: real by default; --dice 3,5 for physical dice. Prose: --narr "..." journals it with the dice line.
-START   brief [--detail] [--checklist]      state [section]      options      ref <topic> [name]
+START   brief [--detail] [--checklist]      state [section] [--json]      options      ref <topic> [name]
+        sheet [pc]   explain <topic>   ref ability <name>   doctor   voice on|off   guard block|warn|off   narr ooc <ids>
 ROLLS   roll <pc> <action> [--pos risky] [--eff standard] [--assist ilaria] [--push dice|effect|both]
              [--bargain "..."] [--bonus 1] [--setup <pc>] [--push-with-special-armor] [--narr "..."] [--reason "..."]
              consequence on a partial/fail: [--cons "club blow"] [--harm 2] -> PENDING + the player's options
@@ -33,7 +34,8 @@ ROLLS   roll <pc> <action> [--pos risky] [--eff standard] [--assist ilaria] [--p
         group <leader> <action> <pc> [<pc>...]     resist <pc> <insight|prowess|resolve|special|normal|heavy> [--cons ".."]
         fortune <dice> <question...>
 SCORE   score start "<name>" --target "<who>" --tier 2 [--plan stealth] [--detail ".."] [--detail-bonus 1] [--intel 1]
-             [--loads ash=light,ilaria=light]     (set plan/intel BEFORE the engagement roll)
+             [--friends 1] [--loads ash=light,ilaria=medium]  (ask the player about detail/friends/intel BEFORE the roll)
+        score bonus 1 "<why>"   (a missed engagement +1d, before the first action roll: rolls it, keeps the best)
         score flashback <pc> <stress> "<what>" [--position risky]     score item <pc> "<item>"
         score position <risky> [<effect>]     score abort
         score payoff <coin> [--heat quiet|standard|loud|chaos] [--loot "ledgers,Corve's slip"] [--retire-clocks]
@@ -41,8 +43,10 @@ HARM    harm <pc> <level> "<desc>" [--resist prowess|special]       harm clear <
 CLOCKS  clock tick "<clock>" [n]    clock create "<name>" <size> [--owner ..]    clock freeze|unfreeze|complete|remove "<clock>"
 DOWN    downtime start [--with-entanglement]    downtime entanglement    downtime end
         downtime <pc> <indulge|train|recover|acquire_asset|long_term_project|reduce_heat> [--track insight] [--clock ..]
+             [--bonus 1 --reason "Roslyn helps"] [--coin 1]   downtime <pc> action "<custom>"   (aliases: vice, heal, project)
         downtime batch '[{"character":"ash","activity":"indulge"},{"character":"ilaria","activity":"train","track":"insight"}]'
-XP      advance session_end --xp ash=prowess:2 --xp ilaria=playbook:1 --crew-xp 2   (lists blockers first)
+XP      advance session_end --xp ash=playbook:2+beliefs:1@insight --why ash="<scene>" --crew-xp 2 [--dry-run]
+             (each trigger: playbook or an attribute; heritage/background = beliefs; vice/trauma = vice_trauma)
              [--waive crew_xp,npc_facts,threads,missed_xp] [--skip-narration 38.2]   (xp checks, pending and placeholders
              never waive; playbook why cites the log: "log #12: ..."; per-PC why: --characters-xp '{"ash":{"beliefs":1,"why":"..."}}')
         advance choose <pc> <trauma|ability|action|overindulge result>    advance choose <pc> --cancel [trauma]
@@ -85,6 +89,9 @@ ALIASES = {
     "narration": "narration", "cons": "consequence", "tier": "target_tier", "plan": "plan_type", "heat": "heat_profile",
     "mods": "engagement_mods", "resist_dice": "resist_dice", "ent_dice": "entanglement_dice",
     "player_resist": "player_chose_resist", "intel": "intel_bonus", "expect": "expected_dice",
+    # round 15
+    "friends": "help_bonus", "help": "help_bonus", "contacts": "help_bonus", "detail_dice": "detail_bonus",
+    "load": "loads", "dry": "dry_run", "preview": "dry_run",
 }
 
 
@@ -146,7 +153,28 @@ EXTRA_USAGE: dict[str, tuple[str, list[str]]] = {
                   ["dashboard", "dashboard --port 8800 --open"]),
     "handoff": ("handoff   (write a ~1.5k 'previously on...' to campaigns/<name>/handoff.md and print it)",
                 ["handoff", "handoff -c lantern_tide"]),
+    # round 14: canon (the append-only narration log and what indexes it)
+    "narr": ("narr <init|import|show|list|sessions|add|verify|reindex|render|ingest|claims|bootstrap|stats|ooc> ...",
+             ["narr show s1.t42 --before 2 --after 2", "narr import session.jsonl --since 2026-12-09T21:28"]),
+    "recall": ('recall "<query>" [--context N] [--k 5]   (verbatim snippets + ids; corrections first)',
+               ['recall "Marr motive coin"', 'recall "Kestrel bouncers" --context 1']),
+    "dossier": ('dossier "<npc|faction>"   (what canon says, every line cites narration ids)',
+                ['dossier "Mother Kestrel"', 'dossier Corin']),
+    "retcon": ('retcon "<wrong>" "<right>" [--ref s2.t12]   (appends a correction; the wrong text stays, marked)',
+               ['retcon "Vanna is a vampire" "Vanna wore a vampire costume; she sailed on the Saffron Dawn"',
+                'retcon "Marr is in debt" "Marr does coin: 10 a month from the Ledger House" --ref s2.t5']),
+    "ledger": ('ledger [--all] | ledger add "<text>" --who X --kind offer --ref id | ledger settle L3 "<how>"',
+               ["ledger", 'ledger add "3 coin to sell Marr out" --who Corin --kind offer --ref s1.t900']),
+    "check-draft": ('check-draft "<draft reply>" | --file F   (contradictions with canon before you send)',
+                    ['check-draft "Marr owes the Ledger House..."', "check-draft --file draft.txt"]),
+    "ideate": ('ideate "<situation>"   (ideas grounded in canon)', ['ideate "the crew meets Kestrel at dawn"',
+                                                                    'ideate "a new job from Darmot"']),
+    "audit-session": ("audit-session [N] [--model sonnet]   (errata entries for the next session)",
+                      ["audit-session", "audit-session 3 --model haiku"]),
+    "capture": ("capture [--days 3] [--dry-run] [--file session.jsonl]   (sweep sessions that played this table)",
+                ["capture --dry-run", "capture --days 7"]),
 }
+CANON_CMDS = ("narr", "recall", "dossier", "retcon", "ledger", "check-draft", "ideate", "audit-session", "capture")
 
 
 def usage_text(cmd: str) -> str:
@@ -225,6 +253,8 @@ def parse_options(tokens: list[str]) -> tuple[list[str], dict[str, Any]]:
             key = ALIASES.get(key, key)
             if key in opts and key in ("assists", "participants", "heat_extras", "tags", "links", "xp"):
                 opts[key] = f"{opts[key]},{val}"
+            elif key in opts and key == "why":
+                opts[key] = f"{opts[key]}\x1f{val}"
             else:
                 opts[key] = val
         else:
@@ -265,11 +295,21 @@ def parse_xp(spec: Any) -> dict:
                 t, n = part.split(":", 1)
             else:
                 t, n = "playbook", part
+            if "@" in n:  # round 15: beliefs:1@insight = the trigger's XP onto the insight track
+                n, tr = n.split("@", 1)
+                t = f"{t.strip()}@{tr.strip()}"
+            elif "@" in t:
+                t, tr = t.split("@", 1)
+                t = f"{t.strip()}@{tr.strip()}"
             try:
                 d[t.strip()] = d.get(t.strip(), 0) + int(n)
             except ValueError:
-                raise CliError(f"--xp amount must be a number, got '{n}'") from None
+                raise CliError(f"--xp amount must be a number, got '{n}' (form: pc=track:N, pc=trigger:N@track)") from None
     return out
+
+
+LOAD_SYN = {"medium": "normal", "med": "normal", "mid": "normal", "average": "normal", "standard": "normal",
+            "lite": "light", "low": "light", "high": "heavy", "full": "heavy", "max": "heavy"}
 
 
 def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
@@ -295,6 +335,16 @@ def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
                 args["choice"] = c
             args["cancel"] = "true"
         xp = parse_xp(args.pop("xp", None))
+        whys = args.pop("why", None)
+        per_why: dict[str, str] = {}
+        if whys is not None and args.get("op") == "session_end":
+            for w in str(whys).split("\x1f"):
+                m = re.match(r"^\s*([A-Za-z][\w-]*)\s*[=:]\s*(.+)$", w, re.S)
+                if not m:
+                    raise CliError("--why at session_end is per PC: --why ash=\"<what happened>\" (repeat per PC)")
+                per_why[m.group(1)] = m.group(2).strip()
+        elif whys is not None:
+            args["why"] = str(whys).replace("\x1f", " ")
         cx = args.get("characters_xp")
         if isinstance(cx, str) and not cx.strip().startswith("{"):
             xp = {**parse_xp(cx), **xp}
@@ -305,6 +355,9 @@ def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
             except json.JSONDecodeError as e:
                 raise CliError(f"--characters-xp is not valid JSON ({e.msg})") from None
             args["characters_xp"] = cx
+        if per_why:
+            for pc, w in per_why.items():
+                xp.setdefault(pc, {})["why"] = w
         if xp:
             merged = dict(args.get("characters_xp") or {})
             for pc, tracks in xp.items():
@@ -347,12 +400,17 @@ def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
         op = pos[0] if pos else ""
         per_op = {"start": ["op", "name"], "item": ["op", "character", "item"], "drop": ["op", "character", "item"],
                   "flashback": ["op", "character", "stress", "*description"], "position": ["op", "position", "effect"],
-                  "payoff": ["op", "coin"], "abort": ["op"]}
+                  "payoff": ["op", "coin"], "abort": ["op"], "bonus": ["op", "n", "*reason"]}
         if op not in per_op:
             raise CliError(f"score <{'|'.join(per_op)}> ...")
         _assign(per_op[op], pos, args)
         if isinstance(args.get("description"), list):
             args["description"] = " ".join(args["description"])
+        if isinstance(args.get("reason"), list):
+            args["reason"] = " ".join(args["reason"])
+        if isinstance(args.get("loads"), str) and "=" in args["loads"]:  # --loads ash=medium,ilaria=heavy
+            args["loads"] = ",".join(f"{k}={LOAD_SYN.get(v.strip().lower(), v.strip())}" for k, v in
+                                     (x.split("=", 1) for x in args["loads"].split(",") if "=" in x))
         return "score", args
     if cmd == "downtime":
         first = pos[0] if pos else ""
@@ -364,6 +422,10 @@ def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
                 args["activities"] = pos[1]
         else:
             args["op"] = "activity"
+            # round 15: downtime ash action "dose the runner" -> activity other with a description
+            if len(pos) > 2 and pos[1].lower() in ("action", "custom", "other", "scene", "free"):
+                args.setdefault("description", " ".join(pos[2:]))
+                pos = pos[:2]
             _assign(["character", "activity"], pos, args)
         return "downtime", args
     if cmd == "harm":
@@ -547,12 +609,19 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
     try:
         if ("--help" in rest or "-h" in rest) and (cmd in USAGE or cmd in EXTRA_USAGE):
             return 0, usage_text(cmd)
+        if cmd in LOCAL_CMDS:
+            return run_local(cmd, rest, store, campaign)
         if cmd == "lore":
             return run_lore(rest, store, campaign)
         if cmd == "dashboard":
             from . import dashboard
 
             return dashboard.main(rest, store, pick_campaign(store, campaign)), ""
+        if cmd in CANON_CMDS:
+            from .canon.cli import run as canon_run
+
+            name = pick_campaign(store, campaign)
+            return canon_run(store.dir(name), [cmd] + rest, table_dir=store.root.parent)
         if cmd in EXTRA_USAGE:
             return run_extra(cmd, rest, store, campaign)
         if cmd == "lint":
@@ -565,6 +634,8 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
             if cmd not in USAGE:
                 raise CliError(f"unknown command '{cmd}'")
             return 0, usage_text(cmd)
+        want_json = "--json" in rest
+        rest = [t for t in rest if t != "--json"]
         server = build_server(store, interface="cli")
         if cmd != "call":  # key=value words are options too (advance session_end crew_xp=2)
             params = {p for t in asyncio.run(server.list_tools()) for p in t.input_schema.get("properties", {})}
@@ -600,7 +671,25 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
         text = res.content[0].text if res.content else ""
         if getattr(res, "isError", False) or getattr(res, "is_error", False):
             return 1, "ERROR: " + text
-        return 0, render(text)
+        if want_json:  # round 15: machine-readable (state --json): the bare result, no text rendering
+            try:
+                obj = json.loads(text)
+            except (json.JSONDecodeError, TypeError):
+                return 0, text
+            if tool == "get_state" and isinstance(obj, dict) and "state" in obj:
+                obj = obj["state"]
+            return 0, json.dumps(obj, ensure_ascii=False, indent=1)
+        out = render(text)
+        if "campaign" in args:
+            try:  # round 14: inside Claude Code but this table's hooks are silent -> say so (once per 30 min)
+                from .canon.hooks import guard_note
+
+                g = guard_note(store, args["campaign"])
+                if g:
+                    out += "\n" + g
+            except Exception:  # noqa: BLE001
+                pass
+        return 0, out
     except CliError as e:
         u = usage_text(cmd)
         return 2, f"ERROR: {e}" + (f"\n{u}" if u else "")
@@ -680,3 +769,164 @@ def shell_split(line: str) -> list[str]:
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ round 15: local helper commands
+LOCAL_USAGE: dict[str, tuple[str, list[str]]] = {
+    "doctor": ("doctor   (is this session at the table? hooks, campaign, table settings, dashboard)", ["doctor", "doctor"]),
+    "explain": ("explain <topic>   (a rule in plain words: engagement, push, resist, armor, heat, xp, stash, ...)",
+                ["explain engagement", "explain heat"]),
+    "sheet": ("sheet [pc]   (character sheet: stress, harm, armor, actions, XP, abilities)", ["sheet ash", "sheet"]),
+    "voice": ("voice on|off|status   (may the GM give the PCs words and small actions?)", ["voice off", "voice on"]),
+    "guard": ("guard block|warn|off|status   (stop a roll the player didn't pick)", ["guard block", "guard warn"]),
+}
+LOCAL_CMDS = tuple(LOCAL_USAGE)
+EXTRA_USAGE.update(LOCAL_USAGE)
+
+
+def _feat_of(state: dict) -> dict:
+    from . import data as gamedata
+    from . import features as feats
+
+    return feats.resolve(gamedata.load("rules").get("features"), (state.get("config") or {}).get("features"))
+
+
+def run_local(cmd: str, rest: list[str], store, campaign: str | None) -> tuple[int, str]:
+    from . import data as gamedata
+
+    if cmd == "explain":
+        from .explain import explain
+
+        st = None
+        try:
+            st = store.load(pick_campaign(store, campaign))
+        except Exception:  # noqa: BLE001
+            pass
+        return 0, explain(" ".join(rest).strip() or None, gamedata.rules_config(), st)
+    name = pick_campaign(store, campaign)
+    if cmd in ("voice", "guard"):
+        flag = "gm_voices_pcs" if cmd == "voice" else "player_roll_guard"
+        arg = (rest[0].lower() if rest else "status")
+        if arg in ("status", "get", "?"):
+            f = _feat_of(store.load(name))
+            v = f.get(flag)
+            text = (f"voice: {'on - the GM may voice PCs and narrate small PC actions' if v else 'off - the GM never voices or moves a PC'}"
+                    if cmd == "voice" else f"guard: {v} (block = a roll the player didn't pick is stopped; warn = noted; off)")
+            return 0, text
+        if cmd == "voice":
+            if arg not in ("on", "off", "true", "false", "yes", "no"):
+                raise CliError("voice on|off|status")
+            val: Any = arg in ("on", "true", "yes")
+        else:
+            if arg not in ("block", "warn", "off"):
+                raise CliError("guard block|warn|off|status")
+            val = arg
+        code, out = run(["-c", name, "configure", "--set", f"{flag}={str(val).lower() if isinstance(val, bool) else val}"],
+                        store)
+        if code:
+            return code, out
+        return 0, (f"voice {'on: the GM may give the PCs short lines and small actions' if val is True else 'off: the GM never voices or moves a PC'}"
+                   if cmd == "voice" else f"guard {val}") + " (saved for this campaign)"
+    if cmd == "sheet":
+        return 0, sheet(store.load(name), rest[0] if rest else None)
+    return doctor(store, name)
+
+
+def sheet(state: dict, who: str | None) -> str:
+    chars = state.get("characters") or {}
+    pcs = [c for c in chars.values() if not who or who.lower() in (c["id"], c["name"].lower(), str(c.get("alias") or "").lower())]
+    if not pcs:
+        raise CliError(f"no character '{who}' (have: {', '.join(c['name'] for c in chars.values())})")
+    attrs = {"insight": ("hunt", "study", "survey", "tinker"), "prowess": ("finesse", "prowl", "skirmish", "wreck"),
+             "resolve": ("attune", "command", "consort", "sway")}
+    out = []
+    for c in pcs:
+        a = c.get("actions") or {}
+        harm = c.get("harm") or {}
+        hl = "; ".join(f"L{k} {', '.join(v)}" for k, v in harm.items() if v) or "none"
+        armor = c.get("armor") or {}
+        abil = ", ".join(x["name"] if isinstance(x, dict) else str(x) for x in c.get("abilities") or [])
+        xp = c.get("xp") or {}
+        out.append(f"{c['name']} ({c.get('playbook')}){' aka ' + c['alias'] if c.get('alias') else ''} - stress "
+                   f"{c.get('stress', 0)}/9, trauma {c.get('trauma', 0)} {c.get('traumas') or ''}".rstrip())
+        out.append(f"  harm: {hl} | healing {c.get('healing', 0)}/4 | armor {'used' if armor.get('armor_used') else 'ready'}, "
+                   f"special {'spent' if armor.get('special_used') else 'ready'}")
+        for at, acts in attrs.items():
+            rating = sum(1 for x in acts if a.get(x))
+            out.append(f"  {at.title()} {rating} (xp {xp.get(at, 0)}/6): " + "  ".join(
+                f"{x} {'●' * a.get(x, 0)}{'○' * (4 - a.get(x, 0))}" for x in acts))
+        out.append(f"  playbook xp {xp.get('playbook', 0)}/8 | abilities: {abil or '-'}")
+        vice = c.get("vice") or {}
+        vtxt = f"{vice.get('type')} ({vice.get('purveyor')})" if isinstance(vice, dict) else str(vice)
+        out.append(f"  vice: {vtxt} | stash {c.get('stash', 0)} | pending: {len(c.get('pending') or [])}")
+    crew = state.get("crew") or {}
+    if crew and not who:
+        out.append(f"Crew {crew.get('name')}: tier {crew.get('tier')} {crew.get('hold')} | coin {crew.get('coin')} | "
+                   f"rep {crew.get('rep')}/12 | heat {crew.get('heat')} | wanted {crew.get('wanted')} | xp {crew.get('xp')}/8")
+    return "\n".join(out)
+
+
+def doctor(store, name: str) -> tuple[int, str]:
+    """Is this session at the table? Lines start with OK / !! (needs a fix) / -- (info)."""
+    import socket
+
+    table = store.root.parent
+    cwd = Path.cwd().resolve()
+    lines = []
+    bad = 0
+
+    def ok(cond: bool, good: str, fix: str) -> None:
+        nonlocal bad
+        lines.append(f"OK {good}" if cond else f"!! {fix}")
+        bad += 0 if cond else 1
+
+    at_table = cwd == table.resolve() or table.resolve() in cwd.parents
+    ok(at_table, f"running in the table dir ({table})",
+       f"this shell is in {cwd}, not the table ({table}). Exit Claude and run: cd {table} && claude "
+       f"(or keep this conversation: cd {table} && just resume <session-id>)")
+    settings = table / ".claude" / "settings.json"
+    hooks: dict = {}
+    try:
+        hooks = json.loads(settings.read_text(encoding="utf-8")).get("hooks", {})
+    except (OSError, json.JSONDecodeError):
+        pass
+    ok(bool(hooks), f"table hooks configured ({', '.join(sorted(hooks))})", f"no hooks in {settings}")
+    pre = json.dumps(hooks.get("PreToolUse", []))
+    ok("pre_bash" in pre, "roll guard hook installed (PreToolUse)",
+       f"roll guard hook missing: add PreToolUse Bash -> blades_hook.sh pre_bash in {settings}")
+    if os.environ.get("CLAUDECODE"):
+        play = os.environ.get("BLADES_PLAY", "") not in ("", "0", "false", "no")
+        lines.append("OK play session (started with just play / just resume): the story is being saved" if play else
+                     "-- dev session (plain claude): nothing is saved to the story. To play: exit, then just play")
+        try:
+            hs = json.loads((store.dir(name) / "hook_state.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            hs = {}
+        import time
+
+        age = time.time() - float(hs.get("last_prompt_ts", 0) or 0)
+        if play:
+            ok(age < 30 * 60, "hooks fired in the last 30 min (narration is being captured)",
+               "the table's hooks have not fired recently: this Claude session was probably started outside the table")
+    else:
+        lines.append("-- not inside Claude Code (hook check skipped)")
+    try:
+        jf = (table / "justfile").read_text(encoding="utf-8")
+        ok("lore.just" in jf, "lore recipes imported", f"`just lore` missing: import lore.just in {table / 'justfile'}")
+    except OSError:
+        lines.append(f"!! no justfile in {table}")
+        bad += 1
+    st = store.load(name)
+    f = _feat_of(st)
+    lines.append(f"-- campaign {name}: session {(st.get('session') or {}).get('n', 1)}, phase {st.get('phase')}")
+    lines.append(f"-- table settings: voice {'on' if f.get('gm_voices_pcs') else 'off'} (just voice on|off), "
+                 f"guard {f.get('player_roll_guard')} (just guard block|warn|off)")
+    ok((store.dir(name) / "narration").exists(), "narration log present (recall / dossier / check-draft work)",
+       "no narration log: just narr init")
+    try:
+        with socket.create_connection(("127.0.0.1", 8777), timeout=0.3):
+            lines.append("OK dashboard running: http://127.0.0.1:8777")
+    except OSError:
+        lines.append("-- dashboard not running (optional): just dashboard")
+    lines.append("All good." if not bad else f"{bad} thing(s) to fix (see !! lines).")
+    return (1 if bad else 0), "\n".join(lines)

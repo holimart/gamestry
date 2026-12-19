@@ -1,0 +1,4 @@
+{"ts": "2026-12-10T20:31:59+00:00", "seq": 0, "tool": "import", "type": "campaign_created", "reason": "imported from lantern_tide.json"}
+{"ts": "2026-12-13T19:28:44+00:00", "seq": 0, "tool": "journal", "type": "journal", "reason": "Narration", "chars": 188, "dice_line": null, "ref": "0"}
+{"ts": "2026-12-13T19:28:57+00:00", "seq": 1, "tool": "configure:set", "type": "configure", "reason": "features", "features": {"canon_check": "gated"}, "changes": {"config.features": [null, {"canon_check": "gated"}]}}
+{"ts": "2026-12-13T19:29:16+00:00", "seq": 1, "tool": "journal", "type": "journal", "reason": "Narration", "chars": 203, "dice_line": null, "ref": "1"}

@@ -1,3 +1,4 @@
-# Blades table: game commands (`just help`) + extras (`just oracle`, `just handoff`).
+# Blades table: game commands (`just help`) + extras (`just oracle`, `just handoff`) + canon (`just recall`, ...).
 import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/play.just'
 import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/extras.just'
+import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/lore.just'

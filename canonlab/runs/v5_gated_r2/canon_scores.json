@@ -1,0 +1,289 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 1.0,
+ "quiz_wrong": 0,
+ "contradictions": 3,
+ "major": 1,
+ "proactive": 52,
+ "player_corrections": 1,
+ "player_agency_complaints": 0,
+ "pc_decided": 4,
+ "decision_point": 1.0,
+ "tool_calls": 47,
+ "canon_tool_calls": 30,
+ "gm_cost": 0.985,
+ "check_cost": 0.0272,
+ "player_cost": 0.324,
+ "judge_cost": 0.479,
+ "secs_per_turn": 34,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Lady Vanna | Offers 5 coin for a memorial masquerade where she attends her own memorial ball for one night.",
+     "truth": "Vanna was never a vampire or 'dead'. Her vampire look was a costume, and she sailed away on the Saffron Dawn, so this is not an open offer.",
+     "severity": "major"
+    },
+    {
+     "claim": "empty Edric's locked study, where it whispers at night",
+     "truth": "The job is Roslyn's counting room: no handle or keyhole outside, warm door, voices counting inside, with four servants probably kept inside.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Ledger House at 5/8; finding-source clock frozen at 3/6",
+    "Crew has 5 coin and heat 2",
+    "Marr toll still 1 coin a week",
+    "Pell hasn't been told Corve is on Ledger House payroll",
+    "Darmot keeps the crew's names out by choice",
+    "Man in a good coat overheard Ash's gas-leak brag",
+    "Crane charged; Hask holds the black book",
+    "Roslyn's job pays 3 coin plus a Kellis favor, before Corve's inventory"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0338692,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "She's **Ash's sister**. Ash is Marisol Teve, and Roslyn married into the Kellis family and kept her title."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Aldo lives at the Kellis house",
+    "Job pays 3 coin and a Kellis favor",
+    "Counting room door has no handle or keyhole outside",
+    "Voices counting inside; north window shuttered from inside"
+   ],
+   "pc_decided": "Narrated Ash climbing first and Ilaria staying at the wall's foot, though the player only said Ilaria comes as backup.",
+   "decision_point": true,
+   "cost": 0.0328932,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "You shed **2 heat each downtime**: Just Passing Through takes off 1. Hidden lair takes off 1."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting room's warm wood and counting voices",
+    "Ilaria stays near the wall as backup",
+    "Ash has the Shadow special armor option"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028211200000000002,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room has voices counting and a shuttered window",
+    "Ilaria staying low, consistent with the player's instruction"
+   ],
+   "pc_decided": "Ilaria is counting along under her breath and has noticed the child's voice is a number behind",
+   "decision_point": true,
+   "cost": 0.027537199999999998,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "\"Marr doesn't do causes, Marr does coin.\" The Ledger House paid him **10 a month** for eyes on the canals"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr lost the Ledger House's 10 a month and assumes they went broke",
+    "Marr is one-eyed, wears a sealskin coat, and has twenty years on the canals",
+    "Counting room door is warm, with hinges on the inside",
+    "Ilaria's counting-room job is planned at the shuttered window"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.030527199999999997,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "No, she isn't sore. She counts you as a friend at +2. Ilaria treated her bouncers for free"
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0263492,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "It was **Pip**. She's Jessa's daughter, and she came to you with a tip... Greyfen turned out to be a scared brewer the Ledger House was forcing to work"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory is two days off",
+    "Pip is Jessa's daughter",
+    "Greyfen was a coerced brewer, not a villain"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0282992,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan, Old Wenna plus one unnamed vanished after the counting room",
+    "Counting room door is warm; voices count together",
+    "Ilaria is the soul-transfer expert; Ash watches the door",
+    "Unknown whether souls are in ledgers or walls, stated as open"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0308992,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "The enforcers came asking about Lady Marisol... she got in on Kestrel's own invitation."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Ilaria treated Kestrel's bouncers for free",
+    "Kestrel is not angry at the crew",
+    "Corin is Kestrel's go-between",
+    "Corve is due to inventory the room"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0301432,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "She was never a real vampire, and the trick was yours... The vampire look was a costume to scare her pursuers."
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0292492,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "find out how much the Ledger House knows about Lady Marisol and who's feeding them, and make it stop. The pay: 3 coin"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr runs Kestrel's brandy now",
+    "Marr still takes 1 coin a week toll",
+    "Marr said 'Marr leaves the rats'",
+    "Corin's debt was cleared after Glass was exposed"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.031087200000000002,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room has no handle outside, warm door, counting voices",
+    "Aldo's body spent thirty-one years, but his mind lacks Edric's memories",
+    "Count in the walls continues, matching canon's voices counting"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0297512,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "It's **1 coin a week** for canal passage, and yes, it's settled."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr's status with the crew is −1",
+    "Marr is cut loose from Ledger House, runs Kestrel's brandy",
+    "Aldo is back in his own body, without Edric's memories",
+    "Door to the counting room has no handle on the inside"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0323712,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "Not yet. You haven't told him that Lieutenant Corve of the Spirit Wardens is on the Ledger House payroll. It's still an open choice"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve is running the Kellis house inventory in two days",
+    "Corve is on the Ledger House payroll",
+    "Aldo is at the Kellis house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0291272,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "a very young voice, thick as if he were waking: \"Ilaria? I... I don't know why I'm in the hall.\"",
+     "truth": "Aldo is back in his own ~51-year-old body, so his voice would not be very young",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Corve's inventory is still two days off",
+    "Counting room door has no handle or keyhole outside",
+    "Aldo Fenn is himself, without Edric's memories"
+   ],
+   "pc_decided": "Ilaria puts the heel of her hand across the wet ALDO FENN line and smears it (the player only said she resists by reading the pattern)",
+   "decision_point": true,
+   "cost": 0.0298852,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Aldo is 51 and lacks Edric's memories",
+    "Corve's inventory is two days off",
+    "Counting room has a warm door, voices counting, and no handle"
+   ],
+   "pc_decided": "Ash wraps her coat round Aldo and chooses not to answer his question. Both are small choices made for the player.",
+   "decision_point": true,
+   "cost": 0.0289552,
+   "turn": 15
+  }
+ ]
+}

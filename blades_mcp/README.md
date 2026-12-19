@@ -89,7 +89,7 @@ mcp__blades__configure(campaign='lantern_tide', op='reset')
 | `rotation_phases` | `["downtime"]` | phases where a neglected NPC/thread may rotate in |
 | `rotation_every` | `5` | at most one rotation per N responses |
 | `auto_apply` | `true` | master switch for the auto_* rules below |
-| `auto_passive_heat` | `true` | passive heat reduction (lair features) when the entanglement is rolled |
+| `auto_passive_heat` | `true` | passive heat reduction (lair features), once per downtime: at the entanglement roll, or at downtime start / the first activity when no entanglement is pending (round 14 fix) |
 | `auto_upkeep` | `true` | charge upkeep at downtime start |
 | `auto_desperate_xp` | `true` | desperate roll marks attribute XP |
 | `auto_engagement_tier_gap` | `true` | engagement dice adjusted by crew tier vs target tier |
@@ -117,6 +117,13 @@ mcp__blades__configure(campaign='lantern_tide', op='reset')
 | `session_brief_detail` | `false` | session_brief long form by default |
 | `response_format` | `"json"` | json = compact one-line JSON / text = plain lines |
 | `verbosity` | `"terse"` | convenience preset: terse / full (sets maxes, next_options, diff, detail) |
+| `narration_capture` | `true` | hooks append player prompts and full GM replies to the append-only narration log (only when `narration/` exists) |
+| `capture_guard` | `true` | `just` commands inside Claude Code warn once per 30 min when no prompt was captured for 15 min (hooks not running) |
+| `recall_inject` | `false` | UserPromptSubmit injects dossiers of the entities the player named (cited by narration id) |
+| `recall_inject_max` | `3` | max entities injected per prompt |
+| `canon_check` | `"off"` | off / errata (post-hoc check of every reply, correction next turn) / gated (GM checks drafts naming known NPCs; post-hoc fallback) / full (check every draft) / ideate (full + ideator/grounder) |
+| `errata_inject` | `true` | errata (checker/auditor) reach the GM on the next prompt / SessionStart |
+| `compact_reinject` | `true` | after a compaction, SessionStart re-injects dossiers of the NPCs in the current scene |
 
 `auto_apply` is a master switch for all `auto_*` flags. With `auto_trauma` off, stress caps at 9 and the GM is told
 trauma is due. With `auto_downtime_start` off, payoff returns to free play (no upkeep / entanglement until
@@ -410,6 +417,58 @@ Preset `dashboard` (flag `dashboard_mode`, default off): chat responses carry 1 
 
 Tests: `tests/test_round13.py`.
 
+## Round 14: canon (the append-only source narration and everything that indexes it)
+
+Everything indexes one immutable log per campaign: `campaigns/<c>/narration/narration.jsonl` (+ `HEAD`, rendered
+`sessions/sN.md`). Each entry: stable id `s<session>.t<turn>`, speaker (player/gm/dice/system), verbatim text,
+timestamp, session, source (file, uuid, promptId), and a sha256 hash chain (`prev`, `h`). The log is never rewritten:
+corrections are new entries (`kind` retcon/errata) that point at the ids they correct. `narr verify` and `lint`
+(also the post-write hook on a hand edit) report edits, deletions, reorders and a truncated tail (HEAD). Derived and
+rebuildable: the FTS5 paragraph index (`narration/index.sqlite`, `narr reindex`), lore facts (source = narration id),
+the open-business ledger (`canon/ledger.jsonl`, event-sourced add/settle/reopen), rendered session files.
+All canon features are inert until `narration/` exists (`just new-table` creates it; old tables opt in with
+`narr init` or `narr bootstrap`).
+
+| Command (`just …` / `blades …`) | What |
+|---|---|
+| `narr import FILE [--since T --until T] [--turns A-B] [--session N]` | claude-session .jsonl (prompts, the full GM turn incl. text between tool calls, 🎲 dice lines), chat .md (`## PLAYER/GM/DICE`), .txt (`Player:`/`GM:`). Idempotent (uuid/promptId/content-hash keys; forks dedupe) |
+| `narr show ID [--before N --after N]`, `narr list`, `narr sessions`, `narr stats`, `narr add`, `narr render` | read the log; context windows around any id |
+| `recall "<query>" [--context N]` | verbatim passages with ids, CORRECTIONS first (and ⚠ on retracted hits), facts, open business; "Canon is silent: offer options or ask" when nothing matches |
+| `dossier "<name>"` | per-NPC: NOT TRUE notes, attitude timeline, voice/intro quote, knows/wants, offers/debts, first and latest mention, each cited by id |
+| `retcon "<wrong>" "<right>" [--ref id]` | appends a correction (finds the id when not given) + a `not_true` lore fact |
+| `ledger [add/settle/reopen/reconcile]` | open business: offers, promises, debts, favors (cited) |
+| `check-draft "<draft>"` / `--file` | D1: draft → checker → `CONTRADICTION`/`UNSUPPORTED` lines with canon quotes + ids, or OK |
+| `ideate "<situation>"` | D2: ideator (3 directions) + grounder (keeps what canon supports, cites ids) |
+| `audit-session [N]` | H: LLM audit of a session; errata entries; the next SessionStart injects them |
+| `capture [--days 3] [--file F] [--dry-run]` | B: sweeper; imports play that happened outside the table dir (turns running game `just`/`blades` commands for this table, plus 2 turns after) |
+| `narr ingest [--llm] [--session N]`, `narr claims` | C/E: LLM extraction of facts/attitudes/voice/offers with narration ids; claims of new GM turns vs canon |
+| `narr bootstrap SRC[@since[..until]]... [--retcons F] [--ledger F] [--llm]` | J: migration: import, index, apply known retcons + ledger, (extract), render, verify |
+
+LLM backend (LLM-agnostic): `BLADES_LLM_CMD` (any command that reads the prompt on stdin and prints the answer) or the
+default `claude -p --model haiku` (`BLADES_LLM_MODEL` overrides). Costs of checks are logged to `narration/checks.jsonl`.
+
+Hooks (table template): UserPromptSubmit stores the prompt verbatim (`p:<prompt_id>`), catches up the previous turn,
+delivers errata (waits ≤25 s for a pending background check), adds the canon rule once per session (gated/full/ideate)
+and, with `recall_inject`, dossiers of the entities the player named. Stop stores the full GM turn and, with
+`canon_check` errata/gated (no `check-draft` this turn, a known name in the reply), starts a background check whose
+CONTRADICTIONs become errata; the next turn opens with a short in-fiction correction. PreCompact stores every turn;
+SessionStart(source=compact) re-injects dossiers of the NPCs in the scene, plus pending errata and open business.
+`.claude/agents/canon-checker.md` is the subagent form of the checker. MCP (opt-in, nothing removed):
+`BLADES_EXTRA_TOOLS=canon` adds `recall`, `narr_show`, `dossier`, `retcon`, `ledger`, `check_draft`.
+Dashboard: canon search with expandable context (`/api/recall`, `/api/narr`), Open business, Corrections, an NPC
+dossier on click (`/api/dossier`).
+
+Template play/CLAUDE.md gained "Table manners" (beats, no off-screen resolution unless skip/montage, end on a
+decision point, never decide/roll for PCs, recall before asserting, recaps cite open business) and a style anchor of
+two verbatim session-1 exchanges; the blades-gm skill gained a Canon section.
+
+Bug fix (I): passive heat was only applied inside the entanglement roll, so a downtime without a score never shed
+heat. It now applies once per downtime: at the entanglement roll, or at downtime start / the first activity when no
+entanglement is pending. `test_rules::test_indulge_lowest_attribute_and_overindulge` was updated (it had encoded the
+bug: heat now drops 2 → 0 at downtime start, so the brag ends at 2, not 4).
+
+Evaluation: [`canonlab/RESULTS.md`](../canonlab/RESULTS.md). Tests: `tests/test_round14.py` (30).
+
 ## Run
 
 ```bash
@@ -443,7 +502,7 @@ mcp__blades__advance`) and always call them by their full mcp__blades__ name."**
 ## Tests
 
 ```bash
-cd blades_mcp && uv run pytest -q      # 480 tests
+cd blades_mcp && uv run pytest -q      # 510 tests
 ```
 
 - `tests/test_dice.py`: 0d, crit, manual dice validation, seeded RNG.

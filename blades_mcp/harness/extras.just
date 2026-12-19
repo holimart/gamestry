@@ -9,3 +9,47 @@ oracle *args:
 # write a ~1.5k "previously on..." to campaigns/<name>/handoff.md (for a fresh GM session)
 handoff *args:
     @"{{extras_bin}}" handoff "$@"
+
+# ---- canon (round 14): the append-only narration log and what indexes it (inert until `just narr init`)
+#   just recall "Marr coin"          verbatim snippets + ids (corrections first)
+#   just dossier "Mother Kestrel"    what canon says about an NPC, every line cites ids
+#   just narr show s1.t313 --before 2 --after 1
+#   just retcon "<wrong>" "<right>" [--ref id]      just ledger [add|settle ...]
+#   just check-draft "<draft>"       just ideate "<situation>"      just audit-session [N]
+#   just capture [--dry-run]         just narr bootstrap <sources...>   (migration)
+
+# verbatim canon search: just recall "Marr coin" [--context 1]
+recall *args:
+    @"{{extras_bin}}" recall "$@"
+
+# NPC/faction dossier from canon: just dossier "Old Marr"
+dossier *args:
+    @"{{extras_bin}}" dossier "$@"
+
+# narration log: just narr show <id> | import | list | sessions | verify | reindex | render | ingest --llm | bootstrap
+narr *args:
+    @"{{extras_bin}}" narr "$@"
+
+# append a correction: just retcon "<wrong>" "<right>" [--ref s2.t8]
+retcon *args:
+    @"{{extras_bin}}" retcon "$@"
+
+# open business: just ledger | ledger add "<text>" --who X --kind offer --ref id | ledger settle L3 "<how>"
+ledger *args:
+    @"{{extras_bin}}" ledger "$@"
+
+# check a draft reply against canon before sending: just check-draft "<draft>"
+check-draft *args:
+    @"{{extras_bin}}" check-draft "$@"
+
+# ideas grounded in canon: just ideate "<situation>"
+ideate *args:
+    @"{{extras_bin}}" ideate "$@"
+
+# between-session audit -> errata entries: just audit-session [N] [--model sonnet]
+audit-session *args:
+    @"{{extras_bin}}" audit-session "$@"
+
+# sweep recent Claude Code sessions that played this table (also outside it): just capture [--dry-run]
+capture *args:
+    @"{{extras_bin}}" capture "$@"

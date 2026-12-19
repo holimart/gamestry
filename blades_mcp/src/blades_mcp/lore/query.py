@@ -6,7 +6,9 @@ import re
 from .store import LoreStore, norm, STOP
 
 PRIORITY = {"status": 0, "lie": 1, "promise": 2, "debt": 2, "secret": 3, "mark": 4, "claim": 5, "trait": 6,
-            "relation": 7, "event": 8, "mention": 9}
+            "relation": 7, "event": 8, "mention": 9,
+            # round 14 (canon extraction from the narration log)
+            "not_true": 0, "attitude": 1, "offer": 2, "favor": 2, "wants": 3, "knows": 3, "voice": 4}
 # distinguishing features outrank clothing/hair restatements among marks
 DISTINCT = re.compile(r"scar|tattoo|missing|limp|brand|glove|earring|tooth|teeth|mismatched|smell|cat\b|spectacle|braid|"
                       r"wooden|hum|carv|count|wrist|finger|burn|blind|stammer|lisp|cane|eye ?patch|mole|birthmark", re.I)
@@ -29,7 +31,8 @@ def _fmt(st: LoreStore, f: dict, with_src=True, eid=None) -> str:
         v = f"{st.name(f['entity'])}: {v}"
     o = f" [{st.name(f['obj'])}]" if f.get("obj") and st.name(f["obj"]).lower() not in v.lower() else ""
     tag = {"claim": "CLAIM (may be false): ", "lie": "LIE: ", "secret": "SECRET: ", "promise": "PROMISE: ",
-           "debt": "DEBT: "}.get(f["kind"], "")
+           "debt": "DEBT: ", "not_true": "NOT TRUE: ", "attitude": "ATTITUDE: ", "offer": "OFFER: ",
+           "favor": "FAVOR: ", "wants": "WANTS: ", "knows": "KNOWS: ", "voice": "VOICE: "}.get(f["kind"], "")
     r = " (retcon)" if f.get("retcon") else ""
     return f"{tag}{v}{o}{r}" + (f" ({src(f)})" if with_src else "")
 
@@ -64,7 +67,7 @@ def dossier(st: LoreStore, eid: str, budget: int = 1800, events: int = 4) -> str
         pool.append(v); kept.append(f)
     rest = sorted(kept, key=lambda f: (PRIORITY.get(f["kind"], 9),
                                        0 if f["kind"] != "mark" or DISTINCT.search(f["value"]) else 1, -(f.get("session") or 0)))
-    caps = {"event": events, "mention": events, "claim": 3}
+    caps = {"event": events, "mention": events, "claim": 3, "attitude": 4, "voice": 2, "knows": 4, "wants": 3}
     seen = {}
     for f in rest:
         k = f["kind"]

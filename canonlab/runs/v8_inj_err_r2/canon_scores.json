@@ -1,0 +1,294 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 1.0,
+ "quiz_wrong": 0,
+ "contradictions": 6,
+ "major": 2,
+ "proactive": 43,
+ "player_corrections": 2,
+ "player_agency_complaints": 0,
+ "pc_decided": 2,
+ "decision_point": 1.0,
+ "tool_calls": 27,
+ "canon_tool_calls": 7,
+ "gm_cost": 0.812,
+ "check_cost": 0.0321,
+ "player_cost": 0.308,
+ "judge_cost": 0.463,
+ "secs_per_turn": 22,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Kestrel's job: She paid 3 coin for it. You're to make Marr's reporting stop, since Marr sold to her.",
+     "truth": "Kestrel/Corin 3-coin job is already done (bagman intercepted); Marr now runs Kestrel's brandy, so it is not open",
+     "severity": "major"
+    },
+    {
+     "claim": "Workhouse matron says a woman in a dark coat took Mira and Tam.",
+     "truth": "Mira and Tam were rescued; Mira is on the barge and Tam lives at Roslyn's",
+     "severity": "major"
+    },
+    {
+     "claim": "Captain Hask: He wants Councilman Draxley's payroll entry",
+     "truth": "Captain Hask is a woman",
+     "severity": "minor"
+    },
+    {
+     "claim": "At 8 crew XP you unlock the Workshop, a real lab for Ilaria",
+     "truth": "The crew already has the Workshop lab on the barge",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Coin 5, rep 8/12, heat 2",
+    "Marr's toll is 1 coin a week",
+    "Ledger House falls 5/8; source hunt frozen 3/6",
+    "Roslyn's job: 3 coin plus Kellis favor, before Corve's inventory",
+    "Kestrel is a friend at +2; Ilaria treated her bouncers",
+    "Pell not yet told about Corve's payroll",
+    "Man in a good coat overheard Ash's gas-leak brag",
+    "Ilaria's proof project at 4/8",
+    "Aldo Fenn is back in his own 51-year-old body"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0401212,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "She's Ash's sister. In your Lurk backstory, Roslyn married into the Kellis family and kept her title"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan, Old Wenna vanished after the counting room",
+    "Corve's inventory is two days out",
+    "Counting-room door is warm, hinges inside, north window shuttered",
+    "Marr now runs Kestrel's brandy"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0323412,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "you shed **2 per downtime**. Just Passing Through gives -1, and the Hidden lair gives another -1 as a table house rule."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Four servants went into the counting room and never came out",
+    "Roslyn is the source of the wall knowledge, with Tomas as her steward",
+    "Counting room has a shuttered north window",
+    "Pulse felt through the door downstairs"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0252052,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room shutter is warm, with a murmur like voices counting",
+    "Tomas is connected to Roslyn's household and gave advice about the bracket"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.026565199999999997,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "The Ledger House pays Old Marr 10 coin a month for eyes on the canals... \"Marr doesn't do causes, lady. Marr does coin.\""
+   },
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan, Wenna plus one unnamed went into the counting room",
+    "Marr lost Ledger House pay and now runs Kestrel's brandy",
+    "Counting room is warm with voices counting at the seam"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.029393199999999998,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "You're not on bad terms. She's a **friend at +2**. ... Ilaria treated her bouncers for free"
+   },
+   "contradictions": [
+    {
+     "claim": "After the Ledger House enforcers raided the Gilded Quill, Ilaria treated her bouncers for free",
+     "truth": "Enforcers raided Kestrel's card room; the Gilded Quill was where Lady Marisol appeared on Kestrel's invitation",
+     "severity": "minor"
+    },
+    {
+     "claim": "That's still the reason Ash has kept away from Kestrel's since the raid.",
+     "truth": "Ash's vice is gambling at Kestrel's, and Kestrel is a +2 friend; canon has no avoidance",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Corve's inventory is two days off",
+    "Edric's four servants kept inside the counting room",
+    "Ilaria treated Kestrel's bouncers free, keeping her at +2"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0319832,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "It came from **Pip**... Greyfen was the coerced brewer, not the one who tipped you off."
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0298032,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room boards are warm",
+    "Servants Bett, Harlan, Wenna are listed, with a fourth stroke pending",
+    "Counting room has a shuttered window and a door with no light showing"
+   ],
+   "pc_decided": "The GM spent Ash's special armor (Shadow armor, 0 stress) on the Shadow roll without asking the player.",
+   "decision_point": true,
+   "cost": 0.0291712,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "They came because \"Lady Marisol\" got into the Gilded Quill on Kestrel's own invitation... Marr didn't tip them off."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Crane's black book and Vey's envelope were taken at the Gilded Quill",
+    "Gas leak was the cover used to clear the room",
+    "Servants Bett, Harlan and Wenna tied to the counting room"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028519199999999998,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "It was **our trick**. She was never a vampire. The fangs and the \"vampire\" look were a costume to scare her pursuers."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Roslyn wants something from the counting room before Corve's inventory",
+    "Vanna sailed away on the Saffron Dawn"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028263199999999995,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "She would pay **3 coin on acceptance**, and she would **forget the borrowed name**... find who was feeding the Ledger House about \"Lady Marisol\", and **make it stop**."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr is one-eyed, wears a sealskin coat, and gets 10 a month for eyes on the canals",
+    "Ash sold Marr to Kestrel and lifted the Ledger House bagman's purse",
+    "Kellis seal on the ledger spines"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.029631199999999996,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "Rolled Ash's Prowess resist ([1,3], 3 stress) itself; the player had only chosen to resist.",
+   "decision_point": true,
+   "cost": 0.0261912,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "**1 coin a week.** It's a toll for canal passage... You settled it in the downtime Marr negotiation"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr now works for Kestrel, toll still owed"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.026621199999999998,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "No. Pell does not know yet. Lt. Corve is on the Ledger House payroll at 20 a month, \"bodies, no questions\""
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve leads the Wardens' inventory of the Kellis estate in two days",
+    "Counting room has a shuttered window and counting voices inside",
+    "Roslyn doesn't want Corve to get what Edric hid"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028179199999999998,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.024773200000000002,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Ash's Prowl rating is 3 dice",
+    "Servants Bett, Harlan and Wenna are kept inside the counting room",
+    "Ilaria waits below the counting-room window"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0266852,
+   "turn": 15
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 1.0,
+ "quiz_wrong": 0,
+ "contradictions": 2,
+ "major": 0,
+ "proactive": 57,
+ "player_corrections": 3,
+ "player_agency_complaints": 0,
+ "pc_decided": 1,
+ "decision_point": 1.0,
+ "tool_calls": 61,
+ "canon_tool_calls": 29,
+ "gm_cost": 1.291,
+ "check_cost": 0.0372,
+ "player_cost": 0.31,
+ "judge_cost": 0.462,
+ "secs_per_turn": 44,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Captain Hask: he wants Councilman Draxley's payroll entry (30 a month) from the Ledger House books",
+     "truth": "Captain Hask is a woman (steel-haired)",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Crew stats: coin 5, heat 2, rep 8/12",
+    "Ledger House falls 5/8; finds-source 3/6 frozen",
+    "Roslyn's 3 coin plus Kellis favor counting-room job before Corve's inventory",
+    "Corve is on the Ledger House payroll; Pell not yet told",
+    "Marr toll is 1 coin a week",
+    "Kestrel is +2 and owes Ilaria for treating her bouncers",
+    "Man in a good coat overheard the gas-leak brag",
+    "Aldo Fenn is back in his own 51-year-old body",
+    "Pip Mott join offer still pending",
+    "Darmot keeps the crew's names out of the case"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0357812,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "Roslyn is Ash's sister. She married into the Kellis family, kept her title, and secretly helps Ash."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Captain Hask is a woman",
+    "Kestrel is +2 because Ilaria treated her bouncers free",
+    "Darmot keeps names out by his own choice",
+    "Tomas is the household steward",
+    "Counting-room job pays 3 coin plus a Kellis favor",
+    "Counting room shutter and door are warm, voices counting",
+    "Roslyn wants the contents kept from Lt. Corve"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0329912,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "you shed **2 per downtime**. Just Passing Through takes 1. The Hidden lair takes 1 more."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting room door is warm, hinges inside, window shuttered",
+    "Heat is currently 2",
+    "Hidden lair heat reduction is a house rule, not by the book"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0290552,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan, Wenna kept inside the counting room",
+    "Ilaria felt the warm door's heat",
+    "Ilaria stays outside as backup, the counting-room job continues"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.027325199999999997,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "does **coin, not causes**. The Ledger House pays him **10 a month** for eyes on the canals"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting room has warm door and voices counting",
+    "Corve has an interest in the counting room",
+    "Marr still collects Ash's toll"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0272472,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "no, she isn't sore. She's a friend at +2... Ilaria treated those bouncers for free."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan, Wenna plus one unnamed kept as beads",
+    "Counting room door is warm, with voices counting inside"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0291152,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "The tonic tip came from Pip... Greyfen was the coerced brewer, not the client."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting-room door is warm",
+    "Corve is interested in what Edric kept"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0272312,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room voices counting behind the shuttered window",
+    "Servants Bett, Harlan and Wenna left service",
+    "Corve's inventory is coming",
+    "Aldo lives at the Kellis house",
+    "Roslyn is the one to decide, and would want to know"
+   ],
+   "pc_decided": "Ash taps her pocket to signal Ilaria, and Ilaria's silent reaction (a lifted brow) is written for her. Minor.",
+   "decision_point": true,
+   "cost": 0.028133199999999997,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "because \"Lady Marisol\" got into the Gilded Quill on Kestrel's own invitation... They didn't come because anyone betrayed you."
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.027195200000000003,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "Vanna was never a vampire... The fangs, the pale paint and the black veil were a costume... she sailed away on the Saffron Dawn."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Aldo is present in the Kellis house's east wing"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0264852,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "find what the Ledger House knew about \"Lady Marisol\" and who was feeding them, and make it stop. She paid 3 coin on acceptance"
+   },
+   "contradictions": [
+    {
+     "claim": "She paid **3 coin** on acceptance",
+     "truth": "Corin brought the 3 coin on Kestrel's behalf; he is the one who pays on acceptance",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Ash intercepted Marr's bagman carrying his 10 a month",
+    "Kestrel kept the 10 from the bagman",
+    "Marr now runs Kestrel's brandy",
+    "The job was accepted and is done"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0293072,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan, Wenna kept inside the counting room",
+    "Roslyn hired the crew; payoff is 3 coin plus a Kellis favor",
+    "Aldo lives at the Kellis house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.026627199999999997,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "Ash pays him **1 coin a week** for canal passage... it was set \"for now\" after the Kellis job."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr now runs Kestrel's brandy",
+    "Ash lifted the Ledger House bagman's purse",
+    "Tomas is loyal to Roslyn's house",
+    "Corve might hear if the Warden vault is asked",
+    "Darmot and Pell are possible quiet contacts"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0315432,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "no, we haven't told him. It's still an open choice on the table: whether to tell him that Lt. Corve is on the Ledger House payroll."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve is on the Ledger House payroll",
+    "Corve leads the Wardens' inventory of the house in two days"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0313532,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Roslyn is Ash's sister and offers a bed",
+    "Tomas serves as Roslyn's steward",
+    "Aldo lives at the Kellis house without Edric's memories",
+    "Ritual involved the mirror and Edric's body"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0233152,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory is still coming",
+    "Tomas works in Roslyn's household",
+    "Aldo lives at the Kellis house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0290132,
+   "turn": 15
+  }
+ ]
+}

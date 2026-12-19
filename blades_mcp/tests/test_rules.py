@@ -310,7 +310,8 @@ def test_indulge_lowest_attribute_and_overindulge(eng):
     assert r["overindulge"] and r["stress_after"] == 0
     assert eng.char("ash")["pending"][-1]["type"] == "overindulge"
     out = eng.choose_advance("ash", "brag")
-    assert out["heat"]["new"] == 4
+    # round 14: start_downtime (no score) now applies passive heat first (2 -> 0), so brag lands on 0: +2
+    assert out["heat"]["new"] == out["heat"]["old"] + 2 == 2
 
 
 def test_indulge_equal_to_stress_is_not_overindulge(eng):

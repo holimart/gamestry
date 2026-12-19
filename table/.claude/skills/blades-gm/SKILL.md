@@ -5,6 +5,16 @@ description: Blades in the Dark rules and `just` command reference for running t
 
 # Blades GM quick reference
 
+## Canon (the verbatim narration log; ids like s1.t313)
+- `just recall "Marr coin Ledger House"` → verbatim passages + ids, CORRECTIONS first, facts, open business.
+  `--context 1` adds the neighbouring turns. Expand a hit: `just narr show s1.t313 --before 2 --after 1`.
+- `just dossier "Mother Kestrel"`: attitude (and why), voice, wants/knows, open business, first + latest appearance.
+- `just ledger` (open offers/debts/promises) · `just ledger add "<text>" --who Corin --kind offer --ref s3.t4` ·
+  `just ledger settle L3 "paid in full" --ref s3.t9`.
+- `just retcon "<wrong>" "<right>" [--ref s2.t8]`: the player corrected a fact; the wrong text stays, marked.
+- Before a reply that names known NPCs (if the table uses canon checks): `just check-draft "<draft>"` → fix, then send.
+- If canon is silent: offer options or ask; don't invent motives, family or debts for known NPCs.
+
 ## Rolls
 - **Action roll**: dice = action rating (+1 assist, +1 push for 2 stress or special armor, +1 devil's bargain).
   Highest die: 6 success, 4-5 partial (success + consequence), 1-3 fail + consequence; two 6s = crit. 0 dice: 2d keep lowest.

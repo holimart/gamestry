@@ -97,6 +97,7 @@ The defaults are the tested recommendation.
 - **Headless comparisons A–H:** [`playtest/eval/`](playtest/eval), write-up [`comparison.md`](playtest/eval/comparison.md).
 - **Live-play simulator:** [`playtest/eval/sim/simulate.py`](playtest/eval/sim/simulate.py). Variants are selected with `python3 simulate.py <variant> <run_dir>`, with `GM_MODEL` and `SCENARIO` env vars. Batches 1–4, with blind judge files `judge_story*.md` and audits `audit_bookkeeping*.md`.
 - **Big-campaign memory lab:** [`biglab/`](biglab), with [`RESULTS.md`](biglab/RESULTS.md) and the lore add-on source [`biglab/blades_lore/`](biglab/blades_lore). The add-on is merged into blades_mcp.
+- **Canon lab (round 14):** [`canonlab/`](canonlab), with [`RESULTS.md`](canonlab/RESULTS.md). It tests the append-only narration log, recall, dossiers, injection and canon checks on the real campaign, using a canon quiz and a player bot that knows canon.
 - **Summary of everything:** [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 
 Cost note: play runs on the Claude subscription. `total_cost_usd` is an API-price estimate used only as a usage proxy, and with `--resume` it is cumulative.
@@ -110,6 +111,7 @@ docs/EXPERIMENTS.md        ← full experiment log (story scores, cost per sessi
 table/                     ← LIVE campaign table (play here)
 blades_mcp/                ← helper toolkit (engine, CLI, MCP, hooks, dashboard, lore, tests)
 biglab/                    ← big-campaign memory lab (synthetic world, strategies, checker)
+canonlab/                  ← round-14 canon lab (bootstrapped table copy, quiz key, sim, judge, runs)
 playtest/                  ← original playtest transcript, story-so-far, eval runs + simulator
 status.md                  ← historical hand-kept state (pre-toolkit)
 ideation.md                ← early board-game ideation (unused)

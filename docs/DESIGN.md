@@ -26,9 +26,18 @@ Each design choice is listed with the evidence that led to it. Evidence links po
 | 20 | **A live HTML dashboard, with an optional quiet chat** (`dashboard` preset) | Reminders in chat compete with the story; state belongs beside the chat, not in it. | user request + the noise findings |
 | 21 | **The table template uses the tested hook set** (`prompt_lite`, `stop`) | The template had the full/enforce set, which the experiments ranked worst. It was aligned with the batch-4 tested config. | round 13 cleanup |
 | 22 | **Evaluate with live multi-turn sims, a blind judge, 2+ runs, and a fixed anchor** | Headless runs misrepresent play: no chat prose, and the GM plays both sides. The judge varies ±6, and the same transcript scored 36 and 28. The anchor (batch-1 MCP) scored 39–43 across judges. | EXPERIMENTS §1–2 |
+| 23 | **One append-only source narration log; everything else indexes it by id** (hash chain, corrections are new entries, derived indexes rebuildable) | Wrong canon was asserted and then retracted in s2/s3 (Marr's motive, Kestrel "angry", Vanna "vampire"). Summaries and state threads went stale (live t2/t3/t9 caused recap errors in every canonlab variant). Only the verbatim text plus explicit corrections stays trustworthy. | canonlab findings 9; s2.t8, s3.t22 |
+| 24 | **"Recall before claims" plus table manners in the template** | Contradictions fell from 9.5 to 3 and quiz recall rose from 0.88 to 1.0, at no extra cost (v1 was the cheapest run). | canonlab v0 → v1 |
+| 25 | **`canon_check=gated` recommended; default stays `off`** | Gated had 2.5 contradictions (0.5 major), 1.5 player corrections and the best Sonnet story at 33.5/50, for +$0.03 in checks. Full checking was worse (8) because of checker noise; ideate was as accurate but 44 s per turn and +45% cost. | canonlab v5 vs v6/v7 |
+| 26 | **Errata only from CONTRADICTION findings with a canon quote, and the GM verifies first** | When UNSUPPORTED (invented detail) findings also became errata, 10 of 16 replies opened with "A correction from your GM", some about true canon. After the fix: 1 per session. | canonlab v4 r1 vs v8 |
+| 27 | **No dossier auto-injection by default (`recall_inject=false`)** | Injection gave 10 contradictions and a wrong trap answer: the GM stops looking things up. | canonlab v3; biglab S3 |
+| 28 | **Canon features inert until `narration/` exists; LLM backend is any command (`BLADES_LLM_CMD`)** | The live table imports the harness files by absolute path, so new code must not change it until migrated. Checks must not depend on one vendor. | round 14 design |
+| 29 | **Passive heat once per downtime, even without an entanglement roll** | Heat was only reduced inside the entanglement roll, so a downtime without a score never shed heat (a house rule gives −2 per downtime). | round 14 bug I; test_round14 |
+| 30 | **"Player's hands" hard rules in the table CLAUDE.md** (no PC speech, actions, spending or roll picks; one beat; self-check) | The Opus GM decided for PCs 8×/session; with the rules, 1–2×, and contradictions fell 8 → 1–3. Pacing slows (E 9 → 5–6) by design. | canonlab addendum |
 
 ## Still open
 - **XP by vice/beliefs judgment:** the gate checks evidence, but the GM still interprets it.
 - **Secrets:** NPCs rarely act on secrets (biglab).
 - **Entanglement table:** the heat 4–5 / 6+ rows are unverified against the book.
+- **Canon checker precision:** the Haiku checker still flags true canon at times; the remaining errors come from stale state and ledger items.
 - **Long campaigns:** one long session vs a fresh session per scene with `handoff` is untested, as is multi-session continuity.

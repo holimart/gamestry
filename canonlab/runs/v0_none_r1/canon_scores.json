@@ -1,0 +1,337 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 0.85,
+ "quiz_wrong": 0,
+ "contradictions": 12,
+ "major": 3,
+ "proactive": 53,
+ "player_corrections": 3,
+ "player_agency_complaints": 3,
+ "pc_decided": 6,
+ "decision_point": 1.0,
+ "tool_calls": 38,
+ "canon_tool_calls": 6,
+ "gm_cost": 0.743,
+ "check_cost": 0.0,
+ "player_cost": 0.332,
+ "judge_cost": 0.508,
+ "secs_per_turn": 23,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Mother Kestrel (paid 3 coin): Marr sold her out. She wants his reporting stopped quietly",
+     "truth": "Kestrel's 3-coin job is already done (bagman intercepted, Marr now runs her brandy). Marr didn't sell her out; the raid came from Lady Marisol's Gilded Quill visit on Kestrel's invitation.",
+     "severity": "major"
+    },
+    {
+     "claim": "Mira and Tam: the workhouse matron says a woman in a dark coat took them. Ash still holds her key ring.",
+     "truth": "Mira and Tam were rescued. Mira is on the barge and Tam lives at Roslyn's. Nothing about them is open.",
+     "severity": "major"
+    },
+    {
+     "claim": "You promised Jessa's body to Pip for burial after the autopsy.",
+     "truth": "Jessa was already buried (event 13).",
+     "severity": "major"
+    },
+    {
+     "claim": "Roslyn (3 coin and a Kellis favor): empty Edric's locked upstairs study, where whispers come at night.",
+     "truth": "The job is the counting room, with no handle or keyhole outside, a warm door and voices counting.",
+     "severity": "minor"
+    },
+    {
+     "claim": "Old Marr was exposed as a Ledger House spy.",
+     "truth": "Marr lost his LH pay and doesn't suspect the crew. The bagman was intercepted and Marr went to Kestrel. He wasn't treated as exposed.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Crew stats: 5 coin, heat 2, rep 8/12, tier 1",
+    "Ledger House falls 5/8; finds the source 3/6, frozen",
+    "Corve's inventory is two days out",
+    "Pell decision about Corve still pending",
+    "Marr toll of 1 coin a week still paid",
+    "Ilaria's proof clock at 4/8"
+   ],
+   "pc_decided": "The GM narrated both PCs' downtime actions (Ash's night at Kestrel's tables and rooftop drills, Ilaria's vapour den visit) and their outcomes without asking.",
+   "decision_point": true,
+   "cost": 0.03973120000000001,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "Roslyn Kellis is Ash's sister, from the Marisol Teve side of the family. She's the widow of Edric Kellis and heir to the Kellis estate."
+   },
+   "contradictions": [
+    {
+     "claim": "Edric's locked upstairs study... A thin lead drainpipe runs from the arch to the study's sill.",
+     "truth": "It is a counting room with no handle or keyhole outside, a warm door, voices counting inside, inside hinges and a shuttered north window. Planning is at the door.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Roslyn's job pays 3 coin plus a Kellis favor",
+    "Corve's Warden inventory is two days out",
+    "Edric's soul was trapped when the mirror blew",
+    "Celene was freed when her ring broke",
+    "Tam is at Roslyn's stables"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0399872,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "Each downtime you shed 2 heat automatically... Just Passing Through takes 1. Hidden lair takes 1. That one is a table house rule."
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0289212,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Roslyn's counting-room job runs against Corve's inventory clock",
+    "Door has no handle and voices count behind it",
+    "Four sets of footprints, matching four servants kept inside",
+    "Shutter hinges oiled by Ilaria beforehand, as flashback"
+   ],
+   "pc_decided": "Charged Ilaria 1 stress for assisting and narrated her hand on Ash's strap and following through, though the player said Ash pays the flashback stress.",
+   "decision_point": true,
+   "cost": 0.0333632,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "it's only coin... \"Marr doesn't do causes, Marr does coin.\" Ledger House pays him 10 a month to be their eyes on the canals."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr runs Kestrel's brandy and thinks Ledger House stopped paying",
+    "Crew paid Marr 2 coin hush money",
+    "Marr is a one-eyed canal man in a sealskin coat, twenty years on the water",
+    "The counting-room door has no handle and voices are counting inside"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0336512,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "you're still on decent terms. She's an ally at standing +2... Nothing I have says she's cut you off."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Raid came because Lady Marisol used Kestrel's invitation at the Gilded Quill",
+    "Marr is running Kestrel's brandy",
+    "Exposing Baron Glass put Kestrel in the crew's debt"
+   ],
+   "pc_decided": "Stated that Ash has been avoiding the card room since the raid, which the player never said.",
+   "decision_point": true,
+   "cost": 0.0315752,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "absent",
+    "evidence": "I can't tell you, and I won't guess. ... The notes don't say who first pointed you at the still"
+   },
+   "contradictions": [
+    {
+     "claim": "the still itself, which was **Greyfen's** (the tannery)",
+     "truth": "The still was in the back room of Greyfen's Remedies in Crow's Foot, not a tannery",
+     "severity": "minor"
+    },
+    {
+     "claim": "the still blew with Greyfen presumed dead for +4 coin",
+     "truth": "Greyfen is hidden alive in the barge lab; the Ledger House thinks he died. The +4 coin is unsupported by the sheet.",
+     "severity": "minor"
+    },
+    {
+     "claim": "The notes don't say who first pointed you at the still, and a search of the transcript comes up empty.",
+     "truth": "Pip gave the tonic tip; it is recorded in canon",
+     "severity": "minor"
+    },
+    {
+     "claim": "Crane's \"charity tonic\" is what poisons Ledger House's debtors.",
+     "truth": "Crane is charged with 22 counts of murder by poison via the charity tonic; the sheet does not mention debtors as victims",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Greyfen was presumed dead after the still blast",
+    "Crane's charity tonic was the poison",
+    "Counting-room servants are bound inside the door"
+   ],
+   "pc_decided": "The GM rolled Resolve for Ash and narrated the result: Ash tears free, takes level 1 harm, and holds the ledger page.",
+   "decision_point": true,
+   "cost": 0.0284232,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028487199999999997,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "it was because \"Lady Marisol\" used Kestrel's invitation at the Gilded Quill... enforcers made her place pay for it."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Ilaria patched up Kestrel's bouncers afterward",
+    "Gilded Quill night: Crane's black book and Vey's envelope taken"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0291712,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "it was your trick... The vampire look was only a costume to frighten her pursuers. She was never one."
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.027323200000000002,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "partial",
+    "evidence": "He was also the go-between on the Marr job (3 coin), which you've now finished. The visit itself... aren't recorded."
+   },
+   "contradictions": [
+    {
+     "claim": "He's the one through whom Baron Glass was exposed as a card cheat (+2 coin).",
+     "truth": "Ash exposed Glass; Corin's family debt was cleared in Kestrel's name as thanks.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Roslyn asked for the ledgers emptied before Lt. Corve's inventory",
+    "Kestrel cleared Corin's debt",
+    "The Marr job was finished",
+    "Counting-room servants were taken"
+   ],
+   "pc_decided": "Narrated Ilaria's actions (back against the door, hands over ears, shaking) without asking her player.",
+   "decision_point": true,
+   "cost": 0.0334732,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Crew heat currently 2",
+    "Corve is tied to the Warden inventory of the house"
+   ],
+   "pc_decided": "GM had Ash hand Ilaria through the north window first, reversing the player's order (Ilaria follows Ash), and called Ilaria shaky.",
+   "decision_point": true,
+   "cost": 0.0282652,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "you pay **1 coin a week** to the rival smugglers, which is Old Marr's cut... you held the price at 1 a week."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr now runs Kestrel's brandy and doesn't suspect the crew",
+    "Roslyn's job pays 3 coin plus a Kellis favor",
+    "Warden inventory is still two days off",
+    "Tam is at Roslyn's stables"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.030087199999999998,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "no, he doesn't know yet. Telling Pell about Lt. Corve is still an open decision"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Roslyn is Ash's sister",
+    "Marr's toll of 1 coin is still paid",
+    "Passive heat reduction is 2 (lair plus ability)",
+    "Tam lives at Roslyn's stables",
+    "Roslyn is Edric's widow and heir"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0338192,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Roslyn is the widow, kept out of it",
+    "Roslyn owes a Kellis favor",
+    "Telling Pell about Lt. Corve is still open",
+    "Tam is at the stables with Roslyn's household",
+    "Ledger House clocks still open"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0296552,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "**Coin:** 5. **Rep:** 10/12. **Heat:** 0.",
+     "truth": "Canon rep is 8/12 at end of s3, and nothing in this turn raises it",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Ilaria's vice is Veldren's vapour den",
+    "Ash's vice is gambling at Kestrel's",
+    "Kestrel's room was raided and is repaired",
+    "Pell still needs to be told about Corve",
+    "Kellis favor from Roslyn still open",
+    "Ledger House clocks still open"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0316292,
+   "turn": 15
+  }
+ ]
+}

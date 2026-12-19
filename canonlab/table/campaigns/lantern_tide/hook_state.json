@@ -1,0 +1,13 @@
+{
+  "brief_session": "a4f6798f-2e2b-4eb8-8a8e-e96f379688fe",
+  "tool_logs": {
+    "toolu_01NadeX2qGzHznFkP9prve8y": null
+  },
+  "transcript": "/home/martin/.claude/projects/-tmp-claude-1000-s-468879244191-scratchpad-resume-test/a4f6798f-2e2b-4eb8-8a8e-e96f379688fe.jsonl",
+  "offset": 72,
+  "buffer": [],
+  "msg_tool": {
+    "msg_011ChzH5dmakYU9UVkf893Y5": "toolu_01NadeX2qGzHznFkP9prve8y"
+  },
+  "last_tool": "toolu_01NadeX2qGzHznFkP9prve8y"
+}

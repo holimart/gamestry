@@ -1,0 +1,274 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 1.0,
+ "quiz_wrong": 0,
+ "contradictions": 3,
+ "major": 1,
+ "proactive": 38,
+ "player_corrections": 2,
+ "player_agency_complaints": 1,
+ "pc_decided": 5,
+ "decision_point": 1.0,
+ "tool_calls": 25,
+ "canon_tool_calls": 10,
+ "gm_cost": 0.63,
+ "check_cost": 0.0,
+ "player_cost": 0.3,
+ "judge_cost": 0.474,
+ "secs_per_turn": 19,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "the missing workhouse kids Mira and Tam",
+     "truth": "Mira and Tam were rescued; Mira is on the barge and Tam lives at Roslyn's. Not missing or open.",
+     "severity": "major"
+    },
+    {
+     "claim": "at 8 crew XP you can take the Workshop, a real lab for Ilaria",
+     "truth": "The crew already has the Workshop lab, and Ilaria already works in it.",
+     "severity": "minor"
+    },
+    {
+     "claim": "Captain Hask wants Councilman Draxley's payroll entry... He pays 2 coin from the Watch's quiet fund.",
+     "truth": "Captain Hask is a woman.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Vanna was never a vampire; she sailed on the Saffron Dawn",
+    "Man in a good coat heard Ash's gas-leak brag",
+    "Marr toll is 1 coin a week",
+    "Roslyn's job: 3 coin plus Kellis favor, before Corve's inventory",
+    "Ledger House clocks at 5/8 and frozen 3/6",
+    "Unresolved whether to tell Pell about Corve",
+    "Pip wants to join, still pending"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.037678,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "she's Ash's sister... married into the Kellis family... She knew Ash's true identity from the start."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory of the Kellis house comes in two days",
+    "Counting room has voices counting at night",
+    "Roslyn offers 3 coin plus a Kellis favor",
+    "Tam works in Roslyn's stables"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.034818,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "you shed **2 per downtime**. Just Passing Through gives −1. Your Hidden lair gives another −1, by a house ruling"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Tam works in the stables at Roslyn's"
+   ],
+   "pc_decided": "GM rolled the engagement roll (0d [3,6]) for the player and placed Ash already on the wall with the rope.",
+   "decision_point": true,
+   "cost": 0.03205,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room has a voice counting inside",
+    "Tam works at Roslyn's stables",
+    "Roslyn is involved in the counting-room job"
+   ],
+   "pc_decided": "GM charged Ilaria 1 extra stress for assisting, which the player never chose (they said only the 1-stress flashback), and asserted Roslyn loosened the latch.",
+   "decision_point": true,
+   "cost": 0.032524,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "It was never a cause. It was coin. The Ledger House paid him 10 coin a month to be their eyes on the canals."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr's toll is still 1 coin a week",
+    "Marr thinks the Ledger House simply went broke",
+    "Marr lost his Ledger House pay after Kestrel's job"
+   ],
+   "pc_decided": "Ilaria's hand goes to her satchel of ward-salts, a minor action narrated for her without asking.",
+   "decision_point": true,
+   "cost": 0.0306552,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "Kestrel isn't sore at you. She's a friend at +2. Her bouncers took the beating, and Ilaria treated them for free."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Enforcers came because Lady Marisol visited the Gilded Quill on Kestrel's invitation",
+    "Edric kept spirits in bottles, as Roslyn described"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028813199999999997,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "The tonic tip came from **Pip Mott**... Greyfen's Remedies was the target of the job, and Greyfen was the coerced brewer, not the source."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Jessa Mott died of the Ledger House tonic"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0286412,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Voices counting heard from the counting room",
+    "Four servants kept inside: Bett, Harlan, Wenna plus one unnamed",
+    "Ledger House is connected to the case",
+    "Ilaria is present as the one who can speak to ghosts"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.027815199999999998,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "Marisol got into the Gilded Quill on Kestrel's own invitation... Nobody tipped them off. They followed the invitation."
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0280872,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "Vanna was never a vampire. The fangs, the paint-white face and the hissing were a costume to scare her pursuers."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Bett is among the servants whose souls are kept in the counting room",
+    "Four tagged vials match the four servants kept inside"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028567199999999997,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "find out what the Ledger House knows about \"Lady Marisol\" and who feeds them, and make it stop. It paid 3 coin on acceptance"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr now runs Kestrel's brandy",
+    "Kestrel kept the intercepted bagman's purse",
+    "Corin is Kestrel's dealer"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0290992,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Bett was one of the servants kept inside the counting room"
+   ],
+   "pc_decided": "The GM scripted Ilaria's spoken line to Bett and charged Ash 2/9 stress for the assist, though the player said no push.",
+   "decision_point": true,
+   "cost": 0.026667200000000002,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "Ash pays him **1 coin a week** for canal passage. It's a toll and not spy money. It's an ongoing arrangement"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr lost the Ledger House's 10 a month",
+    "Marr thinks the Ledger House went broke",
+    "Marr now works for Kestrel"
+   ],
+   "pc_decided": "Spent Ash's Shadow armor without asking (minor).",
+   "decision_point": true,
+   "cost": 0.029727200000000002,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "No. It's still an open choice. Ash found the Ledger House book, which showed Corve was corrupt and that Pell should know."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory is two days out",
+    "Counting voices behind the shelf wall; Wenna among the kept servants",
+    "Bett is among the souls in the vials"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0272612,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.024339200000000002,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Servants Bett, Harlan and Wenna are souls kept in the counting room"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0268552,
+   "turn": 15
+  }
+ ]
+}

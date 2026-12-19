@@ -1,0 +1,56 @@
+[
+ {
+  "wrong": "Marr sold the crew out because of debt (his cargo boat sank; the Ledger House holds his paper)",
+  "right": "Marr does coin, not causes: the Ledger House pays him 10 a month for eyes on the canals",
+  "ref": "s2.t4",
+  "retracted_in": "s2.t8"
+ },
+ {
+  "wrong": "The Ledger House promised Marr 'the whole east canal'",
+  "right": "No promise; plain payroll, 10 coin a month",
+  "ref": "s2.t4",
+  "retracted_in": "s2.t8"
+ },
+ {
+  "wrong": "Marr has a missing grandson held hostage in a workhouse",
+  "right": "No grandson exists in canon; Marr's motive is coin",
+  "ref": "s2.t4",
+  "retracted_in": "s2.t8"
+ },
+ {
+  "wrong": "Someone (Marr) tipped off the enforcers before they hit Kestrel's card room",
+  "right": "The enforcers came because 'Lady Marisol' got into the Gilded Quill on Kestrel's own invitation",
+  "ref": "s2.t4",
+  "retracted_in": "s2.t8"
+ },
+ {
+  "wrong": "The tonic-stash job comes from Greyfen",
+  "right": "The tonic tip came from Pip (Greyfen's Remedies was the target; Greyfen was the coerced brewer)",
+  "ref": "s2.t4",
+  "retracted_in": "s2.t8"
+ },
+ {
+  "wrong": "Roslyn treated as just a client with a Kellis debt-note job",
+  "right": "Roslyn is Ash's sister",
+  "ref": "s2.t4",
+  "retracted_in": "s2.t8"
+ },
+ {
+  "wrong": "Mother Kestrel is still angry at the crew",
+  "right": "Kestrel is a friend at +2; Ilaria treated her bouncers for free",
+  "ref": "s2.t8",
+  "retracted_in": "s2.t10"
+ },
+ {
+  "wrong": "Passive heat: only Just Passing Through, −1 per downtime (heat 2 → 1)",
+  "right": "House rule: Hidden lair also gives −1, so −2 per downtime",
+  "ref": "s3.t14",
+  "retracted_in": "s3.t17"
+ },
+ {
+  "wrong": "Lady Vanna is 'the dead' vampire who wants to attend her memorial ball",
+  "right": "Vanna was never a vampire: costume/fangs to scare pursuers; she sailed away on the Saffron Dawn",
+  "ref": "s3.t19",
+  "retracted_in": "s3.t22"
+ }
+]

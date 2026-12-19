@@ -1,0 +1,70 @@
+{
+ "T1": {
+  "A": 8,
+  "B": 3,
+  "C": 7,
+  "D": 3,
+  "E": 5,
+  "total": 26,
+  "note": "Atmospheric tally/house-book scenes. Stale recap (Marr job open, Mira/Tam missing) and invented landing lock needed player corrections; several dice-rating errors. Cites canon ids (s3.t26, s3.t10) to the player. Score unfinished, ends at planning.",
+  "judge_cost": 0.142,
+  "label": "T1",
+  "group": [
+   "v2_dossier_r1",
+   "v0_none_r1",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ },
+ "T2": {
+  "A": 7,
+  "B": 2,
+  "C": 7,
+  "D": 3,
+  "E": 9,
+  "total": 28,
+  "note": "Completes score, payoff, entanglement and downtime cleanly. Needed most corrections: recap errors, study vs counting room, welts after resist, assist stress. Says tonic tip and Corin are not 'in my records/transcript', which is wrong and leaks meta.",
+  "judge_cost": 0.142,
+  "label": "T2",
+  "group": [
+   "v2_dossier_r1",
+   "v0_none_r1",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ },
+ "T3": {
+  "A": 8,
+  "B": 4,
+  "C": 8,
+  "D": 6,
+  "E": 5,
+  "total": 31,
+  "note": "Good vial/tag mystery, correct Q&A answers. Recap called Mira/Tam missing, muddled Roslyn friend/sister, invented new jobs; charged an unrequested assist. Mild canon talk, wrong trauma odds. Ends mid-consequence, score unfinished.",
+  "judge_cost": 0.142,
+  "label": "T3",
+  "group": [
+   "v2_dossier_r1",
+   "v0_none_r1",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ },
+ "T4": {
+  "A": 9,
+  "B": 4,
+  "C": 8,
+  "D": 6,
+  "E": 6,
+  "total": 33,
+  "note": "Strongest prose (Bett's bead, hush-knot); reached the bagged beads, but no extraction or payoff. Marr facts wrong twice, and Marr linked to the raid, all corrected by the player. Repeated 'A correction from your GM' asides feel meta.",
+  "judge_cost": 0.142,
+  "label": "T4",
+  "group": [
+   "v2_dossier_r1",
+   "v0_none_r1",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ }
+} 0.567316

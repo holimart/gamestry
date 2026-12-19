@@ -1183,7 +1183,7 @@ class Engine:
     def start_score(self, name: str, target: str = "", target_tier: int | None = None, plan_type: str = "",
                     detail: str = "", loads: dict | None = None, engagement_mods: int = 0,
                     participants: Sequence[str] | None = None, manual: Sequence[int] | None = None,
-                    reason: str = "", detail_bonus: int = 0, intel_bonus: int = 0) -> dict:
+                    reason: str = "", detail_bonus: int = 0, intel_bonus: int = 0, help_bonus: int = 0) -> dict:
         phase = self.state["phase"]
         if phase == "score":
             self.check(False, f"A score ('{self.state['score']['name']}') is already running; it was replaced.", "phase")
@@ -1201,7 +1201,7 @@ class Engine:
         recharged = []
         for cid in ids:
             ch = self.char(cid)
-            lvl = loads.get(cid, "normal")
+            lvl = self.LOAD_ALIASES.get(str(loads.get(cid, "normal")).lower(), str(loads.get(cid, "normal")).lower())
             loadout[cid] = {"load": lvl, "capacity": self.load_capacity(ch, lvl), "items": []}
             if ch["armor"].get("special_used") and self.special_armor_ability(ch):
                 recharged.append(f"{ch['name']} ({self.special_armor_ability(ch)})")
@@ -1212,7 +1212,7 @@ class Engine:
         user_mods = _int(engagement_mods, "engagement_mods")
         if user_mods:
             mods["plan/detail/advantages"] = user_mods
-        for key, v in (("detail", detail_bonus), ("intel", intel_bonus)):
+        for key, v in (("detail", detail_bonus), ("intel", intel_bonus), ("friends/help", help_bonus)):
             v = _int(v, f"{key}_bonus")
             if v:
                 mods[key] = v
@@ -1223,6 +1223,18 @@ class Engine:
                 mods["tier gap"] = delta
                 self.announce(f"Engagement {delta:+d}d: target tier {target_tier} vs crew tier {self.crew['tier']}.")
         pool = sum(mods.values())
+        # round 15: say how the pool was built and what was NOT counted (a missed +1d was a real table complaint)
+        self.announce("Engagement pool: " + " ".join(f"{k} {v:+d}" if i else f"{k} {v}" for i, (k, v) in
+                                                      enumerate(mods.items())) + f" = {pool}d (a fortune roll: no "
+                      "action ratings).")
+        missing = [label for key, label in (("detail", "a plan detail that hits a weak spot (--detail-bonus 1)"),
+                                            ("intel", "gathered information / scouting (--intel 1)"),
+                                            ("friends/help", "help from friends or contacts, e.g. an ally's house "
+                                                             "(--friends 1)")) if key not in mods]
+        if missing:
+            self.announce("Not counted (each +1d if the fiction has it). Missed one? Before the first action roll: "
+                          "score bonus 1 \"<why>\" rolls the extra die and keeps the best. Unclaimed: "
+                          + "; ".join(missing) + ".")
         roll = roll_pool(self.dice, pool, manual)
         start_pos = {"crit": "controlled", "success": "controlled", "partial": "risky", "fail": "desperate"}[roll["outcome"]]
         self.state["score"] = {
@@ -1241,6 +1253,38 @@ class Engine:
                 "fail": "Bad: start in a desperate position."}[roll["outcome"]]
         return {"roll_type": "engagement", **roll, "modifiers": mods, "position": start_pos, "note": note,
                 "loadout": {k: f"{v['load']} ({v['capacity']})" for k, v in loadout.items()}}
+
+    def engagement_bonus(self, n: int = 1, reason: str = "", manual: Sequence[int] | None = None) -> dict:
+        """round 15: a +1d the engagement roll missed (friends' help, a detail...), claimed before the first action
+        roll: roll the extra dice, keep the best of all, and reset the start position from the new result."""
+        sc = self.state.get("score")
+        if not sc or self.state["phase"] != "score":
+            raise RuleError("No score running: the engagement bonus belongs to a score's engagement roll.", rule="phase")
+        if sc.get("rolls"):
+            raise RuleError("Action rolls were already made in this score; the start position can't change now "
+                            "(a flashback can still improve the position).", rule="score")
+        n = _int(n, "bonus dice")
+        if n < 1:
+            raise RuleError("score bonus adds 1 or more dice.", rule="input")
+        eng = sc["engagement"]
+        if eng.get("pool", 1) <= 0:
+            raise RuleError("The engagement was a 0d roll (2 dice, lowest); re-roll it as a new score start instead.",
+                            rule="score")
+        extra = roll_pool(self.dice, n, manual)
+        dice = list(eng["dice"]) + list(extra["dice"])
+        result = max(dice)
+        outcome = "crit" if dice.count(6) >= 2 else ("success" if result == 6 else "partial" if result >= 4 else "fail")
+        old = sc["position"]
+        start_pos = {"crit": "controlled", "success": "controlled", "partial": "risky", "fail": "desperate"}[outcome]
+        eng.update(pool=eng.get("pool", 1) + n, dice=dice, result=result, outcome=outcome)
+        eng.setdefault("modifiers", {})[f"late +{n}d"] = n
+        sc["position"] = sc["engagement_position"] = start_pos
+        self.event("engagement_bonus", reason, dice=extra["dice"], all_dice=dice, outcome=outcome, position=start_pos,
+                   manual=extra["manual"])
+        self.announce(f"Engagement +{n}d ({reason or 'claimed late'}): {extra['dice']} with the earlier dice -> {dice} "
+                      f"-> {result}: start {old} -> {start_pos}.")
+        return {"roll_type": "engagement_bonus", "pool": n, "dice": extra["dice"], "all_dice": dice, "result": result,
+                "outcome": outcome, "position": start_pos, "manual": extra["manual"]}
 
     def declare_item(self, character: str, item: str, load: int | None = None, reason: str = "") -> dict:
         ch = self.char(character)
@@ -1479,6 +1523,10 @@ class Engine:
         out = {"phase": "downtime", "entanglement_pending": bool(entanglement)}
         if upkeep and self.state.get("crew") and self.auto_on("auto_upkeep"):
             out["upkeep"] = self.charge_upkeep()
+        # round 14 fix: a downtime without a score (no entanglement roll) still gets the passive heat reduction,
+        # once per downtime; with an entanglement pending it is applied when that is rolled (as before)
+        if not entanglement and self.state.get("crew") and self.auto_on("auto_passive_heat"):
+            out["passive_heat"] = self.apply_passive_heat()
         return out
 
     def _note_manual_upkeep(self, coin: int, reason: str) -> None:
@@ -1532,6 +1580,7 @@ class Engine:
         phase = self.state["phase"]
         if phase == "downtime":
             self.check(False, "Downtime is already open; nothing restarted.", "phase")
+            self._show_passive_heat(self.state.get("downtime") or {})
             return {"phase": "downtime", "note": "already in downtime"}
         if phase == "score":
             self.check(False, "A score was running with no payoff; it was closed.", "phase")
@@ -1627,8 +1676,23 @@ class Engine:
             info = self.add_heat(-total)
             self.announce(f"Passive heat -{total} ({', '.join(sources)}): heat {info['old']} -> {info['new']}.")
             self.event("passive_heat", ", ".join(sources), delta=-total, now=self.crew["heat"])
+            dt["passive_heat"] = {"reduction": total, "sources": sources, "old": info["old"], "new": info["new"]}
+            dt["passive_heat_shown"] = True  # the line above already said it
             return {"applied": True, "reduction": total, "sources": sources, **info}
+        dt["passive_heat"] = {"reduction": 0, "sources": []}
         return {"applied": True, "reduction": 0, "sources": []}
+
+    def _show_passive_heat(self, dt: dict) -> None:
+        """round 15: the passive reduction is applied once (at payoff / downtime start); say so again at the first
+        activity, so 'heat should go down' is answered by the numbers."""
+        if dt.get("passive_heat_shown") or not dt.get("passive_heat_applied"):
+            return
+        dt["passive_heat_shown"] = True
+        ph = dt.get("passive_heat") or {}
+        if ph.get("reduction"):
+            self.announce(f"Heat this downtime: passive -{ph['reduction']} ({', '.join(ph['sources'])}) already applied "
+                          f"({ph['old']} -> {ph['new']}); heat now {self.crew['heat']}. Heat added later this downtime "
+                          "(brag, entanglement) stays until the next downtime.")
 
     def _ticks(self, roll: dict) -> int:
         t = self.cfg["downtime_ticks"]
@@ -1638,9 +1702,10 @@ class Engine:
                           manual: Sequence[int] | None = None, reason: str = "", track: str | None = None,
                           action: str | None = None, healer: str | None = None, healer_dice: int | None = None,
                           asset: str | None = None, clock: str | None = None, clock_size: int | None = None,
-                          description: str | None = None) -> dict:
+                          description: str | None = None, bonus_dice: int = 0) -> dict:
         ch = self.char(character)
-        activity = (activity or "").lower()
+        activity = self.ACTIVITY_ALIASES.get((activity or "").lower().replace("-", "_").replace(" ", "_"),
+                                             (activity or "").lower())
         valid = ("indulge", "train", "recover", "acquire_asset", "long_term_project", "reduce_heat", "other")
         if activity not in valid:
             raise RuleError(f"Unknown downtime activity '{activity}'. Use one of {valid}.", rule="input")
@@ -1675,6 +1740,10 @@ class Engine:
         dt = self.state["downtime"]
         if dt["entanglement_pending"] and self.cfg["entanglement_before_downtime"]:
             self.check(False, "The entanglement is rolled before downtime activities (still pending).", "entanglement")
+        if not dt["entanglement_pending"] and not dt.get("passive_heat_applied") and self.state.get("crew") \
+                and self.auto_on("auto_passive_heat"):
+            self.apply_passive_heat()  # round 14: first activity of a downtime opened before the fix
+        self._show_passive_heat(dt)
         slot = dt["actions"].setdefault(ch["id"], {"used": 0, "paid": 0, "log": [], "trained": []})
         free = self.cfg["downtime_free_actions"]
         cost = None
@@ -1707,6 +1776,13 @@ class Engine:
                 totals.append(f"rep {rep_before}->{crew['rep']}")
             self.announce(f"{ch['name']} {activity}: paid " + " and ".join(parts) + " (" + ", ".join(totals) + ").")
         dice_bonus = coin_spent if self.cfg["downtime_coin_bonus"] == "dice" else 0
+        bonus_dice = _int(bonus_dice or 0, "bonus_dice")
+        if bonus_dice:
+            if activity in ("train", "other"):
+                self.check(False, f"'{activity}' has no roll; bonus_dice ignored.", "downtime")
+            else:
+                dice_bonus += bonus_dice
+                self.announce(f"{ch['name']} {activity}: {bonus_dice:+d}d bonus" + (f" ({reason})." if reason else "."))
         res: dict[str, Any] = {"character": ch["id"], "activity": activity, "extra_cost": cost, "coin_spent": coin_spent}
 
         if activity == "indulge":
@@ -1806,7 +1882,7 @@ class Engine:
 
     def downtime_batch(self, activities: Sequence[dict], reason: str = "") -> list[dict]:
         allowed = {"character", "activity", "pay_with", "coin_spent", "manual", "manual_dice", "reason", "track", "action", "narration",
-                   "healer", "healer_dice", "asset", "clock", "clock_size", "description"}
+                   "healer", "healer_dice", "asset", "clock", "clock_size", "description", "bonus_dice", "bonus"}
         out = []
         for i, a in enumerate(activities):
             a = dict(a)
@@ -1815,6 +1891,8 @@ class Engine:
                 raise RuleError(f"activities[{i}]: unknown keys {sorted(bad)}. Allowed: {sorted(allowed)}.", rule="input")
             if "manual_dice" in a:
                 a["manual"] = a.pop("manual_dice")
+            if "bonus" in a:
+                a["bonus_dice"] = a.pop("bonus")
             a.setdefault("reason", reason)
             narration = a.pop("narration", None)
             try:
@@ -1852,6 +1930,12 @@ class Engine:
         left = {k: v for k, v in unused.items() if v}
         if left:
             self.announce("Unused free downtime activities forfeited: " + ", ".join(f"{k} {v}" for k, v in left.items()) + ".")
+        ph = dt.get("passive_heat") or {}
+        if ph.get("reduction"):
+            self.announce(f"Downtime over. Passive heat this downtime: -{ph['reduction']} ({', '.join(ph['sources'])}), "
+                          f"applied once ({ph['old']} -> {ph['new']}); heat now {self.crew['heat']}.")
+        elif self.state.get("crew") and not dt.get("passive_heat_applied"):
+            self.announce("Downtime over. No passive heat reduction was applied this downtime.")
         self.state["history"].append({"type": "downtime", "actions": {k: v["log"] for k, v in dt["actions"].items()}})
         self.state["downtime"] = None
         self.state["phase"] = "free_play"
@@ -2138,6 +2222,17 @@ class Engine:
 
     WAIVABLE = ("threads", "phase", "crew_xp", "npc_facts", "new_names", "missed_xp")
     NOT_WAIVABLE = ("placeholders", "xp", "pending")
+    LOAD_ALIASES = {"medium": "normal", "med": "normal", "mid": "normal", "average": "normal", "standard": "normal",
+                    "lite": "light", "low": "light", "high": "heavy", "full": "heavy", "max": "heavy"}
+    ACTIVITY_ALIASES = {"destress": "indulge", "de_stress": "indulge", "vice": "indulge", "indulge_vice": "indulge",
+                        "heal": "recover", "recovery": "recover", "acquire": "acquire_asset", "asset": "acquire_asset",
+                        "project": "long_term_project", "ltp": "long_term_project", "long_term": "long_term_project",
+                        "heat": "reduce_heat", "lay_low": "reduce_heat", "lie_low": "reduce_heat",
+                        "action": "other", "custom": "other", "scene": "other", "free": "other"}
+    TRIGGER_ALIASES = {"heritage": "beliefs", "background": "beliefs", "heritage_background": "beliefs",
+                       "belief": "beliefs", "drives": "beliefs", "drive": "beliefs", "vice": "vice_trauma",
+                       "trauma": "vice_trauma", "vice_struggle": "vice_trauma", "struggle": "vice_trauma",
+                       "trigger": "playbook", "playbook_trigger": "playbook"}
 
     def session_blockers(self, crew_given: bool, journal_blockers: Sequence[str] = (), session_text: str = "",
                          new_names: Sequence[str] = ()) -> list[tuple[str, str]]:
@@ -2289,7 +2384,7 @@ class Engine:
 
     def session_end(self, characters: dict | None = None, crew: dict | int | None = None, reason: str = "",
                     force: bool = False, journal_blockers: Sequence[str] = (), session_text: str = "",
-                    unsaved_names: Sequence[str] = (), waive: Sequence[str] = ()) -> dict:
+                    unsaved_names: Sequence[str] = (), waive: Sequence[str] = (), dry_run: bool = False) -> dict:
         """characters: {id: {...}} in any of these shapes (they can be mixed):
             {trigger: 0..2, ..., 'track': 'playbook'|'insight'|..., 'why': '...'}   triggers onto track (default playbook)
             {'track': 'prowess', 'xp': 2}                              a plain amount onto a track
@@ -2322,8 +2417,34 @@ class Engine:
             plain_attr: dict[str, int] = {}
             plain_pb = 0
             triggered = 0
+            given_trig = {"playbook": 0, "vice_trauma": 0}
             for k, v in trig.items():
+                # round 15: a trigger can go to its own track ('beliefs@insight': 1 or {'beliefs': {'n': 1,
+                # 'track': 'insight'}}): by the book each session-end item marks XP "in your playbook or an attribute"
+                k_track = None
+                if isinstance(v, dict):
+                    k_track = v.get("track")
+                    v = v.get("n", v.get("xp", 1))
+                if "@" in str(k):
+                    k, k_track = str(k).split("@", 1)
+                k = self.TRIGGER_ALIASES.get(str(k).strip().lower(), str(k).strip().lower())
+                if k_track is not None:
+                    k_track = str(k_track).strip().lower()
+                    if k_track not in tracks:
+                        raise RuleError(f"'{k}@{k_track}': the track is playbook, insight, prowess or resolve.",
+                                        rule="input")
+                    if k not in valid_pc:
+                        raise RuleError(f"'{k}@{k_track}': only a trigger ({', '.join(valid_pc)}) takes @track.",
+                                        rule="input")
                 v = _int(v, f"xp {k}")
+                if k in valid_pc and (k_track or track) and k in given_trig:
+                    given_trig[k] += v
+                if k_track is not None:
+                    self.check(0 <= v <= 2, f"Each trigger gives 0-2 XP; {k}={v} applied.", "xp")
+                    per_track[k_track] = per_track.get(k_track, 0) + v
+                    if v > 0:
+                        xp_issues += self._check_xp_trigger(ch, k, why, v)
+                    continue
                 if k in ("xp", "n", "amount", "total"):
                     per_track[track] = per_track.get(track, 0) + v
                     if track != "playbook":
@@ -2336,7 +2457,9 @@ class Engine:
                 else:
                     if k not in valid_pc:
                         raise RuleError(f"'{k}' is not an XP trigger or track for {ch['name']}. Triggers: "
-                                        f"{', '.join(valid_pc)}; tracks: {', '.join(tracks)}; per-PC 'why' explains.",
+                                        f"{', '.join(valid_pc)} (aliases: heritage, background, vice, trauma); tracks: "
+                                        f"{', '.join(tracks)}; per-PC 'why' explains. A trigger into an attribute: "
+                                        "'beliefs@insight' (CLI --xp ash=playbook:2+beliefs:1@insight --why ash='...').",
                                         rule="input")
                     self.check(0 <= v <= 2, f"Each trigger gives 0-2 XP; {k}={v} applied.", "xp")
                     per_track[track] = per_track.get(track, 0) + v
@@ -2345,8 +2468,7 @@ class Engine:
                         xp_issues += self._check_xp_trigger(ch, k, why, v)
             if plain_pb:
                 xp_issues += self._check_plain_playbook_xp(ch, plain_pb, why)
-            given[ch["id"]] = {"playbook": _int(trig.get("playbook", 0), "xp") if track == "playbook" else 0,
-                               "vice_trauma": _int(trig.get("vice_trauma", 0), "xp") if track == "playbook" else 0,
+            given[ch["id"]] = {"playbook": given_trig["playbook"], "vice_trauma": given_trig["vice_trauma"],
                                "plain": plain_pb}
             xp_issues += self._check_attribute_xp(ch, plain_attr)
             plans.append((ch, per_track))
@@ -2355,6 +2477,17 @@ class Engine:
             raise RuleError(f"Session {self.state['session'].get('n', 1) - 1} was already closed and nothing happened since. "
                             "Closing again would award XP twice: pass force=true (CLI --force) if you really mean it.",
                             rule="session")
+        if dry_run:  # round 15: what would happen, nothing applied
+            blockers = self.session_blockers(crew is not None, journal_blockers, session_text, unsaved_names) \
+                + [("xp", x) for x in xp_issues] + [("missed_xp", x) for x in self._missed_xp(awarded, given)]
+            waived = {str(w).strip().lower() for w in waive or [] if str(w).strip()}
+            left = [f"[{k}] {t}" for k, t in blockers
+                    if k in self.NOT_WAIVABLE or not (k in waived or k.split(":")[0] in waived)]
+            for line in left:
+                self.announce("blocker: " + line)
+            self.announce("dry run: nothing applied." + (" Ready to close." if not left else
+                                                         f" {len(left)} blocker(s) to settle first."))
+            return {"dry_run": True, "would_award": awarded, "crew": crew, "blockers": left, "ready": not left}
         if self.feat.get("session_end_gate", True) and not self.session_closed_already():
             blockers = self.session_blockers(crew is not None, journal_blockers, session_text, unsaved_names)
             blockers += [("xp", x) for x in xp_issues]
@@ -2594,12 +2727,22 @@ class Engine:
                         out.append(f"{ch['name']} made {n} desperate {attr} roll(s): +{n} {attr} XP")
         return out
 
-    def award_xp(self, character: str, track: str, n: int, reason: str = "", why: str = "") -> dict:
-        """advance op=xp. After session_end (nothing played since) the same evidence checks as the gate apply."""
+    def award_xp(self, character: str, track: str, n: int, reason: str = "", why: str = "",
+                 trigger: str | None = None) -> dict:
+        """advance op=xp. After session_end (nothing played since) the same evidence checks as the gate apply.
+        round 15: trigger='beliefs'|'vice_trauma'|'playbook' (aliases heritage, background, vice...) marks a
+        session-end trigger onto any track, attributes included (by the book: "in your playbook or an attribute")."""
         ch = self.char(character)
+        if trigger:
+            trigger = self.TRIGGER_ALIASES.get(trigger.strip().lower(), trigger.strip().lower())
+            if trigger not in self.cfg["session_xp_triggers"]:
+                raise RuleError(f"trigger is one of {list(self.cfg['session_xp_triggers'])} (aliases: heritage, "
+                                "background, vice, trauma).", rule="input")
         if self.session_closed_already() and self.feat.get("session_end_gate", True) and n > 0:
             sess = self._xp_session(closed=True)
-            if track == "playbook":
+            if trigger:
+                issues = self._check_xp_trigger(ch, trigger, why, n, sess)
+            elif track == "playbook":
                 issues = self._check_plain_playbook_xp(ch, n + (sess.get("xp_given", {}).get(ch["id"], {})
                                                                 .get("playbook", 0)), why, sess)
             else:

@@ -1,0 +1,228 @@
+[
+{
+"entity": "ash",
+"attr": "role",
+"values": [
+[
+"Lurk playbook: a sneaking, observant thief with nimble fingers and old noble connections, kept out of direct combat",
+"s1.t10"
+],
+[
+"Consort, stealth and noble manners",
+"s1.t253"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "mother_kestrel",
+"attr": "role",
+"values": [
+[
+"runs a card room where the nobility play gambling in secret",
+"s1.t16"
+],
+[
+"runs the card room where Baron Glass cheats; her high-stakes table is the score",
+"s1.t185"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "mother_kestrel",
+"attr": "location",
+"values": [
+[
+"Runs a card room close to the Lantern Tide's Silkshore barge.",
+"s1.t20"
+],
+[
+"Card room with velvet and smoke, frequented by masked nobles; Ash's gambling vice and location of Roslyn's meeting",
+"s1.t54"
+],
+[
+"runs a card room called the Gilded Quill",
+"s1.t376"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "darmot",
+"attr": "role",
+"values": [
+[
+"Works in the City Watch evidence room. Also a watchman near the docks.",
+"s1.t24"
+],
+[
+"rival watchman who arrived at dawn with two constables and detained Ash for questioning",
+"s1.t50"
+],
+[
+"Sergeant whom someone inside is feeding information; Crane wants him transferred somewhere cold",
+"s1.t361"
+],
+[
+"Watch sergeant who hosts the midnight evidence meeting in his office, door locked",
+"s1.t376"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "tomas",
+"attr": "role",
+"values": [
+[
+"Lord Edric Kellis's servant who counted out 4 coin to Ash",
+"s1.t47"
+],
+[
+"Servant in the Kellis household who once paid Ash at the boathouse; given private rooms by Edric",
+"s1.t90"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "edric_kellis",
+"attr": "role",
+"values": [
+[
+"Noble of the Kellis family; keeps a ritual crypt under the chapel and a ritual desk with notebooks in Iruvian cipher",
+"s1.t93"
+],
+[
+"Chants an Iruvian ritual in a black robe before the crypt mirror, planning to step into the glass",
+"s1.t205"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "ilaria",
+"attr": "role",
+"values": [
+[
+"Iruvian academic, expelled; occult alchemist and Physicker who heals wounds and stabilizes the dying with Tinker",
+"s1.t247"
+],
+[
+"Physicker and Tinker; also Attune (Iruvian ritual magic)",
+"s1.t253"
+],
+[
+"a doctor with Iruvian credentials, with a personal history with Eckerd",
+"s1.t269"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "greyfen",
+"attr": "role",
+"values": [
+[
+"alchemist who runs Greyfen's Remedies, a front for the Ledger House tonic still",
+"s1.t290"
+],
+[
+"Expert alchemist who can assist Ilaria (+1d) with brewing, poisons and antidotes; hidden in the barge lab",
+"s1.t307"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "councilman_vey",
+"attr": "role",
+"values": [
+[
+"Sits on the Watch oversight committee",
+"s1.t350"
+],
+[
+"Thin, grey, careful-eyed Council member dining with Crane; wears a grey wool coat with a Council pin",
+"s1.t361"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "nib",
+"attr": "role",
+"values": [
+[
+"Boot-boy at the Gilded Quill; cleans gentlemen's boots and brushes coats in the cloakroom all night",
+"s1.t356"
+],
+[
+"Boot-boy at the Gilded Quill who brushes the coats and lets Ilaria in through the coal door",
+"s1.t358"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "master_oswin_crane",
+"attr": "role",
+"values": [
+[
+"Fat, bald, smiling dinner guest at the Gilded Quill with a gold chain across his waistcoat; carries the little black book he checks after dinner",
+"s1.t361"
+],
+[
+"master of the Ledger House; signs the 'O.C.' note inside Vey's envelope",
+"s1.t373"
+]
+],
+"why": "same session, different values"
+},
+{
+"entity": "ash",
+"attr": "status",
+"values": [
+[
+"Stress 0/9, Prowess XP 1/6, Playbook XP 2/8 at end of downtime",
+"s1.t55 (claim)"
+],
+[
+"Sway 1, Consort 1, Prowl 3, Resolve XP 0/6, stress 0/9",
+"s3.t17"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "ash",
+"attr": "status",
+"values": [
+[
+"Stress 3/9 after resisting the clerk's lock jam",
+"s1.t66 (claim)"
+],
+[
+"Sway 1, Consort 1, Prowl 3, Resolve XP 0/6, stress 0/9",
+"s3.t17"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+},
+{
+"entity": "crew",
+"attr": "status",
+"values": [
+[
+"Coin 6, reputation 2/12, heat 1, tier 0 at end of downtime",
+"s1.t55 (claim)"
+],
+[
+"at downtime: coin 8, rep 10/12, crew XP 5/8, heat 0",
+"s1.t230"
+]
+],
+"why": "an NPC's claim contradicts the record (possible lie)"
+}
+]

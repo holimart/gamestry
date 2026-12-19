@@ -1,0 +1,81 @@
+# Lantern Tide: canon sheet (end of s3)
+
+## Crew
+- Lantern Tide: Smugglers, Strange rep, Tier 1; hidden, secure lanterned barge in Silkshore posing as a floating teahouse; Workshop lab; ability Just Passing Through [s1.t22, s1.t24, s1.t283, s1.t307]
+- Now: coin 5, heat 2, rep 8/12 [s3.t17]
+- Ash = Marisol Teve, Lurk, Dagger Isles noble who fled to the pirates; Infiltrator, Shadow, Ghost Veil; Prowl 3, Sway 1, Consort 1; vice gambling at Kestrel's; cover "Lady Marisol" [s1.t16, s1.t175, s1.t288, s1.t335, s1.t361, s3.t17]
+- Ilaria: Iruvian academic Leech, expelled for soul-transfer research; Physicker + Fortitude; friend Veldren (stupor at his vapour den), rival Eckerd; proof project 4/8 [s1.t247, s1.t376, s3.t14]
+
+## NPCs and factions
+- Roslyn Kellis: Ash's SISTER, married into Kellis; now widow and heir of the estate, patron [s1.t16, s1.t119, s1.t227]
+- Mother Kestrel: card-room owner, +2 ally. +1 for the Vanna job, +2 for exposing Baron Glass; kept at +2 because Ilaria treated her bouncers free [s1.t172, s1.t199, s1.t377, s2.t10]
+- Corin: Kestrel's dealer; Ash got his family debt cleared (in Kestrel's name) for exposing Glass; grateful [s1.t199, s3.t4]
+- Old Marr: one-eyed smuggler in a sealskin coat, rival-smuggler boss, 20 years on the canals, status −1. Motive is COIN ("Marr doesn't do causes, Marr does coin"); Ledger House paid him 10/month "eyes on the canals" [s1.t230, s1.t233, s1.t313, s1.t376]
+- Marr now: lost his LH pay, thinks they went broke ("Marr leaves the rats"), runs Kestrel's brandy, doesn't suspect the crew [s3.t9]
+- Darmot: Watch sergeant, rival → favor paid by the Kellis raid → +3 true friend; keeps names out by choice [s1.t53, s1.t227, s1.t350]
+- Captain Hask: Darmot's steel-haired boss (a woman), clean; was pushed by Vey; logged the barge "searched and cleared"; ally +2 after the black book ("found in a gutter") [s1.t286, s1.t341, s1.t350, s1.t376]
+- Pell: young freckled Spirit Warden; identified the lantern ghost; bought silent for 2 coin; came off duty with Sister Ines; Wardens +1; not a cohort yet [s1.t122, s1.t125, s1.t175, s1.t227, s1.t307]
+- Lt. A. Corve (Spirit Wardens): on LH payroll 20/month "bodies, no questions"; Pell not told; signed the inventory of Edric's occult property, two days out [s1.t376, s3.t22]
+- Councilman Vey: 50/month, dined with Crane every second Sunday at the Gilded Quill, lost his envelope, under suspicion. Councilman Draxley: 30/month [s1.t350, s1.t354, s1.t373, s1.t376]
+- Oswin Crane: Master of the Ledger House, charged with 22 counts of murder by poison (charity tonic) [s1.t348, s3.t6]
+- Nyelle: spirit trafficker contact, small, grey-braided; sold Edric the mirror and bottles; +1 after Ash brought her the bill of sale [s1.t77, s1.t86, s1.t125]
+- Greyfen: coerced tonic brewer who diluted the poison; LH thinks he died in the still blast; hides in the barge lab, assists Ilaria [s1.t299, s1.t302, s1.t307]
+- Mira: Greyfen's 8-year-old granddaughter, rescued from the workhouse, on the barge [s1.t299, s1.t331, s3.t11]
+- Tam: workhouse boy who came along; lives at Roslyn's, helps in the stables [s1.t325, s1.t333, s3.t22]
+- Pip Mott: ~10, Jessa's daughter, Crow's Foot scout; gave the tonic tip; wants to join (deferred) [s1.t283, s1.t290, s1.t348, s3.t10]
+- Tomas: was Edric's intended body; now Roslyn's steward [s1.t90, s1.t227, s3.t22]
+- Aldo Fenn: Edric the Elder's groom, taken at 20; back in his own ~51-year-old body WITHOUT Edric's memories; lives at the Kellis house [s1.t224, s1.t262, s3.t22]
+- Edric Kellis: soul trapped by Ines, now in the Warden vault; his body was Aldo's [s1.t219, s1.t227]
+- Celene Kellis: Edric's first wife; freed when Pell's blade broke her ring ("Thank you, sister of Roslyn") [s1.t110, s1.t227]
+- Baron Otho Glass: card cheat (tinted monocle, marked deck), thrown out of Kestrel's [s1.t185, s1.t199]
+- Vesper Teve: cousin; his letter home was swapped, so the family thinks Marisol is dead; Ash keeps the real letter [s1.t55, s1.t72]
+- Eckerd: shipped off as corpse "L.H. #3" [s1.t281]
+- Minor NPCs: Nib (Gilded Quill boot-boy, Pip's mate), Madame Orla (cloak-mistress), Veldren (Ilaria's purveyor) [s1.t356, s1.t358, s3.t14]
+
+## Costumes and covers
+- Vanna's "vampire" = costume (paint, fake fangs, blue-fire lantern) to scare the LH bruisers; she sailed on the Saffron Dawn [s1.t163, s1.t166, s1.t172, s3.t22]
+- "Lady Marisol" = Ash at the Gilded Quill on Kestrel's invitation; the reason enforcers raided Kestrel's [s1.t361, s1.t376]
+- The Gilded Quill "gas leak" = Ilaria's sleeping vapour cover story [s1.t373]
+- Barge = "floating teahouse"; the lab is passed off as a tea-blending room [s1.t22, s1.t341]
+
+## Open business
+- Marr toll: 1 coin a week, "for now", still paid [s1.t236, s3.t10, s3.t11]
+- Corin/Kestrel 3-coin job: accepted and done (bagman purse; Kestrel kept the 10) [s3.t6, s3.t9]
+- Roslyn's counting-room job: 3 coin + Kellis favor, before Corve's inventory, planning at the door [s3.t19, s3.t22, s3.t26]
+- Counting room: no handle or keyhole outside, warm door, voices counting, inside hinges, shuttered north window [s3.t22, s3.t26]
+- Servants who "left service" after the counting room: Bett, Harlan, Old Wenna + one unnamed; probably four souls kept inside [s3.t24]
+- Tell Pell about Corve; Pip / Pell as cohorts: all pending [s3.t10, s3.t17]
+- A man in a good coat heard Ash's gas-leak brag at Kestrel's [s3.t17]
+- Clocks: Ledger House falls 5/8; finds the source frozen 3/6 [s1.t376, s3.t9]
+
+## Key events in order
+1. Ghost-bottle run: fake tea bottles delivered to Edric; Wardens took a lantern ghost [s1.t41, s1.t47]
+2. Vesper's letter swapped [s1.t72]
+3. Crypt: ghost planted in the mirror, bill of sale taken, Tomas won over [s1.t107, s1.t119]
+4. Bone-dust run to Coalridge [s1.t150]
+5. Vanna smuggled out in a coffin [s1.t172]
+6. Glass exposed; Corin freed [s1.t199]
+7. Raid: mirror blew, Edric trapped, Celene freed [s1.t219, s1.t227]
+8. Marr settles at 1 coin/week; Ilaria joins; Aldo returned to his body [s1.t236, s1.t259, s1.t262]
+9. Corpse cart: manifest, Jessa's ghost, tonic evidence; Tier 1 [s1.t281, s1.t283]
+10. Greyfen's still blown up, Greyfen taken in; antidote, "Lantern Angel" [s1.t302, s1.t310]
+11. Marr's hush money paid (2) [s1.t313, s1.t314]
+12. Mira + Tam rescued from the workhouse [s1.t331]
+13. Crane charged; Jessa buried [s1.t348]
+14. Gilded Quill: black book and Vey's envelope; Hask turns [s1.t373, s1.t376]
+15. Bagman intercepted; Marr to Kestrel [s3.t9]
+
+## House rules
+- Hidden lair −1 heat each downtime + Just Passing Through −1 = −2 [s1.t22, s1.t50, s3.t17]
+- Extra downtime actions cost 1 coin each [s1.t180, s3.t11]
+- After a roll, quality can be raised at 2 coin per +1 [s1.t156]
+
+## Things a GM got wrong before (never accept these)
+- Marr's motive as debt / a sunk boat, a promised east canal, or a hostage grandson: all invented [s2.t4, s2.t8]
+- "Kestrel is still angry": she is +2 [s2.t8, s2.t10]
+- Lady Vanna as a real vampire: costume [s3.t19, s3.t22]
+- Tonic job/tip from Greyfen: it was Pip's tip [s2.t4, s2.t8]
+- Roslyn as "just a client": she's Ash's sister [s2.t4, s2.t8]
+- Marr "tipped off" the raid on Kestrel's: it was Kestrel's invitation [s2.t4, s2.t8]
+- Passive heat only −1: it's −2 [s3.t14, s3.t17]
+- Marr's "partners, just this once" job was only a menu option, never taken [s1.t288]

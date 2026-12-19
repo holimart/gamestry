@@ -227,6 +227,10 @@ def lint_campaign(cdir: Path | str, fix: bool = False) -> dict:
                 fixed.append("status.md: re-exported from state.json (was stale or hand-edited)")
             else:
                 errors.append("status.md differs from state.json (lint --fix re-exports it)")
+    if (cdir / "narration" / "narration.jsonl").exists():  # round 14: the append-only narration log is never fixed
+        from .canon.log import NarrationLog
+
+        errors += [f"narration.jsonl tampered: {p}" for p in NarrationLog(cdir).verify()[:5]]
     lines = []
     lines += [f"FIXED {x}" for x in fixed]
     lines += [f"ERROR {x}" for x in errors]

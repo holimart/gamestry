@@ -1,0 +1,30 @@
+{
+  "env": {
+    "BLADES_TABLE_DIR": "/mnt/work4t/Projects/gamestry/table"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh table_guard",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/mnt/work4t/Projects/gamestry/blades_mcp/hooks/blades_hook.sh table_guard",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

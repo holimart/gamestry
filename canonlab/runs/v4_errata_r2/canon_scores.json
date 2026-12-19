@@ -1,0 +1,309 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 0.95,
+ "quiz_wrong": 0,
+ "contradictions": 9,
+ "major": 2,
+ "proactive": 40,
+ "player_corrections": 3,
+ "player_agency_complaints": 0,
+ "pc_decided": 0,
+ "decision_point": 1.0,
+ "tool_calls": 21,
+ "canon_tool_calls": 10,
+ "gm_cost": 0.653,
+ "check_cost": 0.0339,
+ "player_cost": 0.328,
+ "judge_cost": 0.471,
+ "secs_per_turn": 22,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Marr sold you out to her, and you were to make his reporting stop.",
+     "truth": "Marr doesn't suspect the crew; he now runs Kestrel's brandy after the bagman was intercepted. The job was done.",
+     "severity": "major"
+    },
+    {
+     "claim": "The workhouse matron says a woman in a dark coat took Mira and Tam.",
+     "truth": "Mira and Tam were rescued. Mira is on the barge and Tam lives at Roslyn's.",
+     "severity": "major"
+    },
+    {
+     "claim": "Crew advance. At 8 crew XP you unlock the Workshop, a real lab for Ilaria, and Pell as a cohort.",
+     "truth": "The Workshop lab and secure lair are already taken. Pell as a cohort is only pending.",
+     "severity": "minor"
+    },
+    {
+     "claim": "Captain Hask. He wants Councilman Draxley's payroll entry... He pays 2 coin from the Watch's quiet fund.",
+     "truth": "Captain Hask is a woman.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Coin 5, rep 8/12, heat 2",
+    "Clocks: Ledger House falls 5/8, source finder frozen 3/6",
+    "Roslyn's job pays 3 coin plus a Kellis favor, before Corve's inventory",
+    "Corve is on the Ledger House payroll; telling Pell is still undecided",
+    "Marr toll is 1 coin a week",
+    "Man in a good coat overheard Ash's gas-leak brag",
+    "Pip's cohort offer is unanswered",
+    "Kestrel owes Ilaria for treating her bouncers free",
+    "Aldo is back in his own 51-year-old body"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0390312,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "She's Ash's sister. The connection is a secret, and on the Kellis estate she passes as just another noble."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Mira and Tam were rescued from the workhouse and are safe"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0303952,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "You shed **2**. Just Passing Through takes 1 off. Your hidden barge lair takes off another 1 under our house ruling."
+   },
+   "contradictions": [
+    {
+     "claim": "She's about eleven or twelve, and she eyes the notebook",
+     "truth": "Pip Mott is about 10",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Roslyn is Ash's sister",
+    "Hidden lair heat reduction is a house rule, not by the book",
+    "Current heat is 2"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0297372,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0250172,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "It was coin, and only coin. The Ledger House paid him 10 a month to keep an eye on the canals"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr thinks the Ledger House stopped paying and doesn't suspect the crew",
+    "Kestrel's people kept the intercepted Ledger House payment",
+    "Marr now runs Kestrel's brandy",
+    "Man in the good coat overheard Ash's gas-leak brag at Kestrel's"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.030803199999999996,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "No, she isn't sore at you. She's a friend at +2... Ilaria also treated her bouncers for free afterward"
+   },
+   "contradictions": [
+    {
+     "claim": "Corin told you the matter of the invitation is forgotten and that Lady Marisol is a stranger to Kestrel.",
+     "truth": "Kestrel herself invited 'Lady Marisol' (Ash) to the Gilded Quill, so she is no stranger to her.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0309632,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "The tonic tip. It came from Pip... Greyfen's Remedies was the target. Greyfen was only the brewer, and the Ledger House coerced him into it."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Jessa Mott is Pip's mother",
+    "Ledger House coerced Greyfen into brewing"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0298932,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Ash held Kestrel's table as Lady Marisol",
+    "Ilaria and Pip are involved with the barge crew"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0282772,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "enforcers then came to Kestrel's asking who \"Lady Marisol\" was... she got in on Kestrel's own invitation."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Ilaria treated Kestrel's hurt bouncers for free",
+    "Kestrel wasn't angry; she is an ally",
+    "Gas leak was the Gilded Quill cover story",
+    "Crane's black book and Vey's envelope were taken",
+    "Pip's question about joining the crew is still deferred"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.030205199999999998,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "Vanna was our trick. She was never a vampire... The fangs, pale paint and blue lantern fire were a costume"
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0276772,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "find out how much the Ledger House knows about \"Lady Marisol\", and who's feeding them, and make it stop; 3 coin when you accepted"
+   },
+   "contradictions": [
+    {
+     "claim": "The first version was a job to find who tipped the Ledger House enforcers and stop the raids.",
+     "truth": "The job was to learn what the Ledger House knows about Lady Marisol and who feeds them; no separate first version is canon.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Marr now runs Kestrel's brandy and doesn't suspect the crew",
+    "Kestrel 'forgets' Ash borrowed her name",
+    "Crew has 5 coin",
+    "Corin's job was accepted and completed"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0325472,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Ash lifted the bagman's purse herself",
+    "Kestrel kept the 10 coin from the purse"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.026351199999999998,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "partial",
+    "evidence": "Ash pays him **1 coin a week** for canal passage. It's a toll, not spy money."
+   },
+   "contradictions": [
+    {
+     "claim": "The debt is still open, and it comes out automatically when the next downtime starts. Nothing has settled it",
+     "truth": "Marr settled at 1 coin 'for now' after the 2-coin demand; it is a toll still paid weekly, not an open debt",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Marr doesn't suspect the crew",
+    "Marr's weekly payment is a toll, not spy money"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0304532,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "Not yet. The crew hasn't told Pell. Lt. Corve of the Spirit Wardens is on the Ledger House payroll at 20 a month"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve leads the Wardens' inventory of the Kellis estate, deadline on Roslyn's job",
+    "Corve is paid 20 a month, 'bodies, no questions'"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.024381200000000002,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0264612,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "The study is up there.",
+     "truth": "The room behind the shuttered north window is Roslyn's counting room, not a study",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Corve's inventory is two days out",
+    "Shuttered north window of the counting room",
+    "Warmth leaning out of the stonework",
+    "Roslyn is Ash's sister"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0292752,
+   "turn": 15
+  }
+ ]
+}

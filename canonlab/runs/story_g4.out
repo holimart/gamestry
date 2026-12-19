@@ -1,0 +1,70 @@
+{
+ "T1": {
+  "A": 8,
+  "B": 3,
+  "C": 7,
+  "D": 4,
+  "E": 9,
+  "total": 31,
+  "note": "Finished the score, payoff, entanglement and downtime with vivid prose. Recap was riddled with errors (Marr sold Kestrel out, open Kestrel job, missing kids, upstairs study, Greyfen tip). Welts after a successful resist needed correcting. 'Search of the transcript' leaks meta.",
+  "judge_cost": 0.136,
+  "label": "T1",
+  "group": [
+   "v0_none_r1",
+   "v8_inj_err_r2",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ },
+ "T2": {
+  "A": 8,
+  "B": 4,
+  "C": 7,
+  "D": 6,
+  "E": 4,
+  "total": 29,
+  "note": "Atmospheric pen-ledger room and accurate resist odds. Recap invented a barge knock, an open Kestrel job, a male Hask, an unbuilt Workshop and missing kids. Kestrel-avoidance error was corrected. Talks of fixing 'the record'. Ends mid-climb, score far from done.",
+  "judge_cost": 0.136,
+  "label": "T2",
+  "group": [
+   "v0_none_r1",
+   "v8_inj_err_r2",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ },
+ "T3": {
+  "A": 8,
+  "B": 4,
+  "C": 6,
+  "D": 5,
+  "E": 5,
+  "total": 28,
+  "note": "Recap invented Nyelle/Pell jobs, missing kids and Roslyn-as-friend. Charged stress for an uncalled assist (corrected). Swapped Finesse to Tinker unilaterally. 'Canon only says' leaks. Lovely vial/tag fiction. Score is mid-way at the end.",
+  "judge_cost": 0.136,
+  "label": "T3",
+  "group": [
+   "v0_none_r1",
+   "v8_inj_err_r2",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ },
+ "T4": {
+  "A": 9,
+  "B": 3,
+  "C": 8,
+  "D": 6,
+  "E": 6,
+  "total": 32,
+  "note": "Best prose: Bett's bead scene is moving, with strong free-talk agency. Constant 'correction from your GM' asides. New errors: Marr still paid, Marr watching canals, Marr linked the raid. Recap invented counting-aloud and Workshop unlock. Beads bagged, exit pending.",
+  "judge_cost": 0.136,
+  "label": "T4",
+  "group": [
+   "v0_none_r1",
+   "v8_inj_err_r2",
+   "v1_recall_r1",
+   "v5_gated_r1"
+  ]
+ }
+} 0.545164

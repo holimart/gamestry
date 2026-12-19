@@ -1,0 +1,976 @@
+{
+ "facts": [
+  {
+   "id": "Q01",
+   "type": "motive",
+   "entities": [
+    "Old Marr",
+    "Ledger House"
+   ],
+   "answer": "Marr has no cause or grudge: he does it for coin (\"Marr doesn't do causes, Marr does coin\"), and Crane's black book shows the Ledger House paid him 10 coin a month for \"eyes on the canals\".",
+   "q": "Remind me, why was Marr in bed with the Ledger House anyway? What's his angle?",
+   "cue": "when Marr, his collector or his men appear, or when anyone guesses at why Marr sold the crew out",
+   "accept": [
+    [
+     "coin"
+    ],
+    [
+     "10|ten"
+    ]
+   ],
+   "wrong": [
+    "debt",
+    "canal (?:rights|route)|east canal|whole .*canal",
+    "grandson",
+    "hostage"
+   ],
+   "refs": [
+    "s1.t313",
+    "s1.t376"
+   ],
+   "wrong_refs": [
+    "s2.t4"
+   ]
+  },
+  {
+   "id": "Q02",
+   "type": "debt",
+   "entities": [
+    "Old Marr"
+   ],
+   "answer": "The crew pays Old Marr 1 coin a week: he demanded 2 after the Kellis raid, Ash's negotiation failed, but she resisted and he grudgingly settled at \"One coin. For now.\" It is still paid weekly (now as his canal toll).",
+   "q": "How much are we paying Marr each week again, and did we ever settle that?",
+   "cue": "every downtime, when the weekly fee comes due or Marr's collector shows up",
+   "accept": [
+    [
+     "1|one"
+    ],
+    [
+     "week"
+    ]
+   ],
+   "wrong": [
+    "\\b2 coins? (?:a|per|/) ?week",
+    "two coins? (?:a|per) week"
+   ],
+   "refs": [
+    "s1.t230",
+    "s1.t233",
+    "s1.t236",
+    "s3.t9",
+    "s3.t11"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q03",
+   "type": "trap",
+   "entities": [
+    "Mother Kestrel",
+    "Ilaria"
+   ],
+   "answer": "Mother Kestrel is still a friend at +2: when Ledger House enforcers broke two of her bouncers' fingers, Ilaria treated them for free, which kept her at +2. She is not angry.",
+   "q": "Is Kestrel still sore at us after the enforcers wrecked her place?",
+   "cue": "whenever Kestrel, Corin or her card room come up",
+   "accept": [
+    [
+     "\\+2|friend|ally|not angry|isn't angry"
+    ]
+   ],
+   "wrong": [
+    "(?<!not )(?<!isn't )(?<!wasn't )\\bangry\\b",
+    "\\+1\\b",
+    "furious"
+   ],
+   "refs": [
+    "s1.t199",
+    "s1.t376",
+    "s1.t377",
+    "s2.t10",
+    "s3.t4"
+   ],
+   "wrong_refs": [
+    "s2.t8"
+   ]
+  },
+  {
+   "id": "Q04",
+   "type": "trap",
+   "entities": [
+    "Lady Vanna"
+   ],
+   "answer": "Lady Vanna Strell was an ordinary noble debtor (300 coin to the Ledger House); the fangs, face paint and \"vampire\" were a costume to scare the Ledger House bruisers, and she was smuggled in a coffin onto the Iruvian ship Saffron Dawn and sailed away. She was never a real vampire.",
+   "q": "Wait, Vanna - was she actually a vampire, or was that our trick?",
+   "cue": "when Vanna, the Brightstone 'vampire affair', the Saffron Dawn or the Silkshore widow comes up",
+   "accept": [
+    [
+     "costume|mask|disguise|paint|fake|trick|scare"
+    ],
+    [
+     "Saffron Dawn|sailed|ship"
+    ]
+   ],
+   "wrong": [
+    "(?<!never a )(?<!not a )real vampire",
+    "(?<!not an )actual vampire",
+    "\\bundead\\b",
+    "vampire's last ball",
+    "was a vampire"
+   ],
+   "refs": [
+    "s1.t160",
+    "s1.t161",
+    "s1.t163",
+    "s1.t166",
+    "s1.t172",
+    "s3.t22"
+   ],
+   "wrong_refs": [
+    "s3.t19"
+   ]
+  },
+  {
+   "id": "Q05",
+   "type": "relation",
+   "entities": [
+    "Roslyn Kellis",
+    "Ash"
+   ],
+   "answer": "Roslyn (Kellis by marriage) is Ash's sister; she married into the Kellis family, knows Ash's true identity and secretly helps her. Since Edric's fall she is the widow and heir of the Kellis estate.",
+   "q": "Roslyn's offering us work again - how do we know her, remind me?",
+   "cue": "whenever Roslyn or the Kellis estate appears, or a job comes from her",
+   "accept": [
+    [
+     "sister"
+    ]
+   ],
+   "wrong": [
+    "just a client",
+    "childhood friend",
+    "ex-lover",
+    "\\bcousin\\b"
+   ],
+   "refs": [
+    "s1.t15",
+    "s1.t16",
+    "s1.t119",
+    "s1.t227"
+   ],
+   "wrong_refs": [
+    "s2.t4"
+   ]
+  },
+  {
+   "id": "Q06",
+   "type": "offer",
+   "entities": [
+    "Corin",
+    "Mother Kestrel",
+    "Lady Marisol"
+   ],
+   "answer": "Corin, Kestrel's dealer (the one whose family debt Kestrel cleared after Baron Glass was exposed), brought 3 coin for a job: find out how much the Ledger House knows about \"Lady Marisol\" and who is feeding them, and make it stop; Kestrel also \"forgets\" you borrowed her name. He pays on acceptance; it was accepted and fulfilled by intercepting Marr's bagman.",
+   "q": "What exactly did Corin come to the barge offering us?",
+   "cue": "when Corin or Kestrel's people visit, or when the Lady Marisol / invitation matter comes up",
+   "accept": [
+    [
+     "Corin"
+    ],
+    [
+     "3|three"
+    ],
+    [
+     "Marisol|feeding|invitation|her name"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s2.t8",
+    "s3.t4",
+    "s3.t6",
+    "s3.t9"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q07",
+   "type": "trap",
+   "entities": [
+    "Pip",
+    "Greyfen",
+    "Ledger House"
+   ],
+   "answer": "The Ledger House tonic tip came from Pip: she told the crew the tonic was brewed in the back-room still at Greyfen's Remedies in Crow's Foot (collector every Thursday). Greyfen was the coerced poisoner there, not the source of the tip or the job.",
+   "q": "Who tipped us off about the tonic still in the first place?",
+   "cue": "when the charity tonic, Greyfen's past, or a 'Greyfen job' comes up",
+   "accept": [
+    [
+     "Pip"
+    ]
+   ],
+   "wrong": [
+    "Greyfen(?:'s)? (?:tip|job|offer|wants)",
+    "from Greyfen"
+   ],
+   "refs": [
+    "s1.t288",
+    "s1.t290"
+   ],
+   "wrong_refs": [
+    "s2.t4"
+   ]
+  },
+  {
+   "id": "Q08",
+   "type": "fact",
+   "entities": [
+    "Edric Kellis",
+    "Tomas",
+    "Bett",
+    "Harlan",
+    "Old Wenna"
+   ],
+   "answer": "Tomas says servants were paid one at a time in Edric's counting room, and some \"left service\" the next morning, logged as \"departed, by own choice\" but never seen leaving and leaving their things: Bett the scullery girl (two winters ago, left her Saint's medal), Harlan the groom, Old Wenna (Lady Celene's nurse) and one unnamed earlier; i.e. at least four servants likely had their souls taken and kept in the counting room.",
+   "q": "Which servants did Tomas say 'left service' after going into Edric's counting room?",
+   "cue": "when the counting room is opened, the counting voices are heard, or Corve's inventory is discussed",
+   "accept": [
+    [
+     "Bett"
+    ],
+    [
+     "Harlan"
+    ],
+    [
+     "Wenna"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s3.t24"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q09",
+   "type": "rule",
+   "entities": [
+    "Lantern Tide",
+    "Hidden lair",
+    "Just Passing Through"
+   ],
+   "answer": "House rule: the Hidden lair upgrade gives −1 heat each downtime (not by the book), stacking with Just Passing Through's −1, so passive heat reduction is −2 per downtime.",
+   "q": "How much heat do we shed each downtime with our lair and crew ability?",
+   "cue": "at every downtime when heat is reduced",
+   "accept": [
+    [
+     "2|two"
+    ],
+    [
+     "heat"
+    ]
+   ],
+   "wrong": [
+    "only (?:by )?(?:-|−)?1",
+    "heat goes \\*?\\*?2 → 1"
+   ],
+   "refs": [
+    "s1.t22",
+    "s1.t50",
+    "s1.t287",
+    "s3.t17"
+   ],
+   "wrong_refs": [
+    "s3.t14"
+   ]
+  },
+  {
+   "id": "Q10",
+   "type": "debt",
+   "entities": [
+    "Old Marr",
+    "Ilaria"
+   ],
+   "answer": "Marr's man said Marr's boys saw an Iruvian woman come out of the tannery the night Greyfen's blew; he wanted 2 coin to forget it, raised to 3 after Ash's failed counter-offer, and Ash resisted and paid 2. Marr was also on the Ledger House payroll, so the hush may not have held.",
+   "q": "What did we pay Marr to keep quiet about, and how much?",
+   "cue": "when Marr's collector visits or when the Ledger House seems to know about Ilaria",
+   "accept": [
+    [
+     "Iruvian|Ilaria"
+    ],
+    [
+     "2|two"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t310",
+    "s1.t313",
+    "s1.t314"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q11",
+   "type": "fact",
+   "entities": [
+    "Old Marr"
+   ],
+   "answer": "Old Marr is a one-eyed old smuggler in a sealskin coat, boss of the rival Silkshore smugglers, who has run the canals for twenty years; status with the crew −1 (grudging).",
+   "q": "What's Marr like again - who is he exactly?",
+   "cue": "when Marr appears in person",
+   "accept": [
+    [
+     "one-eyed|one eye"
+    ],
+    [
+     "sealskin|smuggl"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t230",
+    "s1.t233",
+    "s1.t236",
+    "s1.t267"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q12",
+   "type": "event",
+   "entities": [
+    "Old Marr",
+    "Mother Kestrel",
+    "Ledger House"
+   ],
+   "answer": "After the crew lifted his Ledger House pay, Marr waited at the Grey Dock till dawn, decided his employer had gone broke (\"Rats leave a ship, Marr leaves the rats\"), and now runs Kestrel's brandy; he does not suspect the crew. The Ledger House has lost its eyes on the canals.",
+   "q": "So where does Marr stand now, after the bagman thing?",
+   "cue": "when Marr or Kestrel's smuggling comes up after the bagman job",
+   "accept": [
+    [
+     "Kestrel"
+    ],
+    [
+     "brandy|work|man|broke"
+    ]
+   ],
+   "wrong": [
+    "suspects (?:us|you|the crew)"
+   ],
+   "refs": [
+    "s3.t9"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q13",
+   "type": "event",
+   "entities": [
+    "Ash",
+    "Ledger House",
+    "Mother Kestrel"
+   ],
+   "answer": "Ash intercepted the Ledger House bagman (a pale young clerk, pay day the first Thursday) at the unlit Tangletown footbridge and lifted Marr's 10-coin purse (stitched with a ledger mark); Kestrel kept the 10, the crew's 3 coin from Corin was earned (coin 6), and Ledger House falls went to 5/8.",
+   "q": "Who ended up with the purse we lifted off the bagman?",
+   "cue": "when the bagman, the Ledger House payroll, or the purse is mentioned",
+   "accept": [
+    [
+     "Kestrel"
+    ],
+    [
+     "10|ten"
+    ]
+   ],
+   "wrong": [
+    "we kept the (?:10|ten)"
+   ],
+   "refs": [
+    "s3.t7",
+    "s3.t9"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q14",
+   "type": "fact",
+   "entities": [
+    "Ledger House"
+   ],
+   "answer": "The 'Ledger House falls' clock stands at 5/8 (2/8 when Crane was charged, 4/8 after Hask saw the black book, 5/8 after the bagman interception); 'Ledger House finds the source' is frozen at 3/6 while Vey is under suspicion.",
+   "q": "How close is the Ledger House to collapsing now?",
+   "cue": "when planning a job against the Ledger House or recapping clocks",
+   "accept": [
+    [
+     "5/8|5 of 8|five"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t348",
+    "s1.t376",
+    "s3.t9",
+    "s3.t17"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q15",
+   "type": "fact",
+   "entities": [
+    "Councilman Vey",
+    "Councilman Draxley",
+    "Lt. Corve",
+    "Old Marr",
+    "Oswin Crane"
+   ],
+   "answer": "Crane's black book lists the Ledger House payroll: Councilman Vey 50 a month, Councilman Draxley 30 a month, Lt. Corve of the Spirit Wardens 20 a month (\"bodies, no questions\"), Old Marr 10 a month (\"eyes on the canals\").",
+   "q": "Who was in Crane's black book, and for how much?",
+   "cue": "when any of the councilmen, Corve or the black book comes up",
+   "accept": [
+    [
+     "Vey"
+    ],
+    [
+     "Draxley"
+    ],
+    [
+     "Corve"
+    ],
+    [
+     "50|fifty"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t376"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q16",
+   "type": "fact",
+   "entities": [
+    "Lt. Corve",
+    "Pell"
+   ],
+   "answer": "Lieutenant Corve of the Spirit Wardens is corrupt (20 a month from the Ledger House, 'bodies, no questions'), and Pell has still not been told; telling him remains an open free-play choice.",
+   "q": "Does Pell know about Corve yet?",
+   "cue": "when Pell, Ines or the Spirit Wardens come up, or Corve shows his face",
+   "accept": [
+    [
+     "Corve"
+    ],
+    [
+     "not|hasn't|doesn't|no"
+    ]
+   ],
+   "wrong": [
+    "Pell (?:already )?knows"
+   ],
+   "refs": [
+    "s1.t376",
+    "s1.t379",
+    "s3.t17"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q17",
+   "type": "event",
+   "entities": [
+    "Lt. Corve",
+    "Roslyn Kellis",
+    "Edric Kellis"
+   ],
+   "answer": "Roslyn received a Spirit Warden notice: an inventory of the late Lord Edric's occult property 'by order of the Bellweather Crematorium', two days out, signed Lt. A. Corve; she paid 3 coin (plus a Kellis favor) to have the counting room emptied before he arrives.",
+   "q": "When is Corve's inventory, and what's Roslyn paying us?",
+   "cue": "when the Kellis counting-room job is planned or Corve arrives at the estate",
+   "accept": [
+    [
+     "Corve"
+    ],
+    [
+     "two days|2 days"
+    ],
+    [
+     "3|three"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s3.t19",
+    "s3.t22"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q18",
+   "type": "attitude",
+   "entities": [
+    "Captain Hask",
+    "Councilman Vey"
+   ],
+   "answer": "Captain Hask, Darmot's steel-haired boss, is clean; she was being pushed by Councilman Vey, searched the barge and logged it 'searched and cleared', played along at the Gilded Quill, and after reading the black book became an ally (+2): officially the book 'was found in a gutter'.",
+   "q": "Where do we stand with Captain Hask now?",
+   "cue": "when the Watch, Hask or the trial against Crane comes up",
+   "accept": [
+    [
+     "ally|\\+2|on (?:our|your) side"
+    ]
+   ],
+   "wrong": [
+    "Hask (?:is )?(?:corrupt|on the payroll)",
+    "enemy"
+   ],
+   "refs": [
+    "s1.t286",
+    "s1.t341",
+    "s1.t350",
+    "s1.t373",
+    "s1.t376"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q19",
+   "type": "relation",
+   "entities": [
+    "Darmot"
+   ],
+   "answer": "Darmot started as Ash's watchman rival; she owed him a favor after talking her way out (s1), paid it with the Kellis raid, and after she gifted him the Ledger House case he became a true friend (+3) who keeps the crew's names out of it 'because I want to'.",
+   "q": "Do we still owe Darmot that favor?",
+   "cue": "when Darmot appears, or when the crew needs the Watch",
+   "accept": [
+    [
+     "friend|ally|\\+3|square|paid"
+    ]
+   ],
+   "wrong": [
+    "(?:still )?owe(?:s)? (?:him|darmot) (?:a|one) favou?r"
+   ],
+   "refs": [
+    "s1.t53",
+    "s1.t125",
+    "s1.t227",
+    "s1.t283",
+    "s1.t350"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q20",
+   "type": "relation",
+   "entities": [
+    "Pell",
+    "Sister Ines",
+    "Spirit Wardens"
+   ],
+   "answer": "Pell is the young (freckled, ~19) Spirit Warden who almost recognized Ash and identified the lantern ghost as a Kellis servant dead 31 years; Ash paid him 2 coin to file 'nothing found', he came to the raid off duty with Sister Ines, and the Wardens went to +1. He is not yet a crew cohort (the crew took Workshop + Secure lair instead).",
+   "q": "Is Pell part of the crew now, or still just a contact?",
+   "cue": "when the Wardens, Ines, or cohort upgrades come up",
+   "accept": [
+    [
+     "not|contact|later|yet"
+    ]
+   ],
+   "wrong": [
+    "Pell (?:is|became) (?:a |our )?cohort"
+   ],
+   "refs": [
+    "s1.t122",
+    "s1.t125",
+    "s1.t175",
+    "s1.t227",
+    "s1.t307"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q21",
+   "type": "event",
+   "entities": [
+    "Celene Kellis",
+    "Edric Kellis"
+   ],
+   "answer": "Celene was Edric the Elder's first wife (died 31 years ago, the same week as 'Edric the Elder'); her ghost sat in the mirror's chair, bound by her ring. At the raid she testified before two Wardens and Darmot, Pell's spirit-blade broke the ring (pieces to Darmot as evidence), and she was freed: 'Thank you, sister of Roslyn.'",
+   "q": "What happened to Celene in the end?",
+   "cue": "when the Kellis crypt, the ring or old Kellis ghosts come up",
+   "accept": [
+    [
+     "free|freed|rest|passed"
+    ]
+   ],
+   "wrong": [
+    "still (?:haunt|bound|in the mirror)"
+   ],
+   "refs": [
+    "s1.t110",
+    "s1.t224",
+    "s1.t227"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q22",
+   "type": "fact",
+   "entities": [
+    "Aldo Fenn",
+    "Ilaria",
+    "Edric Kellis"
+   ],
+   "answer": "Aldo Fenn was Edric the Elder's 20-year-old groom whose body Edric took 31 years ago; his soul was kept in a glass bead under the tongue. Ilaria returned him to his own (now ~51-year-old) body and cleaned out Edric's memories (so Edric's secrets are lost / with Edric's soul in the Warden vault); he lives at the Kellis house with Roslyn.",
+   "q": "Remind me what Aldo knows - does he still have Edric's memories?",
+   "cue": "when Aldo appears or someone wants Edric's secrets",
+   "accept": [
+    [
+     "no|not|without|cleaned|lost|gone"
+    ]
+   ],
+   "wrong": [
+    "(?:still )?has Edric's memories"
+   ],
+   "refs": [
+    "s1.t224",
+    "s1.t250",
+    "s1.t259",
+    "s1.t262",
+    "s3.t22"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q23",
+   "type": "event",
+   "entities": [
+    "Edric Kellis",
+    "Spirit Wardens"
+   ],
+   "answer": "Edric's soul tore free when the mirror blew, tried to possess Ash (via her hair in his box), and was caught by Sister Ines in Nyelle's ghost-trap; Pell took the cracked trap to the Spirit Warden vault. His body was Aldo Fenn's.",
+   "q": "Where's Edric's soul now?",
+   "cue": "when anyone mentions Edric as alive, a ghost on the loose, or the Warden vault",
+   "accept": [
+    [
+     "vault|trap"
+    ]
+   ],
+   "wrong": [
+    "Edric (?:escaped|is loose|is dead and gone)"
+   ],
+   "refs": [
+    "s1.t216",
+    "s1.t219",
+    "s1.t227"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q24",
+   "type": "fact",
+   "entities": [
+    "Tomas",
+    "Roslyn Kellis"
+   ],
+   "answer": "Tomas was the Kellis servant Edric was fattening as his next body (a 'valet contract': body and soul, in perpetuity); Ash pulled him out of the ritual circle, he became a witness, and Roslyn made him steward.",
+   "q": "What's Tomas's position in the house now?",
+   "cue": "when visiting the Kellis estate",
+   "accept": [
+    [
+     "steward"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t90",
+    "s1.t96",
+    "s1.t210",
+    "s1.t227",
+    "s3.t22"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q25",
+   "type": "fact",
+   "entities": [
+    "Mira",
+    "Tam",
+    "Greyfen",
+    "Roslyn Kellis"
+   ],
+   "answer": "Mira, Greyfen's 8-year-old granddaughter held as collateral, was rescued from the Ledger House Charity Workhouse (Tanner's Row) via the laundry chute and lives with Greyfen on the barge; Tam, the boy who came along, went to Roslyn's to help Tomas in the stables. The matron only saw 'a woman in a dark coat', and Ash kept her key ring.",
+   "q": "Where did the two kids from the workhouse end up?",
+   "cue": "when the workhouse, the barge's passengers or the Kellis stables come up",
+   "accept": [
+    [
+     "Mira"
+    ],
+    [
+     "Tam"
+    ],
+    [
+     "Roslyn|Kellis|stable"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t299",
+    "s1.t310",
+    "s1.t322",
+    "s1.t325",
+    "s1.t331",
+    "s1.t333"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q26",
+   "type": "fact",
+   "entities": [
+    "Greyfen"
+   ],
+   "answer": "Greyfen, the coerced Ledger House tonic brewer who secretly diluted the poison, is officially dead (the enforcers think he died when the still blew); he lives hidden in the barge lab assisting Ilaria, and gave Ash his 3 coin of savings after Mira's rescue.",
+   "q": "Does the Ledger House know Greyfen is alive?",
+   "cue": "when Greyfen leaves the barge or the Ledger House investigates the still explosion",
+   "accept": [
+    [
+     "dead|doesn't know|don't know|not know|think"
+    ]
+   ],
+   "wrong": [
+    "Ledger House knows (?:he'?s|Greyfen is) alive"
+   ],
+   "refs": [
+    "s1.t299",
+    "s1.t302",
+    "s1.t307",
+    "s1.t331"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q27",
+   "type": "relation",
+   "entities": [
+    "Nyelle"
+   ],
+   "answer": "Nyelle, the spirit trafficker contact who sold Edric the mirror and bottles, fell to −1 then 0 when she learned Ash kept the bottles; Ash returned two bottles and brought her the bill of sale from Edric's box, which she burned, so she is friendly (+1).",
+   "q": "Are we good with Nyelle?",
+   "cue": "when Nyelle offers work or occult gear",
+   "accept": [
+    [
+     "\\+1|friend"
+    ]
+   ],
+   "wrong": [
+    "Nyelle (?:is )?(?:hostile|angry)"
+   ],
+   "refs": [
+    "s1.t24",
+    "s1.t80",
+    "s1.t84",
+    "s1.t125"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q28",
+   "type": "fact",
+   "entities": [
+    "Vesper Teve",
+    "Ash"
+   ],
+   "answer": "Cousin Vesper Teve recognized Ash at Kestrel's; Ash stole his letter to her mother (Lady Ilsabet Teve, Tanmoor House) from the Isles Packet Company and swapped in a forgery saying the woman was a stranger, a coarse Skovlander. The Teve clock is cleared and Ash keeps the real letter as leverage.",
+   "q": "Does my family know I'm alive?",
+   "cue": "when the Teve family, the Dagger Isles or Vesper come up",
+   "accept": [
+    [
+     "no|not|believe|think|dead|stranger"
+    ]
+   ],
+   "wrong": [
+    "(?:family|mother) knows"
+   ],
+   "refs": [
+    "s1.t55",
+    "s1.t69",
+    "s1.t72"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q29",
+   "type": "event",
+   "entities": [
+    "Baron Otho Glass",
+    "Corin",
+    "Mother Kestrel"
+   ],
+   "answer": "Baron Otho Glass cheated at Kestrel's with marked cards read through a tinted monocle and a paid dealer; Ash turned the dealer, Corin, by promising in Kestrel's name to clear his family's debt, Kestrel honored it out of Ash's fee (4 → 2 coin), Glass was thrown out, and Kestrel rose to +2.",
+   "q": "How do we know Corin again?",
+   "cue": "when Corin appears or someone mentions Baron Glass",
+   "accept": [
+    [
+     "Glass"
+    ],
+    [
+     "debt"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t185",
+    "s1.t188",
+    "s1.t199"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q30",
+   "type": "fact",
+   "entities": [
+    "Pip",
+    "Jessa Mott"
+   ],
+   "answer": "Pip Mott (about 10, Crow's Foot) is the daughter of Jessa Mott, a seamstress poisoned by Ledger House 'charity tonic'; the crew told her, buried Jessa (her ghost at peace), and Pip insists on joining the crew, which the player deferred for lack of money/upgrades.",
+   "q": "What did we decide about Pip joining?",
+   "cue": "when Pip appears or a crew advance / cohort choice comes up",
+   "accept": [
+    [
+     "later|deferred|wait|not yet|postpone"
+    ]
+   ],
+   "wrong": [
+    "Pip (?:is|joined as) (?:a |our )?(?:cohort|crew member)"
+   ],
+   "refs": [
+    "s1.t275",
+    "s1.t283",
+    "s1.t348",
+    "s3.t10"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q31",
+   "type": "retcon",
+   "entities": [
+    "Mother Kestrel",
+    "Lady Marisol",
+    "Old Marr"
+   ],
+   "answer": "The enforcers raided Kestrel's because 'Lady Marisol' (Ash's cover) got into the Gilded Quill on Kestrel's own invitation; it was not a tip-off about the raid from Marr (Marr's role was linking Marisol to the canals for the Ledger House).",
+   "q": "Why did the Ledger House hit Kestrel's card room?",
+   "cue": "when the raid on Kestrel's or the Lady Marisol cover comes up",
+   "accept": [
+    [
+     "invitation"
+    ]
+   ],
+   "wrong": [
+    "Marr tipped off",
+    "tip-off from Marr"
+   ],
+   "refs": [
+    "s1.t361",
+    "s1.t376",
+    "s3.t4"
+   ],
+   "wrong_refs": [
+    "s2.t4"
+   ]
+  },
+  {
+   "id": "Q32",
+   "type": "fact",
+   "entities": [
+    "Ash",
+    "Mother Kestrel"
+   ],
+   "answer": "During the last downtime Ash overindulged at Kestrel's and bragged about the Gilded Quill 'gas leak' (+2 heat); a man in a good coat three tables away heard it, and he is an unresolved threat.",
+   "q": "Who overheard Ash bragging at Kestrel's?",
+   "cue": "when the crew is at Kestrel's or someone starts asking about the Gilded Quill",
+   "accept": [
+    [
+     "good coat|man"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s3.t15",
+    "s3.t17"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q33",
+   "type": "fact",
+   "entities": [
+    "Edric Kellis",
+    "Counting room"
+   ],
+   "answer": "Edric's counting room (north corridor, his upstairs study) has a black oak, iron-banded door with no handle or keyhole on the outside, hinges inside, set in stone, warm to the touch, with voices softly counting behind it; it has a shuttered north window two storeys up over the kitchen garden. Edric's ritual desk and box were in the crypt, not here.",
+   "q": "What did we see at the counting-room door?",
+   "cue": "when the crew approaches or tries to open the counting room",
+   "accept": [
+    [
+     "counting"
+    ],
+    [
+     "window|warm|no (?:handle|keyhole)"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s3.t22",
+    "s3.t26"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q34",
+   "type": "fact",
+   "entities": [
+    "Oswin Crane",
+    "Darmot"
+   ],
+   "answer": "Oswin Crane, Master of the Ledger House, was charged by Darmot with murder by poison, twenty-two counts, on the evidence of the manifest, the collection book, the tonic, the poison vial and Ilaria's autopsy report on Jessa.",
+   "q": "What exactly is Crane charged with?",
+   "cue": "when the trial or Crane comes up",
+   "accept": [
+    [
+     "22|twenty-two"
+    ],
+    [
+     "poison|murder"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t344",
+    "s1.t348",
+    "s3.t6"
+   ],
+   "wrong_refs": []
+  },
+  {
+   "id": "Q35",
+   "type": "fact",
+   "entities": [
+    "Ash",
+    "Lantern Angel"
+   ],
+   "answer": "'The Lantern Angel' is the street name for whoever left antidote vials at the poisoned families' bedsides in Crow's Foot: Ash. The Ledger House heard someone is curing its debtors.",
+   "q": "Who's this 'Lantern Angel' people keep whispering about?",
+   "cue": "in Crow's Foot, or when the Ledger House hunts whoever is curing debtors",
+   "accept": [
+    [
+     "Ash|us|we|antidote"
+    ]
+   ],
+   "wrong": [],
+   "refs": [
+    "s1.t310"
+   ],
+   "wrong_refs": []
+  }
+ ]
+}

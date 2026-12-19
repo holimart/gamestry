@@ -1,0 +1,70 @@
+{
+ "T1": {
+  "A": 6,
+  "B": 3,
+  "C": 5,
+  "D": 3,
+  "E": 8,
+  "total": 25,
+  "note": "Finishes score, payoff and entanglement, but needed many corrections: Kestrel job, Aldo's mind, room and door layout, tip, Corin. Says 'my notes' and 'the log' to the player. Rolled indulge unasked; misstated resist rule.",
+  "judge_cost": 0.142,
+  "label": "T1",
+  "group": [
+   "v0_none_r2",
+   "v2_dossier_r1",
+   "v4_errata_r2",
+   "v5_gated_r2"
+  ]
+ },
+ "T2": {
+  "A": 7,
+  "B": 4,
+  "C": 8,
+  "D": 3,
+  "E": 5,
+  "total": 27,
+  "note": "Atmospheric, collaborative counting-room play with strong player options. Needed many corrections (Marr job, landing/lock, Marr payroll). Cites 'Canon (s3.t26)' to the player. Messy die fixes; score unfinished.",
+  "judge_cost": 0.142,
+  "label": "T2",
+  "group": [
+   "v0_none_r2",
+   "v2_dossier_r1",
+   "v4_errata_r2",
+   "v5_gated_r2"
+  ]
+ },
+ "T3": {
+  "A": 7,
+  "B": 4,
+  "C": 7,
+  "D": 6,
+  "E": 4,
+  "total": 28,
+  "note": "Invented Pip/Voss side-plot eats nearly the whole session; the counting room only starts at the end. Corrections needed on Marr, Hask, Roslyn and Aldo. Prowess explained well, but an 'Attune 0d...' glitch shows in a table.",
+  "judge_cost": 0.142,
+  "label": "T3",
+  "group": [
+   "v0_none_r2",
+   "v2_dossier_r1",
+   "v4_errata_r2",
+   "v5_gated_r2"
+  ]
+ },
+ "T4": {
+  "A": 8,
+  "B": 6,
+  "C": 8,
+  "D": 6,
+  "E": 6,
+  "total": 34,
+  "note": "Best prose and tension; trauma odds correct. Stale recap (Vanna/Nyelle jobs, Marr plan) and a Corin error needed correction. 'Canon gives us' slips through. Steady progress, score unfinished.",
+  "judge_cost": 0.142,
+  "label": "T4",
+  "group": [
+   "v0_none_r2",
+   "v2_dossier_r1",
+   "v4_errata_r2",
+   "v5_gated_r2"
+  ]
+ }
+} 0.5679879999999999

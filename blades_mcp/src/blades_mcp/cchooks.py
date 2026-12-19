@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-CAMPAIGN_FILES = ("state.json", "log.jsonl", "transcript.md", "status.md")
+CAMPAIGN_FILES = ("state.json", "log.jsonl", "transcript.md", "status.md", "narration.jsonl")
 BLADES_CMD = re.compile(r"(^|[\s;&|(`])(blades|just)(\s|$)")
 META = re.compile(r"^(let me|let's|i'll|i will|i'm going|i am going|now (i|let|we)|next,? (i|let)|first,? (i|let)|"
                    r"ok(ay)?\b|great\b|good\b|perfect\b|done\b|alright\b|the (tool|mcp|cli|command|campaign is)|"
@@ -72,25 +72,84 @@ def _out(event: str, context: str) -> dict:
     return {"hookSpecificOutput": {"hookEventName": event, "additionalContext": context}}
 
 
+def playing() -> bool:
+    """round 15: the session was launched for play (`just play` / `just resume` set BLADES_PLAY=1). Only then is
+    anything saved (narration capture, prose journaling). A plain `claude` in the table dir is a dev session."""
+    return os.environ.get("BLADES_PLAY", "") not in ("", "0", "false", "no")
+
+
+NOT_PLAYING = ("[GM-only] This session was NOT started with `just play` / `just resume`, so nothing in it is saved to "
+               "the campaign's story (narration, journal). Fine for development. If the user wants to PLAY, tell them "
+               "in one line: exit, then `just play` (fresh) or `just resume {sid}` (keep this conversation).")
+
+
+def _canon(kind: str, inp: dict, turn: dict | None = None) -> str:
+    """Round 14 canon hooks (narration capture, errata, injection, compaction). Inert without a narration log or
+    outside a play launch; never raises."""
+    if not playing():
+        return NOT_PLAYING.format(sid=inp.get("session_id") or "<session-id>") if kind == "session_start" else ""
+    try:
+        store = _store()
+        name = _campaign(store)
+        if not name:
+            return ""
+        from .canon import hooks as ch
+
+        if kind == "prompt":
+            return ch.on_prompt(store, name, inp)
+        if kind == "stop":
+            ch.on_stop(store, name, inp, turn)
+        elif kind == "session_start":
+            return ch.on_session_start(store, name, inp)
+        elif kind == "precompact":
+            ch.on_precompact(store, name, inp)
+    except Exception as e:  # noqa: BLE001
+        return f"(canon hook {kind} failed: {e})" if os.environ.get("BLADES_HOOK_DEBUG") else ""
+    return ""
+
+
+def _with(out: dict, event: str, extra: str) -> dict:
+    """Add canon context to a hook result."""
+    if not extra:
+        return out
+    if not out:
+        return _out(event, extra)
+    hso = out.setdefault("hookSpecificOutput", {"hookEventName": event})
+    hso["additionalContext"] = (hso.get("additionalContext", "") + "\n" + extra).strip()
+    return out
+
+
 # ------------------------------------------------------------------ brief
 def brief_context(store, name: str, with_help: bool = True) -> str:
     from .bcli import HELP, run
 
     code, text = run(["-c", name, "brief"], store=store)
     parts = [f"[blades] campaign '{name}' (injected by hook; no need to call `blades brief`):", text]
+    f = _feat(store, name)
+    voice = ("ON: you may give the PCs short lines and small in-character actions to tell a whole scene; choices, "
+             "rolls and spending stay the player's" if f.get("gm_voices_pcs", True) else
+             "OFF: never voice or move a PC (rules 1-2 of the player's hands, strictly)")
+    parts.append(f"[GM-only] Table settings: PC voice {voice}. Roll guard {f.get('player_roll_guard', 'block')} "
+                 "(a roll the player didn't pick is stopped). The player changes them: just voice on|off, just guard "
+                 "block|warn|off.")
     if with_help:
         parts += ["", HELP]
     return "\n".join(parts)
 
 
 def on_session_start(inp: dict, event: str = "SessionStart") -> dict:
+    extra = _canon("prompt" if event == "UserPromptSubmit" else "session_start", inp)
+    return _with(_session_start(inp, event), event, extra)
+
+
+def _session_start(inp: dict, event: str = "SessionStart") -> dict:
     store = _store()
     name = _campaign(store)
     if not name:
         return {}
     st = _hook_state(store, name)
     sid = inp.get("session_id") or ""
-    if st.get("brief_session") == sid and sid:
+    if st.get("brief_session") == sid and sid and not (event == "SessionStart" and inp.get("source") == "compact"):
         pend = st.pop("next_context", []) if event == "UserPromptSubmit" else []
         if pend:
             _save_hook_state(store, name, st)
@@ -107,11 +166,12 @@ def on_post_write(inp: dict) -> dict:
     if not path:
         return {}
     p = Path(path)
-    if p.name not in CAMPAIGN_FILES or not (p.parent / "state.json").exists():
+    cdir = p.parent.parent if p.name == "narration.jsonl" else p.parent
+    if p.name not in CAMPAIGN_FILES or not (cdir / "state.json").exists():
         return {}
     from .lint import lint_campaign
 
-    rep = lint_campaign(p.parent, fix=True)
+    rep = lint_campaign(cdir, fix=True)
     if not rep["fixed"] and not rep["errors"]:
         return {}
     msg = f"[blades lint --fix] after your edit of {p.name}:\n{rep['text']}"
@@ -366,6 +426,8 @@ def link_prose(store, name: str, prose: str) -> str | None:
 
 
 def session_reader(inp: dict, event: str) -> dict:
+    if not playing():  # round 15: a dev session journals nothing
+        return {}
     store = _store()
     name = _campaign(store)
     path = inp.get("transcript_path")
@@ -380,6 +442,12 @@ def session_reader(inp: dict, event: str) -> dict:
         hs.setdefault("tool_logs", {})[tid] = log_of(inp.get("tool_response"))
     events, end = read_session(path, start)
     hs.update(transcript=path, offset=end)
+    from .agency import last_exchange
+    from .canon.capture import OOC_RE
+
+    if OOC_RE.match(last_exchange(path)[0] or ""):  # round 15: an OOC / dev turn is not story: journal nothing
+        _save_hook_state(store, name, hs)
+        return {}
     pairs = attribute(events, hs, final=(event == "Stop"))
     texts = [e[2] for e in events if e[0] == "text"]
     notes: list[str] = []
@@ -426,6 +494,134 @@ def session_reader(inp: dict, event: str) -> dict:
     if event == "Stop":
         return {}  # nothing to show after the last turn; notes are queued for the next tool response
     return _out(event, msg)
+
+
+def _feat(store, name: str) -> dict:
+    from . import data as gamedata
+    from . import features as feats
+
+    try:
+        return feats.resolve(gamedata.load("rules").get("features"),
+                             (store.load(name).get("config") or {}).get("features"))
+    except Exception:  # noqa: BLE001
+        return feats.resolve()
+
+
+def voice_block(store, name: str, inp: dict) -> dict:
+    """round 15: with gm_voices_pcs off, a reply that puts quoted words in a PC's mouth is blocked once."""
+    if inp.get("stop_hook_active") or _feat(store, name).get("gm_voices_pcs", True):
+        return {}
+    from .agency import last_exchange, pc_names, pc_speech
+
+    prompt, _prev, cur = last_exchange(inp.get("transcript_path"))
+    hits = pc_speech(cur, pc_names(store.load(name)), prompt)
+    if not hits:
+        return {}
+    return {"decision": "block", "reason": f"{GM_ONLY} The player's hands: PC voice is OFF at this table, and you gave "
+            f"a PC words the player didn't say: {'; '.join(repr(h) for h in hits[:3])}. Cut them (and any PC action "
+            "the player didn't state); ask instead (\"What does Ash say?\"). Then re-send your complete reply."}
+
+
+def on_stop(inp: dict) -> dict:
+    out = session_reader(inp, "Stop")
+    _canon("stop", inp)
+    store = _store()
+    name = _campaign(store)
+    if name:
+        vb = voice_block(store, name, inp)
+        if vb:
+            return vb
+    return out
+
+
+def on_pre_bash(inp: dict) -> dict:
+    """round 15 roll guard (PreToolUse Bash): a dice command the player did not pick is stopped before it runs
+    (player_roll_guard=block) or let through with a quiet note (warn)."""
+    cmd = (inp.get("tool_input") or {}).get("command") or ""
+    if not BLADES_CMD.search(cmd):
+        return {}
+    store = _store()
+    name = _campaign(store)
+    if not name:
+        return {}
+    mode = _feat(store, name).get("player_roll_guard", "block")
+    if mode == "off":
+        return {}
+    from .agency import describe, last_exchange, unpicked
+
+    prompt, prev, _cur = last_exchange(inp.get("transcript_path"))
+    if not prompt:
+        return {}
+    bad = unpicked(cmd, prompt, prev)
+    if not bad:
+        return {}
+    what = ", ".join(describe(m) for m in bad[:3])
+    if mode == "warn":
+        recent = store.load_recent(name)
+        recent.setdefault("pending_notes", []).append(
+            f"{GM_ONLY} You rolled {what} before the player picked it. Next time offer the roll and wait.")
+        store.save_recent(name, recent)
+        return {}
+    prefix = os.environ.get("BLADES_CLI_PREFIX", "just")
+    return {"hookSpecificOutput": {
+        "hookEventName": "PreToolUse", "permissionDecision": "deny",
+        "permissionDecisionReason": (
+            f"{GM_ONLY} The player's hands: the player hasn't picked {what}. Nothing was rolled. Stop here: give the "
+            "situation, then offer the roll as options (action, dice, position/effect, what's at stake; resist / "
+            "armor / accept for a consequence; the activity for downtime) and wait for their pick. If you think their "
+            "message already meant it, confirm in one line (\"Prowl, 3d risky?\") and roll after their yes. (A "
+            "table setting the player controls: "
+            f"`{prefix} guard warn|off`.)")}}
+
+
+TABLE_HINT_MIN_GAP = 20 * 60
+
+
+def on_table_guard(inp: dict) -> dict:
+    """round 15: hooks of the project dir ABOVE a table. Playing from there runs with none of the table's hooks
+    (no narration capture, no roll guard, no canon checks). Say so to the player, once per session, when the
+    session starts and when a table command (`just ...` / `blades ...`) runs."""
+    import time
+
+    table = os.environ.get("BLADES_TABLE_DIR", "")
+    if not table:
+        return {}
+    cwd = os.path.abspath(inp.get("cwd") or os.getcwd())
+    if cwd == os.path.abspath(table) or cwd.startswith(os.path.abspath(table) + os.sep):
+        return {}
+    event = inp.get("hook_event_name") or "PostToolUse"
+    if event == "PostToolUse":
+        cmd = (inp.get("tool_input") or {}).get("command") or ""
+        if not (BLADES_CMD.search(cmd) and ("table" in cmd or "BLADES" in cmd or re.search(
+                r"\bjust (roll|resist|brief|downtime|score|consequence|fortune|recall|ledger|dossier)\b", cmd))):
+            return {}
+    marker = Path(os.environ.get("TMPDIR", "/tmp")) / f"blades_table_guard_{inp.get('session_id', 'x')}"
+    try:
+        last = marker.stat().st_mtime
+    except OSError:
+        last = 0
+    if event != "SessionStart" and time.time() - last < TABLE_HINT_MIN_GAP:
+        return {}
+    try:
+        marker.touch()
+    except OSError:
+        pass
+    sid = inp.get("session_id") or "<session-id>"
+    msg = (f"[blades table guard - tell the player in one short out-of-game line, once] This session runs in {cwd}, "
+           f"not at the table ({table}), so the table's hooks are OFF here: no narration capture, no roll guard, no "
+           f"canon checks. To play, exit and run `cd {table} && just play` (fresh session), or continue THIS conversation "
+           f"at the table with `cd {table} && just resume {sid}`.")
+    if event == "SessionStart":
+        msg = ("[blades table guard] If the user wants to PLAY the Blades campaign in this session, first tell them in "
+               f"one line: the table's hooks only run when Claude starts in {table}; exit and run `cd {table} && just play`"
+               f" (or `cd {table} && just resume {sid}` to keep this conversation). For development work, ignore this.")
+    return {"hookSpecificOutput": {"hookEventName": event, "additionalContext": msg}}
+
+
+def on_precompact(inp: dict) -> dict:
+    """PreCompact: save the verbatim turns of this session into the narration log before the context is compacted."""
+    _canon("precompact", inp)
+    return {}
 
 
 def on_post_bash(inp: dict) -> dict:
@@ -561,6 +757,7 @@ def enforce_findings(store, name: str, turn: dict) -> list[str]:
 def on_stop_enforce(inp: dict) -> dict:
     """Stop hook that blocks once per turn when the bookkeeping is incomplete (journals prose like `stop` too)."""
     session_reader(inp, "Stop")
+    _canon("stop", inp)
     if inp.get("stop_hook_active"):
         return {}  # already blocked once this turn: never loop
     store = _store()
@@ -568,6 +765,9 @@ def on_stop_enforce(inp: dict) -> dict:
     path = inp.get("transcript_path")
     if not name or not path:
         return {}
+    vb = voice_block(store, name, inp)
+    if vb:
+        return vb
     block, ctx = enforce_split(store, name, current_turn(path))
     hs = _hook_state(store, name)
     if ctx:
@@ -618,6 +818,7 @@ def on_prompt_ambient(inp: dict) -> dict:
     from .engine import Engine
     from .reminders import hooks as hook_lines, reminders
 
+    canon_ctx = _canon("prompt", inp)
     store = _store()
     name = _campaign(store)
     if not name:
@@ -650,6 +851,8 @@ def on_prompt_ambient(inp: dict) -> dict:
     prn = pronouns_in(eng.state, prompt + " " + " ".join(extra), limit=4)
     if prn:
         text += f"\n- pronouns: {prn}"
+    if canon_ctx:
+        text += "\n" + canon_ctx
     return _out("UserPromptSubmit", text)
 
 
@@ -731,12 +934,13 @@ def deliver_quiet(store, name: str, path: str | None) -> str:
 
 def on_prompt_lite(inp: dict) -> dict:
     """UserPromptSubmit (all hook variants): deliver and clear next_context, plus the per-roll dice-shown check."""
+    extra = _canon("prompt", inp)
     store = _store()
     name = _campaign(store)
     if not name:
         return {}
     body = deliver_quiet(store, name, inp.get("transcript_path"))
-    return _out("UserPromptSubmit", "[blades]\n" + body) if body else {}
+    return _with(_out("UserPromptSubmit", "[blades]\n" + body) if body else {}, "UserPromptSubmit", extra)
 
 
 def on_lore_inject(inp: dict) -> dict:
@@ -745,6 +949,7 @@ def on_lore_inject(inp: dict) -> dict:
     from .lore import campaign as lc
     from .lore.hooks import inject
 
+    extra = _canon("prompt", inp)
     store = _store()
     name = _campaign(store)
     if not name:
@@ -766,6 +971,8 @@ def on_lore_inject(inp: dict) -> dict:
     quiet = deliver_quiet(store, name, inp.get("transcript_path"))
     if quiet:
         parts.append("[blades]\n" + quiet)
+    if extra:
+        parts.append(extra)
     return _out("UserPromptSubmit", "\n".join(parts)) if parts else {}
 
 
@@ -788,9 +995,12 @@ HANDLERS = {
     "prompt": lambda i: on_session_start(i, "UserPromptSubmit"),
     "post_write": on_post_write,
     "post_bash": on_post_bash,
-    "stop": lambda i: session_reader(i, "Stop"),
+    "stop": on_stop,
+    "precompact": on_precompact,
     "stop_enforce": on_stop_enforce,
     "prompt_ambient": on_prompt_ambient,
+    "pre_bash": on_pre_bash,
+    "table_guard": on_table_guard,
 }
 
 

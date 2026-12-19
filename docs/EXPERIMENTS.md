@@ -171,8 +171,43 @@ The lore add-on was merged into blades_mcp as [`src/blades_mcp/lore/`](../blades
 
 ---
 
+## 3b. canonlab: canon from the append-only narration (round 14)
+- **Code and docs:** [`canonlab/RESULTS.md`](../canonlab/RESULTS.md). Helper code is in [`blades_mcp/src/blades_mcp/canon/`](../blades_mcp/src/blades_mcp/canon), documented in the "Round 14" section of `blades_mcp/README.md`.
+- **World:** the REAL campaign. The 3 sessions were bootstrapped into the narration log: 415 entries plus 9 retcons for known wrong canon (Marr's debt/canal/grandson, Kestrel "angry", Vanna "vampire"…). Answer key: 35 quiz questions answered with narration ids.
+- **Harness:**
+  - The GM is `claude -p --resume` inside a per-run table copy that starts from the live state.
+  - A Sonnet player bot knows canon, asks 10 scheduled quiz questions and corrects contradictions.
+  - Sessions are 16 turns.
+  - A Sonnet canon judge scores every turn; a blind Opus story judge scores mixed groups of 4, with v0/v5 as anchors.
+
+| Variant (Sonnet GM) | Runs | Story /50 | Contradictions (major) | Player corrections | Quiz recall | GM $ + checks |
+|---|---|---|---|---|---|---|
+| v0: current table (no narration) | 2 | 26.8 | 9.5 (2.5) | 5.0 | 0.88 | 0.73 |
+| v1: recall + table manners | 1 | 29.5 | 3 (1) | 2 | 1.00 | 0.63 |
+| v2: + LLM dossiers | 1 | 26.5 | 5 (3) | 3 | 1.00 | 0.87 |
+| v3: + recall_inject | 1 | 29.0 | 10 (2) | 3 | 0.85 | 0.83 |
+| v4: errata (r1 pre-fix / r2 fixed) | 2 | 27.0 | 7 (3) | 4 | 0.97 | 0.80 |
+| **v5: gated** | 2 | **33.5** | **2.5 (0.5)** | **1.5** | **1.00** | 0.92 |
+| v6: full | 1 | 27.5 | 8 (1) | 3 | 1.00 | 0.82 |
+| v7: ideate | 1 | 32.0 | 2 (0) | 3 | 1.00 | 1.33 |
+| v8: inject + errata (fixed) | 1 | 29.0 | 6 (2) | 2 | 1.00 | 0.84 |
+| v5 gated, **Opus** GM | 1 | 40 | 8 (4) | 4 | 0.85 | 2.48 |
+
+Findings:
+- **Recall before claims is the big lever.** Contradictions fell from 9.5 to 3, and recall reached 100%.
+- **Gated canon checks add a cheap second net.** Gated scored best overall: 2.5 contradictions and +6.7 story points, at about $0.03 per session in Haiku checks.
+- **Checking every reply (full) is worse than gated.** Its noise makes the GM hedge.
+- **Ideate is as accurate as gated, but slow.** It takes 44 s per turn, costs +45% and leaked meta talk.
+- **Errata mode was broken before the fix.** UNSUPPORTED findings became corrections, and the GM opened 10 of 16 replies with "A correction from your GM". Now only contradictions become errata (1 per session).
+- **Dossier auto-injection does not help,** as in biglab.
+- **Opus writes the best prose but errs more and decides for PCs.**
+- **Stale live-state threads (t2, t3, t9) cause recap errors in every variant.**
+- **Total canonlab usage:** about $25 (sims, judges and ingest).
+
+---
+
 ## 4. Helper development rounds (blades_mcp)
-Details per round are in [`blades_mcp/README.md`](../blades_mcp/README.md), in the "Round N" sections. Tests: [`blades_mcp/tests/`](../blades_mcp/tests), test_roundN.py; **480 tests pass**.
+Details per round are in [`blades_mcp/README.md`](../blades_mcp/README.md), in the "Round N" sections. Tests: [`blades_mcp/tests/`](../blades_mcp/tests), test_roundN.py; **510 tests pass**.
 
 | Round | Change | Triggered by |
 |---|---|---|
@@ -200,6 +235,7 @@ Details per round are in [`blades_mcp/README.md`](../blades_mcp/README.md), in t
   - the dashboard moves state out of the chat.
 - **Recommended setup:** CLI + just + hooks, Sonnet GM, `helper_terse`, about $0.58 per live session, played in [`table/`](../table).
 - **For a long campaign:** add lore (LLM ingest after each session, `lore who` per scene).
+- **For canon:** keep the append-only narration log (captured by hooks), require `just recall` before claims, and set `canon_check=gated` (canonlab).
 
 ## 6. Open ideas not yet tested
 - One long session vs a fresh session per scene, using `just handoff`.

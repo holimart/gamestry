@@ -1,0 +1,738 @@
+{
+"aldo_fenn": {
+"aliases": [],
+"blades_id": "aldo_fenn",
+"name": "Aldo Fenn",
+"type": "npc"
+},
+"ash_s_reflection": {
+"aliases": [],
+"name": "Ash's reflection",
+"type": "npc"
+},
+"baron_glass": {
+"aliases": [],
+"name": "Baron Glass",
+"type": "npc"
+},
+"bett": {
+"aliases": [],
+"name": "Bett",
+"type": "npc"
+},
+"bill_of_sale": {
+"aliases": [],
+"name": "bill of sale",
+"type": "npc"
+},
+"bone_dust": {
+"aliases": [],
+"name": "Bone-dust",
+"type": "npc"
+},
+"bone_dust_sacks": {
+"aliases": [],
+"name": "Bone-dust sacks",
+"type": "npc"
+},
+"bone_sniffer": {
+"aliases": [],
+"name": "Bone-sniffer",
+"type": "npc"
+},
+"captain_hask": {
+"aliases": [],
+"blades_id": "captain_hask",
+"name": "Captain Hask",
+"type": "npc"
+},
+"celene": {
+"aliases": [],
+"name": "Celene",
+"type": "npc"
+},
+"celene_kellis": {
+"aliases": [],
+"name": "Celene Kellis",
+"type": "npc"
+},
+"celene_s_ring": {
+"aliases": [],
+"name": "Celene's ring",
+"type": "npc"
+},
+"city_watch": {
+"aliases": [],
+"name": "City Watch",
+"type": "npc"
+},
+"clock_ilaria_publish_the_proof": {
+"aliases": [],
+"name": "Ilaria: Publish the proof",
+"type": "clock"
+},
+"clock_ledger_house_falls": {
+"aliases": [],
+"name": "Ledger House falls",
+"type": "clock"
+},
+"clock_ledger_house_finds_the_source": {
+"aliases": [],
+"name": "Ledger House finds the source",
+"type": "clock"
+},
+"coalridge": {
+"aliases": [],
+"name": "Coalridge",
+"type": "npc"
+},
+"coalridge_alchemist": {
+"aliases": [],
+"name": "Coalridge alchemist",
+"type": "npc"
+},
+"corin": {
+"aliases": [],
+"blades_id": "corin",
+"name": "Corin",
+"type": "faction"
+},
+"councilman_draxley": {
+"aliases": [],
+"blades_id": "councilman_draxley",
+"name": "Councilman Draxley",
+"type": "faction"
+},
+"councilman_vey": {
+"aliases": [],
+"blades_id": "councilman_vey",
+"name": "Councilman Vey",
+"type": "npc"
+},
+"counting_room": {
+"aliases": [],
+"name": "Counting room",
+"type": "npc"
+},
+"crane_s_black_book": {
+"aliases": [],
+"name": "Crane's black book",
+"type": "npc"
+},
+"crane_s_driver": {
+"aliases": [],
+"name": "Crane's driver",
+"type": "npc"
+},
+"crew_secure_lair": {
+"aliases": [],
+"name": "Crew secure lair",
+"type": "npc"
+},
+"crew_workshop": {
+"aliases": [],
+"name": "Crew workshop",
+"type": "npc"
+},
+"crow_s_foot_apothecary": {
+"aliases": [],
+"name": "Crow's Foot apothecary",
+"type": "npc"
+},
+"crow_s_foot_still_shop": {
+"aliases": [],
+"name": "Crow's Foot still shop",
+"type": "npc"
+},
+"darmot": {
+"aliases": [],
+"blades_id": "darmot",
+"name": "Darmot",
+"type": "npc"
+},
+"darmot_s_watch": {
+"aliases": [],
+"name": "Darmot's Watch",
+"type": "npc"
+},
+"eckerd": {
+"aliases": [],
+"blades_id": "eckerd",
+"name": "Eckerd",
+"type": "npc"
+},
+"eckerd_cart": {
+"aliases": [],
+"name": "Eckerd cart",
+"type": "npc"
+},
+"edric_kellis": {
+"aliases": [],
+"blades_id": "edric_kellis",
+"name": "Edric Kellis",
+"type": "npc"
+},
+"edric_kellis_s_bottles": {
+"aliases": [],
+"name": "Edric Kellis's bottles",
+"type": "npc"
+},
+"families_of_the_dead": {
+"aliases": [],
+"name": "families of the dead",
+"type": "npc"
+},
+"flour_sacks": {
+"aliases": [],
+"name": "flour sacks",
+"type": "npc"
+},
+"ghost_bottles": {
+"aliases": [],
+"name": "Ghost bottles",
+"type": "npc"
+},
+"ghost_trap": {
+"aliases": [],
+"name": "ghost-trap",
+"type": "npc"
+},
+"gilded_quill": {
+"aliases": [],
+"name": "Gilded Quill",
+"type": "npc"
+},
+"greyfen": {
+"aliases": [],
+"blades_id": "greyfen",
+"name": "Greyfen",
+"type": "npc"
+},
+"greyfen_s_antidote": {
+"aliases": [],
+"name": "Greyfen's antidote",
+"type": "npc"
+},
+"greyfen_s_remedies": {
+"aliases": [],
+"name": "Greyfen's Remedies",
+"type": "npc"
+},
+"harlan": {
+"aliases": [],
+"name": "Harlan",
+"type": "npc"
+},
+"hidden_lair": {
+"aliases": [],
+"name": "Hidden lair",
+"type": "npc"
+},
+"ironhook_buyer": {
+"aliases": [],
+"name": "Ironhook buyer",
+"type": "npc"
+},
+"iruvian_grave_bloom": {
+"aliases": [],
+"name": "Iruvian grave-bloom",
+"type": "npc"
+},
+"isles_packet_company": {
+"aliases": [],
+"name": "Isles Packet Company",
+"type": "npc"
+},
+"jessa_mott": {
+"aliases": [],
+"name": "Jessa Mott",
+"type": "npc"
+},
+"jeweler_s_ring_clamp": {
+"aliases": [],
+"name": "Jeweler's ring clamp",
+"type": "npc"
+},
+"junior_lock_keeper": {
+"aliases": [],
+"name": "junior lock-keeper",
+"type": "npc"
+},
+"junior_lock_keeper_s_mother": {
+"aliases": [],
+"name": "junior lock-keeper's mother",
+"type": "npc"
+},
+"just_passing_through": {
+"aliases": [],
+"name": "Just Passing Through",
+"type": "npc"
+},
+"kellis_chapel_mirror": {
+"aliases": [],
+"name": "Kellis chapel mirror",
+"type": "npc"
+},
+"kellis_crypt": {
+"aliases": [],
+"name": "Kellis crypt",
+"type": "npc"
+},
+"kellis_estate": {
+"aliases": [],
+"name": "Kellis estate",
+"type": "npc"
+},
+"kellis_family": {
+"aliases": [],
+"name": "Kellis family",
+"type": "npc"
+},
+"kellis_family_crypt": {
+"aliases": [],
+"name": "Kellis family crypt",
+"type": "npc"
+},
+"kellis_house": {
+"aliases": [],
+"name": "Kellis house",
+"type": "npc"
+},
+"kellis_ring": {
+"aliases": [],
+"name": "Kellis ring",
+"type": "npc"
+},
+"kestrel_s_card_room": {
+"aliases": [],
+"name": "Kestrel's card room",
+"type": "npc"
+},
+"lady_celene": {
+"aliases": [],
+"name": "Lady Celene",
+"type": "npc"
+},
+"lady_celene_kellis": {
+"aliases": [],
+"name": "Lady Celene Kellis",
+"type": "npc"
+},
+"lady_ilsabet_teve": {
+"aliases": [],
+"name": "Lady Ilsabet Teve",
+"type": "npc"
+},
+"lady_marisol": {
+"aliases": [],
+"name": "Lady Marisol",
+"type": "npc"
+},
+"lady_roslyn_kellis": {
+"aliases": [],
+"name": "Lady Roslyn Kellis",
+"type": "npc"
+},
+"lady_vanna": {
+"aliases": [],
+"name": "Lady Vanna",
+"type": "npc"
+},
+"lantern_angel": {
+"aliases": [],
+"name": "Lantern Angel",
+"type": "npc"
+},
+"lantern_ghost": {
+"aliases": [],
+"name": "Lantern ghost",
+"type": "npc"
+},
+"laundry_chute": {
+"aliases": [],
+"name": "Laundry chute",
+"type": "npc"
+},
+"ledger_house": {
+"aliases": [],
+"blades_id": "ledger_house",
+"name": "Ledger House",
+"type": "npc"
+},
+"ledger_house_charity_workhouse": {
+"aliases": [],
+"name": "Ledger House Charity Workhouse",
+"type": "npc"
+},
+"ledger_house_enforcers": {
+"aliases": [],
+"name": "Ledger House enforcers",
+"type": "npc"
+},
+"ledger_house_envelope": {
+"aliases": [],
+"name": "Ledger House envelope",
+"type": "npc"
+},
+"ledger_house_guard": {
+"aliases": [],
+"name": "Ledger House guard",
+"type": "npc"
+},
+"ledger_house_guards": {
+"aliases": [],
+"name": "Ledger House guards",
+"type": "npc"
+},
+"ledger_house_man": {
+"aliases": [],
+"name": "Ledger House man",
+"type": "npc"
+},
+"ledger_house_morgue": {
+"aliases": [],
+"name": "Ledger House morgue",
+"type": "npc"
+},
+"ledger_house_night_matron": {
+"aliases": [],
+"name": "Ledger House night matron",
+"type": "npc"
+},
+"lock_clerk": {
+"aliases": [],
+"name": "lock clerk",
+"type": "npc"
+},
+"lock_sniffer": {
+"aliases": [],
+"name": "lock sniffer",
+"type": "npc"
+},
+"lord_edric_kellis": {
+"aliases": [],
+"name": "Lord Edric Kellis",
+"type": "npc"
+},
+"lt_corve": {
+"aliases": [],
+"blades_id": "lt_corve",
+"name": "Lt. Corve",
+"type": "faction"
+},
+"madame_orla": {
+"aliases": [],
+"name": "Madame Orla",
+"type": "npc"
+},
+"man_in_a_good_coat": {
+"aliases": [],
+"name": "man in a good coat",
+"type": "npc"
+},
+"mardell_s_bakery": {
+"aliases": [],
+"name": "Mardell's Bakery",
+"type": "npc"
+},
+"marisol_teve": {
+"aliases": [],
+"name": "Marisol Teve",
+"type": "npc"
+},
+"marr": {
+"aliases": [],
+"name": "Marr",
+"type": "npc"
+},
+"master_crane": {
+"aliases": [],
+"name": "Master Crane",
+"type": "npc"
+},
+"master_oswin_crane": {
+"aliases": [],
+"name": "Master Oswin Crane",
+"type": "npc"
+},
+"mira": {
+"aliases": [],
+"blades_id": "mira",
+"name": "Mira",
+"type": "npc"
+},
+"mira_s_drawing": {
+"aliases": [],
+"name": "Mira's drawing",
+"type": "npc"
+},
+"mother_kestrel": {
+"aliases": [],
+"blades_id": "mother_kestrel",
+"name": "Mother Kestrel",
+"type": "npc"
+},
+"nib": {
+"aliases": [],
+"name": "Nib",
+"type": "npc"
+},
+"night_clerk": {
+"aliases": [],
+"name": "night clerk",
+"type": "npc"
+},
+"nyelle": {
+"aliases": [],
+"blades_id": "nyelle",
+"name": "Nyelle",
+"type": "npc"
+},
+"nyelle_s_spirit_traders": {
+"aliases": [],
+"name": "Nyelle's spirit traders",
+"type": "npc"
+},
+"occult_dealer": {
+"aliases": [],
+"name": "occult dealer",
+"type": "npc"
+},
+"old_marr": {
+"aliases": [],
+"name": "Old Marr",
+"type": "npc"
+},
+"old_warden": {
+"aliases": [],
+"name": "Old Warden",
+"type": "npc"
+},
+"old_wenna": {
+"aliases": [],
+"name": "Old Wenna",
+"type": "npc"
+},
+"older_spirit_warden": {
+"aliases": [],
+"name": "Older Spirit Warden",
+"type": "npc"
+},
+"pell_sister_ines": {
+"aliases": [],
+"blades_id": "pell_ines",
+"name": "Pell + Sister Ines",
+"type": "npc"
+},
+"pip_mott": {
+"aliases": [],
+"blades_id": "pip_mott",
+"name": "Pip Mott",
+"type": "npc"
+},
+"rival_smugglers": {
+"aliases": [],
+"blades_id": "rival_smugglers",
+"name": "Rival smugglers",
+"type": "npc"
+},
+"rival_smugglers_collector": {
+"aliases": [],
+"name": "Rival smugglers' collector",
+"type": "npc"
+},
+"roslyn": {
+"aliases": [],
+"blades_id": "roslyn",
+"name": "Roslyn",
+"type": "npc"
+},
+"roslyn_kellis": {
+"aliases": [],
+"name": "Roslyn Kellis",
+"type": "npc"
+},
+"roslyn_s_hair_lock": {
+"aliases": [],
+"name": "Roslyn's hair lock",
+"type": "npc"
+},
+"roslyn_s_husband": {
+"aliases": [],
+"name": "Roslyn's husband",
+"type": "npc"
+},
+"saffron_dawn": {
+"aliases": [],
+"name": "Saffron Dawn",
+"type": "npc"
+},
+"saffron_dawn_purser": {
+"aliases": [],
+"name": "Saffron Dawn purser",
+"type": "npc"
+},
+"silkshore": {
+"aliases": [],
+"name": "Silkshore",
+"type": "npc"
+},
+"silkshore_canal_locks": {
+"aliases": [],
+"name": "Silkshore canal locks",
+"type": "npc"
+},
+"silkshore_docks": {
+"aliases": [],
+"name": "Silkshore docks",
+"type": "npc"
+},
+"silkshore_lock_keeper": {
+"aliases": [],
+"name": "Silkshore lock-keeper",
+"type": "npc"
+},
+"silkshore_lock_keepers": {
+"aliases": [],
+"name": "Silkshore lock-keepers",
+"type": "npc"
+},
+"sister_ines": {
+"aliases": [],
+"name": "Sister Ines",
+"type": "npc"
+},
+"spirit_mirror": {
+"aliases": [],
+"name": "Spirit-mirror",
+"type": "npc"
+},
+"spirit_wardens": {
+"aliases": [],
+"blades_id": "spirit_wardens",
+"name": "Spirit Wardens",
+"type": "faction"
+},
+"stern_lantern": {
+"aliases": [],
+"name": "Stern lantern",
+"type": "npc"
+},
+"tam": {
+"aliases": [],
+"blades_id": "tam",
+"name": "Tam",
+"type": "npc"
+},
+"teve_crest": {
+"aliases": [],
+"name": "Teve crest",
+"type": "npc"
+},
+"teve_family": {
+"aliases": [],
+"name": "Teve family",
+"type": "npc"
+},
+"teve_house": {
+"aliases": [],
+"name": "Teve house",
+"type": "npc"
+},
+"teve_seal_ring": {
+"aliases": [],
+"name": "Teve seal ring",
+"type": "npc"
+},
+"the_drowned_choir": {
+"aliases": [],
+"name": "The Drowned Choir",
+"type": "npc"
+},
+"the_lantern_tide": {
+"aliases": [],
+"name": "The Lantern Tide",
+"type": "npc"
+},
+"three_spirit_bottles": {
+"aliases": [],
+"name": "Three spirit bottles",
+"type": "npc"
+},
+"tomas": {
+"aliases": [],
+"blades_id": "tomas",
+"name": "Tomas",
+"type": "npc"
+},
+"tomas_s_contract": {
+"aliases": [],
+"name": "Tomas's contract",
+"type": "npc"
+},
+"upstairs_study": {
+"aliases": [],
+"name": "Upstairs study",
+"type": "npc"
+},
+"vanna_strell": {
+"aliases": [],
+"name": "Vanna Strell",
+"type": "npc"
+},
+"veldren": {
+"aliases": [],
+"name": "Veldren",
+"type": "npc"
+},
+"veldren_s_vapour_den": {
+"aliases": [],
+"name": "Veldren's vapour den",
+"type": "npc"
+},
+"vesper_teve": {
+"aliases": [],
+"name": "Vesper Teve",
+"type": "npc"
+},
+"warden_clerk": {
+"aliases": [],
+"name": "Warden clerk",
+"type": "npc"
+},
+"warden_corpse_barges": {
+"aliases": [],
+"name": "Warden corpse barges",
+"type": "npc"
+},
+"warden_hound": {
+"aliases": [],
+"name": "Warden hound",
+"type": "npc"
+},
+"wardens_suspicion": {
+"aliases": [],
+"name": "Wardens' Suspicion",
+"type": "npc"
+},
+"watch_constable": {
+"aliases": [],
+"name": "Watch constable",
+"type": "npc"
+},
+"workhouse_matron": {
+"aliases": [],
+"name": "Workhouse matron",
+"type": "npc"
+},
+"young_spirit_warden": {
+"aliases": [],
+"name": "Young Spirit Warden",
+"type": "npc"
+},
+"young_warden": {
+"aliases": [],
+"name": "Young Warden",
+"type": "npc"
+}
+}

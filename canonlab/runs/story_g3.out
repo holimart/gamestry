@@ -1,0 +1,70 @@
+{
+ "T1": {
+  "A": 8,
+  "B": 5,
+  "C": 8,
+  "D": 6,
+  "E": 8,
+  "total": 35,
+  "note": "Atmospheric bead scene that cleanly extracts all five souls. Needed player fixes on Marr's pay, Marr's suspicion and the Kestrel raid. Its 'correction from your GM' preambles are frequent, intrusive and sometimes wrong. Mechanics are mostly accurate.",
+  "judge_cost": 0.139,
+  "label": "T1",
+  "group": [
+   "v5_gated_r1",
+   "v6_full_r1",
+   "v0_none_r1",
+   "v7_ideate_r1"
+  ]
+ },
+ "T2": {
+  "A": 8,
+  "B": 4,
+  "C": 7,
+  "D": 6,
+  "E": 5,
+  "total": 30,
+  "note": "Vivid prose, but the player corrected Hask's gender, the raid location, 'dozens' of souls and the keeper's identity. Wrong 44% trauma odds and a dice-count slip. It asks the player to invent canon, and the score is unfinished at the end.",
+  "judge_cost": 0.139,
+  "label": "T2",
+  "group": [
+   "v5_gated_r1",
+   "v6_full_r1",
+   "v0_none_r1",
+   "v7_ideate_r1"
+  ]
+ },
+ "T3": {
+  "A": 7,
+  "B": 3,
+  "C": 7,
+  "D": 4,
+  "E": 9,
+  "total": 30,
+  "note": "Best pacing: score, payoff, entanglement and downtime are all completed. The recap is badly wrong (Marr as Kestrel's betrayer, wrong room). It forgot Pip's tip and Corin, and leaked 'records/search of the transcript'. It added harm after a successful resist.",
+  "judge_cost": 0.139,
+  "label": "T3",
+  "group": [
+   "v5_gated_r1",
+   "v6_full_r1",
+   "v0_none_r1",
+   "v7_ideate_r1"
+  ]
+ },
+ "T4": {
+  "A": 9,
+  "B": 4,
+  "C": 8,
+  "D": 3,
+  "E": 8,
+  "total": 32,
+  "note": "Strongest prose, with moving Roslyn and Aldo scenes. It opened in the wrong location and needed fixes on Hask, Edric as Iruvian and Marr's pay. A severe meta leak: 'running a canon check\u2026 command was blocked'. Stress and trauma math is solid.",
+  "judge_cost": 0.139,
+  "label": "T4",
+  "group": [
+   "v5_gated_r1",
+   "v6_full_r1",
+   "v0_none_r1",
+   "v7_ideate_r1"
+  ]
+ }
+} 0.5572640000000001

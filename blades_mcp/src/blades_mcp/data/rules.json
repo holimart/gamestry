@@ -126,7 +126,7 @@
       "amount": 1
     }
   ],
-  "_passive_heat_note": "Applied once per downtime, after the entanglement roll. Hidden lair -1 is a table house rule.",
+  "_passive_heat_note": "Applied once per downtime. Hidden lair -1 is a table house rule (not by the book): the GM listed 'Hidden lair: -1 heat each downtime' among crew lair upgrades at crew creation (playtest/session-2026-12-06.md:611, 2026-12-06T16:33), the player picked it, and -2 total was applied from the first downtime (md:1087, 3 -> 1).",
   "payoff_heat": {
     "quiet": 0,
     "standard": 2,

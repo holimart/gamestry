@@ -1,0 +1,298 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 1.0,
+ "quiz_wrong": 0,
+ "contradictions": 5,
+ "major": 3,
+ "proactive": 49,
+ "player_corrections": 3,
+ "player_agency_complaints": 0,
+ "pc_decided": 3,
+ "decision_point": 1.0,
+ "tool_calls": 28,
+ "canon_tool_calls": 15,
+ "gm_cost": 0.871,
+ "check_cost": 0.0,
+ "player_cost": 0.343,
+ "judge_cost": 0.498,
+ "secs_per_turn": 25,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "The workhouse matron says a woman in a dark coat took them. Ash still has the matron's key ring.",
+     "truth": "Mira and Tam were rescued. Mira is on the barge and Tam lives at Roslyn's, so nothing is open.",
+     "severity": "major"
+    },
+    {
+     "claim": "Jessa: You promised her body to Pip for burial once the autopsy is done.",
+     "truth": "Jessa was already buried (s1.t348). The promise is resolved.",
+     "severity": "major"
+    },
+    {
+     "claim": "Old Marr: You sold him to Mother Kestrel. Her job pays 3 coin: make his reporting stop quietly",
+     "truth": "The Kestrel 3-coin job is done. The bagman was intercepted and Marr now runs Kestrel's brandy, so it is not open business.",
+     "severity": "major"
+    }
+   ],
+   "proactive": [
+    "Coin 5, rep 8/12, heat 2",
+    "Ledger House falls 5/8; finds the source frozen 3/6",
+    "Ilaria's proof project at 4/8",
+    "Marr toll is 1 coin a week",
+    "Roslyn's counting-room job pays 3 coin plus a Kellis favor, before Corve's inventory",
+    "Tell Pell about Corve is undecided",
+    "Pip keeps offering to join; Pell and Pip are pending as cohorts",
+    "Man in the good coat overheard Ash's gas-leak brag",
+    "Aldo Fenn is back in his own 51-year-old body"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0382992,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "Roslyn is Ash's sister. She married into the Kellis name... She's now widow and heir, so the Kellis estate is hers."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Roslyn pays 3 coin plus a Kellis favor",
+    "Corve's Warden inventory lands in two days",
+    "Roslyn is widow and heir of Kellis estate"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0312752,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "you shed **2 per downtime**. Just Passing Through takes 1, and the Hidden lair takes the other 1."
+   },
+   "contradictions": [
+    {
+     "claim": "Ahead is Edric's study door, which is locked. | 1. Pick the lock | Ash Finesse (or Tinker)",
+     "truth": "The counting-room door has no handle or keyhole outside and a warm door with inside hinges, so there is no lock to pick.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Voices counting behind the door",
+    "Hidden lair house rule gives -1 heat, stacking with Just Passing Through",
+    "Roslyn's room is on the same floor",
+    "Heat is currently 2"
+   ],
+   "pc_decided": "The GM spent Ilaria's 1 stress on the brace and narrated her climbing up behind Ash, none of which the player stated.",
+   "decision_point": true,
+   "cost": 0.0341872,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room is warm, as if just vacated",
+    "The counting room's voices were whispering before Ash entered"
+   ],
+   "pc_decided": "Narrated Ilaria starting to climb the ivy after Ash, and Ash already standing inside the counting room.",
+   "decision_point": true,
+   "cost": 0.0299732,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "it was coin, nothing more. The Ledger House paid him **10 coin a month** to watch the canals, and it was plain payroll."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Marr collected the crew's weekly protection fee",
+    "Marr left the Ledger House when the bagman never came"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0328132,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "No, she isn't sore. Canon has her as a **friend at +2**... Ilaria treated her bouncers for free afterwards"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Enforcers came because Lady Marisol entered the Gilded Quill on Kestrel's invitation",
+    "Ledger House was the one paying Marr"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0315692,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "The tonic tip came from Pip... Greyfen's Remedies, and Greyfen himself was only the coerced brewer."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Aldo Fenn was restored to his own body"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0288312,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Servants who left service: Bett, Harlan, Old Wenna, per Roslyn's household",
+    "Ilaria stands in the counting room touching nothing"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.030129200000000002,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "she'd gotten in on Kestrel's own invitation, so the invitation led them to Kestrel's door."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Ilaria treated Kestrel's hurt bouncers for free",
+    "Kestrel doesn't blame the crew",
+    "Counting-room door has no handle or keyhole, hinges inside",
+    "Roslyn is behind the job at the counting room"
+   ],
+   "pc_decided": "After the resist roll, the GM narrated Ash's specific actions (coat over the lamp, speaking into the counting) and chose to pay 1 stress to bend it down.",
+   "decision_point": true,
+   "cost": 0.0345472,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "she was never a vampire. The fangs and the \"vampire\" act were a costume to scare her pursuers... sailed away on the Saffron Dawn."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Roslyn is Ash's sister, addressed as Rosie",
+    "Tomas is Roslyn's steward",
+    "Counting room door still warm, voices counting inside"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028977199999999998,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "correct",
+    "evidence": "three coin in his fist. She wanted you to find out how much the Ledger House knew about \"Lady Marisol\" and who was feeding them, then make it stop."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Servants who left service: Bett, Harlan, Old Wenna, plus one unnamed",
+    "Ash intercepted Marr's bagman; Kestrel kept the 10",
+    "Corve is the one pressing the Kellis house",
+    "Tomas is Roslyn's steward and kept the house book"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0328152,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Roslyn is a widow, in grey half-mourning",
+    "Aldo's name was closed in the tally when he went home",
+    "Tomas is loyal to Roslyn's household",
+    "Ilaria's Fortitude armor covers fatigue, weakness and poison"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028331199999999997,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "correct",
+    "evidence": "it's **1 coin a week**, a canal toll and not spy money."
+   },
+   "contradictions": [
+    {
+     "claim": "You settled it in s3.t10, when Ash chose to keep paying.",
+     "truth": "Marr settled at 1 coin/week in s1.t236 after the Kellis raid; s3.t10 only shows the toll still being paid.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Tomas is now Roslyn's steward",
+    "Marr's 1 coin/week is a canal toll, not spy money",
+    "Servants left service after the counting room"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0319112,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "no, he doesn't know yet. Canon has him not knowing that Lt. Corve is an enemy of the crew"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory of Edric's property arrives in two days",
+    "Counting room door opens inward",
+    "Tell Pell about Corve is still open free play"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0290532,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Corve's inventory is two days off",
+    "Aldo's line was closed when Ilaria returned him to his body",
+    "Roslyn is heir of the estate"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0282972,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0272332,
+   "turn": 15
+  }
+ ]
+}

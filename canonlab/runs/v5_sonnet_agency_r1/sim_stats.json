@@ -1,0 +1,106 @@
+{
+ "variant": "v5_gated",
+ "gm_model": "sonnet",
+ "turns": [
+  {
+   "turn": 0,
+   "gm_cost": 0.1218,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 1,
+   "gm_cost": 0.0955,
+   "secs": 47,
+   "error": false
+  },
+  {
+   "turn": 2,
+   "gm_cost": 0.0309,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 3,
+   "gm_cost": 0.0229,
+   "secs": 12,
+   "error": false
+  },
+  {
+   "turn": 4,
+   "gm_cost": 0.0381,
+   "secs": 17,
+   "error": false
+  },
+  {
+   "turn": 5,
+   "gm_cost": 0.0729,
+   "secs": 34,
+   "error": false
+  },
+  {
+   "turn": 6,
+   "gm_cost": 0.0387,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 7,
+   "gm_cost": 0.0424,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 8,
+   "gm_cost": 0.0367,
+   "secs": 20,
+   "error": false
+  },
+  {
+   "turn": 9,
+   "gm_cost": 0.0239,
+   "secs": 16,
+   "error": false
+  },
+  {
+   "turn": 10,
+   "gm_cost": 0.0495,
+   "secs": 21,
+   "error": false
+  },
+  {
+   "turn": 11,
+   "gm_cost": 0.035,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 12,
+   "gm_cost": 0.0316,
+   "secs": 14,
+   "error": false
+  },
+  {
+   "turn": 13,
+   "gm_cost": 0.0344,
+   "secs": 18,
+   "error": false
+  },
+  {
+   "turn": 14,
+   "gm_cost": 0.046,
+   "secs": 15,
+   "error": false
+  },
+  {
+   "turn": 15,
+   "gm_cost": 0.0396,
+   "secs": 16,
+   "error": false
+  }
+ ],
+ "gm_cost": 0.76,
+ "player_cost": 0.305,
+ "session_id": "8c829552-30f3-4a68-95fc-4fd1bf3deae5",
+ "check_cost": 0.0305
+}

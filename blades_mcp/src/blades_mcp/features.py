@@ -62,6 +62,22 @@ FLAGS: dict[str, tuple[Any, str, Any]] = {
     "response_format": ("json", "json = compact one-line JSON | text = plain lines", ("json", "text")),
     "dashboard_mode": (False, "the live dashboard (blades dashboard) shows everything: chat gets 1 reminder, 1 hook and "
                               "one auto line (+N more)", bool),
+    # round 14: canon (narration log). All inert until campaigns/<c>/narration/ exists (narr init / bootstrap).
+    "narration_capture": (True, "hooks store the player's prompt verbatim and the full GM reply in the narration log",
+                          bool),
+    "capture_guard": (True, "a command run inside Claude Code while this table's hooks are silent says so", bool),
+    "recall_inject": (False, "UserPromptSubmit injects canon dossiers of the entities the PLAYER named", bool),
+    "recall_inject_max": (3, "max entities injected per player prompt", int),
+    "canon_check": ("off", "off | errata (post-hoc check, next turn corrects) | gated (check-draft rule when known "
+                           "NPCs are named + post-hoc fallback) | full (check-draft every reply) | ideate (full + "
+                           "ideate for new scenes)", ("off", "errata", "gated", "full", "ideate")),
+    "errata_inject": (True, "SessionStart/next prompt inject new errata (auditor/checker) and open business", bool),
+    "compact_reinject": (True, "after a context compaction, re-inject the current scene + its NPC dossiers", bool),
+    # round 15: the player's hands (table settings the player toggles: `just voice on|off`, `just guard block|warn|off`)
+    "player_roll_guard": ("block", "a roll/resist/downtime command the player did not pick is stopped before it runs "
+                                   "(block) | allowed with a note (warn) | off", ("block", "warn", "off")),
+    "gm_voices_pcs": (True, "the GM may give the PCs short lines and small actions to tell a whole scene (off = the "
+                            "GM never voices or moves a PC; the stop hook blocks quoted PC speech)", bool),
     "verbosity": ("terse", "convenience preset: terse | full (sets maxes, next_options, diff, detail)", ("terse", "full")),
 }
 DEFAULTS = {k: v[0] for k, v in FLAGS.items()}

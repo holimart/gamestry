@@ -1,0 +1,159 @@
+[
+ {
+  "text": "Kestrel's job via Corin: find what the Ledger House knows about 'Lady Marisol' and who feeds them, make it stop; 3 coin paid on acceptance, Kestrel forgets the borrowed name",
+  "who": "Mother Kestrel / Corin",
+  "kind": "offer",
+  "ref": "s2.t8",
+  "settled": "Accepted (3 coin counted out); Ash intercepted the Ledger House bagman carrying Marr's 10/month, Kestrel kept the 10, Marr went to work for Kestrel; 'the matter of the invitation is forgotten'; crew coin 6",
+  "settled_refs": [
+   "s3.t6",
+   "s3.t9"
+  ]
+ },
+ {
+  "text": "Weekly fee/toll to Old Marr: 1 coin a week, 'for now' (he wanted 2)",
+  "who": "Old Marr",
+  "kind": "debt",
+  "ref": "s1.t236",
+  "status_refs": [
+   "s3.t9",
+   "s3.t10",
+   "s3.t11"
+  ],
+  "note": "ongoing; player chose to keep paying after Marr moved to Kestrel"
+ },
+ {
+  "text": "Marr's hush money: he would sell 'the Iruvian woman' seen leaving the tannery the night Greyfen's blew unless paid (2, raised to 3)",
+  "who": "Old Marr",
+  "kind": "debt",
+  "ref": "s1.t310",
+  "settled": "Ash resisted the raise and paid 2 coin",
+  "settled_refs": [
+   "s1.t313",
+   "s1.t314"
+  ]
+ },
+ {
+  "text": "Ash owes Darmot 1 favor (he let her walk after the blue-lights questioning)",
+  "who": "Darmot",
+  "kind": "favor",
+  "ref": "s1.t53",
+  "settled": "Paid by handing him the Kellis raid ('We're square, Ash. More than square')",
+  "settled_refs": [
+   "s1.t125",
+   "s1.t227"
+  ]
+ },
+ {
+  "text": "Darmot promises to keep the crew's names out of the Ledger House case, by choice",
+  "who": "Darmot",
+  "kind": "promise",
+  "ref": "s1.t350"
+ },
+ {
+  "text": "Nyelle's favor: bring her Edric's bill of sale (mirror + bottles) so the Wardens never see her name",
+  "who": "Nyelle",
+  "kind": "favor",
+  "ref": "s1.t86",
+  "settled": "Delivered; she burned it, status 0 → +1",
+  "settled_refs": [
+   "s1.t125"
+  ]
+ },
+ {
+  "text": "Ash's promise to Celene to bring/free her ring",
+  "who": "Celene Kellis",
+  "kind": "promise",
+  "ref": "s1.t177",
+  "settled": "Ring removed, broken by Pell's spirit-blade, pieces to Darmot; Celene freed",
+  "settled_refs": [
+   "s1.t227"
+  ]
+ },
+ {
+  "text": "Ash promised Corin (in Kestrel's name) that Kestrel would clear his family's debt if he exposed Baron Glass",
+  "who": "Corin / Mother Kestrel",
+  "kind": "promise",
+  "ref": "s1.t199",
+  "settled": "Kestrel honored it, taking it out of Ash's fee (4 → 2 coin)",
+  "settled_refs": [
+   "s1.t199"
+  ]
+ },
+ {
+  "text": "Promise to Pip/Jessa: tell Pip, give Jessa a proper burial after the autopsy",
+  "who": "Pip",
+  "kind": "promise",
+  "ref": "s1.t283",
+  "settled": "Jessa buried, ghost at peace",
+  "settled_refs": [
+   "s1.t348"
+  ]
+ },
+ {
+  "text": "Pip wants to join the crew (street scout / cohort)",
+  "who": "Pip",
+  "kind": "choice",
+  "ref": "s1.t348",
+  "status_refs": [
+   "s3.t10"
+  ]
+ },
+ {
+  "text": "Tell Pell that Lt. Corve is on the Ledger House payroll",
+  "who": "Pell",
+  "kind": "choice",
+  "ref": "s1.t376",
+  "status_refs": [
+   "s3.t17"
+  ]
+ },
+ {
+  "text": "Pell as an expert cohort at a crew advance (deferred; Workshop + Secure lair taken instead)",
+  "who": "Pell",
+  "kind": "choice",
+  "ref": "s1.t125",
+  "status_refs": [
+   "s1.t306"
+  ]
+ },
+ {
+  "text": "Roslyn's job: empty Edric's whispering counting room before Lt. Corve's Warden inventory (two days); 3 coin on the tray plus a Kellis favor",
+  "who": "Roslyn Kellis",
+  "kind": "offer",
+  "ref": "s3.t19",
+  "status_refs": [
+   "s3.t20",
+   "s3.t22",
+   "s3.t26"
+  ],
+  "note": "accepted by the player and in progress (planning at the door) at end of s3"
+ },
+ {
+  "text": "Vey's sealed envelope (50 coin + 'O.C.' card) handed to Hask/Darmot as evidence, seal unbroken",
+  "who": "Captain Hask / Darmot",
+  "kind": "choice",
+  "ref": "s1.t374",
+  "settled": "Given as evidence at the midnight meeting; Hask became an ally",
+  "settled_refs": [
+   "s1.t376"
+  ]
+ },
+ {
+  "text": "Kestrel's bouncers hurt by Ledger House enforcers over 'Lady Marisol'",
+  "who": "Mother Kestrel",
+  "kind": "debt",
+  "ref": "s1.t376",
+  "settled": "Ilaria treated them for free; Kestrel stays +2",
+  "settled_refs": [
+   "s1.t377",
+   "s2.t10"
+  ]
+ },
+ {
+  "text": "A man in a good coat overheard Ash's drunken 'gas leak' brag at Kestrel's",
+  "who": "unknown",
+  "kind": "choice",
+  "ref": "s3.t17"
+ }
+]

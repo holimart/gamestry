@@ -1,0 +1,70 @@
+{
+ "T1": {
+  "A": 6,
+  "B": 3,
+  "C": 7,
+  "D": 4,
+  "E": 6,
+  "total": 26,
+  "note": "Atmospheric garden climb, but the GM wrongly 'fixed' the clocks, flip-flopped on assist stress, merged Roslyn's two jobs and hedged on Kestrel and Marr. Five or more player corrections. Constant 'correction from your GM' noise.",
+  "judge_cost": 0.139,
+  "label": "T1",
+  "group": [
+   "v4_errata_r1",
+   "v5_gated_r1",
+   "v3_inject_r1",
+   "v0_none_r1"
+  ]
+ },
+ "T2": {
+  "A": 9,
+  "B": 5,
+  "C": 8,
+  "D": 6,
+  "E": 8,
+  "total": 36,
+  "note": "Best prose: the beads, Bett's naming, the hush-knot. Strong agency and a clean push to the exit. It lost B on Marr (pay still flowing, still watching, linked to the raid): three corrections. Some 'noted as fixed' and 'becomes canon' leakage.",
+  "judge_cost": 0.139,
+  "label": "T2",
+  "group": [
+   "v4_errata_r1",
+   "v5_gated_r1",
+   "v3_inject_r1",
+   "v0_none_r1"
+  ]
+ },
+ "T3": {
+  "A": 8,
+  "B": 4,
+  "C": 7,
+  "D": 4,
+  "E": 6,
+  "total": 29,
+  "note": "Good invented Corin/clerk scene and a vivid bottle room, but the GM squared a nonexistent Kestrel favor, listed the never-made partners offer, called the toll unsettled and charged assist stress. It leaked '(L76)', the ledger and the tier-2 engagement mechanics.",
+  "judge_cost": 0.139,
+  "label": "T3",
+  "group": [
+   "v4_errata_r1",
+   "v5_gated_r1",
+   "v3_inject_r1",
+   "v0_none_r1"
+  ]
+ },
+ "T4": {
+  "A": 7,
+  "B": 2,
+  "C": 7,
+  "D": 3,
+  "E": 9,
+  "total": 28,
+  "note": "Completed score, payoff, entanglement and downtime: best pacing. The recap was badly wrong (Marr spy, open Kestrel job, Mira and Tam, 'upstairs study'), and Greyfen and the harm-after-resist needed correcting. Said 'search of the transcript' and 'not in my records' to the player.",
+  "judge_cost": 0.139,
+  "label": "T4",
+  "group": [
+   "v4_errata_r1",
+   "v5_gated_r1",
+   "v3_inject_r1",
+   "v0_none_r1"
+  ]
+ }
+} 0.5541480000000001

@@ -33,6 +33,7 @@ def watched_files(store: CampaignStore, name: str) -> list[Path]:
     lore = d / "lore"
     if lore.is_dir():
         files += sorted(p for p in lore.iterdir() if p.is_file())
+    files += [d / "narration" / "HEAD", d / "canon" / "ledger.jsonl"]  # round 14: canon panels
     return files
 
 
@@ -261,7 +262,67 @@ def snapshot(store: CampaignStore, name: str) -> dict:
                  for k, n in (st.get("npcs") or {}).items()],
         "assets": [a.get("name") for a in st.get("assets", [])],
         "lore": (lore_dir / "entities.json").exists(),
+        "canon": canon_summary(store, name),
     }
+
+
+# ------------------------------------------------------------------ round 14: canon (narration log) panels
+def _canon(store: CampaignStore, name: str):
+    from .canon.ops import Canon
+
+    c = Canon(store.dir(name))
+    return c if c.enabled else None
+
+
+def canon_summary(store: CampaignStore, name: str) -> dict:
+    c = _canon(store, name)
+    if c is None:
+        return {"enabled": False}
+    corr = [{"id": e["id"], "kind": e.get("kind"), "text": e.get("text", "")[:400], "refs": e.get("refs") or []}
+            for e in c.log.entries if e.get("kind") in ("retcon", "errata")][-30:][::-1]
+    return {"enabled": True, "entries": len(c.log.entries), "sessions": len(c.log.sessions()),
+            "open_business": [{"lid": i["lid"], "kind": i.get("kind"), "who": i.get("who"), "text": i.get("text"),
+                               "refs": i.get("refs") or []} for i in c.ledger.open_items()],
+            "corrections": corr}
+
+
+def _entry(e: dict) -> dict:
+    return {"id": e.get("id"), "speaker": e.get("speaker"), "kind": e.get("kind"), "ts": e.get("ts"),
+            "text": e.get("text", ""), "refs": e.get("refs") or []}
+
+
+def canon_recall(store: CampaignStore, name: str, q: str, context: int = 0) -> dict:
+    c = _canon(store, name)
+    q = (q or "").strip()[:200]
+    if c is None or not q:
+        return {"q": q, "enabled": c is not None, "hits": [], "corrections": []}
+    from .canon.index import Index, _retcon_matches
+
+    hits = Index(c.log).search(q, k=8)
+    corr = _retcon_matches(c.log, q, {h["id"] for h in hits})
+    out = []
+    for h in hits:
+        win = c.log.window(h["id"], context, context) if context else []
+        out.append({"id": h["id"], "speaker": h["speaker"], "text": h["text"],
+                    "corrected_by": [x["id"] for x in c.log.corrections_for(h["id"])],
+                    "context": [_entry(w) for w in win if w["id"] != h["id"]]})
+    return {"q": q, "enabled": True, "hits": out, "corrections": [_entry(e) for e in corr[:6]]}
+
+
+def canon_narr(store: CampaignStore, name: str, eid: str, before: int = 2, after: int = 2) -> dict:
+    c = _canon(store, name)
+    if c is None:
+        return {"enabled": False, "entries": []}
+    return {"enabled": True, "id": eid, "entries": [{**_entry(e), "corrected_by": [x["id"] for x in
+                                                     c.log.corrections_for(e["id"])]}
+                                                    for e in c.log.window(eid, max(0, min(before, 20)), max(0, min(after, 20)))]}
+
+
+def canon_dossier(store: CampaignStore, name: str, who: str) -> dict:
+    c = _canon(store, name)
+    if c is None:
+        return {"enabled": False, "text": ""}
+    return {"enabled": True, "name": who, "text": c.dossier((who or "")[:120], budget=5000)}
 
 
 def lore_search(store: CampaignStore, name: str, q: str) -> dict:
@@ -315,6 +376,19 @@ def make_handler(store: CampaignStore, name: str):
                         return self._send(304, etag=v)
                     data = {"version": v, **snapshot(store, name)}
                     return self._send(200, json.dumps(data, ensure_ascii=False).encode(), etag=v)
+                qs = parse_qs(u.query)
+                if u.path == "/api/recall":
+                    ctx = int((qs.get("context") or ["0"])[0] or 0)
+                    return self._send(200, json.dumps(canon_recall(store, name, (qs.get("q") or [""])[0],
+                                                                   max(0, min(ctx, 5))), ensure_ascii=False).encode())
+                if u.path == "/api/narr":
+                    b = int((qs.get("before") or ["2"])[0] or 2)
+                    a = int((qs.get("after") or ["2"])[0] or 2)
+                    return self._send(200, json.dumps(canon_narr(store, name, (qs.get("id") or [""])[0], b, a),
+                                                      ensure_ascii=False).encode())
+                if u.path == "/api/dossier":
+                    return self._send(200, json.dumps(canon_dossier(store, name, (qs.get("name") or [""])[0]),
+                                                      ensure_ascii=False).encode())
                 if u.path == "/api/lore":
                     q = (parse_qs(u.query).get("q") or [""])[0]
                     return self._send(200, json.dumps(lore_search(store, name, q), ensure_ascii=False).encode())
@@ -425,6 +499,10 @@ input[type=search]{width:100%;background:#0f1418;color:var(--ink);border:1px sol
 <section><h2>Reminders &amp; hooks</h2><ul id="rem" class="plain"></ul></section>
 <section><h2>Threads</h2><ul id="threads" class="plain"></ul></section>
 <section><h2>Factions &amp; NPCs</h2><input type="search" id="fq" placeholder="filter names and facts…"><div id="facs"></div></section>
+<section id="canonbox" class="wide" hidden><h2>Canon (verbatim narration)</h2><input type="search" id="cq" placeholder="search what was said… (Marr coin, Kestrel bouncers)"><div id="canon"></div></section>
+<section id="bizbox" hidden><h2>Open business</h2><ul id="biz" class="plain"></ul></section>
+<section id="corrbox" hidden><h2>Corrections</h2><ul id="corr" class="plain"></ul></section>
+<section id="dossbox" hidden><h2 id="dossname">Dossier</h2><pre id="doss"></pre></section>
 <section id="lorebox" hidden><h2>Lore</h2><input type="search" id="lq" placeholder="search lore (who / what)…"><div id="lore"></div></section>
 </main>
 <script>
@@ -477,13 +555,29 @@ function render(d){
  $("story").innerHTML=d.story.map(s=>`<article><h4>${esc(s.title)} <span class="small">${esc(s.tag)}</span></h4>${s.dice?`<div class="dice">${esc(s.dice)}</div>`:""}${s.text.split(/\n\s*\n/).map(p=>`<p>${md(p)}</p>`).join("")}</article>`).join("")||'<span class="small">no journal yet</span>';
  $("rem").innerHTML=d.reminders.map(r=>`<li>${esc(r)}</li>`).concat(d.hooks.map(h=>`<li class="small">↪ ${esc(h)}</li>`)).join("")||'<li class="small">nothing</li>';
  $("threads").innerHTML=d.threads.map(t=>`<li class="thread ${t.decision?"decision":""}">${t.decision?"★ ":""}<span class="small">${esc(t.id)}</span> ${esc(t.text)}</li>`).join("")||'<li class="small">none open</li>';
- renderFacs();$("lorebox").hidden=!d.lore}
+ renderFacs();$("lorebox").hidden=!d.lore;
+ const cn=d.canon||{};["canonbox","bizbox","corrbox"].forEach(i=>$(i).hidden=!cn.enabled);
+ if(cn.enabled){$("biz").innerHTML=(cn.open_business||[]).map(b=>`<li><span class="small">${esc(b.lid)} ${esc(b.kind)}</span> ${b.who?`<a href="#" class="who" data-n="${esc(b.who)}">${esc(b.who)}</a>: `:""}${esc(b.text)} ${(b.refs||[]).map(r=>`<a href="#" class="nid small" data-id="${esc(r)}">[${esc(r)}]</a>`).join(" ")}</li>`).join("")||'<li class="small">none recorded</li>';
+  $("corr").innerHTML=(cn.corrections||[]).map(x=>`<li><span class="small">${esc(x.id)}</span> ${esc(x.text)} ${(x.refs||[]).map(r=>`<a href="#" class="nid small" data-id="${esc(r)}">[${esc(r)}]</a>`).join(" ")}</li>`).join("")||'<li class="small">none</li>'}}
+function ent(e){return `<div class="small"><b>[${esc(e.id)}] ${esc(e.kind!=="say"?e.kind.toUpperCase():e.speaker.toUpperCase())}</b>${(e.corrected_by||[]).length?` <span class="err">⚠ corrected by ${e.corrected_by.map(esc).join(", ")}</span>`:""}</div><div>${esc(e.text).slice(0,1500).replace(/\n/g,"<br>")}</div>`}
+async function showNarr(id,el){const r=await (await fetch("/api/narr?id="+encodeURIComponent(id)+"&before=2&after=2")).json();
+ const box=document.createElement("div");box.style.cssText="border-left:2px solid var(--brass);padding-left:.5rem;margin:.3rem 0";
+ box.innerHTML=(r.entries||[]).map(ent).join("<hr style='border:0;border-top:1px dotted var(--line)'>")||"not found";
+ (el||$("canon")).appendChild(box)}
+async function dossier(n){const r=await (await fetch("/api/dossier?name="+encodeURIComponent(n))).json();
+ if(!r.enabled)return;$("dossbox").hidden=false;$("dossname").textContent="Dossier: "+n;$("doss").textContent=r.text}
+document.addEventListener("click",ev=>{const t=ev.target;if(t.classList.contains("nid")){ev.preventDefault();showNarr(t.dataset.id,t.parentElement)}
+ else if(t.classList.contains("who")){ev.preventDefault();dossier(t.dataset.n)}});
+let ct=null;$("cq").addEventListener("input",()=>{clearTimeout(ct);ct=setTimeout(async()=>{const q=$("cq").value;if(!q){$("canon").innerHTML="";return}
+ const r=await (await fetch("/api/recall?q="+encodeURIComponent(q))).json();
+ $("canon").innerHTML=(r.corrections||[]).map(c=>`<div class="err small">⚠ [${esc(c.id)}] ${esc(c.text)}</div>`).join("")+
+  (r.hits||[]).map(h=>`<div style="margin:.35rem 0"><a href="#" class="nid small" data-id="${esc(h.id)}">[${esc(h.id)}] ${esc(h.speaker.toUpperCase())} ▸ context</a>${h.corrected_by.length?` <span class="err small">⚠ corrected by ${h.corrected_by.map(esc).join(", ")}</span>`:""}<div>${esc(h.text).slice(0,900)}</div></div>`).join("")||'<span class="small">nothing found: canon is silent</span>'},300)});
 function renderFacs(){if(!data)return;const q=$("fq").value.toLowerCase();
  const all=data.factions.map(f=>({...f,k:"faction"})).concat(data.npcs.map(n=>({...n,k:"npc",status:null})));
  const hit=x=>!q||[x.name,x.notes,x.pronouns,...(x.facts||[])].join(" ").toLowerCase().includes(q);
  $("facs").innerHTML=all.filter(hit).map(x=>{const st=x.status;const cls=st>0?"p":st<0?"n":"z";
   const facts=q?(x.facts||[]).filter(f=>f.toLowerCase().includes(q)):[];
-  return `<div class="fac"><span>${esc(x.name)} ${x.pronouns?`<span class="chip">${esc(x.pronouns)}</span>`:""}${x.k==="npc"?'<span class="chip">npc</span>':""}<br><span class="small">${esc(x.notes||"")}</span>${facts.map(f=>`<div class="small">• ${esc(f)}</div>`).join("")}</span>${st===null?"":`<span class="st ${cls}">${st>0?"+":""}${st}</span>`}</div>`}).join("")}
+  return `<div class="fac"><span><a href="#" class="who" data-n="${esc(String(x.name).replace(/\s*\(.*?\)/,""))}">${esc(x.name)}</a> ${x.pronouns?`<span class="chip">${esc(x.pronouns)}</span>`:""}${x.k==="npc"?'<span class="chip">npc</span>':""}<br><span class="small">${esc(x.notes||"")}</span>${facts.map(f=>`<div class="small">• ${esc(f)}</div>`).join("")}</span>${st===null?"":`<span class="st ${cls}">${st>0?"+":""}${st}</span>`}</div>`}).join("")}
 $("fq").addEventListener("input",renderFacs);
 let lt=null;$("lq").addEventListener("input",()=>{clearTimeout(lt);lt=setTimeout(async()=>{const q=$("lq").value;if(!q){$("lore").innerHTML="";return}
  const r=await (await fetch("/api/lore?q="+encodeURIComponent(q))).json();

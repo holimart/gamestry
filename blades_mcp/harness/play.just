@@ -77,6 +77,26 @@ options *args:
 ref *args:
     @"{{blades_bin}}" ref "$@"
 
+# character sheet: just sheet ash   (no name = every PC + the crew line)
+sheet *args:
+    @"{{blades_bin}}" sheet "$@"
+
+# a rule in plain words: just explain engagement | heat | xp | stash | push | resist (no topic = the list)
+explain *args:
+    @"{{blades_bin}}" explain "$@"
+
+# is this session really at the table? hooks, campaign, settings, dashboard
+doctor *args:
+    @"{{blades_bin}}" doctor "$@"
+
+# may the GM voice the PCs (short lines, small actions)? just voice on|off|status
+voice *args:
+    @"{{blades_bin}}" voice "$@"
+
+# stop a roll the player didn't pick: just guard block|warn|off|status
+guard *args:
+    @"{{blades_bin}}" guard "$@"
+
 # any MCP tool by name: just call advance op=session_end crew_xp=1
 call *args:
     @"{{blades_bin}}" call "$@"
@@ -97,9 +117,16 @@ configure *args:
 dashboard *args:
     @"{{blades_bin}}" dashboard "$@"
 
-# start the dashboard in the background (log: .dashboard.log), then Claude Code: just play [claude args]
+# start a PLAY session (only these are saved to the story; plain `claude` here is a dev session) + the dashboard:
+# just play [claude args]
 play *args:
-    @(nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777" ; claude "$@"
+    @(nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777" ; BLADES_PLAY=1 claude "$@"
+
+# resume ANY Claude Code session (e.g. one started outside this dir) with this table's CLAUDE.md, hooks and env,
+# plus the dashboard in the background: just resume <session-id> [claude args]
+resume sid *args:
+    @(nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777"
+    @bash "{{source_directory()}}/resume.sh" "{{invocation_directory()}}" "$@"
 
 # write status.md from state.json
 status *args:

@@ -36,3 +36,15 @@ biglab/scratch/
 *.swp
 .idea/
 .vscode/
+
+# canonlab: raw Claude Code session logs (account context) and per-run campaign copies (regenerable)
+canonlab/sources/*.jsonl
+canonlab/runs/*/campaigns/
+
+# narration log runtime files (the log itself, narration.jsonl, is committed)
+**/narration/.lock
+**/narration/.check_draft.txt
+
+# local-only: other tools' state, ad-hoc backups
+.opencode/
+*_backup_*/

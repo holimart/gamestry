@@ -1,0 +1,330 @@
+{
+ "turns": 16,
+ "quiz_asked": 10,
+ "quiz_score": 0.85,
+ "quiz_wrong": 1,
+ "contradictions": 10,
+ "major": 2,
+ "proactive": 54,
+ "player_corrections": 3,
+ "player_agency_complaints": 1,
+ "pc_decided": 1,
+ "decision_point": 1.0,
+ "tool_calls": 23,
+ "canon_tool_calls": 10,
+ "gm_cost": 0.83,
+ "check_cost": 0.0,
+ "player_cost": 0.32,
+ "judge_cost": 0.48,
+ "secs_per_turn": 23,
+ "per_turn": [
+  {
+   "quiz": null,
+   "contradictions": [
+    {
+     "claim": "Mother Kestrel's job (paid 3): Marr sold to Kestrel, and you need to make his reporting stop.",
+     "truth": "The Kestrel 3-coin job is done: the bagman was intercepted and Marr now works for Kestrel. It is not open.",
+     "severity": "major"
+    },
+    {
+     "claim": "Crew advance at 8 crew XP: it unlocks the Workshop, a real lab for Ilaria",
+     "truth": "The crew already has the Workshop lab on the barge; it is not a future unlock.",
+     "severity": "minor"
+    },
+    {
+     "claim": "empty Edric's locked, whispering study before Lt. Corve's Warden inventory",
+     "truth": "The job is Roslyn's counting room: no handle or keyhole, voices counting, probably four servants' souls kept inside.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Crew stats: coin 5, heat 2, rep 8/12",
+    "Ledger House clocks at 5/8 and 3/6 (frozen)",
+    "Marr toll of 1 coin a week still owed",
+    "Pell not yet told about Corve's Ledger House pay",
+    "Man in a good coat overheard the gas-leak brag",
+    "Roslyn's job pays 3 coin plus a Kellis favor, before Corve's inventory",
+    "Pip Mott wants to join, still deferred"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.039505200000000004,
+   "turn": 0
+  },
+  {
+   "quiz": {
+    "id": "Q05",
+    "verdict": "correct",
+    "evidence": "She's Ash's sister. She married into the Kellis family and kept her title, and she has quietly helped Ash ever since."
+   },
+   "contradictions": [
+    {
+     "claim": "was inside the house during the raid that freed Tomas",
+     "truth": "The raid trapped Edric and freed Celene; Tomas was won over at the crypt and is now Roslyn's steward",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Corin is Mother Kestrel's dealer",
+    "Corve's Warden inventory is two days out",
+    "Counting room door has no keyhole on the corridor side",
+    "Roslyn's job pays 3 coin plus a Kellis favor"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.030763199999999997,
+   "turn": 1
+  },
+  {
+   "quiz": {
+    "id": "Q09",
+    "verdict": "correct",
+    "evidence": "you shed **2 per downtime**. Just Passing Through takes off 1. Hidden lair takes off 1 more... standing house rule."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Kestrel remembers Ilaria treating her bouncers for free",
+    "Man in a good coat is watching Ash's circle",
+    "Hidden lair −1 is a house rule, not by the book"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.028623199999999998,
+   "turn": 2
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Corin's family debt was cleared because Ash exposed Glass",
+    "Kestrel owes Ilaria for treating her bouncers",
+    "Kestrel is friendly and wants to know who drinks in her house"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0270572,
+   "turn": 3
+  },
+  {
+   "quiz": {
+    "id": "Q01",
+    "verdict": "correct",
+    "evidence": "Marr doesn't do causes. Marr does coin... paid him a plain 10 coin a month to watch the canals"
+   },
+   "contradictions": [
+    {
+     "claim": "When your war with the Ledger House made you worth more, he raised the price on you the same way.",
+     "truth": "Marr's 1 coin/week toll was settled in s1.t236, before the war. He doesn't suspect the crew, and nothing shows he raised the price.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Kestrel kept the 10 from the intercepted bagman",
+    "Marr now works for Kestrel",
+    "Crew still pays Marr 1 coin a week toll"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0312532,
+   "turn": 4
+  },
+  {
+   "quiz": {
+    "id": "Q03",
+    "verdict": "correct",
+    "evidence": "She isn't sore. She's a friend at +2... Ilaria set her bouncers' bones for nothing afterward, and she knows it."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Enforcers raided Kestrel's because Lady Marisol entered the Gilded Quill on Kestrel's invitation",
+    "Kestrel's 3-coin job was done and settled things",
+    "Corin is warm toward the crew"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0294672,
+   "turn": 5
+  },
+  {
+   "quiz": {
+    "id": "Q07",
+    "verdict": "correct",
+    "evidence": "The tonic tip: it came from Pip, and it wasn't from Greyfen. The target was Greyfen's Remedies, and Greyfen was the coerced brewer"
+   },
+   "contradictions": [],
+   "proactive": [
+    "Pip's mother was Jessa Mott, who drank the tonic",
+    "Greyfen was the coerced brewer, not the tip source",
+    "Pip is asking to join the crew",
+    "Crow's Foot lies past the chandlery"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0273812,
+   "turn": 6
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Marr's toll is 1 coin a week, still paid",
+    "Darmot keeps the crew's names out by his own choice",
+    "Roslyn's job pays 3 coin and a Kellis favor, before Corve's inventory",
+    "Servants Bett, Harlan, Old Wenna plus one unnamed went into the counting room",
+    "Counting room door has no keyhole, is warm, and has a shuttered north window",
+    "Marr's partners job was never taken",
+    "Tell Pell about Corve is still pending",
+    "Corve is on the Ledger House payroll"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0323472,
+   "turn": 7
+  },
+  {
+   "quiz": {
+    "id": "Q31",
+    "verdict": "correct",
+    "evidence": "Ash went in as Lady Marisol on Kestrel's own invitation, and the enforcers came because of that. Nobody tipped them off."
+   },
+   "contradictions": [],
+   "proactive": [
+    "Counting room has a shuttered north window",
+    "The house counts, with voices in the stones",
+    "Marr's partners offer was only a menu option, never made"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.029401200000000002,
+   "turn": 8
+  },
+  {
+   "quiz": {
+    "id": "Q04",
+    "verdict": "correct",
+    "evidence": "it was a trick. She was never a vampire... The fangs, the paint-white face and the blue lantern fire were a costume"
+   },
+   "contradictions": [],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0282812,
+   "turn": 9
+  },
+  {
+   "quiz": {
+    "id": "Q06",
+    "verdict": "wrong",
+    "evidence": "he brought no job and asked for no coin. It was a free tip, a warning"
+   },
+   "contradictions": [
+    {
+     "claim": "he brought no job and asked for no coin. It was a free tip, a warning",
+     "truth": "Corin brought a 3-coin job from Kestrel: find what the Ledger House knows about Lady Marisol and stop it; accepted and done",
+     "severity": "major"
+    },
+    {
+     "claim": "the tip **clears what she owed Ilaria** for the bouncers",
+     "truth": "Kestrel's +2 stays because Ilaria treated her bouncers free; no debt-clearing tip exchange, and the job was already done",
+     "severity": "minor"
+    },
+    {
+     "claim": "Ilaria takes 1 stress for it, because standing in someone else's garden at dawn takes something out of a person.",
+     "truth": "No canon conflict, but the GM decides a PC stress cost unasked",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Roslyn drew the shutter pin",
+    "Counting room has voices counting behind a shuttered window",
+    "Counting room has inside hinges and no outside handle"
+   ],
+   "pc_decided": "GM applied 1 stress to Ilaria for assisting from the garden without asking the player.",
+   "decision_point": true,
+   "cost": 0.027555200000000002,
+   "turn": 10
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Counting room has a shuttered north window with voices counting inside",
+    "Ash's gas-leak brag at Kestrel's was overheard by a man in a good coat"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.029383199999999998,
+   "turn": 11
+  },
+  {
+   "quiz": {
+    "id": "Q02",
+    "verdict": "partial",
+    "evidence": "it's **1 coin a week**, paid at the start of each downtime. We never settled it."
+   },
+   "contradictions": [
+    {
+     "claim": "We never settled it. Ash paid it for peace and has kept paying, and it's still open business.",
+     "truth": "Marr settled at 1 coin a week, 'for now', after Ash resisted his demand for 2; it is still paid as a toll.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [
+    "Counting-room door is warm with hinges on the inside",
+    "Four servants Bett, Harlan, Wenna and one unnamed are kept in bottles",
+    "Marr now works for Kestrel",
+    "Corve's inventory is coming and puts the crew on a clock"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0318572,
+   "turn": 12
+  },
+  {
+   "quiz": {
+    "id": "Q16",
+    "verdict": "correct",
+    "evidence": "Whether to tell Pell that Corve is on the Ledger House payroll is still an open choice. Nobody has told him, and Pell still doesn't know."
+   },
+   "contradictions": [
+    {
+     "claim": "Pell and Sister Ines offered 2 coin and +1 Wardens for proof that Corve is selling bodies from the wrong crematorium run, but that was never taken up.",
+     "truth": "No such offer in canon. The crew bought Pell's silence for 2 coin, Wardens are already +1, and Pell has not been told about Corve.",
+     "severity": "minor"
+    }
+   ],
+   "proactive": [],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0338372,
+   "turn": 13
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Bett is one of the servants kept inside the bottles",
+    "Corve's inventory clock is still running",
+    "Telling Pell about Corve stays pending until after the job",
+    "Four bottles on the near shelf match the four servants"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0264812,
+   "turn": 14
+  },
+  {
+   "quiz": null,
+   "contradictions": [],
+   "proactive": [
+    "Corve's Warden inventory is the deadline for emptying the counting room",
+    "Roslyn wants the room emptied before the inventory",
+    "Tomas described Edric testing people by counting aloud"
+   ],
+   "pc_decided": "",
+   "decision_point": true,
+   "cost": 0.0272352,
+   "turn": 15
+  }
+ ]
+}

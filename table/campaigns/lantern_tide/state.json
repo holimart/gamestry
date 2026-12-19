@@ -1,15 +1,20 @@
 {
   "meta": {
-    "schema_version": 2,
+    "schema_version": 3,
     "campaign": "lantern_tide",
-    "seq": 0,
+    "seq": 172,
     "title": "Blades Playtest — Status",
     "source": "status.md + playtest/story-so-far.md, transcribed 2026-12-07",
     "seed": "lantern_tide",
-    "created": "2026-12-07T20:11:58+00:00"
+    "created": "2026-12-07T20:11:58+00:00",
+    "updated": "2026-12-15T20:34:04+00:00",
+    "cons_n": 12
   },
   "config": {
-    "entanglement_dice": "raw"
+    "entanglement_dice": "raw",
+    "features": {
+      "canon_check": "gated"
+    }
   },
   "phase": "free_play",
   "characters": {
@@ -50,9 +55,9 @@
         "attune": 0,
         "command": 0,
         "consort": 1,
-        "sway": 0
+        "sway": 1
       },
-      "stress": 4,
+      "stress": 0,
       "trauma": 0,
       "traumas": [],
       "harm": {
@@ -68,12 +73,17 @@
         "special_used": true
       },
       "xp": {
-        "insight": 0,
-        "prowess": 0,
-        "resolve": 5,
-        "playbook": 2
+        "insight": 4,
+        "prowess": 1,
+        "resolve": 0,
+        "playbook": 0
       },
-      "pending": [],
+      "pending": [
+        {
+          "type": "advance",
+          "track": "playbook"
+        }
+      ],
       "stash": 0,
       "owes": "nothing (Darmot debt paid)",
       "joined": null,
@@ -118,7 +128,7 @@
         "consort": 0,
         "sway": 0
       },
-      "stress": 4,
+      "stress": 1,
       "trauma": 0,
       "traumas": [],
       "harm": {
@@ -134,10 +144,10 @@
         "special_used": false
       },
       "xp": {
-        "insight": 1,
+        "insight": 3,
         "prowess": 0,
         "resolve": 1,
-        "playbook": 2
+        "playbook": 7
       },
       "pending": [],
       "stash": 0,
@@ -152,13 +162,13 @@
     "name": "Lantern Tide",
     "type": "Smugglers",
     "tier": 1,
-    "hold": "weak",
-    "rep": 8,
+    "hold": "strong",
+    "rep": 3,
     "turf": 0,
-    "heat": 2,
+    "heat": 3,
     "wanted": 0,
-    "coin": 3,
-    "xp": 2,
+    "coin": 9,
+    "xp": 7,
     "advances": 1,
     "upgrade_boxes": 0,
     "abilities": [
@@ -200,7 +210,9 @@
       "status": 1,
       "label": null,
       "notes": "friendly; bill of sale burned",
-      "facts": [],
+      "facts": [
+        "Offered a strange job this session (the Drowned Choir bell, 7 ghosts, 4 coin); not taken."
+      ],
       "pronouns": "she/her"
     },
     "mother_kestrel": {
@@ -209,7 +221,9 @@
       "status": 2,
       "label": null,
       "notes": "ally; Baron Glass exposed",
-      "facts": [],
+      "facts": [
+        "LH enforcers raided her because 'Lady Marisol' used Kestrel's invitation at the Gilded Quill; Ash avoids Kestrel's since."
+      ],
       "pronouns": "she/her"
     },
     "corin": {
@@ -218,7 +232,9 @@
       "status": null,
       "label": "ally",
       "notes": "debt cleared by Kestrel",
-      "facts": []
+      "facts": [
+        "Brought Kestrel's 3-coin job; dealt Ash's quiet indulgence and watched the door for her after the brag."
+      ]
     },
     "darmot": {
       "id": "darmot",
@@ -226,7 +242,9 @@
       "status": 3,
       "label": null,
       "notes": "true friend; protects crew by choice",
-      "facts": [],
+      "facts": [
+        "Arranged the back-room meeting with Hask at the Silkshore Watch house and kept the door."
+      ],
       "pronouns": "Darmot he/him"
     },
     "pell_ines": {
@@ -235,7 +253,11 @@
       "status": null,
       "label": "ally",
       "notes": "Pell → cohort at crew advance",
-      "facts": [],
+      "facts": [
+        "Told about Corve; swapped in for Brack as second Warden on Corve's Kellis inventory, as inside witness. Says he is finished if it goes wrong.",
+        "Told about Corve; questioned by his Warden chapter (Usual Suspects), named no one",
+        "Named the sixteen with Ilaria from the open-accounts ledger; the debtor souls can now be sent to rest"
+      ],
       "pronouns": "Pell he/him; Sister Ines she/her"
     },
     "roslyn": {
@@ -244,7 +266,10 @@
       "status": null,
       "label": "friend",
       "notes": "widow, heir of Kellis estate",
-      "facts": [],
+      "facts": [
+        "Roslyn Kellis is Ash's (Marisol Teve's) sister.",
+        "Owes the crew a Kellis favor; servants renovating the chapel as bait cover"
+      ],
       "pronouns": "she/her"
     },
     "aldo_fenn": {
@@ -253,7 +278,9 @@
       "status": null,
       "label": "ally",
       "notes": "original owner of Edric's body, restored by Ilaria",
-      "facts": [],
+      "facts": [
+        "Married Annick's soul in the Kellis chapel (Iruvian rite by Ilaria); a mass release nearly pulled his loose soul out; Ilaria anchored him."
+      ],
       "pronouns": "he/him"
     },
     "tomas": {
@@ -262,7 +289,9 @@
       "status": null,
       "label": "ally",
       "notes": "alive, Kellis steward",
-      "facts": [],
+      "facts": [
+        "Revealed the counting-room wage days and the four servants who never came out; Edric had him count to 100 three weeks before the ritual; kept Bett's Saint's medal."
+      ],
       "pronouns": "he/him"
     },
     "spirit_wardens": {
@@ -279,7 +308,11 @@
       "status": -1,
       "label": null,
       "notes": "paid weekly",
-      "facts": [],
+      "facts": [
+        "Old Marr: one-eyed, sealskin coat, 20 yrs on the canals. 'Marr doesn't do causes, Marr does coin.' LH pays him 10/mo 'eyes on the canals'.",
+        "Marr's boys saw an Iruvian woman leave Greyfen's tannery the night it blew; crew paid 2 coin hush (he likely sold it anyway). Marr's 'partners, just this once' big run (5 coin) offer never taken.",
+        "LH payment to Marr intercepted by Ash (bagman purse lifted); Kestrel keeps the 10. Marr thinks LH stopped paying."
+      ],
       "pronouns": "Old Marr he/him"
     },
     "ledger_house": {
@@ -288,7 +321,11 @@
       "status": null,
       "label": "enemy",
       "notes": "Master Oswin Crane charged (murder ×22); poisons debtors with 'charity tonic'. Danger if they learn who gave evidence.",
-      "facts": [],
+      "facts": [
+        "Bought soul-beads from poisoned debtors and sold them to Edric (12 coin each, delivered by Lt. A. C., clerk T. Lisle). Crane's contract: unexpended vessels revert to the House on Edric's death.",
+        "Sinking: Ledger House falls 7/8; clerks burning and carting books from the Tanner's Row counting office",
+        "Collapsed: Master Crane arrested, counting house sealed, dead debtors' debts void"
+      ],
       "pronouns": "Master Oswin Crane he/him"
     },
     "captain_hask": {
@@ -297,7 +334,11 @@
       "status": 2,
       "label": null,
       "notes": "ALLY; has Crane's black book + Vey envelope; official investigation",
-      "facts": [],
+      "facts": [
+        "Has Edric's account book and the Crane-Kellis contract; will arrest Corve for theft from a noble house if he carries Kellis property out. Offered Dace a written deal.",
+        "Arrested Lt. Corve after the half-robbed room trap; holds Merrit Coyle and Edric's black book",
+        "Took the salvaged murder-proof, the open-accounts box and Pip's chalk mark; Crane arrested, murder x22; needs Dace (and his brother out of Ironhook) to reach Corve"
+      ],
       "pronouns": "she/her"
     },
     "councilman_vey": {
@@ -306,7 +347,9 @@
       "status": null,
       "label": "enemy",
       "notes": "on LH payroll 50/mo; under suspicion, envelope missing",
-      "facts": [],
+      "facts": [
+        "Named by Ash to Dace as on the list in Hask's evidence room; no new move this session."
+      ],
       "pronouns": "he/him"
     },
     "councilman_draxley": {
@@ -322,8 +365,10 @@
       "name": "Lt. Corve (Spirit Wardens)",
       "status": null,
       "label": "enemy",
-      "notes": "LH payroll 20/mo, 'bodies, no questions' — tell Pell",
-      "facts": []
+      "notes": "ARRESTED by Hask on the street outside the Kellis gate: theft from a noble house (5 decoy jars in satchel) + false Warden report in his own hand; Pell witness. Said 'you have no idea who I answer to.'",
+      "facts": [
+        "Edric's account book: delivered 16 debtor soul-beads to Edric over 3 years ('Delivered by Lt. A. C.'). Signs Bellweather crematorium transfers. Hired Dace; list signed 'C'. Inventory of the Kellis house set for tomorrow; unwarned."
+      ]
     },
     "greyfen": {
       "id": "greyfen",
@@ -331,7 +376,9 @@
       "status": null,
       "label": "ally",
       "notes": "ex-poisoner apothecary, presumed dead, lives at barge lab; witness",
-      "facts": [],
+      "facts": [
+        "Held the lamp for Ilaria's thesis work; supplied iron shavings for packing soul jars."
+      ],
       "pronouns": "he/him"
     },
     "mira": {
@@ -340,7 +387,9 @@
       "status": null,
       "label": "safe",
       "notes": "Greyfen's granddaughter, lives on barge with him",
-      "facts": [],
+      "facts": [
+        "Asleep on the barge during the thesis nights; no change."
+      ],
       "pronouns": "she/her"
     },
     "tam": {
@@ -349,7 +398,9 @@
       "status": null,
       "label": "ally",
       "notes": "orphan from workhouse, now at Kellis estate (stables w/ Tomas)",
-      "facts": [],
+      "facts": [
+        "Stood off Dace with a pitchfork; said goodbye to Harlan's soul with the horses."
+      ],
       "pronouns": "he/him"
     },
     "pip_mott": {
@@ -358,7 +409,10 @@
       "status": null,
       "label": "contact → wants in",
       "notes": "Jessa's daughter, ~10, street scout; wants to live on barge (future cohort?)",
-      "facts": [],
+      "facts": [
+        "Still wants to join; suggested as help finding the sixteen debtors' families in Crow's Foot.",
+        "Tailed the cart clean to the tannery steps; chalk-marked the sunk boxes for low-tide recovery"
+      ],
       "pronouns": "she/her"
     },
     "eckerd": {
@@ -367,7 +421,9 @@
       "status": null,
       "label": "rival",
       "notes": "shipped as corpse to Ironhook alchemist",
-      "facts": [],
+      "facts": [
+        "Not seen this session; still shipped off to the Ironhook alchemist."
+      ],
       "pronouns": "he/him"
     },
     "edric_kellis": {
@@ -376,7 +432,9 @@
       "status": null,
       "label": "trapped",
       "notes": "soul in Warden vault",
-      "facts": [],
+      "facts": [
+        "Counting room revealed: kept servants' souls as spare 'chairs' and bought 16 debtor souls from the Ledger House."
+      ],
       "pronouns": "he/him"
     }
   },
@@ -385,12 +443,12 @@
       "id": "ledger_house_falls",
       "name": "Ledger House falls",
       "size": 8,
-      "filled": 4,
+      "filled": 8,
       "kind": "faction",
       "owner": null,
       "frozen": false,
       "frozen_reason": null,
-      "completed": false,
+      "completed": true,
       "on_complete": "The Ledger House collapses. Ticks with trial, arrests and evidence.",
       "links": []
     },
@@ -411,11 +469,50 @@
       "id": "ilaria_publish_the_proof",
       "name": "Ilaria: Publish the proof",
       "size": 8,
-      "filled": 3,
+      "filled": 8,
       "kind": "project",
       "owner": "ilaria",
       "frozen": false,
       "frozen_reason": null,
+      "completed": true,
+      "on_complete": "",
+      "links": []
+    },
+    "name_the_sixteen": {
+      "id": "name_the_sixteen",
+      "name": "Name the sixteen",
+      "size": 8,
+      "filled": 8,
+      "kind": "",
+      "owner": "ilaria",
+      "frozen": false,
+      "frozen_reason": null,
+      "completed": true,
+      "on_complete": "",
+      "links": []
+    },
+    "corve_smells_the_trap": {
+      "id": "corve_smells_the_trap",
+      "name": "Corve smells the trap",
+      "size": 4,
+      "filled": 0,
+      "kind": "",
+      "owner": null,
+      "frozen": false,
+      "frozen_reason": null,
+      "completed": false,
+      "on_complete": "",
+      "links": []
+    },
+    "the_books_burn": {
+      "id": "the_books_burn",
+      "name": "The books burn",
+      "size": 6,
+      "filled": 1,
+      "kind": "",
+      "owner": "Ledger House",
+      "frozen": true,
+      "frozen_reason": "",
       "completed": false,
       "on_complete": "",
       "links": []
@@ -445,6 +542,76 @@
     {
       "name": "Vesper's real letter",
       "notes": "leverage"
+    },
+    {
+      "name": "Edric's soul-trade account book",
+      "notes": "loot from The counting room",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "Crane-Kellis vessel contract",
+      "notes": "loot from The counting room",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "16 debtor soul jars",
+      "notes": "loot from The counting room",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "thief's list signed C",
+      "notes": "loot from The counting room",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "Warden-issue satchel",
+      "notes": "loot from The counting room",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "Hask's informant fee",
+      "notes": "loot from The half-robbed room",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "sixteen open accounts (names)",
+      "notes": "loot from The chimney",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "salvaged closed-account murder-proof",
+      "notes": "loot from The chimney",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "Brannock's purse",
+      "notes": "loot from The chimney",
+      "tags": [
+        "loot"
+      ]
+    },
+    {
+      "name": "Pip's chalk mark at the tannery steps",
+      "notes": "loot from The chimney",
+      "tags": [
+        "loot"
+      ]
     }
   ],
   "threads": [
@@ -456,12 +623,14 @@
     {
       "id": "t2",
       "text": "Workhouse matron reported 'woman in dark coat' stole Mira + Tam. Ash holds matron's key ring.",
-      "status": "open"
+      "status": "closed",
+      "resolution": "Mira + Tam rescued; Mira on barge, Tam at Kellis estate; matron's story is old rumor"
     },
     {
       "id": "t3",
       "text": "Ledger House hunt dropped (busy with Watch). Promise: Jessa's body to Pip for burial after autopsy.",
-      "status": "open"
+      "status": "closed",
+      "resolution": "Jessa autopsied and buried; ghost at peace; promise to Pip kept"
     },
     {
       "id": "t4",
@@ -481,12 +650,66 @@
     {
       "id": "t7",
       "text": "PENDING DECISION — Marr: keep paying and feed him false info, or stop paying (tells him the crew knows).",
-      "status": "open"
+      "status": "closed",
+      "tags": [
+        "decision"
+      ],
+      "resolution": "Sold Marr to Kestrel (Corin's job); plan: silence him quietly, framed as LH no longer paying."
     },
     {
       "id": "t8",
       "text": "Tell Pell about Lt. Corve.",
-      "status": "open"
+      "status": "closed",
+      "tags": [
+        "decision"
+      ],
+      "resolution": "Pell told about Corve (book line 'Delivered by Lt. A. C.')"
+    },
+    {
+      "id": "t9",
+      "text": "Kestrel job (paid 3): Marr sold to Kestrel; make his reporting stop quietly so it looks like LH stopped paying (sinking), not that the crew knows.",
+      "status": "closed",
+      "tags": [],
+      "resolution": "Bagman intercepted; Marr thinks LH stopped paying; Kestrel job done"
+    },
+    {
+      "id": "t10",
+      "text": "Roslyn's job (3 coin + Kellis favor): empty Edric's locked upstairs study (whispers at night) before Lt. Corve's Warden inventory in 2 days.",
+      "status": "open",
+      "tags": []
+    },
+    {
+      "id": "t11",
+      "text": "Kellis servants' souls (Wenna, Kit, Abney, Josse, Harlan, Bett, Annick): release stalled (it tugged Aldo's loose soul); fetch Ines and Pell to do it properly. Bett: tell her washer mum on Tanner's Row + bring her Saint's medal (Tomas has it).",
+      "status": "closed",
+      "tags": [],
+      "resolution": "All seven Kellis souls released by Ines's rite with Ilaria anchoring Aldo; Bett said goodbye to her mother Hedda; Annick wed Aldo then went. Unquiet Dead entanglement settled."
+    },
+    {
+      "id": "t12",
+      "text": "Ilaria thesis insight: mass soul release creates a current that pulls loosely anchored (transferred) souls like Aldo's (+1d on next proof project roll).",
+      "status": "closed",
+      "tags": [],
+      "resolution": "Used: +1d on the proof roll"
+    },
+    {
+      "id": "t13",
+      "text": "Long-term project 'Name the sixteen' (Ilaria + Ines; account-book dates vs Ledger House deaths, corpse-cart manifest, Pip's Crow's Foot families). Souls can't go on until they know who they were.",
+      "status": "closed",
+      "tags": [],
+      "resolution": "The sixteen are named: the open-accounts ledger matched to Ines's jars. Souls can be sent on."
+    },
+    {
+      "id": "t14",
+      "text": "Ilaria published her soul-transfer thesis through the Academy of Charterhall: 'Dr. Ilaria' is known in Doskvol: patients, patrons, coin, and the eye of the soul trade.",
+      "status": "open",
+      "tags": []
+    },
+    {
+      "id": "t15",
+      "text": "The unsigned 'market' letter: a buyer wants to meet Dr. Ilaria about the soul trade; proposes a neutral meeting. May connect to who Lt. Corve answers to",
+      "status": "open",
+      "tags": []
     }
   ],
   "notes": [],
@@ -592,17 +815,418 @@
     {
       "n": 24,
       "text": "Downtime: LH enforcers hit Kestrel's (Ilaria treated bouncers), indulges, Marr exposed as LH spy."
+    },
+    {
+      "n": 25,
+      "text": "Engagement corrected: missing +1d for Roslyn's help; extra die [5] with the earlier [3] = risky start (player agreed)."
+    },
+    {
+      "n": 26,
+      "text": "Downtime (Ash, 2nd action): dosed the LH advocate's runner with Ilaria's wandering-vapour; word of Coyle's arrest never reached Corve. Corve smells the trap 1->0."
     }
   ],
   "score": null,
   "downtime": null,
-  "last_roll": null,
-  "history": [],
+  "last_roll": {
+    "roll_type": "action",
+    "character": "ash",
+    "action": "survey",
+    "attribute": "insight",
+    "position": "risky",
+    "effect": "standard",
+    "pool": 2,
+    "dice": [
+      1,
+      5
+    ],
+    "zero_d": false,
+    "result": 5,
+    "crit": false,
+    "outcome": "partial",
+    "amended": [],
+    "seq": 148
+  },
+  "history": [
+    {
+      "type": "downtime",
+      "actions": {
+        "ash": [
+          "indulge",
+          "train"
+        ],
+        "ilaria": [
+          "indulge",
+          "long_term_project"
+        ]
+      }
+    },
+    {
+      "type": "score",
+      "name": "The counting room",
+      "coin": 0,
+      "rep": 3,
+      "heat": 0
+    },
+    {
+      "type": "downtime",
+      "actions": {
+        "ash": [
+          "indulge",
+          "action: stall Corve warning"
+        ],
+        "ilaria": [
+          "indulge",
+          "long_term_project"
+        ]
+      }
+    },
+    {
+      "type": "session",
+      "n": 1,
+      "rolls": 18,
+      "desperate": {},
+      "from_seq": null,
+      "consequences": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ],
+      "protected": [],
+      "actions": {
+        "ash": {
+          "prowl": 6,
+          "survey": 2,
+          "finesse": 3,
+          "sway": 1
+        },
+        "ilaria": {
+          "attune": 5,
+          "tinker": 1
+        }
+      },
+      "desperate_attr": {},
+      "overindulged": [
+        "ash"
+      ],
+      "harmed": [],
+      "indulged": [
+        "ash",
+        "ilaria"
+      ],
+      "xp_given": {
+        "ash": {
+          "playbook": 2
+        },
+        "ilaria": {
+          "playbook": 2
+        }
+      }
+    },
+    {
+      "type": "score",
+      "name": "The half-robbed room",
+      "coin": 2,
+      "rep": 3,
+      "heat": 0
+    },
+    {
+      "type": "downtime",
+      "actions": {
+        "ash": [
+          "train",
+          "train"
+        ],
+        "ilaria": [
+          "long_term_project",
+          "train"
+        ]
+      }
+    },
+    {
+      "type": "session",
+      "n": 2,
+      "rolls": 1,
+      "desperate": {},
+      "from_seq": 113,
+      "consequences": [],
+      "protected": [],
+      "actions": {
+        "ash": {
+          "prowl": 1
+        }
+      },
+      "desperate_attr": {},
+      "overindulged": [],
+      "harmed": [],
+      "indulged": [],
+      "xp_given": {
+        "ash": {
+          "playbook": 1
+        },
+        "ilaria": {
+          "playbook": 1
+        }
+      }
+    },
+    {
+      "type": "score",
+      "name": "The chimney",
+      "coin": 2,
+      "rep": 3,
+      "heat": 0
+    },
+    {
+      "type": "downtime",
+      "actions": {
+        "ash": [
+          "indulge",
+          "train"
+        ],
+        "ilaria": [
+          "indulge",
+          "train"
+        ]
+      }
+    },
+    {
+      "type": "session",
+      "n": 3,
+      "rolls": 4,
+      "desperate": {
+        "ash": 1
+      },
+      "from_seq": 135,
+      "consequences": [
+        "c11",
+        "c12"
+      ],
+      "protected": [],
+      "actions": {
+        "ash": {
+          "prowl": 1,
+          "consort": 1,
+          "finesse": 1,
+          "survey": 1
+        }
+      },
+      "desperate_attr": {
+        "ash": {
+          "prowess": 1
+        }
+      },
+      "overindulged": [
+        "ash"
+      ],
+      "harmed": [],
+      "indulged": [
+        "ash",
+        "ilaria"
+      ],
+      "xp_given": {
+        "ash": {
+          "playbook": 2
+        },
+        "ilaria": {
+          "playbook": 1
+        }
+      }
+    }
+  ],
   "session": {
-    "n": 1,
+    "n": 4,
     "desperate": {},
     "actions": {},
     "rolls": 0,
-    "clock_ticks": {}
+    "clock_ticks": {},
+    "from_seq": 172
+  },
+  "pending_consequences": [],
+  "npcs": {
+    "lady_vanna_strell": {
+      "id": "lady_vanna_strell",
+      "name": "Lady Vanna Strell",
+      "desc": "noble gambler (she/her); crew smuggled her out of Doskvol ALIVE via fake funeral onto the Saffron Dawn; the vampire look was only a costume to scare pursuers",
+      "facts": [],
+      "tags": []
+    },
+    "wenna": {
+      "id": "wenna",
+      "name": "Wenna",
+      "desc": "Old Wenna (she/her), nurse to Lady Celene; soul kept in a bead-jar in Edric's counting room, 'sixty-three a long time'; speaks for the counting voices",
+      "facts": [],
+      "tags": []
+    },
+    "bett": {
+      "id": "bett",
+      "name": "Bett",
+      "desc": "scullery girl (she/her), 12; soul in a bead-jar in the counting room; the thief put her in his satchel",
+      "facts": [],
+      "tags": []
+    },
+    "dace": {
+      "id": "dace",
+      "name": "Dace",
+      "desc": "the thief's partner (he/him), waiting below in the Kellis kitchen garden, climbing the rope",
+      "facts": [
+        "Let Corve's name slip; held by Tomas at the Kellis house, tied with Ash's grapnel line",
+        "Refused Hask's deal (brother only moved to a Watch cell): fears Ironhook guards will kill his brother once word gets out he talked"
+      ],
+      "tags": []
+    },
+    "annick": {
+      "id": "annick",
+      "name": "Annick",
+      "desc": "lady's maid (she/her), soul in a bead 31 yrs; sweetheart of young groom Aldo Fenn; married Aldo in the Kellis chapel (Iruvian rite by Ilaria); waiting for proper release",
+      "facts": [],
+      "tags": []
+    },
+    "margery_abney": {
+      "id": "margery_abney",
+      "name": "Margery Abney",
+      "desc": "Kellis cook (she/her), soul half-released then stalled; wants rest",
+      "facts": [],
+      "tags": []
+    },
+    "josse_tull": {
+      "id": "josse_tull",
+      "name": "Josse Tull",
+      "desc": "Kellis footman (he/him), soul half-released then stalled; glad Edric is boxed",
+      "facts": [],
+      "tags": []
+    },
+    "harlan": {
+      "id": "harlan",
+      "name": "Harlan",
+      "desc": "Kellis groom (he/him), soul in a jar; wants to hear Tam with the horses at dawn before going",
+      "facts": [],
+      "tags": []
+    },
+    "little_kit": {
+      "id": "little_kit",
+      "name": "Little Kit",
+      "desc": "child servant from long ago, soul in a jar; goes with Wenna",
+      "facts": [],
+      "tags": []
+    },
+    "hedda_rusk": {
+      "id": "hedda_rusk",
+      "name": "Hedda Rusk",
+      "desc": "Bett's mother (she/her), washerwoman on Tanner's Row, Crow's Foot, three doors from the Ledger House workhouse; thought Bett ran off two winters ago",
+      "facts": [],
+      "tags": []
+    },
+    "merrit_coyle": {
+      "id": "merrit_coyle",
+      "name": "Merrit Coyle",
+      "desc": "the thief in the good coat (he/him): Ledger House collector with a Watch record; was at Kestrel's table during Ash's brag; caught in the counting room; silent, demands an advocate",
+      "facts": [
+        "Ledger House collector, held by Hask, has a Ledger House advocate"
+      ],
+      "tags": []
+    },
+    "dr_ilaria": {
+      "id": "dr_ilaria",
+      "name": "Dr. Ilaria",
+      "desc": "Ilaria's academic title (same person as Ilaria the Leech)",
+      "facts": [
+        "Received the unsigned 'Collector' letter inviting her into the soul-market above the Ledger House; meeting proposed at the Gilded Quill"
+      ],
+      "tags": []
+    },
+    "lady_ilsabet_teve": {
+      "id": "lady_ilsabet_teve",
+      "name": "Lady Ilsabet Teve",
+      "desc": "Ash and Roslyn's mother (Teve family), whose old hair style Roslyn wore for the rite",
+      "facts": [],
+      "tags": []
+    },
+    "saint_ilvra": {
+      "id": "saint_ilvra",
+      "name": "Saint Ilvra",
+      "desc": "a saint; Bett's tin medal on a red string",
+      "facts": [],
+      "tags": []
+    },
+    "tadd": {
+      "id": "tadd",
+      "name": "Tadd",
+      "desc": "Ledger House junior clerk, ~17, ink-stained; breaking under the book-burning. Ash turned him on the roof — stays quiet, wants out like Pip (devil's bargain)",
+      "facts": [
+        "Settled at Lady Ilsabet Teve's mansion (Ash's sister's house) with Annick; safe, out of sight, under the crew's protection (devil's bargain)",
+        "Settled at Roslyn Kellis's estate (Ash's sister Marisol/Ash's house), with Aldo Fenn and Tam; safe, under crew protection"
+      ],
+      "tags": []
+    },
+    "brannock": {
+      "id": "brannock",
+      "name": "Brannock",
+      "desc": "Ledger House finger-breaker; running the book-burning at the Tanner's Row counting office",
+      "facts": [],
+      "tags": []
+    }
+  },
+  "places": {
+    "bellweather": {
+      "id": "bellweather",
+      "name": "Bellweather",
+      "desc": "Bellweather Crematorium, Spirit Warden crematorium; Lt. Corve signs every body transfer in",
+      "facts": [],
+      "tags": []
+    },
+    "silkshore_watch_house": {
+      "id": "silkshore_watch_house",
+      "name": "Silkshore Watch house",
+      "desc": "City Watch station in Silkshore; Hask's back room behind the evidence cage",
+      "facts": [],
+      "tags": []
+    },
+    "academy_of_charterhall": {
+      "id": "academy_of_charterhall",
+      "name": "Academy of Charterhall",
+      "desc": "Doskvol's university; published Ilaria's thesis on soul transfer and anchoring",
+      "facts": [],
+      "tags": []
+    }
+  },
+  "aliases": {
+    "Baron Glass": {
+      "kind": "faction",
+      "id": "mother_kestrel"
+    },
+    "Old Marr": {
+      "kind": "faction",
+      "id": "rival_smugglers"
+    },
+    "Master Oswin Crane": {
+      "kind": "faction",
+      "id": "ledger_house"
+    },
+    "Glass": {
+      "kind": "faction",
+      "id": "mother_kestrel"
+    },
+    "Ines": {
+      "kind": "faction",
+      "id": "pell_ines"
+    },
+    "Marr": {
+      "kind": "faction",
+      "id": "rival_smugglers"
+    },
+    "Crane": {
+      "kind": "faction",
+      "id": "ledger_house"
+    },
+    "Master Crane": {
+      "kind": "faction",
+      "id": "ledger_house"
+    }
   }
 }

@@ -117,6 +117,8 @@ def player_line(result: Any, state: dict) -> str:
             segs.append(f"Fortune {r['pool']}d {_d(r['dice'])} → {r['result']}")
         elif rt == "engagement":
             segs.append(f"Engagement {r['pool']}d {_d(r['dice'])} → {r['position']} start")
+        elif rt == "engagement_bonus":
+            segs.append(f"Engagement +{r['pool']}d {_d(r['dice'])} (all {_d(r['all_dice'])}) → {r['position']} start")
         elif rt == "entanglement":
             segs.append(f"Entanglement {_d(r['dice'])} → {r['result']}")
         elif isinstance(r.get("roll"), dict) and r["roll"].get("dice"):
@@ -262,6 +264,8 @@ def dice_line(result: Any) -> str:
         return f"\U0001F3B2 fortune {result['pool']}d {result['dice']} -> {result['result']} ({result['guide']})"
     if rt == "engagement":
         return f"\U0001F3B2 engagement {result['pool']}d {result['dice']} -> {result['position']} start (mods {result['modifiers']})"
+    if rt == "engagement_bonus":
+        return f"\U0001F3B2 engagement +{result['pool']}d {result['dice']} (all {result['all_dice']}) -> {result['position']} start"
     if rt == "entanglement":
         return f"\U0001F3B2 entanglement {result['dice']} -> {result['result']} ({result['band']}): {' / '.join(o['name'] for o in result['options'])}"
     if rt is None and isinstance(result.get("accepted"), str):
@@ -714,12 +718,40 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                 "next_options": opts if detail else option_labels(opts), "last_roll": st.get("last_roll")}
 
     @mcp.tool()
-    def reference(topic: Literal["playbooks", "playbook", "crews", "crew", "items", "rules", "entanglements", "checklists"],
-                  name: str | None = None) -> Any:
-        """Game data. playbook/crew need name ('Lurk', 'Smugglers'). rules = house-rule switches (incl. strict).
-        Example: mcp__blades__reference(topic='playbook', name='Leech')"""
+    def reference(topic: str, name: str | None = None) -> Any:
+        """Game data. topic: playbooks | playbook <name> | crews | crew <name> | items | rules | entanglements |
+        checklists | ability <name or playbook> (special abilities: one by name, or every ability of a playbook/crew).
+        Synonyms: abilities, load/gear -> items, entanglement -> entanglements.
+        Example: mcp__blades__reference(topic='playbook', name='Leech'), reference(topic='ability', name='Shadow')"""
         pb = gamedata.load("playbooks")
         cr = gamedata.load("crews")
+        topic = {"abilities": "ability", "special_ability": "ability", "special_abilities": "ability",
+                 "load": "items", "gear": "items", "item": "items", "entanglement": "entanglements",
+                 "rule": "rules", "checklist": "checklists"}.get((topic or "").lower(), (topic or "").lower())
+        if topic == "playbook" and name and name not in pb["playbooks"]:
+            name = next((k for k in pb["playbooks"] if k.lower() == name.lower()), name)
+        if topic == "crew" and name and name not in cr["crews"]:
+            name = next((k for k in cr["crews"] if k.lower() == name.lower()), name)
+        if topic == "ability":
+            every = [(k, "playbook", a) for k, v in pb["playbooks"].items() for a in v.get("abilities", [])] + \
+                    [(k, "crew", a) for k, v in cr["crews"].items() for a in v.get("abilities", [])]
+            if not name:
+                raise ToolError(GMP + "ability needs a name: an ability ('Shadow') or a playbook/crew ('Slide').")
+            low = name.lower()
+            owner = [x for x in every if x[0].lower() == low]
+            if owner:
+                return {"owner": owner[0][0], "kind": owner[0][1],
+                        "abilities": [{"name": a["name"], "text": a.get("text", "")} for _, _, a in owner],
+                        "veteran": "an advance can take an ability from another playbook (veteran)"}
+            hits = [x for x in every if low in x[2]["name"].lower()] or \
+                [x for x in every if low in x[2].get("text", "").lower()]
+            if not hits:
+                raise ToolError(GMP + f"No ability matches '{name}'.")
+            return {"matches": [{"name": a["name"], "from": f"{k} ({kind})", "text": a.get("text", "")}
+                                for k, kind, a in hits[:8]]}
+        if topic not in ("playbooks", "playbook", "crews", "crew", "items", "rules", "entanglements", "checklists"):
+            raise ToolError(GMP + f"Unknown topic '{topic}'. Topics: playbooks, playbook <name>, crews, crew <name>, "
+                                  "items, rules, entanglements, checklists, ability <name>.")
         if topic == "playbooks":
             return {"playbooks": {k: {"summary": v["summary"], "starting_actions": v["starting_actions"]} for k, v in pb["playbooks"].items()},
                     "heritages": pb["heritages"], "backgrounds": pb["backgrounds"], "vices": pb["vices"]}
@@ -877,9 +909,9 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
 
     # ------------------------------------------------------------ score
     @mcp.tool()
-    def score(campaign: str, op: Literal["start", "item", "drop", "flashback", "position", "payoff", "abort"],
+    def score(campaign: str, op: Literal["start", "item", "drop", "flashback", "position", "payoff", "abort", "bonus"],
               name: str | None = None, target: str = "", target_tier: int | None = None, plan_type: str = "",
-              detail: str = "", loads: dict[str, Literal["light", "normal", "heavy"]] | None = None,
+              detail: str = "", loads: dict[str, str] | None = None,
               engagement_mods: int = 0, participants: list[str] | None = None,
               character: str | None = None, item: str | None = None, item_load: int | None = None,
               description: str | None = None, stress: int | None = None,
@@ -888,14 +920,18 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
               heat_extras: list[Literal["high_profile", "hostile_turf", "war", "bodies"]] | None = None,
               rep: int | None = None, entanglement: bool = True, entanglement_dice: list[int] | None = None,
               manual_dice: list[int] | None = None, narration: str | None = None, reason: str = "",
-              override: bool = False, detail_bonus: int = 0, intel_bonus: int = 0,
-              loot: list[str] | None = None, retire_clocks: bool = False,
+              override: bool = False, detail_bonus: int = 0, intel_bonus: int = 0, help_bonus: int = 0,
+              n: int = 1, loot: list[str] | None = None, retire_clocks: bool = False,
             verbosity: Verbosity | None = None) -> Any:
         """Score lifecycle.
         start: name, target, target_tier (crew-vs-target tier gap is added to the engagement roll automatically),
           plan_type, detail, loads {char: light|normal|heavy}, detail_bonus (+1d a good plan detail), intel_bonus
-          (+1d gathered info), engagement_mods (+/-1d other advantages). Set them BEFORE the roll: changing the
-          start position afterwards warns.
+          (+1d gathered info), help_bonus (+1d help from friends/contacts), engagement_mods (+/-1d other
+          advantages). loads also accept medium (= normal). Set them BEFORE the roll: changing the start position
+          afterwards warns. The result lists the pool and the bonuses NOT counted.
+        bonus: n (+reason) - a missed engagement +1d claimed before the first action roll: rolls n more dice, keeps
+          the best of all, resets the start position. Example: mcp__blades__score(..., op='bonus', n=1,
+          reason="Roslyn's house")
           Recharges special armor. Example: mcp__blades__score(campaign='lantern_tide', op='start', name='Counting house',
           target='Ledger House counting house', target_tier=2, plan_type='stealth', detail='skylight',
           loads={'ash':'light','ilaria':'light'})
@@ -915,7 +951,9 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                 if not name:
                     raise RuleError("score start needs a name.", rule="input")
                 return e.start_score(name, target, target_tier, plan_type, detail, loads, engagement_mods,
-                                     participants, manual_dice, reason, detail_bonus, intel_bonus)
+                                     participants, manual_dice, reason, detail_bonus, intel_bonus, help_bonus)
+            if op == "bonus":
+                return e.engagement_bonus(n, reason, manual_dice)
             if op == "item":
                 return e.declare_item(character or "", item or "", item_load, reason)
             if op == "drop":
@@ -932,14 +970,15 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                 return e.payoff(coin, heat_profile, heat_extras or [], target_tier, rep, reason, entanglement, entanglement_dice,
                                 loot or [], retire_clocks)
             return e.abort_score(reason)
-        return run(campaign, f"score:{op}", fn, locals(), op == "start", narration, f"score {op}: {name or ''}".strip(),
+        return run(campaign, f"score:{op}", fn, locals(), op in ("start", "bonus"), narration,
+                   f"score {op}: {name or ''}".strip(),
                    override, reason)
 
     # ------------------------------------------------------------ downtime
     @mcp.tool()
     def downtime(campaign: str, op: Literal["start", "entanglement", "activity", "activities", "end"],
                  character: str | None = None,
-                 activity: Literal["indulge", "train", "recover", "acquire_asset", "long_term_project", "reduce_heat", "other"] | None = None,
+                 activity: str | None = None,
                  activities: list[dict[str, Any]] | None = None,
                  pay_with: Literal["coin", "rep"] | None = None, coin_spent: int = 0,
                  track: Literal["insight", "prowess", "resolve", "playbook"] | None = None,
@@ -947,7 +986,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                  asset: str | None = None, clock: str | None = None, clock_size: int | None = None,
                  description: str | None = None, with_entanglement: bool = False, upkeep: bool = True,
                  manual_dice: list[int] | None = None, narration: str | None = None, reason: str = "",
-                 override: bool = False,
+                 override: bool = False, bonus_dice: int = 0,
             verbosity: Verbosity | None = None) -> Any:
         """Downtime.
         start: open downtime without a score (no entanglement unless with_entanglement); charges upkeep (upkeep=false to skip).
@@ -958,7 +997,10 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
           2 free per PC; extras auto-pay 1 coin (or rep). indulge = lowest attribute, overindulge if roll > stress;
           train = +1 XP to track; recover = healing clock (healer PC's Tinker / healer_dice, Physicker +1d);
           acquire_asset = crew tier roll; long_term_project = action roll ticks a clock (fail still ticks 1);
-          reduce_heat = action roll; other = description. coin_spent = +1d per coin.
+          reduce_heat = action roll; other = description (a custom downtime action, no roll; aliases action, custom).
+          activity aliases: destress/vice -> indulge, heal -> recover, project/ltp -> long_term_project, heat/lay_low ->
+          reduce_heat. coin_spent = +1d per coin; bonus_dice = +Nd for help or an edge (say why in reason).
+          The response repeats the passive heat reduction already applied this downtime (once, at payoff/start).
           Example: mcp__blades__downtime(campaign='lantern_tide', op='activities', activities=[
             {'character':'ash','activity':'indulge'}, {'character':'ash','activity':'train','track':'prowess'},
             {'character':'ilaria','activity':'long_term_project','action':'study','clock':'ilaria_publish_the_proof'}])
@@ -979,7 +1021,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
             if not character or not activity:
                 raise RuleError("op=activity needs character and activity (or use op=activities).", rule="input")
             return e.downtime_activity(character, activity, pay_with, coin_spent, manual_dice, reason, track, action,
-                                       healer, healer_dice, asset, clock, clock_size, description)
+                                       healer, healer_dice, asset, clock, clock_size, description, bonus_dice)
         return run(campaign, f"downtime:{op}", fn, locals(), op == "entanglement", narration, f"downtime {op}",
                    override, reason)
 
@@ -1035,8 +1077,13 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                 crew_xp: dict[str, int] | int | None = None, name: str | None = None, cohort_type: str | None = None,
                 reason: str = "", override: bool = False, cancel: bool = False, force: bool = False,
                 waive: list[str] | None = None, skip_narration: list[str] | None = None, why: str | None = None,
+                dry_run: bool = False, trigger: str | None = None,
             verbosity: Verbosity | None = None) -> Any:
         """XP and advancement.
+        round 15: a trigger can go to its own track: {'ash': {'playbook': 2, 'beliefs@insight': 1, 'why': '...'}}
+          (the book: each item marks XP "in your playbook or an attribute"); trigger aliases heritage/background ->
+          beliefs, vice/trauma -> vice_trauma. dry_run=true lists the blockers and what would be awarded, applies
+          nothing. op=xp takes trigger='beliefs' to put a session trigger onto an attribute after session_end.
         xp: n XP on a character track. session_end: characters_xp {id: {playbook|beliefs|vice_trauma: 0-2,
           'track': 'playbook'|'insight'|'prowess'|'resolve'}} (track = where the XP goes, default playbook);
           Also {'ash': {'prowess': 2}} (straight onto a track), {'ash': {'track': 'prowess', 'xp': 2}}, {'ash': 2}.
@@ -1064,7 +1111,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
             if op == "xp":
                 if not character or not track:
                     raise RuleError("xp needs character and track.", rule="input")
-                return e.award_xp(character, track, n, reason, why or "")
+                return e.award_xp(character, track, n, reason, why or "", trigger)
             if op == "session_end":
                 if why:
                     raise RuleError("why= goes inside each PC's entry: characters_xp={'ash': {'vice_trauma': 1, "
@@ -1073,7 +1120,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                     store.skip_narration(campaign, skip_narration)
                 jb, text, names = session_journal(campaign, e, interface)
                 return e.session_end(characters_xp, crew_xp, reason, force=force, journal_blockers=jb,
-                                     session_text=text, unsaved_names=names, waive=waive or [])
+                                     session_text=text, unsaved_names=names, waive=waive or [], dry_run=dry_run)
             if op == "choose":
                 if not character:
                     raise RuleError("choose needs character and choice.", rule="input")
@@ -1314,10 +1361,62 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                 raise ToolError(f"{GM_ONLY} lore needs one campaign: set BLADES_CAMPAIGN (have {names}).")
             return lore_campaign.open_lore(store, name)
         register_lore(mcp, lore_store)
+    if "canon" in extras:  # round 14: the narration log (same commands as `just recall`, `just narr show`, ...)
+        from .canon.cli import run as canon_cli
+
+        def _canon(campaign: str, argv: list[str]) -> str:
+            code, text = canon_cli(store.dir(campaign), argv, table_dir=store.root.parent)
+            if code:
+                raise ToolError(f"{GM_ONLY} {text}")
+            return text
+
+        @mcp.tool()
+        def recall(campaign: str, query: str, context: int = 0, k: int = 5) -> str:
+            """Search the campaign's verbatim narration log: snippets with ids (s1.t42), corrections (retcons) first,
+            extracted facts and open business. Use before asserting an NPC's motive, past events or relationships.
+            Example: mcp__blades__recall(campaign='lantern_tide', query='Marr coin Ledger House', context=1)"""
+            return _canon(campaign, ["recall", query, "--context", str(context), "--k", str(k)])
+
+        @mcp.tool()
+        def narr_show(campaign: str, id: str, before: int = 0, after: int = 0) -> str:
+            """One narration entry by id with its neighbours (expand a recall hit).
+            Example: mcp__blades__narr_show(campaign='lantern_tide', id='s1.t313', before=2, after=1)"""
+            return _canon(campaign, ["narr", "show", id, "--before", str(before), "--after", str(after)])
+
+        @mcp.tool()
+        def dossier(campaign: str, name: str) -> str:
+            """What canon says about an NPC/faction (facts, attitude, open business, first and latest appearances),
+            every line citing narration ids. Example: mcp__blades__dossier(campaign='lantern_tide', name='Mother Kestrel')"""
+            return _canon(campaign, ["dossier", name])
+
+        @mcp.tool()
+        def retcon(campaign: str, wrong: str, right: str, ref: str | None = None) -> str:
+            """Record a correction (appended; the wrong text stays in the log, marked). ref = the wrong turn's id.
+            Example: mcp__blades__retcon(campaign='lantern_tide', wrong='Vanna is a vampire', right='a costume')"""
+            return _canon(campaign, ["retcon", wrong, right] + (["--ref", ref] if ref else []))
+
+        @mcp.tool()
+        def ledger(campaign: str, op: Literal["list", "all", "add", "settle", "reopen"] = "list", text: str = "",
+                   who: str = "", kind: str = "other", lid: str = "", ref: str = "") -> str:
+            """Open business (offers, promises, debts) citing narration ids. op=add (text, who, kind, ref) |
+            settle/reopen (lid, text=how) | list | all. Example: mcp__blades__ledger(campaign='lantern_tide')"""
+            if op in ("list", "all"):
+                return _canon(campaign, ["ledger"] + (["--all"] if op == "all" else []))
+            if op == "add":
+                return _canon(campaign, ["ledger", "add", text, "--who", who, "--kind", kind] + (["--ref", ref] if ref else []))
+            return _canon(campaign, ["ledger", op, lid, text] + (["--ref", ref] if ref else []))
+
+        @mcp.tool()
+        def check_draft(campaign: str, draft: str) -> str:
+            """Check a draft reply against canon before sending it: contradictions with quotes + ids, or OK.
+            Example: mcp__blades__check_draft(campaign='lantern_tide', draft='Marr owes...')"""
+            return _canon(campaign, ["check-draft", draft])
     mcp._lowlevel_server.instructions = INSTRUCTIONS + "\n" + toolsearch_line(mcp) + (
         "\nLORE: before you portray a known NPC/place/item or answer about the past, call mcp__blades__lore_who "
         "once per scene for each known NPC in it; lore_search for anything needing two facts combined; let NPCs act "
-        "on the lies, promises, debts and secrets they know." if "lore" in extras else "")
+        "on the lies, promises, debts and secrets they know." if "lore" in extras else "") + (
+        "\nCANON: before you assert an NPC's motive, a past event or a relationship, call mcp__blades__recall; if "
+        "canon is silent, offer options or ask instead of asserting." if "canon" in extras else "")
     tm = mcp._tool_manager
     plain_call = tm.call_tool
 
