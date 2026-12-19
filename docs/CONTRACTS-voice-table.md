@@ -52,6 +52,9 @@ Every request except `GET /health` needs `Authorization: Bearer <token>`.
 - If a job does not fit, XTTS is unloaded first, and while unloaded the facade's `/health` reports `ready:false` and
   `/synth` answers `503`. Advisory then uses its fallback engine (Piper, CPU). After the queue drains, XTTS reloads.
 - Priority: speech > music > image > video.
+- **Speech first.** Each `/synth` opens a speech window (open while streaming + `speech_window_ms`, 4 s, after);
+  `POST /v1/speech/hold {seconds, reason?}` (job token; max 600, 0 = release) holds it open. While it is open and
+  XTTS is ready, no GPU job starts (it stays queued), and XTTS is never unloaded for a job.
 
 **MCP (optional extra, `avis[mcp]`).** `avis mcp` exposes tools `generate_image`, `generate_music`, `job_status`, `gpu_status`
 that call the job API.
@@ -105,6 +108,13 @@ lists, tables, blockquotes, code, links with an http/https/media scheme only). B
   3. posts `pending` media events to advisory;
   4. returns the placeholder markdown (`![…](media:<job id>)`) for the GM to put in the page.
   Tools `art` and `music` do the same at any moment the GM chooses.
+- **Automatic music cues** (`BLADES_AUTO_MUSIC=1`, set by the voice table): `score start` and a downtime start (also
+  the one `score payoff` opens) queue one instrumental track (group `scene-music`, prompt from the plan type,
+  engagement, target and detail, or the downtime mood + heat), once per score / downtime (index field `cue`); the
+  tool result carries a `music:` line with the `[♪ …](media:<id>)` placeholder for the top of the page.
+- **Speech hold** (`BLADES_SPEECH_HOLD=<max s>`, voice table 180): on `turn.start` the game service asks avis to hold
+  GPU jobs for the turn; on `turn.end` it shortens the hold to the reply's estimated reading time + 5 s. So speech
+  is synthesised first; pictures and music render after the reply has been spoken.
 - **A media watcher** follows avis `/v1/events` and posts `ready`/`failed` media events. The URL is
   `/media/campaign/<file>` (advisory `ADVISORY_MEDIA_DIRS=campaign=<campaign>/media`).
 - **The turn webhook receiver** (`/turn` on the game service) takes both events: `turn.start` sets the player

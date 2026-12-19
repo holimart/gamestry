@@ -9,7 +9,10 @@ Everything degrades: avis down -> {"error": ...} with a clear message and no pla
 pending/ready event is skipped (the page attaches media late or not at all; the story never waits).
 Config (env): BLADES_AVIS_URL (http://127.0.0.1:8760), AVIS_SERVE_TOKEN_FILE ($XDG_RUNTIME_DIR/avis-serve.token),
 BLADES_ADVISORY_URL (unset = no media events), ADVISORY_SERVICE_TOKEN, BLADES_MEDIA_IMAGE_MODEL (sdxl),
-BLADES_MEDIA_IMAGE_SIZE (768x512), BLADES_MEDIA_MUSIC_MODEL (sa3), BLADES_MEDIA_MUSIC_SECONDS (90).
+BLADES_MEDIA_IMAGE_SIZE (768x512), BLADES_MEDIA_MUSIC_MODEL (sa3), BLADES_MEDIA_MUSIC_SECONDS (90),
+BLADES_AUTO_MUSIC (unset = off; the voice table sets 1): auto_cue() queues a music track when a score or a downtime
+starts, once per score / downtime. BLADES_SPEECH_HOLD (seconds; the voice table sets 180; unset = off): turn_hold()
+asks avis to hold GPU jobs during a turn and while its reply is read aloud (speech first).
 """
 from __future__ import annotations
 
@@ -100,6 +103,10 @@ class Avis:
             if v:
                 body[k] = v
         return _http("POST", self.url + "/v1/jobs", body, self._h())
+
+    def speech_hold(self, seconds: float, reason: str = "") -> dict:
+        """avis speech-first window: keep GPU jobs from starting (and XTTS resident) for `seconds` (0 = release)."""
+        return _http("POST", self.url + "/v1/speech/hold", {"seconds": seconds, "reason": reason}, self._h())
 
     def job(self, jid: str) -> dict:
         return _http("GET", f"{self.url}/v1/jobs/{jid}", headers=self._h())
@@ -230,9 +237,9 @@ def _with_cast(store, campaign: str, kind: str, model: str, params: dict, cast: 
 
 
 def request(store, campaign: str, kind: str, prompt: str, caption: str = "", group: str | None = None,
-            scene: str | None = None, avis: Avis | None = None, cast: Any = None) -> dict:
+            scene: str | None = None, avis: Avis | None = None, cast: Any = None, cue: str | None = None) -> dict:
     """Post one art/music job. -> {ref, kind, markdown} or {error}. cast: character names/ids (images use their
-    approved portraits as references when there are at most 3)."""
+    approved portraits as references when there are at most 3). cue: an automatic music cue's key (index field)."""
     from .characters import split_cast
 
     prompt = (prompt or "").strip()
@@ -265,6 +272,8 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
            "prompt": prompt, "model": model, "group": group, "scene": scene}
     if info.get("cast"):
         rec["cast"] = info["cast"]
+    if cue:
+        rec["cue"] = cue
     append_index(store, campaign, rec)
     ev = {"ref": ref, "kind": KIND_EVENT[kind], "status": "pending", "caption": caption}
     if kind == "music":
@@ -311,6 +320,113 @@ def open_scene(store, campaign: str, title: str, art: str | None = None, music: 
     if errors:
         out["errors"] = errors
     return out
+
+
+# ------------------------------------------------------------------ automatic music cues
+PLAN_MOOD = {
+    "assault": "driving war drums and low brass, a violent push forward",
+    "deception": "sly plucked strings and a sneaking bass line, masks and lies",
+    "infiltration": "tense quiet pulse, muted strings, held breath in the dark",
+    "stealth": "tense quiet pulse, muted strings, held breath in the dark",
+    "occult": "eerie drones, ghostly choir pads without words, the veil thin",
+    "social": "candlelit intrigue, a slow waltz with a dangerous undertone",
+    "transport": "rolling momentum, rattling percussion, wheels and water",
+}
+ENGAGEMENT_MOOD = {"crit": "confident", "success": "steady", "partial": "uneasy", "fail": "urgent, desperate"}
+
+
+def auto_music_on() -> bool:
+    """BLADES_AUTO_MUSIC (the voice table sets 1; unset/0 = off, e.g. plain Claude Code play)."""
+    return os.environ.get("BLADES_AUTO_MUSIC", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _cue_slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")[:60] or "x"
+
+
+def score_cue(state: dict) -> tuple[str, str, str] | None:
+    """(cue key, mood prompt, caption) for the running score, or None."""
+    sc = state.get("score")
+    if not sc:
+        return None
+    n = (state.get("session") or {}).get("n", 1)
+    key = f"score:s{n}:{_cue_slug(sc.get('name', ''))}"
+    plan = str(sc.get("plan_type") or "").strip().lower()
+    mood = PLAN_MOOD.get(plan, "tense heist underscore, ticking rhythm, shadows and lamplight")
+    eng = ENGAGEMENT_MOOD.get((sc.get("engagement") or {}).get("outcome", ""), "")
+    bits = [f"a score begins: {mood}"]
+    if eng:
+        bits.append(f"{eng} mood")
+    if sc.get("target"):
+        bits.append(f"against {sc['target']}")
+    if sc.get("detail"):
+        bits.append(f"by way of {sc['detail']}")
+    return key, ", ".join(bits) + ", loopable", f"{sc.get('name') or 'The score'}"
+
+
+def downtime_cue(state: dict, index: dict[str, dict]) -> tuple[str, str, str] | None:
+    """(cue key, mood prompt, caption) for the open downtime: keyed by the score cue it follows (stable under undo
+    and repeated calls), else by the session (a downtime without a score)."""
+    if state.get("phase") != "downtime":
+        return None
+    n = (state.get("session") or {}).get("n", 1)
+    after = [r.get("cue") for r in index.values() if str(r.get("cue") or "").startswith(f"score:s{n}:")]
+    key = f"downtime:after:{after[-1]}" if after else f"downtime:s{n}"
+    heat = ((state.get("crew") or {}).get("heat") or 0)
+    tone = "uneasy calm, distant bells, someone may be watching" if heat >= 5 else \
+        "warm and weary, rain on tavern windows, a slow reflective melody"
+    return key, f"downtime after the job: {tone}, loopable", "Downtime"
+
+
+def auto_cue(store, campaign: str, state: dict, which: str, avis: Avis | None = None) -> dict | None:
+    """Queue the automatic music for a score start ('score') or a downtime start ('downtime'), at most once per
+    score / downtime (key in the media index). -> request()'s result, or None (off, nothing to cue, already cued)."""
+    index = read_index(media_dir(store, campaign))
+    cue = score_cue(state) if which == "score" else downtime_cue(state, index)
+    if not cue:
+        return None
+    key, prompt, caption = cue
+    if any(r.get("cue") == key for r in index.values()):
+        return None
+    return request(store, campaign, "music", prompt, caption, group="scene-music", avis=avis, cue=key)
+
+
+# ------------------------------------------------------------------ speech first (avis speech window)
+def speech_hold_max() -> float:
+    """BLADES_SPEECH_HOLD: the longest hold in seconds (the voice table sets 180; unset/0 = off)."""
+    try:
+        return max(0.0, float(os.environ.get("BLADES_SPEECH_HOLD", "0") or 0))
+    except ValueError:
+        return 0.0
+
+
+def spoken_seconds(text: str) -> float:
+    """About how long advisory takes to read `text` aloud (~15 characters a second; markup and media left out)."""
+    t = re.sub(r"!?\[[^\]]*\]\(media:[^)]*\)", " ", text or "")
+    t = re.sub(r"\[\[/?voice[^\]]*\]\]|[*_#>|`-]+", " ", t)
+    return len(" ".join(t.split())) / 15.0
+
+
+def turn_hold(event: str, answer: str = "", avis: Avis | None = None, wait: bool = False) -> float | None:
+    """Turn webhook -> avis: turn.start holds GPU jobs for the whole turn (speech comes first, pictures and music
+    after); turn.end shortens the hold to the reply's estimated reading time (+5 s), so the jobs run once the
+    reply has been spoken. Best effort, in a thread (the webhook never waits). -> the seconds asked, or None (off)."""
+    cap = speech_hold_max()
+    if not cap:
+        return None
+    secs = cap if event == "turn.start" else min(cap, spoken_seconds(answer) + 5.0)
+    av = avis or Avis()
+
+    def go() -> None:
+        try:
+            av.speech_hold(round(secs, 1), event)
+        except MediaError:
+            pass
+    if wait:
+        go()
+    else:
+        threading.Thread(target=go, daemon=True).start()
+    return secs
 
 
 # ------------------------------------------------------------------ watcher

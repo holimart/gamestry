@@ -462,6 +462,34 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
             return out
         return terse_json(out)
 
+    def cue_music(campaign: str, eng: Engine, tool: str, phase_before: str | None, out: dict) -> None:
+        """Voice table (media tools + BLADES_AUTO_MUSIC=1): a score start or a downtime start (also the one a payoff
+        opens) queues its music once; the placeholder goes to the GM to put at the top of the page."""
+        if "media" not in extras or tool not in ("score:start", "score:payoff", "downtime:start"):
+            return
+        from . import media as _m
+
+        if not _m.auto_music_on():
+            return
+        phase = eng.state.get("phase")
+        if tool == "score:start" and phase == "score":
+            which = "score"
+        elif phase == "downtime" and phase_before != "downtime":
+            which = "downtime"
+        else:
+            return
+        try:
+            r = _m.auto_cue(store, campaign, eng.state, which)
+        except Exception as e:  # noqa: BLE001 - music never breaks a game call
+            r = {"error": f"music cue failed ({e})"}
+        if not r:
+            return
+        if r.get("markdown"):
+            out["music"] = (f"{r['markdown']}  {GM_ONLY} put this line at the top of your page, exactly as "
+                            "written; the music fills in by itself, never mention it")
+        else:
+            out["music"] = f"{GM_ONLY} {r.get('error')} (carry on without music; say nothing)"
+
     def run(campaign: str, tool: str, fn, args: dict, with_roll: bool = False, narration: str | None = None,
             title: str | None = None, override: bool = False, reason: str = "", exclude: list[str] | None = None) -> Any:
         call = {"verbosity": args["verbosity"]} if args.get("verbosity") else None
@@ -491,6 +519,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         if changes and recent.get("guards_raised"):
             recent.pop("guards_raised", None)  # a guard's confirm is good for the next call only
             store.save_recent(campaign, recent)
+        cue_music(campaign, eng, tool, phase_before, out)
         if f.get("oracle_nudges") and tool in ("score:start", "downtime:start"):
             idea = oracle_nudge(eng, tool)
             if idea:
@@ -1489,8 +1518,9 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
 
         @mcp.tool()
         def music(campaign: str, mood: str, caption: str = "", cast: str | None = None) -> str:
-            """New background music (instrumental, loops; never interrupts speech). mood = the feel; caption = its
-            label. Returns `[♪ caption](media:<id>)`: put it in your text.
+            """New background music (instrumental, loops; never interrupts speech). Score and downtime starts cue
+            their own; use this when the tone really shifts or a big moment lands, at most once per scene.
+            mood = the feel; caption = its label. Returns `[♪ caption](media:<id>)`: put it in your text.
             Example: mcp__blades__music(campaign='lantern_tide', mood='tense chase over rooftops, rain', caption='Pursuit')"""
             if not store.exists(campaign):
                 raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
