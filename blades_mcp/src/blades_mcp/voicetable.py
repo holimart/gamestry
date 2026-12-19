@@ -172,7 +172,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         env_adv.update({"TTS_ENGINE": "xtts", "TTS_SIDECAR": "external", "TTS_SIDECAR_PORT": str(args.avis_tts_port),
                         "TTS_SIDECAR_TOKEN_FILE": env0.get("AVIS_TTS_TOKEN_FILE") or str(
                             Path(env0.get("XDG_RUNTIME_DIR") or "/tmp") / "avis-tts.token"),
-                        "TTS_FALLBACK_ENGINE": "piper"})
+                        "TTS_SIDECAR_START": "http", "TTS_FALLBACK_ENGINE": "piper"})
     else:
         env_adv.update({"TTS_ENGINE": "piper", "TTS_FALLBACK_ENGINE": "browser"})
     overlay_json = {"mcp": {"blades": {"type": "remote", "url": f"{mcp_url}/mcp", "enabled": True}}}
