@@ -12,7 +12,8 @@ BLADES_ADVISORY_URL (unset = no media events), ADVISORY_SERVICE_TOKEN, BLADES_ME
 BLADES_MEDIA_IMAGE_SIZE (768x512), BLADES_MEDIA_MUSIC_MODEL (sa3), BLADES_MEDIA_MUSIC_SECONDS (90),
 BLADES_AUTO_MUSIC (unset = off; the voice table sets 1): auto_cue() queues a music track when a score or a downtime
 starts, once per score / downtime. BLADES_SPEECH_HOLD (seconds; the voice table sets 180; unset = off): turn_hold()
-asks avis to hold GPU jobs during a turn and while its reply is read aloud (speech first).
+asks avis to hold GPU jobs during a turn and while its reply is read aloud (speech first); BLADES_SPEECH_HOLD_END=synth
+(the voice table, with advisory TTS_LOOKAHEAD) releases 5 s after the turn ends instead, so pictures render while it is read.
 """
 from __future__ import annotations
 
@@ -414,7 +415,14 @@ def turn_hold(event: str, answer: str = "", avis: Avis | None = None, wait: bool
     cap = speech_hold_max()
     if not cap:
         return None
-    secs = cap if event == "turn.start" else min(cap, spoken_seconds(answer) + 5.0)
+    if event == "turn.start":
+        secs = cap
+    elif os.environ.get("BLADES_SPEECH_HOLD_END", "reading") == "synth":
+        # advisory buffers the whole reply ahead (TTS_LOOKAHEAD): the speech engine is done long before the reading
+        # is, and avis keeps its own speech window open while lines still stream: release soon, render while read
+        secs = min(cap, 5.0)
+    else:
+        secs = min(cap, spoken_seconds(answer) + 5.0)
     av = avis or Avis()
 
     def go() -> None:

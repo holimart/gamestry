@@ -611,3 +611,10 @@ def test_turn_hold_speech_first(camp, fakes, monkeypatch):
     assert media.turn_hold("turn.end", "x" * 100000, wait=True) == 180  # capped
     monkeypatch.setenv("BLADES_AVIS_URL", f"http://127.0.0.1:{free_port()}")
     assert media.turn_hold("turn.start", wait=True) == 180  # avis down: quiet
+
+
+def test_turn_hold_synth_mode_releases_soon_after_the_turn(camp, fakes, monkeypatch):
+    av, _ = fakes
+    monkeypatch.setenv("BLADES_SPEECH_HOLD", "180")
+    monkeypatch.setenv("BLADES_SPEECH_HOLD_END", "synth")
+    assert media.turn_hold("turn.end", "Rain hammers the slate roofs. " * 40, wait=True) == 5.0

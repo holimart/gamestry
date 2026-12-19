@@ -229,6 +229,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "BLADES_AVIS_URL": avis_job,
         "BLADES_AUTO_MUSIC": env0.get("BLADES_AUTO_MUSIC", "1"),  # music cue at score / downtime start
         "BLADES_SPEECH_HOLD": env0.get("BLADES_SPEECH_HOLD", "180"),  # avis: GPU jobs wait for the turn's speech
+        "BLADES_SPEECH_HOLD_END": env0.get("BLADES_SPEECH_HOLD_END", "synth"),  # with TTS_LOOKAHEAD: release soon after the turn
         "ADVISORY_SERVICE_TOKEN": svc_tok,
         "ADVISORY_TURN_WEBHOOK_TOKEN": hook_tok,
     }
@@ -265,6 +266,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "NARRATOR_LEVEL": "final_only", "NARRATOR_THINKING": "off", "NARRATOR_TOOLS": "off",
         # the table talks freely: speech is collected as a draft and sent only on "Send now"; talk while the GM works queues
         "FLOW_SEND_MODE": env0.get("VOICE_TABLE_SEND_MODE", "manual"), "FLOW_INTERRUPT": "queue",
+        "TTS_LOOKAHEAD": "50",  # synthesise whole replies ahead: XTTS goes idle while the reply plays, pictures render
         "UI_VOICE_MODES": "onoff",  # speech Off / On only: the advisory mode presets would override the settings above
         "OPENCODE_BIN": oc,
     }
