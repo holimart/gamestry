@@ -1,13 +1,46 @@
 {
+"academy_of_charterhall": {
+"aliases": [],
+"blades_id": "places.academy_of_charterhall",
+"name": "Academy of Charterhall",
+"type": "location"
+},
 "aldo_fenn": {
 "aliases": [],
 "blades_id": "aldo_fenn",
 "name": "Aldo Fenn",
 "type": "npc"
 },
-"baron_glass": {
+"annick": {
 "aliases": [],
+"blades_id": "npcs.annick",
+"name": "Annick",
+"type": "npc"
+},
+"baron_glass": {
+"aliases": [
+"Baron Otho Glass",
+"Otho Glass"
+],
 "name": "Baron Glass",
+"type": "npc"
+},
+"bellweather": {
+"aliases": [],
+"blades_id": "places.bellweather",
+"name": "Bellweather",
+"type": "location"
+},
+"bett": {
+"aliases": [],
+"blades_id": "npcs.bett",
+"name": "Bett",
+"type": "npc"
+},
+"brannock": {
+"aliases": [],
+"blades_id": "npcs.brannock",
+"name": "Brannock",
 "type": "npc"
 },
 "captain_hask": {
@@ -15,6 +48,11 @@
 "blades_id": "captain_hask",
 "name": "Captain Hask",
 "type": "npc"
+},
+"clock_corve_smells_the_trap": {
+"aliases": [],
+"name": "Corve smells the trap",
+"type": "clock"
 },
 "clock_ilaria_publish_the_proof": {
 "aliases": [],
@@ -29,6 +67,16 @@
 "clock_ledger_house_finds_the_source": {
 "aliases": [],
 "name": "Ledger House finds the source",
+"type": "clock"
+},
+"clock_name_the_sixteen": {
+"aliases": [],
+"name": "Name the sixteen",
+"type": "clock"
+},
+"clock_the_books_burn": {
+"aliases": [],
+"name": "The books burn",
 "type": "clock"
 },
 "corin": {
@@ -47,6 +95,12 @@
 "aliases": [],
 "blades_id": "councilman_vey",
 "name": "Councilman Vey",
+"type": "npc"
+},
+"dace": {
+"aliases": [],
+"blades_id": "npcs.dace",
+"name": "Dace",
 "type": "npc"
 },
 "darmot": {
@@ -73,6 +127,55 @@
 "name": "Greyfen",
 "type": "npc"
 },
+"harlan": {
+"aliases": [],
+"blades_id": "npcs.harlan",
+"name": "Harlan",
+"type": "npc"
+},
+"hedda_rusk": {
+"aliases": [],
+"blades_id": "npcs.hedda_rusk",
+"name": "Hedda Rusk",
+"type": "npc"
+},
+"ilaria": {
+"aliases": [
+"Dr. Ilaria"
+],
+"blades_id": "npcs.dr_ilaria",
+"name": "Ilaria",
+"type": "pc"
+},
+"jessa_mott": {
+"aliases": [
+"Jessa"
+],
+"name": "Jessa Mott",
+"type": "npc"
+},
+"josse_tull": {
+"aliases": [],
+"blades_id": "npcs.josse_tull",
+"name": "Josse Tull",
+"type": "npc"
+},
+"lady_celene_kellis": {
+"aliases": [
+"Celene",
+"Celene Kellis",
+"Lady Celene",
+"Miss Celene"
+],
+"name": "Lady Celene Kellis",
+"type": "npc"
+},
+"lady_ilsabet_teve": {
+"aliases": [],
+"blades_id": "npcs.lady_ilsabet_teve",
+"name": "Lady Ilsabet Teve",
+"type": "npc"
+},
 "lady_vanna_strell": {
 "aliases": [],
 "blades_id": "npcs.lady_vanna_strell",
@@ -83,27 +186,63 @@
 "aliases": [],
 "blades_id": "ledger_house",
 "name": "Ledger House",
+"type": "faction"
+},
+"little_kit": {
+"aliases": [],
+"blades_id": "npcs.little_kit",
+"name": "Little Kit",
 "type": "npc"
 },
 "lt_corve": {
-"aliases": [],
+"aliases": [
+"Corve",
+"Lieutenant Corve",
+"A. Corve"
+],
 "blades_id": "lt_corve",
 "name": "Lt. Corve",
 "type": "faction"
 },
+"margery_abney": {
+"aliases": [
+"Mrs. Abney"
+],
+"blades_id": "npcs.margery_abney",
+"name": "Margery Abney",
+"type": "npc"
+},
+"marisol_teve": {
+"aliases": [
+"Ash"
+],
+"blades_id": "characters.ash",
+"name": "Marisol Teve",
+"type": "pc"
+},
 "marr": {
 "aliases": [],
+"merged_into": "old_marr",
 "name": "Marr",
 "type": "npc"
 },
 "master_crane": {
 "aliases": [],
+"merged_into": "master_oswin_crane",
 "name": "Master Crane",
 "type": "npc"
 },
 "master_oswin_crane": {
-"aliases": [],
+"aliases": [
+"Master Crane"
+],
 "name": "Master Oswin Crane",
+"type": "npc"
+},
+"merrit_coyle": {
+"aliases": [],
+"blades_id": "npcs.merrit_coyle",
+"name": "Merrit Coyle",
 "type": "npc"
 },
 "mira": {
@@ -125,15 +264,22 @@
 "type": "npc"
 },
 "old_marr": {
-"aliases": [],
+"aliases": [
+"Marr"
+],
 "name": "Old Marr",
+"type": "npc"
+},
+"pell": {
+"aliases": [],
+"name": "Pell",
 "type": "npc"
 },
 "pell_sister_ines": {
 "aliases": [],
 "blades_id": "pell_ines",
 "name": "Pell + Sister Ines",
-"type": "npc"
+"type": "faction"
 },
 "pip_mott": {
 "aliases": [],
@@ -145,12 +291,38 @@
 "aliases": [],
 "blades_id": "rival_smugglers",
 "name": "Rival smugglers",
-"type": "npc"
+"type": "faction"
 },
 "roslyn": {
-"aliases": [],
+"aliases": [
+"Roslyn Kellis",
+"Lady Roslyn Kellis",
+"Lady Roslyn",
+"Lady Kellis"
+],
 "blades_id": "roslyn",
 "name": "Roslyn",
+"type": "npc"
+},
+"saint_ilvra": {
+"aliases": [],
+"blades_id": "npcs.saint_ilvra",
+"hidden": true,
+"hidden_reason": "saint on a medal, not a portrait subject",
+"name": "Saint Ilvra",
+"type": "npc"
+},
+"silkshore_watch_house": {
+"aliases": [],
+"blades_id": "places.silkshore_watch_house",
+"name": "Silkshore Watch house",
+"type": "location"
+},
+"sister_ines": {
+"aliases": [
+"Ines"
+],
+"name": "Sister Ines",
 "type": "npc"
 },
 "spirit_wardens": {
@@ -158,6 +330,12 @@
 "blades_id": "spirit_wardens",
 "name": "Spirit Wardens",
 "type": "faction"
+},
+"tadd": {
+"aliases": [],
+"blades_id": "npcs.tadd",
+"name": "Tadd",
+"type": "npc"
 },
 "tam": {
 "aliases": [],
@@ -169,6 +347,27 @@
 "aliases": [],
 "blades_id": "tomas",
 "name": "Tomas",
+"type": "npc"
+},
+"veldren": {
+"aliases": [],
+"name": "Veldren",
+"type": "npc"
+},
+"vesper_teve": {
+"aliases": [
+"Cousin Vesper Teve",
+"Vesper"
+],
+"name": "Vesper Teve",
+"type": "npc"
+},
+"wenna": {
+"aliases": [
+"Old Wenna"
+],
+"blades_id": "npcs.wenna",
+"name": "Wenna",
 "type": "npc"
 }
 }

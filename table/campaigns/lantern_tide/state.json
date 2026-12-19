@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": 3,
     "campaign": "lantern_tide",
-    "seq": 172,
+    "seq": 181,
     "title": "Blades Playtest — Status",
     "source": "status.md + playtest/story-so-far.md, transcribed 2026-12-07",
     "seed": "lantern_tide",
     "created": "2026-12-07T20:11:58+00:00",
-    "updated": "2026-12-15T20:34:04+00:00",
+    "updated": "2026-12-19T17:31:36+00:00",
     "cons_n": 12
   },
   "config": {
@@ -35,6 +35,9 @@
         },
         {
           "name": "Ghost Veil"
+        },
+        {
+          "name": "Calculating"
         }
       ],
       "friend": "Roslyn Kellis (sister)",
@@ -78,12 +81,7 @@
         "resolve": 0,
         "playbook": 0
       },
-      "pending": [
-        {
-          "type": "advance",
-          "track": "playbook"
-        }
-      ],
+      "pending": [],
       "stash": 0,
       "owes": "nothing (Darmot debt paid)",
       "joined": null,
@@ -438,86 +436,7 @@
       "pronouns": "he/him"
     }
   },
-  "clocks": {
-    "ledger_house_falls": {
-      "id": "ledger_house_falls",
-      "name": "Ledger House falls",
-      "size": 8,
-      "filled": 8,
-      "kind": "faction",
-      "owner": null,
-      "frozen": false,
-      "frozen_reason": null,
-      "completed": true,
-      "on_complete": "The Ledger House collapses. Ticks with trial, arrests and evidence.",
-      "links": []
-    },
-    "ledger_house_finds_the_source": {
-      "id": "ledger_house_finds_the_source",
-      "name": "Ledger House finds the source",
-      "size": 6,
-      "filled": 3,
-      "kind": "danger",
-      "owner": null,
-      "frozen": true,
-      "frozen_reason": "while Vey suspected",
-      "completed": false,
-      "on_complete": "",
-      "links": []
-    },
-    "ilaria_publish_the_proof": {
-      "id": "ilaria_publish_the_proof",
-      "name": "Ilaria: Publish the proof",
-      "size": 8,
-      "filled": 8,
-      "kind": "project",
-      "owner": "ilaria",
-      "frozen": false,
-      "frozen_reason": null,
-      "completed": true,
-      "on_complete": "",
-      "links": []
-    },
-    "name_the_sixteen": {
-      "id": "name_the_sixteen",
-      "name": "Name the sixteen",
-      "size": 8,
-      "filled": 8,
-      "kind": "",
-      "owner": "ilaria",
-      "frozen": false,
-      "frozen_reason": null,
-      "completed": true,
-      "on_complete": "",
-      "links": []
-    },
-    "corve_smells_the_trap": {
-      "id": "corve_smells_the_trap",
-      "name": "Corve smells the trap",
-      "size": 4,
-      "filled": 0,
-      "kind": "",
-      "owner": null,
-      "frozen": false,
-      "frozen_reason": null,
-      "completed": false,
-      "on_complete": "",
-      "links": []
-    },
-    "the_books_burn": {
-      "id": "the_books_burn",
-      "name": "The books burn",
-      "size": 6,
-      "filled": 1,
-      "kind": "",
-      "owner": "Ledger House",
-      "frozen": true,
-      "frozen_reason": "",
-      "completed": false,
-      "on_complete": "",
-      "links": []
-    }
-  },
+  "clocks": {},
   "assets": [
     {
       "name": "Ghost-trap",
@@ -1196,10 +1115,6 @@
     }
   },
   "aliases": {
-    "Baron Glass": {
-      "kind": "faction",
-      "id": "mother_kestrel"
-    },
     "Old Marr": {
       "kind": "faction",
       "id": "rival_smugglers"
@@ -1207,10 +1122,6 @@
     "Master Oswin Crane": {
       "kind": "faction",
       "id": "ledger_house"
-    },
-    "Glass": {
-      "kind": "faction",
-      "id": "mother_kestrel"
     },
     "Ines": {
       "kind": "faction",
@@ -1228,5 +1139,9 @@
       "kind": "faction",
       "id": "ledger_house"
     }
-  }
+  },
+  "alias_blocked": [
+    "Baron Glass",
+    "Glass"
+  ]
 }
