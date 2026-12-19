@@ -28,9 +28,29 @@ via `claudeMdExcludes`). The GM's instructions are generated (see "GM rules").
   `table/CLAUDE.md`, `table/AGENTS.md`, `blades_mcp/play/{CLAUDE,AGENTS}.md` and the voice agent config. Never edit
   those by hand; a test fails on drift.
 
+## Storage (D10)
+- All campaign data goes through `blades_mcp/src/blades_mcp/storage.py`. A `Space` is one campaign in one backend:
+  `store.space(name)` or `storage.space_for_dir(<campaign dir>)`; paths are relative to the campaign
+  (`state.json`, `log.jsonl`, `narration/narration.jsonl`, `lore/facts.jsonl`, `media/index.jsonl`, ...).
+  Typed helpers: state, events, snapshots, journal, hook state, narration + HEAD (`append_pair`), FTS (`space.fts`),
+  ledger, lore, media index, `touch_session`, `record_turn`.
+- **Files** (default, `BLADES_STORAGE` unset or `files`): today's layout, byte-identical (the golden scene pins it).
+- **SQLite** (`BLADES_STORAGE=sqlite`): one `gamestry.db` (WAL, foreign keys) at `$BLADES_DB` or
+  `<campaigns dir>/gamestry.db`. Each campaign path is routed to its own table (`storage.ROUTES`); rows keep the exact
+  text, so reading back gives the same bytes. `game_session` holds Claude Code / opencode / advisory session ids;
+  narration rows and `player_turn` rows point at them. FTS lives in `narration_fts` / `lore_chunks_fts`. Media bytes,
+  locks, check markers and LLM caches stay files under the campaign dir.
+- **Never add raw file IO on campaign files.** Use the Space. Any other file operation (Claude Code transcripts,
+  seeds, scratch, media bytes) carries a `# raw-io: <what>` marker; `test_storage.py` greps for unmarked ones.
+- **Switch a campaign:** `just storage-import --campaigns-dir ../table/campaigns [-c NAME]` copies files -> DB
+  (verifies text + narration chain), then run with `BLADES_STORAGE=sqlite` (for the table: in the `env` of
+  `table/.claude/settings.json` and of the game service). Back: `just storage-export [--out DIR]`.
+  `blades storage status` shows both stores. The files stay after an import (a backup); nothing reads them on SQLite.
+
 ## Test
 `cd blades_mcp && env -u BLADES_CAMPAIGNS_DIR -u BLADES_CAMPAIGN -u BLADES_CLI_PREFIX uv run pytest -q`
-(conftest sets `BLADES_PLAY=1`). The system python is old; use the venv. Bind only random ports in tests; never
+(conftest sets `BLADES_PLAY=1`). Add `--storage sqlite` (or `just test-sqlite`) to run the whole suite on the SQLite
+backend; both must pass. The system python is old; use the venv. Bind only random ports in tests; never
 8730/8732/8741/8742/8750/8752/8760.
 
 ## Commits
