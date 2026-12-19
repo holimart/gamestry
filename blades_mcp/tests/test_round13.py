@@ -142,3 +142,15 @@ def test_cli_and_template_wiring():
     assert "\ndashboard *args:" in pj and "\nplay *args:" in pj
     assert "just dashboard" in (ROOT / "play" / "CLAUDE.md").read_text()
     assert "http://127.0.0.1:8777" in (ROOT / "src" / "blades_mcp" / "table.py").read_text()
+
+
+def test_snapshot_pc_cards_show_action_dice_by_attribute(live):
+    code, _, body = live("/api/snapshot")
+    snap = json.loads(body)
+    ash = next(p for p in snap["pcs"] if p["id"] == "ash")
+    groups = {g["name"]: g for g in ash["attrs"]}
+    assert set(groups) == {"insight", "prowess", "resolve"}
+    acts = dict(a for g in ash["attrs"] for a in g["actions"])
+    assert len(acts) == 12 and acts["prowl"] >= 1
+    assert groups["prowess"]["rating"] == sum(1 for a, n in groups["prowess"]["actions"] if n > 0)
+    assert 'class="attrs"' in live("/")[2]

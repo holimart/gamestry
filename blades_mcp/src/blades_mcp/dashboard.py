@@ -213,6 +213,9 @@ def _pc(ch: dict, eng: Any, sc: dict | None, dt: dict | None) -> dict:
         "downtime": ({"used": slot["used"], "free": cfg["downtime_free_actions"], "paid": slot.get("paid", 0),
                       "extra_cost": cfg["downtime_extra_action_cost"], "log": slot.get("log", [])} if slot else None),
         "pending": ch.get("pending", []),
+        "attrs": [{"name": attr, "rating": sum(1 for a in acts if ch.get("actions", {}).get(a, 0) > 0),
+                   "actions": [[a, ch.get("actions", {}).get(a, 0)] for a in acts]}
+                  for attr, acts in cfg["attributes"].items()],
     }
 
 
@@ -566,6 +569,10 @@ font:11px system-ui;padding:0 3px;vertical-align:middle}.boxes span.on{backgroun
 .harm{display:grid;grid-template-columns:28px 1fr 1fr;gap:2px;font:12px system-ui;margin:.3rem 0}
 .harm div{background:#20272e;padding:1px 4px;border-radius:2px;min-height:18px}.harm .lv{color:var(--dim);background:none}
 .harm .hit{background:#4a2420;color:#f3c9c2}
+.attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:.4rem 0}.attr .row{border-bottom:1px solid #2a323a}
+.act{display:grid;grid-template-columns:1fr auto 22px;gap:4px;font:12px system-ui;align-items:center}.act.zero{color:var(--dim)}
+.act b{text-align:right}.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid #6b7680;margin-left:2px}
+.dots i.on{background:#d9b25c;border-color:#d9b25c}
 .chip{display:inline-block;font:11px system-ui;padding:1px 6px;margin:1px;border-radius:8px;background:var(--panel2);border:1px solid var(--line)}
 .chip.ready{border-color:var(--ok);color:#b8dca9}.chip.used{color:var(--dim);text-decoration:line-through}
 .feed{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}.feed li{padding:.25rem 0;border-bottom:1px dotted var(--line)}
@@ -641,11 +648,14 @@ function pcCard(p){
  const xp=["insight","prowess","resolve","playbook"].map(k=>`<div class="row"><span>${k}</span><b>${(p.xp||{})[k]||0}/${(p.xp_max||{})[k]||6}</b></div>${bar((p.xp||{})[k]||0,(p.xp_max||{})[k]||6,"xp")}`).join("");
  const vice=p.vice?(typeof p.vice==="object"?`${esc(p.vice.type)}${p.vice.purveyor?" · "+esc(p.vice.purveyor):""}`:esc(p.vice)):"—";
  const load=p.load?`<div class="row"><span>load ${esc(p.load.load)}</span><b>${p.load.used}/${p.load.capacity}</b></div><div class="small">${p.load.items.map(esc).join(", ")||"nothing declared"}</div>`:"";
+ const dots=(n,m)=>Array.from({length:m},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
+ const acts=(p.attrs||[]).map(g=>`<div class="attr"><div class="row"><span>${esc(g.name)}</span><b>${g.rating}d resist</b></div>${g.actions.map(([a,n])=>`<div class="act${n?"":" zero"}"><span>${esc(a)}</span><span class="dots">${dots(n,4)}</span><b>${n}d</b></div>`).join("")}</div>`).join("");
+ const abil=(p.abilities||[]).length?`<div class="small">abilities: ${p.abilities.map(esc).join(", ")}</div>`:"";
  const dt=p.downtime?`<div class="row"><span>downtime</span><b>${p.downtime.used}/${p.downtime.free} free${p.downtime.used>=p.downtime.free?` · next costs ${p.downtime.extra_cost}`:""}</b></div>`:"";
  return `<section class="pc"><h3>${esc(p.name)} <a href="#" class="chr small" data-n="${esc(p.id)}" title="character card">◐ card</a></h3><div class="sub">${esc(p.playbook)}${p.alias?" · "+esc(p.alias):""}${p.pronouns?" · "+esc(p.pronouns):""}${p.status!=="active"?" · "+esc(p.status):""}</div>
  <div class="row"><span>stress</span><b>${p.stress}/${p.stress_max}</b></div>${bar(p.stress,p.stress_max)}
  <div class="row"><span>trauma</span></div><div class="boxes">${tb}</div>
- <div class="harm">${harm}</div><div>${armor}</div>${xp}
+ <div class="harm">${harm}</div><div>${armor}</div><div class="attrs">${acts}</div>${abil}${xp}
  <div class="row"><span>vice</span><b>${vice}</b></div>${load}${dt}</section>`}
 function render(d){
  $("crew").textContent=d.crew_name;const ph={free_play:"free play",score:"score",downtime:"downtime"}[d.phase]||d.phase;
