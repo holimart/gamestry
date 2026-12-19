@@ -1,4 +1,7 @@
 {
+  "claudeMdExcludes": [
+    "/mnt/work4t/Projects/gamestry/CLAUDE.md"
+  ],
   "env": {
     "BLADES_CAMPAIGNS_DIR": "/mnt/work4t/Projects/gamestry/table/campaigns",
     "BLADES_CAMPAIGN": "lantern_tide",

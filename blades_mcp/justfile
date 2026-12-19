@@ -16,3 +16,7 @@ import *args:
 # scaffold an interactive play directory: just new-table ~/blades-table [--seed lantern_tide | --from-campaign DIR]
 new-table *args:
     "{{justfile_directory()}}/.venv/bin/python" -m blades_mcp.table "$@"
+
+# regenerate the GM instructions (table/CLAUDE.md, table/AGENTS.md, play/*, voice config) from harness/gm-rules.md
+gen-rules *args:
+    uv run python scripts/gen_rules.py "$@"

@@ -48,3 +48,6 @@ canonlab/runs/*/campaigns/
 # local-only: other tools' state, ad-hoc backups
 .opencode/
 *_backup_*/
+
+# voice table: advisory data dir (DB, opencode home) and game-service runtime
+table/.voice/
