@@ -130,3 +130,29 @@ lists, tables, blockquotes, code, links with an http/https/media scheme only). B
 - **avis out roots:** `avis serve` must list the gamestry campaigns dir in `AVIS_SERVE_OUT_ROOTS`, or scene jobs are
   refused (the tools say so).
 - Paths: `ADVISORY_ROOT` (default `../advisory` relative to the gamestry repo) and `AVIS_ROOT` (default `../avis`).
+
+## C5. Characters: one face and one voice each (gamestry ↔ avis ↔ advisory; design `EXPLORE-character-identity.md`)
+
+**gamestry model.** A character is a lore entity; its id (slug of the full name, e.g. `lady_vanna_strell`;
+the PC Ash = `marisol_teve`) is the key everywhere: asset rows, preset ids, `[[voice:<id>]]` tags, the voice map.
+Assets: `campaigns/<c>/lore/assets.jsonl` (SQLite table `character_asset`), files under
+`campaigns/<c>/media/characters/<id>/`. avis and advisory never read these; they only see paths and ids.
+
+**avis job `kind: "character"`** (job API 8760): `{kind:"character", model:"klein", params:{prompt, negative, n:1-8,
+size:"768x1024", seed}, out_dir:<campaign>/media/characters/<id>, group:"character-<id>"}`. Done = `files` holds the
+n images (any names, under `out_dir`). gamestry renames them to `portrait-v<n>.<ext>` and records draft assets.
+
+**Reference images in image jobs:** `params.refs: [{image:<abs path under AVIS_SERVE_OUT_ROOTS>, weight:1.0,
+kind:"subject"}]` (≤3, model klein). gamestry sends refs only for cast members with an approved portrait.
+
+**Voices (avis, job API 8760, Bearer):**
+- `POST /v1/voices {id, spec}`: spec = C4 compile body minus id, plus optional `gen` and `fx`. Ids: drafts
+  `<entity>.v<n>`, approved `<entity>` (re-posted on approve).
+- `POST /v1/voices/preview {id, text, lang}` → `audio/wav` bytes (also accepted: JSON `{audio_b64}` or `{file}`).
+  gamestry stores it as `media/characters/<id>/voice-v<n>-sample.wav` (the dashboard plays it).
+- `DELETE /v1/voices/<id>`: gamestry drops the draft preset after approving (best effort).
+
+**advisory voice map:** `POST /api/tts/voice-map` (header `x-advisory-service-token: $ADVISORY_SERVICE_TOKEN`), body
+= the `tts.voiceMap` value `{"xtts": {"<entity id>": "<preset id>"}}` (engine from `BLADES_VOICE_MAP_ENGINE`), the
+full map each time (replace, not merge). Sent at game-service start and on every voice approve / retire. Unknown
+tag ids keep the narrator voice.

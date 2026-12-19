@@ -55,14 +55,23 @@ capture *args:
     @"{{extras_bin}}" capture "$@"
 
 # ---- voice table: scene art and music (avis jobs; the picture/music fill in on the book page when ready)
-# open a scene: just scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"]
+# open a scene: just scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"] [--cast id1,id2]
 scene *args:
     @"{{extras_bin}}" scene "$@"
 
-# a picture for this moment: just art "<what it shows>" [--caption ".."]
+# a picture for this moment: just art "<what it shows>" [--caption ".."] [--cast id1,id2]
 art *args:
     @"{{extras_bin}}" art "$@"
 
 # new background music (instrumental): just music "<mood>" [--caption ".."]
 music *args:
     @"{{extras_bin}}" music "$@"
+
+# ---- characters: one face and one voice per character (lore entity + approved assets under media/characters/)
+#   just character card "Lady Vanna Strell"        facts, identity prompt, assets, voice (any name / alias / id)
+#   just character list [q]                        PCs and NPCs with portrait / voice status
+#   just character portrait "<name>" [--n 4]       N candidates (drafts); the player picks: just character approve <aid>
+#   just character voice "<name>" --like "Damien Black" | --mix "a:0.6,b:0.4" | --spec f.json [--fx pitch=-2,room=small]
+#   just character upload "<name>" <file> [--kind reference]      just character retire <aid>      just character sync
+character *args:
+    @"{{extras_bin}}" character "$@"

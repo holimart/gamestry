@@ -98,8 +98,10 @@ class LoreStore:
                 for k, v in d.items():
                     if len(v) == 1 and k not in idx and len(k) > 2:
                         idx[k] = next(iter(v))
-            for pc in PCS:  # PC names never resolve to an NPC entity
-                idx[pc] = pc
+            pc_ents = {str(e.get("blades_id"))[11:]: eid for eid, e in self.entities.items()
+                       if str(e.get("blades_id") or "").startswith("characters.")}
+            for pc in PCS:  # PC names never resolve to an NPC entity (a PC's own entity, if it has one, wins)
+                idx[pc] = pc_ents.get(pc, pc)
             self._index = idx
         return self._index
 

@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterator
 
 REF_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,80}$")
-KIND_EVENT = {"image": "image", "music": "audio", "video": "video"}
+KIND_EVENT = {"image": "image", "music": "audio", "video": "video", "character": "image"}
 TIMEOUT = 4.0
 
 
@@ -203,9 +203,38 @@ IMAGE_STYLE = "Blades in the Dark, Doskvol, industrial gothic city, oil painting
 MUSIC_STYLE = "instrumental ambient loop, dark victorian fantasy, no vocals: "
 
 
+def _with_cast(store, campaign: str, kind: str, model: str, params: dict, cast: list[str]) -> tuple[str, dict, dict]:
+    """Add the cast to a job: their identity prompts (always), their approved portraits as subject references (images,
+    <= 3 cast with a portrait: the reference model, klein), a lead's leitmotif (music). -> (model, params, info)."""
+    from .characters import MAX_CAST_REFS, cast_info
+
+    members, unknown = cast_info(store, campaign, cast)
+    info: dict[str, Any] = {"cast": [m["id"] for m in members]}
+    if unknown:
+        info["note_cast"] = f"unknown cast (text only): {', '.join(unknown)}"
+    key = "prompt" if kind == "image" else "caption"
+    if kind == "image":
+        who = "; ".join(f"{m['name']}: {m['identity']}" if m["identity"] else m["name"] for m in members)
+        if who:
+            params[key] = params[key] + "; " + who
+        refs = [m["portrait"] for m in members if m["portrait"]]
+        if refs and len(members) <= MAX_CAST_REFS:
+            model = os.environ.get("BLADES_MEDIA_REF_MODEL", "klein")
+            params["refs"] = [{"image": str(Path(p).resolve()), "weight": 1.0, "kind": "subject"} for p in refs]
+            info["refs"] = len(refs)
+    elif kind == "music":
+        motif = next((m["motif"] for m in members if m.get("motif")), None)
+        if motif:
+            params[key] = params[key] + "; motif: " + motif
+    return model, params, info
+
+
 def request(store, campaign: str, kind: str, prompt: str, caption: str = "", group: str | None = None,
-            scene: str | None = None, avis: Avis | None = None) -> dict:
-    """Post one art/music job. -> {ref, kind, markdown} or {error}."""
+            scene: str | None = None, avis: Avis | None = None, cast: Any = None) -> dict:
+    """Post one art/music job. -> {ref, kind, markdown} or {error}. cast: character names/ids (images use their
+    approved portraits as references when there are at most 3)."""
+    from .characters import split_cast
+
     prompt = (prompt or "").strip()
     if not prompt:
         return {"error": f"{kind}: empty prompt"}
@@ -213,6 +242,10 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
         model, params = params_for(kind, (IMAGE_STYLE if kind == "image" else MUSIC_STYLE) + prompt)
     except ValueError as e:
         return {"error": str(e)}
+    cast_names = split_cast(cast)
+    info: dict[str, Any] = {}
+    if cast_names:
+        model, params, info = _with_cast(store, campaign, kind, model, params, cast_names)
     out = media_dir(store, campaign)
     out.mkdir(parents=True, exist_ok=True)  # raw-io: media bytes dir
     avis = avis or Avis()
@@ -228,8 +261,11 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
     if not REF_RE.match(ref):
         return {"error": f"{kind} unavailable: avis returned no usable job id ({job})"}
     caption = (caption or prompt)[:120]
-    append_index(store, campaign, {"ref": ref, "kind": kind, "status": "pending", "caption": caption,
-                                   "prompt": prompt, "model": model, "group": group, "scene": scene})
+    rec = {"ref": ref, "kind": kind, "status": "pending", "caption": caption,
+           "prompt": prompt, "model": model, "group": group, "scene": scene}
+    if info.get("cast"):
+        rec["cast"] = info["cast"]
+    append_index(store, campaign, rec)
     ev = {"ref": ref, "kind": KIND_EVENT[kind], "status": "pending", "caption": caption}
     if kind == "music":
         ev["loop"] = True
@@ -237,11 +273,15 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
     r = {"ref": ref, "kind": kind, "markdown": placeholder(kind, ref, caption)}
     if note:
         r["note"] = note
+    if info.get("note_cast"):
+        r["cast_note"] = info["note_cast"]
+    if info.get("cast"):
+        r["cast"] = info["cast"]
     return r
 
 
 def open_scene(store, campaign: str, title: str, art: str | None = None, music: str | None = None,
-               avis: Avis | None = None) -> dict:
+               avis: Avis | None = None, cast: Any = None) -> dict:
     """Log a scene start; post its art and music jobs (groups scene-art / scene-music: a new scene supersedes the
     old scene's still-queued jobs). -> {scene, markdown, art?, music?, errors?}"""
     from .store import now
@@ -259,12 +299,14 @@ def open_scene(store, campaign: str, title: str, art: str | None = None, music: 
         if not prompt:
             continue
         r = request(store, campaign, kind, prompt, caption=title if kind == "image" else f"{title}: {prompt}",
-                    group=group, scene=title, avis=avis)
+                    group=group, scene=title, avis=avis, cast=cast)
         out["art" if kind == "image" else "music"] = r
         if r.get("markdown"):
             md.append(r["markdown"])
         if r.get("error"):
             errors.append(r["error"])
+        if r.get("cast_note"):
+            errors.append(r["cast_note"])
     out["markdown"] = "\n\n".join(md)
     if errors:
         out["errors"] = errors
@@ -310,10 +352,19 @@ class Watcher:
                 break
             except ValueError:
                 continue
-        if status == "done" and rel:
+        if status == "done" and kind == "character":  # portrait candidates -> draft character assets
+            from .characters import record_job
+
+            rows = record_job(self.media, known, job)
+            rel = rows[0]["file"] if rows else None
+            if rel:
+                ev.update(status="ready", url=f"{self.prefix}/{rel}")
+                self._record({"ref": ref, "status": "ready", "file": rel, "files": [r["file"] for r in rows],
+                              "assets": [r["aid"] for r in rows], "seconds": job.get("seconds")})
+        elif status == "done" and rel:
             ev.update(status="ready", url=f"{self.prefix}/{rel}")
             self._record({"ref": ref, "status": "ready", "file": rel, "seconds": job.get("seconds")})
-        else:
+        if ev.get("status") != "ready":
             ev["status"] = "failed"
             err = job.get("error") or (status if status != "done" else "no file under the campaign media dir")
             self._record({"ref": ref, "status": "failed", "error": err})
