@@ -37,6 +37,9 @@ SECRET_KEYS = ("ANTHROPIC_API_KEY", "ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEB
 DEPLOY_TOKENS = ("ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEBHOOK_TOKEN")
 GLT_DOMAIN, GLT_DASH_DOMAIN = "glt.artisens.eu", "glt-dash.artisens.eu"
 DEFAULT_MODEL = "anthropic/claude-opus-5-5"
+# the narrator (spoken progress while the GM works) must use a provider we have a key for: Anthropic only
+NARRATOR_MODEL = "anthropic/claude-haiku-5-5"
+NARRATOR_FALLBACK_MODEL = "anthropic/claude-sonnet-5-5"
 
 
 def read_env_var(path: Path, name: str) -> str | None:
@@ -253,6 +256,8 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "UI_VIEW": "book",
         "ADVISORY_SESSION_IMPORT": "1",  # `just app-history import` seeds a conversation with the story so far (C6)
         "ADVISORY_MODEL": env0.get("VOICE_TABLE_MODEL", DEFAULT_MODEL),
+        "NARRATOR_MODEL": env0.get("VOICE_TABLE_NARRATOR_MODEL", NARRATOR_MODEL),
+        "NARRATOR_FALLBACK_MODEL": env0.get("VOICE_TABLE_NARRATOR_FALLBACK_MODEL", NARRATOR_FALLBACK_MODEL),
         "OPENCODE_BIN": oc,
     }
     if deploy:
