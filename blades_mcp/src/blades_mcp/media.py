@@ -155,8 +155,8 @@ def media_dir(store, campaign: str) -> Path:
 
 
 def _space(media: Path):
-    """The campaign storage of a campaign's media dir (<campaign dir>/media): the index lives there, the bytes stay
-    files in the media dir."""
+    """The campaign storage of a campaign's media dir (<campaign dir>/media): the index and (SQLite) the bytes live
+    there; the media dir holds the files (on SQLite a cache of the DB)."""
     from .storage import space_for_dir
 
     return space_for_dir(Path(media).parent)
@@ -362,6 +362,12 @@ class Watcher:
                 self._record({"ref": ref, "status": "ready", "file": rel, "files": [r["file"] for r in rows],
                               "assets": [r["aid"] for r in rows], "seconds": job.get("seconds")})
         elif status == "done" and rel:
+            sp = _space(self.media)
+            for f in files:  # the bytes into the campaign store (SQLite: the DB; the media dir is its cache)
+                try:
+                    sp.media_ingest(f.resolve().relative_to(self.media.resolve()).as_posix())
+                except ValueError:
+                    continue
             ev.update(status="ready", url=f"{self.prefix}/{rel}")
             self._record({"ref": ref, "status": "ready", "file": rel, "seconds": job.get("seconds")})
         if ev.get("status") != "ready":

@@ -32,3 +32,11 @@ storage-import *args:
 # copy campaigns from gamestry.db back to files: just storage-export [--campaigns-dir DIR] [-c NAME] [--out DIR]
 storage-export *args:
     uv run blades storage export --to files "$@"
+
+# media dir (portraits, voices, scene art) -> gamestry.db blobs, hashes verified: just storage-import-media --campaigns-dir ../table/campaigns
+storage-import-media *args:
+    uv run blades storage import-media "$@"
+
+# the story from gamestry.db as the tracked text files (git diff = progress): just storage-snapshot --campaigns-dir ../table/campaigns
+storage-snapshot *args:
+    uv run blades storage snapshot "$@"

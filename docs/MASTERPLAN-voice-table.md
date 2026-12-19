@@ -235,7 +235,8 @@ The Claude Code hooks do three jobs. Here is how each moves:
 - **A separate `gamestry.db` (SQLite, WAL)** whose rows carry the opencode `session_id` (and Claude Code session id) as keys. This is what you asked for, minus the shared file.
 - A read-only `ATTACH` gives joins to opencode sessions when needed.
 - **Tables:** campaign, game_session (↔ opencode/claude session ids), state_snapshot, event_log, narration (hash chain kept), journal, ledger, lore, media (path, sha256, kind, prompt, model, seed, scene_id, job status).
-- **Media bytes stay files** under `campaigns/<c>/media/`, content-addressed. Only metadata goes in the DB. That keeps the DB compact (G13 "more compact").
+- ~~**Media bytes stay files** under `campaigns/<c>/media/`.~~ Revised 2026-12-19 (player: "everything deserves commit
+  or to live in the session database (like voices and images too)"): media bytes live in `gamestry.db` too, see Status.
 - **Order of work:**
   1. introduce a real `Storage` interface in blades_mcp (the ~25 raw-IO modules go through it);
   2. FileStorage = today's behaviour (G1 untouched);
@@ -246,8 +247,15 @@ The Claude Code hooks do three jobs. Here is how each moves:
   today, byte-identical; SqliteStorage = `gamestry.db` behind `BLADES_STORAGE=sqlite`, `$BLADES_DB`). Every module routes
   campaign IO through it (grep test). Whole suite green on both backends (`pytest --storage sqlite`). `blades storage
   import|export --to sqlite|files` (`just storage-import` / `storage-export`) round-trips the golden scene and a copy of
-  lantern_tide byte-for-byte, narration chain verified. Not done: read-only ATTACH of opencode.db, content-addressed
-  media names (avis names the files), switching a running table without a restart.
+  lantern_tide byte-for-byte, narration chain verified. Live since `fd44ed3` (`table/campaigns/.storage` = sqlite).
+- **Status (branch `persist-docs`): media + git snapshot.** Media bytes in the DB: content-addressed `blob(sha, mime,
+  size, data)` + `media_file(campaign, path, sha)`; writers (portrait jobs, uploads, `character voice` spec + sample,
+  scene art from the watcher) store into the DB; `campaigns/<c>/media/` is a gitignored cache that readers (dashboard
+  `/media`, avis portrait refs, advisory) get materialized on demand; the game service materializes it at start.
+  `blades storage import-media` ingests an existing media dir (idempotent, hashes re-checked); export to files writes
+  media out. `just campaign-snapshot` writes the story from the DB as the tracked text files (git diff = progress),
+  also after `advance session_end` and `just deploy-stop` (`BLADES_AUTO_SNAPSHOT=0` = off); never commits.
+  Not done: read-only ATTACH of opencode.db, switching a running table without a restart, blob garbage collection.
 
 ### D11. Launch (G8)
 - `just voice-table [campaign]` in `table/` runs `blades_mcp/harness/voice_table.sh`, which:
@@ -280,17 +288,22 @@ The Claude Code hooks do three jobs. Here is how each moves:
 
 Every phase ends with: all baseline suites green in every repo it touched (D12). Advisory changes are backwards compatible and off by default.
 
+Status 2026-12-19: P0, P2, P4, P6 (gamestry side), P7 done and merged on `round15-table-fixes`; the table is deployed
+(glt.artisens.eu, see root CLAUDE.md "Deploy"). P1, P3, P5 are advisory work, done on advisory `master` (deployed).
+Built beyond the plan: characters (one face, one voice; cast plan; approve), lore tools, app-history import (C6),
+media in the DB + git snapshots. Remaining: P8.
+
 | Phase | Where | Delivers | Done when |
 |---|---|---|---|
-| P0 | all | Baseline keep-what-works tests (D12); developer CLAUDE.md; single-source GM rules → CLAUDE.md + AGENTS.md | baselines green on today's code; drift test green |
-| P1 | advisory | opencode upgrade to latest 2.x, pinned (D13); deployment upgraded | advisory baseline green on 2.x |
-| P2 | gamestry | blades MCP over HTTP; guard + capture inside tools; opencode 2.x plugin spike | gamestry baseline green; an opencode CLI session plays a scene via MCP |
-| P3 | advisory | composer, `stt.target=compose`, markdown render, configurable agent | advisor mode unchanged by default; new e2e green |
-| P4 | gamestry | `just voice-table`: launch advisory specialised, capture turns to narration | a scene played by voice + typing lands in narration.jsonl with ids |
-| P5 | advisory | book/reader view (default for the game instance) with placeholders, media event protocol, `/media`, music channel with ducking, panel API (dashboard) | placeholders fill in from a fake media event; music ducks under speech |
-| P6 | avis + advisory + gamestry | multimedia service (`avis serve`: HTTP + MCP, job queue, GPU switching); `ADVISORY_TTS_PROVIDER=media-service`; scene-start hook | a scene start shows a plate that fills with an sdxl image within ~1–2 min and starts sa3 music; speech keeps working (Piper fallback while busy) |
-| P7 | gamestry | Storage interface → SqliteStorage (`gamestry.db`) + export/import | all tests pass on both backends; files↔DB round-trip lossless incl. hash chain |
-| P8 | later | video (wan22), warm ComfyUI, VRAM co-residency, Android, other languages | — |
+| P0 ✓ | all | Baseline keep-what-works tests (D12); developer CLAUDE.md; single-source GM rules → CLAUDE.md + AGENTS.md | baselines green on today's code; drift test green |
+| P1 ✓ | advisory | opencode upgrade to latest 2.x, pinned (D13); deployment upgraded | advisory baseline green on 2.x |
+| P2 ✓ | gamestry | blades MCP over HTTP; guard + capture inside tools; opencode 2.x plugin spike | gamestry baseline green; an opencode CLI session plays a scene via MCP |
+| P3 ✓ | advisory | composer, `stt.target=compose`, markdown render, configurable agent | advisor mode unchanged by default; new e2e green |
+| P4 ✓ | gamestry | `just voice-table`: launch advisory specialised, capture turns to narration | a scene played by voice + typing lands in narration.jsonl with ids |
+| P5 ✓ | advisory | book/reader view (default for the game instance) with placeholders, media event protocol, `/media`, music channel with ducking, panel API (dashboard) | placeholders fill in from a fake media event; music ducks under speech |
+| P6 ✓ | avis + advisory + gamestry | multimedia service (`avis serve`: HTTP + MCP, job queue, GPU switching); `ADVISORY_TTS_PROVIDER=media-service`; scene-start hook | a scene start shows a plate that fills with an sdxl image within ~1–2 min and starts sa3 music; speech keeps working (Piper fallback while busy) |
+| P7 ✓ | gamestry | Storage interface → SqliteStorage (`gamestry.db`) + export/import | all tests pass on both backends; files↔DB round-trip lossless incl. hash chain |
+| P8 (open) | later | video (wan22), warm ComfyUI, VRAM co-residency, Android, other languages | — |
 
 ## 5. Risks
 

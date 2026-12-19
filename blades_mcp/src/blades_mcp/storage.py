@@ -6,7 +6,8 @@ Every campaign file goes through a Storage. Two backends:
                               pre-D10 layout; nothing changes for a table that never opts in)
     SqliteStorage  (opt-in)   one SQLite DB, BLADES_STORAGE=sqlite, path $BLADES_DB or <campaigns dir>/gamestry.db.
                               Keyed by campaign and by session ids (Claude Code / opencode / advisory) as master keys.
-                              Media bytes stay files under campaigns/<c>/media/.
+                              Media bytes too: content-addressed `blob` rows + `media_file` (campaign, path -> sha);
+                              campaigns/<c>/media/ is then a cache that Space.media_file() fills on demand.
 
 Addressing: a campaign file is named by its path relative to the campaign dir ("state.json", "log.jsonl",
 "narration/narration.jsonl", "lore/entities.json", ...). The SQLite backend routes each path to its own table
@@ -18,8 +19,9 @@ that only knows a campaign directory. On top of the path primitives the Space ha
 campaign data (state, event log, snapshots, journal, recent, hook state, narration + HEAD, FTS index, ledger,
 lore, media index, player turns, game sessions).
 
-Scratch files (locks, the async canon-check markers, LLM caches) and media bytes are not campaign data: they stay
-files under the campaign dir in both backends.
+Scratch files (locks, the async canon-check markers, LLM caches) are not campaign data: they stay files under the
+campaign dir in both backends. Media bytes go through Space.media_put / media_ingest / media_file (not the text path
+primitives). snapshot_campaign() writes the story from any backend as the plain files git tracks.
 """
 from __future__ import annotations
 
@@ -312,7 +314,7 @@ class Space:
     def save_hook_state(self, st: dict) -> None:
         self.save_json("hook_state.json", st)
 
-    # media index (campaigns/<c>/media/index.jsonl); media bytes stay files under self.dir / "media"
+    # media index (campaigns/<c>/media/index.jsonl); media bytes: see media_put / media_file below
     @property
     def media_dir(self) -> Path:
         return self.dir / "media"
@@ -323,12 +325,87 @@ class Space:
     def media_index(self) -> list[dict]:
         return self.read_jsonl("media/index.jsonl")
 
-    # character assets (lore/assets.jsonl, append-only; the bytes stay files under media/characters/<entity>/)
+    # character assets (lore/assets.jsonl, append-only; the bytes under media/characters/<entity>/, see media_put)
     def append_asset(self, rec: dict) -> None:
         self.append_jsonl("lore/assets.jsonl", [rec])
 
     def asset_rows(self) -> list[dict]:
         return self.read_jsonl("lore/assets.jsonl")
+
+    # ---------------------------------------------------------------- media bytes (portraits, voices, scene art)
+    # `rel` is relative to the media dir (characters/<eid>/portrait-v1.png), as in asset/index `file` fields.
+    # Files backend: the media dir IS the store. SQLite backend: the bytes live in the DB (content-addressed `blob`
+    # + per-campaign `media_file` path -> sha); the media dir is a cache that media_file() fills on demand
+    # (advisory, avis and the dashboard read real files).
+    def media_abs(self, rel: str) -> Path:
+        r = _rel(rel)
+        if r == "index.jsonl" or r.startswith("index.jsonl/"):
+            raise ValueError("media/index.jsonl is campaign data, not media bytes")
+        return self.media_dir / r
+
+    def media_put(self, rel: str, data: bytes) -> str:
+        """Store bytes under media/<rel> (the file, and the DB on SQLite). -> sha256."""
+        _write_bytes(self.media_abs(rel), data)
+        return hashlib.sha256(data).hexdigest()
+
+    def media_ingest(self, rel: str) -> str | None:
+        """A file another program wrote under the media dir (an avis output) -> stored. -> sha256 (None if missing or,
+        on the files backend, always: the file is the store)."""
+        return None
+
+    def media_file(self, rel: str) -> Path | None:
+        """The file of media/<rel> on disk (materialized from the DB when missing), or None."""
+        try:
+            p = self.media_abs(rel)
+        except ValueError:
+            return None
+        return p if p.is_file() else None  # raw-io: media bytes (cache file)
+
+    def media_bytes(self, rel: str) -> bytes | None:
+        """The stored bytes of media/<rel> (no cache write), or None."""
+        try:
+            return self.media_abs(rel).read_bytes()  # raw-io: media bytes
+        except (OSError, ValueError):
+            return None
+
+    def media_list(self) -> list[dict]:
+        """[{path, sha256, size}] of every stored media file."""
+        if not self.media_dir.is_dir():
+            return []
+        out = []
+        for p in sorted(self.media_dir.rglob("*")):
+            r = p.relative_to(self.media_dir).as_posix()
+            if p.is_file() and _is_media(r):
+                out.append({"path": r, "sha256": None, "size": p.stat().st_size})
+        return out
+
+    def media_materialize(self) -> int:
+        """Write every stored media file that is missing on disk. -> files written."""
+        return 0
+
+    def media_import(self, verify: bool = True) -> dict:
+        """Ingest every file under the media dir (idempotent). -> {files, stored, unchanged, bytes, bad}."""
+        return {"files": len(self.media_list()), "stored": 0, "unchanged": 0, "bytes": 0, "bad": [],
+                "note": "files backend: the media dir is the store"}
+
+
+def _is_media(rel: str) -> bool:
+    """A media-dir-relative path that is media bytes (not the index, not scratch / dotfiles)."""
+    parts = rel.split("/")
+    return rel != "index.jsonl" and not SCRATCH_RE.search(rel) and not any(p.startswith(".") for p in parts)
+
+
+def _write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
 
 
 # ---------------------------------------------------------------------- files
@@ -466,7 +543,13 @@ def _schema() -> str:
            "game_session_id integer references game_session(id) on delete set null, session_id text, event text, "
            "prompt text, answer text, turn_id text, message_id text, ts real);",
            "create table if not exists fts_meta(campaign text not null references campaign(name) on delete cascade, "
-           "name text not null, k text not null, v text, primary key(campaign, name, k));"]
+           "name text not null, k text not null, v text, primary key(campaign, name, k));",
+           # media bytes: content-addressed blobs + per-campaign media-dir path -> sha (the media dir is a cache)
+           "create table if not exists blob(sha text primary key, mime text, size integer not null, data blob not null, "
+           "created real);",
+           "create table if not exists media_file(campaign text not null references campaign(name) on delete cascade, "
+           "path text not null, sha text not null references blob(sha), size integer, mtime real, "
+           "primary key(campaign, path));"]
     for t in DOC_TABLES:
         extra = "".join(f", {c} {ty}" for c, ty in EXTRA_COLS.get(t, []))
         out.append(f"create table if not exists {t}(campaign text not null references campaign(name) on delete "
@@ -647,7 +730,7 @@ class SqliteSpace(Space):
             return None
         p = self.media_dir / file
         try:
-            return hashlib.sha256(p.read_bytes()).hexdigest()  # raw-io: media bytes stay files
+            return hashlib.sha256(p.read_bytes()).hexdigest()  # raw-io: media bytes (the cache file the writer just made)
         except OSError:
             return None
 
@@ -844,6 +927,95 @@ class SqliteSpace(Space):
             rows = [dict(r) for r in c.execute("select * from player_turn where campaign=? order by id desc limit ?",
                                                (self.name, limit))]
         return rows[::-1]
+
+    # -- media bytes (DB = store, media dir = cache)
+    def _media_store(self, rel: str, data: bytes) -> tuple[str, bool]:
+        """-> (sha, changed): the blob (deduplicated) and the path -> sha row."""
+        import mimetypes
+
+        sha = hashlib.sha256(data).hexdigest()
+        with self.storage.connect(write=True) as c:
+            self._camp(c)
+            old = c.execute("select sha from media_file where campaign=? and path=?", (self.name, rel)).fetchone()
+            if old and old[0] == sha:
+                return sha, False
+            c.execute("insert or ignore into blob(sha, mime, size, data, created) values(?,?,?,?,?)",
+                      (sha, mimetypes.guess_type(rel)[0] or "application/octet-stream", len(data), data, time.time()))
+            c.execute("insert into media_file(campaign, path, sha, size, mtime) values(?,?,?,?,?) on conflict(campaign, "
+                      "path) do update set sha=excluded.sha, size=excluded.size, mtime=excluded.mtime",
+                      (self.name, rel, sha, len(data), time.time()))
+        return sha, True
+
+    def _media_blob(self, rel: str) -> bytes | None:
+        if not self.storage.db.exists():
+            return None
+        with self.storage.connect() as c:
+            r = c.execute("select b.data from media_file m join blob b on b.sha=m.sha where m.campaign=? and m.path=?",
+                          (self.name, rel)).fetchone()
+        return bytes(r[0]) if r else None
+
+    def media_put(self, rel, data):
+        p = self.media_abs(rel)
+        sha, _ = self._media_store(_rel(rel), data)
+        _write_bytes(p, data)
+        return sha
+
+    def media_ingest(self, rel):
+        try:
+            p = self.media_abs(rel)
+            data = p.read_bytes()
+        except (OSError, ValueError):
+            return None
+        return self._media_store(_rel(rel), data)[0]
+
+    def media_file(self, rel):
+        try:
+            p = self.media_abs(rel)
+        except ValueError:
+            return None
+        if p.is_file():
+            return p
+        data = self._media_blob(_rel(rel))
+        if data is None:
+            return None
+        _write_bytes(p, data)
+        return p
+
+    def media_bytes(self, rel):
+        try:
+            return self._media_blob(_rel(rel))
+        except ValueError:
+            return None
+
+    def media_list(self):
+        if not self.storage.db.exists():
+            return []
+        with self.storage.connect() as c:
+            return [{"path": r[0], "sha256": r[1], "size": r[2]} for r in c.execute(
+                "select path, sha, size from media_file where campaign=? order by path", (self.name,))]
+
+    def media_materialize(self):
+        n = 0
+        for m in self.media_list():
+            p = self.media_abs(m["path"])
+            if not p.is_file():
+                self.media_file(m["path"])
+                n += 1
+        return n
+
+    def media_import(self, verify=True):
+        files = DirSpace(self.dir).media_list()
+        out: dict[str, Any] = {"files": len(files), "stored": 0, "unchanged": 0, "bytes": 0, "bad": []}
+        for m in files:
+            data = self.media_abs(m["path"]).read_bytes()
+            sha, changed = self._media_store(m["path"], data)
+            out["stored" if changed else "unchanged"] += 1
+            out["bytes"] += len(data) if changed else 0
+            if verify:
+                back = self._media_blob(m["path"])
+                if back is None or hashlib.sha256(back).hexdigest() != sha:
+                    out["bad"].append(m["path"])
+        return out
 
 
 def _now_iso() -> str:
@@ -1086,7 +1258,7 @@ def _is_data(rel: str) -> bool:
 
 def copy_campaign(src: Space, dst: Space, skip: tuple[str, ...] = ()) -> dict:
     """Copy every campaign file (exact text), the empty dirs and the FTS rows of one campaign between backends.
-    Media bytes and scratch files are not copied (they stay under the campaign dir). skip: path prefixes to leave."""
+    Scratch files are not copied; media bytes go separately (copy_media). skip: path prefixes to leave."""
     n = 0
     for d in src.dirs():
         if _is_data(d + "/x") and not d.startswith(("media/", "llm_cache")) and "/llm_cache" not in d \
@@ -1125,6 +1297,32 @@ def copy_campaign(src: Space, dst: Space, skip: tuple[str, ...] = ()) -> dict:
     return {"files": n, "fts_rows": fts, "pruned": pruned}
 
 
+def copy_media(src: Space, dst: Space) -> dict:
+    """Copy the media bytes of one campaign between backends: files -> DB ingests the media dir (verified), DB -> files
+    writes every stored file that is missing or differs."""
+    if isinstance(dst, SqliteSpace) and dst.dir.resolve() == src.dir.resolve():
+        r = dst.media_import()
+        return {"files": r["files"], "written": r["stored"], "bad": r["bad"]}
+    out: dict[str, Any] = {"files": 0, "written": 0, "bad": []}
+    items = {m["path"]: m for m in src.media_list()}
+    cache = DirSpace(src.dir) if isinstance(src, SqliteSpace) else None
+    if cache:  # cache files not ingested yet (an older table) travel too
+        for m in cache.media_list():
+            items.setdefault(m["path"], m)
+    for m in items.values():
+        data = src.media_bytes(m["path"])
+        if data is None and cache:
+            data = cache.media_bytes(m["path"])
+        out["files"] += 1
+        if data is None or (m.get("sha256") and hashlib.sha256(data).hexdigest() != m["sha256"]):
+            out["bad"].append(m["path"])
+            continue
+        if dst.media_bytes(m["path"]) != data:
+            dst.media_put(m["path"], data)
+            out["written"] += 1
+    return out
+
+
 def compare(a: Space, b: Space) -> list[str]:
     """Differences between two spaces (file set + exact text); [] = identical."""
     out = []
@@ -1158,8 +1356,65 @@ def export_campaigns(root: str | os.PathLike, to: str, names: list[str] | None =
         if not s.exists("state.json"):
             raise ValueError(f"no campaign {n!r} in {src.describe()}")
         r = copy_campaign(s, d)
-        r.update(campaign=n, to=to, target=dst.describe(), diff=compare(s, d))
+        r.update(campaign=n, to=to, target=dst.describe(), diff=compare(s, d), media=copy_media(s, d))
         if s.exists("narration/narration.jsonl"):
             r["chain"] = NarrationLog(d.dir, space=d).verify() or "ok"
         res.append(r)
     return res
+
+
+# ====================================================================== git snapshot (DB -> tracked text files)
+# The story as text files that git tracks, so `git diff` shows campaign progress. Runtime state (hook_state.json,
+# recent.json, undo snapshots/), media bytes and derived FTS files are left out (they are gitignored).
+SNAPSHOT_RE = re.compile(r"(state\.json|log\.jsonl|transcript\.md|handoff\.md|narration/.+|lore/.+|canon/.+)\Z")
+
+
+def _in_snapshot(rel: str) -> bool:
+    return bool(SNAPSHOT_RE.match(rel)) and _is_data(rel)
+
+
+def snapshot_campaign(src: Space, out_dir: str | os.PathLike | None = None) -> dict:
+    """Write the story files of a campaign (state, log, narration, lore, canon, transcript) as plain files into
+    out_dir (default: the campaign dir). Files are rewritten only when their text changed; stale story files go; the
+    narration chain of the copy is verified. Never commits. Files backend in place: nothing to do (the files are the
+    store)."""
+    from .canon.log import NarrationLog
+
+    out = Path(out_dir) if out_dir else src.dir
+    if isinstance(src, DirSpace) and src.dir.resolve() == out.resolve():
+        return {"campaign": src.name, "skipped": "files backend: the campaign files are the store", "written": [],
+                "removed": [], "chain": "n/a"}
+    dst = DirSpace(out)
+    keep, written = set(), []
+    for rel in src.files():
+        if not _in_snapshot(rel):
+            continue
+        text = src.read_text(rel)
+        if text is None:
+            continue
+        keep.add(rel)
+        if dst.read_text(rel) != text:
+            dst.write_text(rel, text)
+            written.append(rel)
+    removed = [rel for rel in dst.files() if _in_snapshot(rel) and rel not in keep]
+    for rel in removed:
+        dst.delete(rel)
+    chain = "n/a"
+    if dst.exists("narration/narration.jsonl"):
+        chain = NarrationLog(dst.dir, space=dst).verify() or "ok"
+    return {"campaign": src.name, "out": str(out), "files": len(keep), "written": written, "removed": removed,
+            "chain": chain}
+
+
+def auto_snapshot(store: Any, name: str) -> dict | None:
+    """The optional snapshot after session_end / deploy-stop: BLADES_AUTO_SNAPSHOT (default 1) and a SQLite campaign.
+    Never raises (a failed snapshot must not break the table)."""
+    if os.environ.get("BLADES_AUTO_SNAPSHOT", "1").strip().lower() in ("0", "", "false", "no", "off"):
+        return None
+    try:
+        sp = store.space(name)
+        if sp.kind != "sqlite":
+            return None
+        return snapshot_campaign(sp)
+    except Exception as e:  # noqa: BLE001
+        return {"campaign": name, "error": str(e)}

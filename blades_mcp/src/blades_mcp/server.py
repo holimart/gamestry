@@ -1139,7 +1139,12 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
             if op == "buy_tier":
                 return e.buy_tier(reason)
             return e.strengthen_hold(reason)
-        return run(campaign, f"advance:{op}", fn, locals(), override=override, reason=reason)
+        out = run(campaign, f"advance:{op}", fn, locals(), override=override, reason=reason)
+        if op == "session_end" and not dry_run:  # git snapshot of the story (SQLite campaigns; silent, never fails)
+            from .storage import auto_snapshot
+
+            auto_snapshot(store, campaign)
+        return out
 
     @mcp.tool()
     def faction(campaign: str, name: str, status: int | None = None, delta: int | None = None,

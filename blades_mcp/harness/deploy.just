@@ -50,9 +50,10 @@ deploy-logs *args:
 deploy-restart:
     @bash "{{glt_harness}}/deploy.sh" restart
 
-# stop the units (still installed + enabled)
+# stop the units (still installed + enabled), then snapshot the story to the tracked files (BLADES_AUTO_SNAPSHOT=0: skip)
 deploy-stop:
     @bash "{{glt_harness}}/deploy.sh" stop
+    @if [ "${BLADES_AUTO_SNAPSHOT:-1}" != 0 ]; then "{{glt_harness}}/../.venv/bin/blades" storage snapshot || echo "campaign snapshot failed: run just campaign-snapshot"; fi
 
 # disable + stop the units; Cloudflare objects stay
 deploy-down:

@@ -329,8 +329,8 @@ class Cast:
         for kind in ("portrait", "reference", "sheet"):
             r = self.current(eid, kind)
             if r and r.get("file") and Path(r["file"]).suffix.lower() in IMAGE_EXT:
-                p = self.media / r["file"]
-                if p.is_file():  # raw-io: media bytes
+                p = self.space.media_file(r["file"])  # materialized from the DB when the cache lacks it
+                if p:
                     return p
         return None
 
@@ -405,7 +405,7 @@ class Cast:
         for a in assets:
             a["url"] = _url(a["file"]) if a.get("file") else None
             sample = (a.get("params") or {}).get("sample")
-            a["sample_url"] = _url(sample) if sample and (self.media / sample).is_file() else None  # raw-io: media bytes
+            a["sample_url"] = _url(sample) if sample and self.space.media_file(sample) else None
         current = {k: self.current(eid, k) for k in KINDS}
         current = {k: v["aid"] for k, v in current.items() if v}
         voice = self.current(eid, "voice")
@@ -542,6 +542,7 @@ def record_job(media: Path, known: dict, job: dict) -> list[dict]:
         if src != dest:
             os.replace(src, dest)  # raw-io: media bytes (rename the avis output)
         rel = dest.relative_to(root).as_posix()
+        sp.media_ingest(rel)  # the bytes into the campaign store (SQLite: the DB; files: the file is the store)
         rec = {"aid": f"{eid}.{kind}.v{v}", "entity": eid, "kind": kind, "version": v, "status": "draft",
                "file": rel, "sha256": _sha(dest),
                "params": {"prompt": known.get("prompt"), "model": known.get("model") or job.get("model"),
@@ -571,6 +572,7 @@ def upload(store, campaign: str, name: str, file: str, kind: str = "reference", 
     dest = d / f"{kind}-v{v}{ext}"
     shutil.copyfile(src, dest)  # raw-io: media bytes (upload)
     rel = dest.relative_to(cast.media).as_posix()
+    cast.space.media_ingest(rel)
     rec = cast.add_asset(eid, kind, rel, {"source": src.name}, status="approved" if approve else "draft", version=v)
     return rec
 
@@ -794,7 +796,7 @@ def set_voice(store, campaign: str, name: str, like: str | None = None, mix: str
     d = cast.char_dir(eid)
     d.mkdir(parents=True, exist_ok=True)  # raw-io: media bytes dir
     spec_rel = f"characters/{eid}/voice-v{v}.json"
-    (cast.media / spec_rel).write_text(json.dumps(spec_d, indent=1) + "\n", encoding="utf-8")  # raw-io: media file (spec)
+    cast.space.media_put(spec_rel, (json.dumps(spec_d, indent=1) + "\n").encode("utf-8"))
     sample_rel = f"characters/{eid}/voice-v{v}-sample.wav"
     draft = f"{eid}.v{v}"
     params = {"spec": spec_d, "preset": eid, "draft_preset": draft, "sample": sample_rel,
@@ -805,6 +807,7 @@ def set_voice(store, campaign: str, name: str, like: str | None = None, mix: str
         compile_voice(avis, draft, spec_d)
         try:
             preview(avis, draft, params["line"], cast.media / sample_rel)
+            cast.space.media_ingest(sample_rel)
         except M.MediaError as e:
             out["notes"].append(f"no preview sample: {e}")
     except M.MediaError as e:
@@ -830,9 +833,10 @@ def approve_asset(store, campaign: str, aid: str, avis: M.Avis | None = None, ad
         try:
             compile_voice(avis, preset, p.get("spec") or {})
             sample = p.get("sample")
-            if sample and not (cast.media / sample).is_file():  # raw-io: media bytes
+            if sample and not cast.space.media_file(sample):
                 try:
                     preview(avis, preset, p.get("line") or SAMPLE_LINE, cast.media / sample)
+                    cast.space.media_ingest(sample)
                 except M.MediaError as e:
                     notes.append(f"no preview sample: {e}")
             if p.get("draft_preset") and p["draft_preset"] != preset:
