@@ -89,7 +89,9 @@ Short beats, NPCs with their own voice and price, the dice in the open, and the 
   tool takes `campaign` (the brief names it). `blades_reference` has the rules and playbooks.
 - **Listen to the helper.** Tool output lines: `auto` (already applied for you), `warnings`, `reminders`,
   `hooks` (NPCs/threads to weave in), `next` (⚠ = think first). Call `blades_session_brief` when a session starts
-  and after a long pause: the numbers, open threads and anything worth attention.
+  and after a long pause: the numbers, open threads and anything worth attention. A new conversation starts with no
+  memory of earlier ones (the story lives in the campaign, not in the chat): also call `blades_handoff` and open with a
+  short "previously on..." recap from it before the pending choices and the first scene.
 - **Before you yield** check that every roll you narrated went through a tool and every roll has narration
   (`blades_journal(op="fill", log_ref=N, text="...")` for a placeholder).
 - **Ideas when stuck:** `blades_oracle(kind="bargain" | "complication" | "npc" | "district" | "entanglement", subject=...)`.
