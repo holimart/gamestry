@@ -227,6 +227,8 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "BLADES_CLI_PREFIX": "just",
         "BLADES_ADVISORY_URL": f"http://127.0.0.1:{args.port}",
         "BLADES_AVIS_URL": avis_job,
+        "BLADES_AUTO_MUSIC": env0.get("BLADES_AUTO_MUSIC", "1"),  # music cue at score / downtime start
+        "BLADES_SPEECH_HOLD": env0.get("BLADES_SPEECH_HOLD", "180"),  # avis: GPU jobs wait for the turn's speech
         "ADVISORY_SERVICE_TOKEN": svc_tok,
         "ADVISORY_TURN_WEBHOOK_TOKEN": hook_tok,
     }

@@ -100,6 +100,12 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
             return JSONResponse({"ok": True, "ignored": event})
         if not isinstance(d.get("prompt"), str) or not isinstance(d.get("answer", ""), str):
             return JSONResponse({"error": "prompt (and answer) required"}, status_code=400)
+        try:  # speech first: avis holds new GPU jobs while the GM writes and the reply is read aloud
+            from .media import turn_hold
+
+            turn_hold(event, d.get("answer") or "")
+        except Exception as e:  # noqa: BLE001 - never blocks a turn
+            log(f"speech hold failed: {e}")
         if event == "turn.start":
             turns.start(d["prompt"], str(d.get("session_id") or ""), str(d.get("turn_id") or ""))
             return JSONResponse({"ok": True, "event": event})

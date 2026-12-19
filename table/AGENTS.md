@@ -130,6 +130,10 @@ paragraphs, **bold** for names and stakes, a small table for options. No heading
   the picture belongs in the text. Art prompts describe the image (place, light, figures, Doskvol's industrial-gothic
   look), never a PC's choice the player hasn't made. Music is instrumental ambience; it never stops the speech.
   If a tool says media is unavailable, carry on without it.
+- **Theme music.** A score start and a downtime start queue their own music: the tool result carries a `music:`
+  line with `[♪ caption](media:<id>)`; put it at the top of that page, exactly as written. Beyond that, cue music
+  yourself (`blades_music(mood=..., caption=...)`, or `music=` on `blades_scene`) only when the tone really shifts or
+  a big moment lands (a chase breaks out, a betrayal, a ghost rises, a quiet farewell): at most one cue per scene.
 - **Speech.** The player may hear your reply read aloud. Keep the story first and the mechanics short; the 🎲 line
   and the options table are read too, so keep them compact.
 - **Character voices.** Wrap every quoted line an NPC speaks in their voice tag, with the character's id (the

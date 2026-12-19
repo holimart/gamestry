@@ -159,6 +159,7 @@ class FakeAvis:
     def __init__(self, token="tok"):
         self.token, self.jobs, self.n, self.events = token, {}, 0, []
         self.reject = None
+        self.holds = []
         fa = self
 
         class H(BaseHTTPRequestHandler):
@@ -194,6 +195,9 @@ class FakeAvis:
                 if self.headers.get("Authorization") != f"Bearer {fa.token}":
                     return self._j(401, {"error": "unauthorized"})
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if self.path == "/v1/speech/hold":
+                    fa.holds.append(body)
+                    return self._j(200, {"open": body["seconds"] > 0})
                 if fa.reject:
                     return self._j(400, {"error": fa.reject})
                 fa.n += 1
@@ -522,6 +526,9 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert ea["TTS_ENGINE"] == "piper"  # no avis facade probed
     assert "ADVISORY_MODELS" not in ea and ea["DOTENV_CONFIG_PATH"].endswith("empty.env")
     assert p["overlay_json"]["mcp"]["blades"]["url"] == "http://127.0.0.1:8771/mcp"
+    assert es["BLADES_AUTO_MUSIC"] == "1"  # score / downtime starts cue music at the voice table
+    assert es["BLADES_SPEECH_HOLD"] == "180"  # avis holds GPU jobs while a turn is written and read aloud
+    assert vt.plan(_args(), {**env, "BLADES_AUTO_MUSIC": "0"}, probe=False)["env_service"]["BLADES_AUTO_MUSIC"] == "0"
     assert es["BLADES_PLAY"] == "1" and vt.plan(_args(dev=True), env, probe=False)["env_service"]["BLADES_PLAY"] == "0"
     assert "--dev" in vt.plan(_args(dev=True), env, probe=False)["cmd_service"]
     text = vt.dry_run_text(p)
@@ -548,3 +555,59 @@ def test_launcher_dry_run_starts_nothing(camp, tmp_path, monkeypatch, capsys):
     assert not (tmp_path / "table" / "campaigns" / "lt" / "media").exists()
     sh = (ROOT / "harness" / "voice_table.sh").read_text()
     assert "blades_mcp.voicetable" in sh and "\nvoice-table *args:" in (ROOT / "harness" / "play.just").read_text()
+
+
+def test_auto_music_at_score_and_downtime_start(camp, fakes, monkeypatch):
+    av, ad = fakes
+    srv = build_server(camp, extra_tools=["media"])
+    err, text = call(srv, "score", op="start", name="Counting house", target="Ledger House", target_tier=2,
+                     plan_type="stealth", detail="skylight")
+    assert not err and "media:" not in text and not av.jobs  # BLADES_AUTO_MUSIC unset: off
+    call(srv, "score", op="abort")
+    monkeypatch.setenv("BLADES_AUTO_MUSIC", "1")
+    err, text = call(srv, "score", op="start", name="Counting house", target="Ledger House", target_tier=2,
+                     plan_type="stealth", detail="skylight")
+    assert not err, text
+    assert "[♪ Counting house](media:j0001)" in text
+    job = av.jobs["j0001"]
+    assert job["kind"] == "music" and job["group"] == "scene-music" and job["params"]["instrumental"] is True
+    assert "held breath" in job["params"]["caption"] and "Ledger House" in job["params"]["caption"]
+    assert ad.got[-1][2] == {"ref": "j0001", "kind": "audio", "status": "pending", "caption": "Counting house",
+                             "loop": True}
+    # the same score started again (replaced / after undo): no second cue
+    err, text = call(srv, "score", op="start", name="Counting house", target="Ledger House")
+    assert "media:" not in text and len(av.jobs) == 1
+    # payoff opens downtime -> its cue, once
+    err, text = call(srv, "score", op="payoff", coin=2, heat_profile="quiet", entanglement=False)
+    assert not err, text
+    assert "[♪ Downtime](media:j0002)" in text and "downtime after the job" in av.jobs["j0002"]["params"]["caption"]
+    idx = media.read_index(camp.dir("lt") / "media")
+    assert idx["j0001"]["cue"].startswith("score:") and idx["j0002"]["cue"] == "downtime:after:" + idx["j0001"]["cue"]
+    err, text = call(srv, "downtime", op="start")  # already in downtime: nothing new
+    assert "media:" not in text and len(av.jobs) == 2
+    call(srv, "downtime", op="end")
+    err, text = call(srv, "downtime", op="start")  # same downtime key (after the same score): not re-cued
+    assert "media:" not in text and len(av.jobs) == 2
+
+
+def test_auto_music_avis_down_is_quiet(camp, monkeypatch):
+    monkeypatch.setenv("BLADES_AUTO_MUSIC", "1")
+    monkeypatch.setenv("BLADES_AVIS_URL", f"http://127.0.0.1:{free_port()}")
+    srv = build_server(camp, extra_tools=["media"])
+    err, text = call(srv, "downtime", op="start")
+    assert not err and "carry on without music" in text
+
+
+
+def test_turn_hold_speech_first(camp, fakes, monkeypatch):
+    av, _ = fakes
+    assert media.turn_hold("turn.start", wait=True) is None and av.holds == []  # BLADES_SPEECH_HOLD unset: off
+    monkeypatch.setenv("BLADES_SPEECH_HOLD", "180")
+    assert media.turn_hold("turn.start", wait=True) == 180
+    answer = "![The chapel](media:j1)\n\n" + "Rain hammers the slate roofs. " * 10 + '[[voice:pell]]"Go."[[/voice]]'
+    secs = media.turn_hold("turn.end", answer, wait=True)
+    assert 20 < secs < 30  # ~300 spoken characters at ~15/s, +5 s
+    assert av.holds == [{"seconds": 180, "reason": "turn.start"}, {"seconds": round(secs, 1), "reason": "turn.end"}]
+    assert media.turn_hold("turn.end", "x" * 100000, wait=True) == 180  # capped
+    monkeypatch.setenv("BLADES_AVIS_URL", f"http://127.0.0.1:{free_port()}")
+    assert media.turn_hold("turn.start", wait=True) == 180  # avis down: quiet
