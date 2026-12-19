@@ -156,3 +156,26 @@ kind:"subject"}]` (≤3, model klein). gamestry sends refs only for cast members
 = the `tts.voiceMap` value `{"xtts": {"<entity id>": "<preset id>"}}` (engine from `BLADES_VOICE_MAP_ENGINE`), the
 full map each time (replace, not merge). Sent at game-service start and on every voice approve / retire. Unknown
 tag ids keep the narrator voice.
+
+## C6. Session seed: the story so far in a new chat (gamestry → advisory → opencode)
+
+**advisory (opt-in `ADVISORY_SESSION_IMPORT=1`):** `POST /api/sessions/import` (behind auth; the service token from
+loopback) body `{title, key?, metadata?, activate?=true, force?=false, dryRun?=false, messages: [{role: "user" |
+"assistant", text, display?, createdAt?}]}`. OpenCode 2.x gets a new session through its own transcript import
+(`POST /api/experimental/session/import`): real user and assistant messages, ids ascending just before now (the next
+turn id sorts after them), agent = `ADVISORY_AGENT`, model = the selected model; the model reads them as its own
+history. advisory writes one turn per user message (status `done`, segment text = `display` or `text`, the following
+assistant messages as its responses), so chat and book views show the pages. Nothing is dispatched; no turn webhook
+fires (the story is not captured twice). `key` is remembered: a second import with it answers 409
+`{error:"ALREADY_IMPORTED", existing:{sessionId,title}}` unless `force`. `dryRun` validates and reports `existing`,
+writes nothing. 201 `{sessionId, title, turns, activated}`; 400 bad body, 409 no model selected, 501 on a 1.x pin.
+`activate` makes it the active conversation (the one the UI opens).
+
+**gamestry:** `just app-history export|import` (`blades history`, `apphistory.py`). Source = the narration log only
+(no Claude Code transcripts). Seed user message `# Previously on <Campaign>` (display: "Previously on <Campaign>: the
+story so far ..."): table note, session log, cast, earlier exchanges outlined, current state (brief), pending
+character choices, open business (ledger), retcons; then the newest exchanges verbatim (player → user, GM → assistant
+with that turn's 🎲 lines in front), starting and ending on a GM page, `--turns 40` / `--budget-tokens 40000`
+(chars/4). OOC turns left out. `key` = `gamestry:<campaign>:history`, title `<Campaign> — continued`. Read-only on the
+campaign. `just voice-table` sets `ADVISORY_SESSION_IMPORT=1`; the GM rules skip the recap when a conversation starts
+with the seed.

@@ -507,6 +507,7 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert ea["AUTH_MODE"] == "dev" and ea["ADVISORY_MODEL"] == "anthropic/claude-opus-5-5"
     assert ea["PORT"] == "8750" and ea["OPENCODE_PORT"] == "8752" and ea["ADVISORY_AGENT"] == "gm"
     assert ea["UI_VIEW"] == "book" and ea["ADVISORY_TURN_WEBHOOK"] == "http://127.0.0.1:8771/turn"
+    assert ea["ADVISORY_SESSION_IMPORT"] == "1", "just app-history import needs POST /api/sessions/import"
     assert ea["ADVISORY_WORKSPACE_DIR"].endswith("/table")
     data = Path(ea["ADVISORY_DATA_DIR"])
     assert data == vt.REPO / ".voice" / "advisory"  # outside the agent's workspace
