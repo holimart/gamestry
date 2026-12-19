@@ -161,6 +161,12 @@ def main(argv: list[str] | None = None) -> int:
             dash_url = f"http://{a.host}:{a.dashboard_port}"
         except OSError as e:
             log(f"dashboard not started on :{a.dashboard_port} ({e}); an existing one may be serving it")
+    try:  # SQLite: the media dir is a cache of the DB; advisory serves it as files
+        n = store.space(name).media_materialize()
+        if n:
+            log(f"media: {n} file(s) written from the DB to the media dir")
+    except Exception as e:  # noqa: BLE001 - media is never fatal
+        log(f"media: materialize failed ({e})")
     watcher = None
     if not a.no_watcher:
         watcher = media.Watcher(media.media_dir(store, name), log=log).start()

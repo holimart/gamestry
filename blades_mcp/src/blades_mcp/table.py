@@ -33,11 +33,12 @@ def new_table(target: str | Path, seed: str | None = "lantern_tide", from_campai
         if storage_kind() == "files":
             shutil.copytree(src, camp_root / name, dirs_exist_ok=force,  # raw-io: files backend: copy the campaign dir as is
                             ignore=shutil.ignore_patterns("snapshots", "hook_state.json", "recent.json"))
-        else:  # D10: copy the campaign between stores (media bytes stay files)
-            copy_campaign(space_for_dir(src), space_for_dir(camp_root / name),
-                          skip=("snapshots/", "hook_state.json", "recent.json"))
-            if (src / "media").is_dir():  # raw-io: media bytes
-                shutil.copytree(src / "media", camp_root / name / "media", dirs_exist_ok=True)  # raw-io: media bytes
+        else:  # D10: copy the campaign between stores (media bytes: DB blobs + the cache files)
+            from .storage import copy_media
+
+            s_sp, d_sp = space_for_dir(src), space_for_dir(camp_root / name)
+            copy_campaign(s_sp, d_sp, skip=("snapshots/", "hook_state.json", "recent.json"))
+            copy_media(s_sp, d_sp)
     else:
         from .importer import import_seed
         from .store import CampaignStore

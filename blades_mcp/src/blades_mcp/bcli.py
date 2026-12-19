@@ -1095,11 +1095,18 @@ def doctor(store, name: str) -> tuple[int, str]:
 
 # ------------------------------------------------------------------ D10: storage backend (developer command)
 STORAGE_HELP = """blades storage status | import [--to sqlite] | export [--to files] [--out DIR] [--db PATH]
-  status                     backend in use (BLADES_STORAGE), campaigns in files and in gamestry.db, play sessions
+                | import-media | materialize | snapshot [--out DIR]
+  status                     backend in use (BLADES_STORAGE), campaigns in files and in gamestry.db, play sessions,
+                             media files stored in the DB
   import --to sqlite         copy campaigns (all, or -c NAME) from files into the DB ($BLADES_DB or
-                             <campaigns dir>/gamestry.db); exact text, FTS rows, empty dirs; chain verified
-  export --to files          copy campaigns from the DB back to files (into the campaigns dir, or --out DIR)
-Media bytes and scratch files (locks, LLM caches) stay files. Then switch: BLADES_STORAGE=sqlite (or files)."""
+                             <campaigns dir>/gamestry.db); exact text, FTS rows, empty dirs, media bytes; chain verified
+  export --to files          copy campaigns from the DB back to files (into the campaigns dir, or --out DIR), media too
+  import-media               ingest the media dir (portraits, voice specs + samples, scene art, cast plan) into the
+                             DB as content-addressed blobs; idempotent, every blob re-read and its sha256 checked
+  materialize                write every media file stored in the DB that is missing from the media dir (the cache)
+  snapshot [--out DIR]       write the story (state, log, narration, lore, canon, transcript) from the DB as the
+                             tracked text files, so `git diff` shows progress; never commits; chain verified
+Scratch files (locks, LLM caches) stay files. Then switch: BLADES_STORAGE=sqlite (or files)."""
 
 
 def _opt(rest: list[str], flag: str) -> str | None:
@@ -1130,7 +1137,40 @@ def run_storage(rest: list[str], store, campaign: str | None) -> tuple[int, str]
             if ss:
                 lines.append(f"  {n}: {len(ss)} play session(s): " + ", ".join(
                     f"{x['kind']}:{x['external_id'][:12]} ({x['entries']} entries)" for x in ss[-5:]))
+            ml = sq.campaign(n).media_list()
+            if ml:
+                lines.append(f"  {n}: {len(ml)} media files in the DB ({sum(m['size'] or 0 for m in ml) // 1024} KiB)")
         return 0, "\n".join(lines)
+    if sub in ("import-media", "materialize", "snapshot"):
+        st = S.get_storage(store.root, db=db)
+        names = [campaign] if campaign else st.campaigns()
+        if not names:
+            return 0, "no campaigns"
+        lines, bad = [], 0
+        for n in names:
+            sp = st.campaign(n)
+            if sub == "import-media":
+                if sp.kind != "sqlite":
+                    lines.append(f"-- {n}: files backend, the media dir is the store (nothing to import)")
+                    continue
+                r = sp.media_import()
+                bad += 1 if r["bad"] else 0
+                lines.append(f"{'!!' if r['bad'] else 'OK'} {n}: {r['files']} media files, {r['stored']} stored "
+                             f"({r['bytes'] // 1024} KiB), {r['unchanged']} unchanged"
+                             + (f"; hash mismatch: {', '.join(r['bad'][:10])}" if r["bad"] else "; hashes verified"))
+            elif sub == "materialize":
+                lines.append(f"OK {n}: {sp.media_materialize()} media files written to {sp.media_dir}")
+            else:
+                r = S.snapshot_campaign(sp, (Path(_opt(rest, "--out")) / n) if _opt(rest, "--out") else None)
+                if r.get("skipped"):
+                    lines.append(f"-- {n}: {r['skipped']}")
+                    continue
+                ok = r["chain"] in ("ok", "n/a")
+                bad += 0 if ok else 1
+                lines.append(f"{'OK' if ok else '!!'} {n} -> {r['out']}: {r['files']} story files, "
+                             f"{len(r['written'])} changed, {len(r['removed'])} removed, narration chain "
+                             f"{r['chain'] if isinstance(r['chain'], str) else '; '.join(r['chain'][:5])}")
+        return (1 if bad else 0), "\n".join(lines)
     if sub not in ("import", "export"):
         raise CliError(f"unknown storage command '{sub}'\n{STORAGE_HELP}")
     to = _opt(rest, "--to") or ("sqlite" if sub == "import" else "files")
@@ -1140,11 +1180,13 @@ def run_storage(rest: list[str], store, campaign: str | None) -> tuple[int, str]
     bad = 0
     lines = []
     for r in res:
-        ok = not r["diff"] and r.get("chain", "ok") == "ok"
+        ok = not r["diff"] and r.get("chain", "ok") == "ok" and not r["media"]["bad"]
         bad += 0 if ok else 1
         lines.append(f"{'OK' if ok else '!!'} {r['campaign']} -> {r['target']}: {r['files']} files, "
                      f"fts {r['fts_rows'] or '-'}, narration chain {r.get('chain', 'n/a')}"
                      + (f", pruned {len(r['pruned'])}" if r["pruned"] else "")
+                     + (f", media {r['media']['files']} ({r['media']['written']} written)" if r["media"]["files"] else "")
+                     + (f", media hash mismatch: {', '.join(r['media']['bad'][:5])}" if r["media"]["bad"] else "")
                      + ("" if not r["diff"] else "\n   " + "\n   ".join(r["diff"][:10])))
     if not res:
         lines.append("no campaigns to copy")

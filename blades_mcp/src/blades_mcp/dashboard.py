@@ -397,8 +397,10 @@ def media_file(store: CampaignStore, name: str, rel: str) -> Path | None:
         p.relative_to(root)
     except ValueError:
         return None
-    if p.suffix.lower() not in MEDIA_TYPES or not p.is_file():  # raw-io: media bytes (read-only)
+    if p.suffix.lower() not in MEDIA_TYPES:
         return None
+    if not p.is_file():  # raw-io: media bytes (read-only)
+        p = store.space(name).media_file(p.relative_to(root).as_posix())  # SQLite: materialized from the DB
     return p
 
 
