@@ -177,3 +177,33 @@ def sweep(log: NarrationLog, table_dir: str | Path, days: float = 3.0, projects:
         report["sessions"].append({"file": str(p), "turns": len({u.turn for u in utts}), **r})
         report["added"] += r["added"]
     return report
+
+
+# ------------------------------------------------------------------ voice table (advisory turn webhook, contract C2/C3)
+def capture_turn(log: NarrationLog, turn: dict) -> dict:
+    """One finished advisory turn {user, workspace, session_id, turn_id, prompt, answer, finished_at} -> the player's
+    words (advisory's framing removed) + the GM reply, keyed like the Claude Code capture (p:<turn>, g:<turn>).
+    An OOC / dev / meta turn is skipped; a repeated webhook adds nothing."""
+    from ..agency import player_text
+    from .log import sha
+
+    prompt = player_text(turn.get("prompt") or "")
+    answer = (turn.get("answer") or "").strip()
+    if prompt and OOC_RE.match(prompt):
+        return {"added": 0, "ooc": True}
+    if answer.strip() == "[[quiet]]":
+        answer = ""
+    sid = str(turn.get("session_id") or "")
+    tk = str(turn.get("turn_id") or sha(f"{sid}\0{prompt}\0{turn.get('finished_at', '')}", 20))
+    ts = turn.get("finished_at") or now()
+    if isinstance(ts, (int, float)):
+        import datetime as _dt
+
+        ts = _dt.datetime.fromtimestamp(ts / 1000 if ts > 1e11 else ts, _dt.timezone.utc).isoformat(timespec="seconds")
+    src = {"type": "advisory", "session_id": sid, "turn_id": tk, "workspace": turn.get("workspace")}
+    utts = []
+    if prompt:
+        utts.append(Utt("player", prompt, ts, key=f"p:{tk}", turn=tk, src=src))
+    if answer:
+        utts.append(Utt("gm", answer, ts, key=f"g:{tk}", turn=tk, src={**src, "turn": tk}))
+    return add_utts(log, utts, via="webhook") if utts else {"added": 0}
