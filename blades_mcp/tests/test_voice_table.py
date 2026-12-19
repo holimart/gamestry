@@ -384,7 +384,8 @@ def _spawn(args, env, cwd=ROOT):
 def _env(tmp_path, **extra):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("BLADES_", "ADVISORY_", "AVIS_"))
            or k == "BLADES_STORAGE"}  # the storage backend under test (D10)
-    env.update(BLADES_CAMPAIGNS_DIR=str(tmp_path / "table" / "campaigns"), BLADES_CAMPAIGN="lt", **extra)
+    env.update(BLADES_CAMPAIGNS_DIR=str(tmp_path / "table" / "campaigns"), BLADES_CAMPAIGN="lt",
+               BLADES_LOCK_DIR=str(tmp_path / "locks"), **extra)
     return env
 
 
@@ -430,6 +431,10 @@ def test_game_service_turns_guard_and_capture(camp, tmp_path, dev):
         wait_http(base + "/health")
         h = json.loads(urllib.request.urlopen(base + "/health").read())
         assert h["campaign"] == "lt" and h["play"] is (not dev)
+        lock = tmp_path / "locks" / "lt.lock"  # a play table holds the campaign (just play refuses meanwhile)
+        assert lock.exists() is (not dev)
+        if not dev:
+            assert json.loads(lock.read_text())["holder"] == "voice-table"
         H = {"x-advisory-webhook-token": "hook"}
         assert post(base + "/turn", {"event": "turn.start", "prompt": "x"})[0] == 401
         assert post(base + "/turn", {"event": "turn.other"}, H)[1].get("ignored") == "turn.other"

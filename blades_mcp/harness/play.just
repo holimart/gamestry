@@ -6,6 +6,7 @@ set positional-arguments
 set export
 
 blades_bin := source_directory() / ".." / ".venv" / "bin" / "blades"
+blades_py := source_directory() / ".." / ".venv" / "bin" / "python"
 BLADES_CAMPAIGNS_DIR := env("BLADES_CAMPAIGNS_DIR", invocation_directory() / "campaigns")
 # hints and placeholders in the output are spelled as `just ...` commands
 BLADES_CLI_PREFIX := "just"
@@ -119,12 +120,14 @@ dashboard *args:
 
 # start a PLAY session (only these are saved to the story; plain `claude` here is a dev session) + the dashboard:
 # just play [claude args]
+# Refused while the voice table (dev or deployed) holds the campaign; the session holds it while it runs.
 play *args:
-    @(nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777" ; BLADES_PLAY=1 claude "$@"
+    @"{{blades_py}}" -m blades_mcp.tablelock guard claude-play --pid $$ || exit 1 ; (nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777" ; BLADES_PLAY=1 claude "$@"
 
 # resume ANY Claude Code session (e.g. one started outside this dir) with this table's CLAUDE.md, hooks and env,
 # plus the dashboard in the background: just resume <session-id> [claude args]
 resume sid *args:
+    @"{{blades_py}}" -m blades_mcp.tablelock guard claude-play || exit 1
     @(nohup "{{blades_bin}}" dashboard > .dashboard.log 2>&1 &) ; echo "dashboard: http://127.0.0.1:8777"
     @bash "{{source_directory()}}/resume.sh" "{{invocation_directory()}}" "$@"
 

@@ -11,7 +11,9 @@
 
     blades-mcp service [--port 8771] [--dashboard-port 8777|0] [--state-dir DIR] [--dev]
 Play mode: BLADES_PLAY=1 (set by `just voice-table`; `--dev` turns it off). ADVISORY_TURN_WEBHOOK_TOKEN is checked
-on /turn when set.
+on /turn when set. In play mode the service holds the campaign's table lock (tablelock.py): `just play` / `just resume`
+refuse while it runs. BLADES_DASHBOARD_FRAME_ANCESTORS (e.g. "'self' https://glt.artisens.eu") sets the dashboard's
+CSP frame-ancestors.
 """
 from __future__ import annotations
 
@@ -163,12 +165,26 @@ def main(argv: list[str] | None = None) -> int:
     if not a.no_watcher:
         watcher = media.Watcher(media.media_dir(store, name), log=log).start()
     threading.Thread(target=push_voices, args=(store, name), name="voice-map", daemon=True).start()
+    locks = None
+    if playing():  # a play table holds the campaign: `just play` / `just resume` refuse while this runs
+        from . import tablelock
+
+        locks = tablelock.lock_dir()
+        other = tablelock.hold("voice-table", name, os.getpid(), locks)
+        if other:
+            log(f"WARNING: {tablelock.message(other)}: two tables would write the same story")
     app = build_app(store, name, state, watcher, dash_url)
     log(f"campaign {name} ({'PLAY: saved to the story' if playing() else 'DEV: nothing saved'}); "
         f"MCP http://{a.host}:{a.port}/mcp; webhook /turn; dashboard {dash_url or 'off'}")
-    uvicorn.run(app, host=a.host, port=a.port, log_level="warning")
-    if watcher:
-        watcher.stop()
+    try:
+        uvicorn.run(app, host=a.host, port=a.port, log_level="warning")
+    finally:
+        if watcher:
+            watcher.stop()
+        if locks is not None:
+            from . import tablelock
+
+            tablelock.release(name, os.getpid(), locks)
     return 0
 
 
