@@ -71,7 +71,9 @@ def port_free(port: int, host: str = "127.0.0.1") -> bool:
 def campaign_of(campaigns: Path, requested: str | None) -> str | None:
     if requested:
         return requested
-    names = sorted(p.name for p in campaigns.glob("*") if (p / "state.json").exists()) if campaigns.exists() else []
+    from .storage import get_storage
+
+    names = get_storage(campaigns).campaigns()
     return names[0] if len(names) == 1 else None
 
 

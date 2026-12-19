@@ -27,25 +27,21 @@ SKIP_EVENTS = {"journal", "journal_fill", "campaign_created", "overwrite", "narr
 
 
 # ------------------------------------------------------------------ change detection
-def watched_files(store: CampaignStore, name: str) -> list[Path]:
-    d = store.dir(name)
-    files = [d / "state.json", d / "log.jsonl", d / "transcript.md", d / "recent.json"]
-    lore = d / "lore"
-    if lore.is_dir():
-        files += sorted(p for p in lore.iterdir() if p.is_file())
-    files += [d / "narration" / "HEAD", d / "canon" / "ledger.jsonl"]  # round 14: canon panels
+def watched_files(store: CampaignStore, name: str) -> list[str]:
+    """Campaign files (paths relative to the campaign) whose change refreshes the dashboard."""
+    sp = store.space(name)
+    files = ["state.json", "log.jsonl", "transcript.md", "recent.json"]
+    files += [r for r in sp.files("lore/") if r.count("/") == 1]
+    files += ["narration/HEAD", "canon/ledger.jsonl"]  # round 14: canon panels
     return files
 
 
 def version(store: CampaignStore, name: str) -> str:
-    """Cheap change token: mtimes + sizes of the campaign files (no file is read)."""
+    """Cheap change token: mtimes + sizes (files) or versions (SQLite) of the campaign files (no content read)."""
     h = hashlib.sha1(name.encode())
-    for p in watched_files(store, name):
-        try:
-            st = p.stat()
-            h.update(f"{p.name}:{st.st_mtime_ns}:{st.st_size};".encode())
-        except OSError:
-            h.update(f"{p.name}:-;".encode())
+    sp = store.space(name)
+    for rel in watched_files(store, name):
+        h.update(f"{rel.rsplit('/', 1)[-1]}:{sp.stamp(rel)};".encode())
     return h.hexdigest()[:16]
 
 
@@ -133,10 +129,21 @@ def event_line(e: dict, chars: dict) -> str | None:
     return f"{t.replace('_', ' ')}" + (f": {r}" if r else "")
 
 
-def events(path: Path, chars: dict, n: int = FEED_N) -> list[dict]:
-    if not path.exists():
+def _text(src: str | Path | None) -> str | None:
+    """A file's text (a campaign file through the storage backend, else a plain file), or the text itself."""
+    if isinstance(src, Path):
+        from .storage import read_path
+
+        t = read_path(src)
+        return t.encode("utf-8", "replace").decode("utf-8") if t is not None else None
+    return src
+
+
+def events(text: str | Path | None, chars: dict, n: int = FEED_N) -> list[dict]:
+    text = _text(text)
+    if text is None:
         return []
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    lines = text.splitlines()
     out: list[dict] = []
     for i in range(len(lines) - 1, -1, -1):
         try:
@@ -153,12 +160,13 @@ def events(path: Path, chars: dict, n: int = FEED_N) -> list[dict]:
     return out
 
 
-def story(path: Path, n: int = 3) -> list[dict]:
+def story(text: str | Path | None, n: int = 3) -> list[dict]:
     """The last n transcript entries that carry prose (placeholders and dice-only entries skipped)."""
-    if not path.exists():
+    text = _text(text)
+    if text is None:
         return []
     entries, cur = [], None
-    for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
+    for line in text.split("\n"):
         if line.startswith("###"):
             if cur:
                 entries.append(cur)
@@ -239,7 +247,6 @@ def snapshot(store: CampaignStore, name: str) -> dict:
     for p in crew.get("pending", []):
         waiting.append({"kind": "crew_advance", "who": crew.get("name", "Crew"),
                         "text": "crew advance: upgrades or a crew ability", "options": []})
-    lore_dir = store.dir(name) / "lore"
     return {
         "campaign": name, "crew_name": crew.get("name") or name, "phase": st.get("phase"),
         "session": (st.get("session") or {}).get("n", 1), "seq": (st.get("meta") or {}).get("seq", 0),
@@ -251,8 +258,8 @@ def snapshot(store: CampaignStore, name: str) -> dict:
         "crew": crew,
         "clocks": [c for c in (st.get("clocks") or {}).values()],
         "waiting": waiting,
-        "events": events(store.log_path(name), chars),
-        "story": story(store.transcript_path(name)),
+        "events": events(store.space(name).read_text("log.jsonl", errors="replace"), chars),
+        "story": story(store.space(name).read_text("transcript.md", errors="replace")),
         "reminders": rem, "hooks": hk,
         "threads": [{**t, "decision": bool(is_decision_thread(t))} for t in st.get("threads", [])
                     if t.get("status") == "open"],
@@ -264,7 +271,7 @@ def snapshot(store: CampaignStore, name: str) -> dict:
                   "facts": [x.get("text") if isinstance(x, dict) else str(x) for x in n.get("facts", [])]}
                  for k, n in (st.get("npcs") or {}).items()],
         "assets": [a.get("name") for a in st.get("assets", [])],
-        "lore": (lore_dir / "entities.json").exists(),
+        "lore": store.space(name).exists("lore/entities.json"),
         "canon": canon_summary(store, name),
     }
 
@@ -330,7 +337,7 @@ def canon_dossier(store: CampaignStore, name: str, who: str) -> dict:
 
 def lore_search(store: CampaignStore, name: str, q: str) -> dict:
     lore_dir = store.dir(name) / "lore"
-    if not (lore_dir / "entities.json").exists():
+    if not store.space(name).exists("lore/entities.json"):
         return {"q": q, "enabled": False, "results": []}
     from .lore import query
     from .lore.store import LoreStore

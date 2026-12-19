@@ -73,9 +73,9 @@ def _cost_log(c, what: str, r: dict) -> None:
     import time
 
     try:
-        with open(c.log.dir / "checks.jsonl", "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"ts": time.time(), "via": what, "issues": r.get("issues"), "cost": r.get("cost", 0),
-                                 "error": r.get("error")}, ensure_ascii=False) + "\n")
+        c.log.space.append_jsonl("narration/checks.jsonl", [
+            {"ts": time.time(), "via": what, "issues": r.get("issues"), "cost": r.get("cost", 0),
+             "error": r.get("error")}])
     except OSError:
         pass
 
@@ -280,14 +280,12 @@ def narr(c: Canon, rest: list[str], table_dir=None) -> tuple[int, str]:
             c.sync_retcons_to_lore()
             return 0, "linked the blades state and retcons into the fact store (add --llm for extraction)"
         if sub == "claims" and not since:
-            st = c.cdir / "canon" / "claims_state.json"
-            since = json.loads(st.read_text())["seq"] if st.exists() else 0
+            since = (c.log.space.load_json("canon/claims_state.json") or {}).get("seq", 0)
         r = c.extract(sess, since_seq=since, model=model, origin="claim" if sub == "claims" else "llm",
                       gm_only_claims=sub == "claims", log=lambda m: print(m, file=sys.stderr))
         if sub == "claims":
-            st = c.cdir / "canon" / "claims_state.json"
-            st.parent.mkdir(parents=True, exist_ok=True)
-            st.write_text(json.dumps({"seq": log.entries[-1]["seq"] if log.entries else 0}))
+            c.log.space.write_text("canon/claims_state.json",
+                                   json.dumps({"seq": log.entries[-1]["seq"] if log.entries else 0}))
             from ..lore.query import conflicts
 
             r["conflicts"] = conflicts(c.lore)

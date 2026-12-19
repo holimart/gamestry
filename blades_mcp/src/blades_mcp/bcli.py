@@ -932,10 +932,7 @@ def doctor(store, name: str) -> tuple[int, str]:
         play = os.environ.get("BLADES_PLAY", "") not in ("", "0", "false", "no")
         lines.append("OK play session (started with just play / just resume): the story is being saved" if play else
                      "-- dev session (plain claude): nothing is saved to the story. To play: exit, then just play")
-        try:
-            hs = json.loads((store.dir(name) / "hook_state.json").read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            hs = {}
+        hs = store.space(name).hook_state()
         import time
 
         age = time.time() - float(hs.get("last_prompt_ts", 0) or 0)
@@ -955,7 +952,7 @@ def doctor(store, name: str) -> tuple[int, str]:
     lines.append(f"-- campaign {name}: session {(st.get('session') or {}).get('n', 1)}, phase {st.get('phase')}")
     lines.append(f"-- table settings: voice {'on' if f.get('gm_voices_pcs') else 'off'} (just voice on|off), "
                  f"guard {f.get('player_roll_guard')} (just guard block|warn|off)")
-    ok((store.dir(name) / "narration").exists(), "narration log present (recall / dossier / check-draft work)",
+    ok(store.space(name).exists("narration/narration.jsonl"), "narration log present (recall / dossier / check-draft work)",
        "no narration log: just narr init")
     try:
         with socket.create_connection(("127.0.0.1", 8777), timeout=0.3):

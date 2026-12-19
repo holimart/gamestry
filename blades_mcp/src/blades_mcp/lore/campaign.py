@@ -55,7 +55,6 @@ def lore_dir(store, name: str) -> Path:
 
 def open_lore(store, name: str) -> LoreStore:
     d = lore_dir(store, name)
-    d.mkdir(parents=True, exist_ok=True)
     os.environ["LORE_DIR"] = str(d)  # the lore modules read it (hooks, CLI)
     return LoreStore(d)
 
@@ -71,7 +70,9 @@ def link_state(st: LoreStore, state_path: Path) -> str:
     msg = link(st, str(state_path))
     from ..engine import normalize
 
-    state = normalize(json.loads(Path(state_path).read_text(encoding="utf-8")))
+    from ..storage import read_path
+
+    state = normalize(json.loads(read_path(state_path) or "{}"))
     n = 0
     for kind, table in (("npc", "npcs"), ("location", "places")):
         for bid, e in (state.get(table) or {}).items():
@@ -123,7 +124,9 @@ def seed(st: LoreStore, files: list[Path], state_path: Path | None = None) -> di
     from .ingest import deterministic
 
     stats = deterministic(st, [str(f) for f in files], base=files[0].parent if files else None)
-    if state_path and Path(state_path).exists():
+    from ..storage import read_path
+
+    if state_path and read_path(state_path) is not None:
         stats["link"] = link_state(st, Path(state_path))
     texts = {f.name: f.read_text(encoding="utf-8", errors="replace") for f in files}
     added = 0

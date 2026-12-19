@@ -167,7 +167,9 @@ def on_post_write(inp: dict) -> dict:
         return {}
     p = Path(path)
     cdir = p.parent.parent if p.name == "narration.jsonl" else p.parent
-    if p.name not in CAMPAIGN_FILES or not (cdir / "state.json").exists():
+    from .storage import space_for_dir
+
+    if p.name not in CAMPAIGN_FILES or not space_for_dir(cdir).exists("state.json"):
         return {}
     from .lint import lint_campaign
 
@@ -182,17 +184,11 @@ def on_post_write(inp: dict) -> dict:
 
 # ------------------------------------------------------------------ session reader
 def _hook_state(store, name: str) -> dict:
-    p = store.dir(name) / "hook_state.json"
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
+    return store.space(name).hook_state()
 
 
 def _save_hook_state(store, name: str, st: dict) -> None:
-    from .store import atomic_write_json
-
-    atomic_write_json(store.dir(name) / "hook_state.json", st)
+    store.space(name).save_hook_state(st)
 
 
 def read_session(path: str, start: int) -> tuple[list[tuple], int]:
@@ -200,7 +196,7 @@ def read_session(path: str, start: int) -> tuple[list[tuple], int]:
     ('result', tool_use_id, text). Returns (events, new line count)."""
     events: list[tuple] = []
     try:
-        lines = Path(path).read_text(encoding="utf-8").splitlines()
+        lines = Path(path).read_text(encoding="utf-8").splitlines()  # raw-io: Claude Code session JSONL
     except OSError:
         return [], start
     for line in lines[start:]:
@@ -366,10 +362,10 @@ def unknown_names(state: dict, paras: list[str]) -> list[str]:
 
 
 def _entries_for(store, name: str, log: int) -> int:
-    tp = store.transcript_path(name)
-    if not tp.exists():
+    raw = store.read_journal(name)
+    if raw is None:
         return 0
-    return sum(1 for l in tp.read_text(encoding="utf-8").splitlines()
+    return sum(1 for l in raw.splitlines()
                if l.startswith("###") and f"(log #{log}," in l and "undone" not in l)
 
 
@@ -377,12 +373,12 @@ def pending_since_prose(store, name: str) -> list[str]:
     """Log refs of roll entries still holding a narration placeholder that come after the last entry with prose
     (the rolls this new prose most likely narrates)."""
     from .store import PLACEHOLDER_PREFIX
-    tp = store.transcript_path(name)
-    if not tp.exists():
+    raw = store.read_journal(name)
+    if raw is None:
         return []
     entries: list[tuple[str | None, bool, bool]] = []  # (ref, pending, has_prose)
     ref, pend, prose = None, False, False
-    for l in tp.read_text(encoding="utf-8").split("\n") + ["### <end>"]:
+    for l in raw.split("\n") + ["### <end>"]:
         if l.startswith("###"):
             if ref is not None or pend or prose:
                 entries.append((ref, pend, prose))
@@ -412,16 +408,15 @@ def link_prose(store, name: str, prose: str) -> str | None:
         return None
     store.fill_narration(name, refs[-1], prose)
     if len(refs) > 1:
-        tp = store.transcript_path(name)
         from .store import PLACEHOLDER_PREFIX
-        lines, cur = tp.read_text(encoding="utf-8").split("\n"), None
+        lines, cur = (store.read_journal(name) or "").split("\n"), None
         for i, l in enumerate(lines):
             if l.startswith("###"):
                 m = re.search(r"\(log #([\d.]+),", l)
                 cur = m.group(1) if m else None
             elif cur in refs[:-1] and l.startswith(PLACEHOLDER_PREFIX):
                 lines[i] = f"_(narrated with log #{refs[-1]})_"
-        tp.write_text("\n".join(lines), encoding="utf-8")
+        store.write_journal(name, "\n".join(lines))
     return refs[-1]
 
 
@@ -452,7 +447,6 @@ def session_reader(inp: dict, event: str) -> dict:
     texts = [e[2] for e in events if e[0] == "text"]
     notes: list[str] = []
     done: list[str] = []
-    tp = store.transcript_path(name)
     groups: dict[Any, list[str]] = {}
     order: list[Any] = []
     for t, text in pairs:
@@ -462,7 +456,7 @@ def session_reader(inp: dict, event: str) -> dict:
         groups[t].append(text)
     all_paras: list[str] = []
     for t in order:
-        have = tp.read_text(encoding="utf-8") if tp.exists() else ""
+        have = store.read_journal(name) or ""
         paras = [p for p in narrative(groups[t]) if p[:60] not in have]
         if not paras:
             continue
@@ -667,7 +661,7 @@ def current_turn(path: str) -> dict:
     """Assistant texts, tool commands (Bash command or MCP tool name) and tool outputs since the last player prompt."""
     turn: dict[str, list] = {"texts": [], "cmds": [], "outputs": []}
     try:
-        lines = Path(path).read_text(encoding="utf-8").splitlines()
+        lines = Path(path).read_text(encoding="utf-8").splitlines()  # raw-io: Claude Code session JSONL
     except OSError:
         return turn
     for line in lines:
@@ -726,9 +720,8 @@ def enforce_split(store, name: str, turn: dict) -> tuple[list[str], list[str]]:
             ctx.append("you stated outcomes but showed no dice: put the dice next to each outcome "
                        "(e.g. 'Ash indulges [4] - clears 4 stress')")
     out = ctx
-    tp = store.transcript_path(name)
-    if tp.exists():
-        text = tp.read_text(encoding="utf-8")
+    text = store.read_journal(name)
+    if text is not None:
         logs = sorted({n for o in turn["outputs"] for g in LOG_GROUP.findall(o or "") for n in LOG_NUM.findall(g)},
                       key=lambda x: [int(p) for p in x.split(".")])
         pending = []
@@ -864,7 +857,7 @@ def assistant_texts(path: str | None) -> list[str]:
     """Every assistant text block in a session JSONL (what the player could read)."""
     out: list[str] = []
     try:
-        lines = Path(path).read_text(encoding="utf-8").splitlines() if path else []
+        lines = Path(path).read_text(encoding="utf-8").splitlines() if path else []  # raw-io: Claude Code session JSONL
     except OSError:
         return out
     for line in lines:
@@ -982,7 +975,7 @@ LORE_RULE_FILE = Path(__file__).resolve().parents[2] / "harness" / "lore-rule.md
 def lore_rule() -> str:
     """The lore usage rule (harness/lore-rule.md), appended only where lore is enabled."""
     try:
-        return LORE_RULE_FILE.read_text(encoding="utf-8").strip()
+        return LORE_RULE_FILE.read_text(encoding="utf-8").strip()  # raw-io: harness file
     except OSError:
         return ("World memory (lore add-on): before you portray a known NPC, place or item, or answer about the past, "
                 "look it up once per scene (`just lore who \"<name>\"`).")

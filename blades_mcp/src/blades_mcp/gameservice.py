@@ -55,7 +55,7 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
     from .playerturns import TurnStore
     from .server import build_server
 
-    turns = TurnStore(state_dir / "turns.json")
+    turns = TurnStore(state_dir / "turns.json", space=store.space(campaign) if playing() else None)
     mcp = build_server(store, "mcp", player_source=turns, extra_tools=VOICE_EXTRAS)
 
     def token_ok(req: Request, header: str, env: str) -> bool:

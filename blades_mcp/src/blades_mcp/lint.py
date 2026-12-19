@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from . import data as gamedata
-from .store import PLACEHOLDER_PREFIX, atomic_write_json, atomic_write_text
+from .store import PLACEHOLDER_PREFIX
 
 DICE_MARKS = ("\U0001F3B2", "\U0001F6E1", "\U0001F4B0")
 
@@ -170,16 +170,19 @@ def check_transcript(text: str) -> tuple[list[str], list[str], str, list[str]]:
 
 
 def lint_campaign(cdir: Path | str, fix: bool = False) -> dict:
+    from .storage import space_for_dir
+
     cdir = Path(cdir)
+    space = space_for_dir(cdir)
     errors: list[str] = []
     fixed: list[str] = []
     notes: list[str] = []
     sp = cdir / "state.json"
     state = None
-    if not sp.exists():
+    raw = space.read_text("state.json")
+    if raw is None:
         errors.append(f"{sp} missing")
     else:
-        raw = sp.read_text(encoding="utf-8")
         try:
             state = json.loads(raw)
         except json.JSONDecodeError as e:
@@ -192,45 +195,42 @@ def lint_campaign(cdir: Path | str, fix: bool = False) -> dict:
                 if canonical_json(state) != raw:
                     if not f:
                         fixed.append("state.json: reformatted (stable 2-space JSON)")
-                    atomic_write_json(sp, state)
+                    space.save_json("state.json", state)
             elif canonical_json(state) != raw:
                 errors.append("state.json: not in canonical format (lint --fix)")
-    lp = cdir / "log.jsonl"
-    if lp.exists():
-        raw = lp.read_text(encoding="utf-8")
+    raw = space.read_text("log.jsonl")
+    if raw is not None:
         e, f, new = check_log(raw, fix)
         errors += e
         if fix and new != raw:
             fixed += f or ["log.jsonl: normalised"]
-            atomic_write_text(lp, new)
-    tp = cdir / "transcript.md"
-    if tp.exists():
-        raw = tp.read_text(encoding="utf-8")
+            space.write_text("log.jsonl", new)
+    raw = space.read_text("transcript.md")
+    if raw is not None:
         _, f, new, pending = check_transcript(raw)
         if fix and new != raw:
             fixed += f
-            atomic_write_text(tp, new)
+            space.write_text("transcript.md", new)
         elif new != raw:
             errors += [x + " (lint --fix)" for x in f]
         if pending:
             notes.append(f"transcript.md: {len(pending)} roll(s) still 'narration pending' ({', '.join(pending[:8])}): "
                          "blades journal fill <log#> \"...\"")
-    stp = cdir / "status.md"
-    if stp.exists() and state is not None:
+    have = space.read_text("status.md")
+    if have is not None and state is not None:
         from .export import render_status
 
         want = render_status(state)
-        have = stp.read_text(encoding="utf-8")
         if have != want:
             if fix:
-                atomic_write_text(stp, want)
+                space.write_text("status.md", want)
                 fixed.append("status.md: re-exported from state.json (was stale or hand-edited)")
             else:
                 errors.append("status.md differs from state.json (lint --fix re-exports it)")
-    if (cdir / "narration" / "narration.jsonl").exists():  # round 14: the append-only narration log is never fixed
+    if space.exists("narration/narration.jsonl"):  # round 14: the append-only narration log is never fixed
         from .canon.log import NarrationLog
 
-        errors += [f"narration.jsonl tampered: {p}" for p in NarrationLog(cdir).verify()[:5]]
+        errors += [f"narration.jsonl tampered: {p}" for p in NarrationLog(cdir, space=space).verify()[:5]]
     lines = []
     lines += [f"FIXED {x}" for x in fixed]
     lines += [f"ERROR {x}" for x in errors]

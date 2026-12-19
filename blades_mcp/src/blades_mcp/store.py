@@ -131,15 +131,29 @@ NARRATION_PLACEHOLDER = "_(narration pending: fill it with mcp__blades__journal(
 
 
 class CampaignStore:
-    def __init__(self, root: str | os.PathLike | None = None, dice: Dice | None = None):
+    """Domain layer over a storage backend (storage.py: files by default, SQLite with BLADES_STORAGE=sqlite)."""
+
+    def __init__(self, root: str | os.PathLike | None = None, dice: Dice | None = None, storage: Any = None):
         self.root = campaigns_root(root)
         self.dice = dice or Dice()
+        self._storage = storage
+
+    @property
+    def storage(self):
+        from .storage import get_storage
+
+        return self._storage or get_storage(self.root)
 
     # paths
     def dir(self, name: str) -> Path:
         if not NAME_RE.match(name or ""):
             raise RuleError("Campaign names use lowercase letters, digits, '_' or '-'.", rule="campaign")
         return self.root / name
+
+    def space(self, name: str):
+        """The campaign in the configured storage backend (storage.Space)."""
+        self.dir(name)
+        return self.storage.campaign(name)
 
     def state_path(self, name: str) -> Path:
         return self.dir(name) / "state.json"
@@ -151,82 +165,72 @@ class CampaignStore:
         return self.dir(name) / "snapshots"
 
     def list(self) -> list[str]:
-        if not self.root.exists():
-            return []
-        return sorted(p.name for p in self.root.iterdir() if (p / "state.json").exists())
+        return self.storage.campaigns()
 
     def exists(self, name: str) -> bool:
-        return self.state_path(name).exists()
+        return self.space(name).exists("state.json")
 
     def load(self, name: str) -> dict:
-        p = self.state_path(name)
-        if not p.exists():
+        text = self.space(name).read_state_text()
+        if text is None:
             raise RuleError(f"No campaign '{name}' under {self.root}. Known: {self.list()}.", rule="campaign")
-        with open(p, encoding="utf-8") as f:
-            return normalize(json.load(f))
+        return normalize(json.loads(text))
 
     def save(self, name: str, state: dict) -> None:
-        atomic_write_json(self.state_path(name), state)
+        self.space(name).save_state(state)
 
     def append_log(self, name: str, entries: list[dict]) -> None:
-        p = self.log_path(name)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        with open(p, "a", encoding="utf-8") as f:
-            for e in entries:
-                f.write(json.dumps(e, ensure_ascii=False) + "\n")
-            f.flush()
-            os.fsync(f.fileno())
+        self.space(name).append_events(entries)
 
     def read_log(self, name: str, last: int | None = None) -> list[dict]:
-        p = self.log_path(name)
-        if not p.exists():
-            return []
-        lines = p.read_text(encoding="utf-8").splitlines()
-        if last:
-            lines = lines[-last:]
-        return [json.loads(x) for x in lines if x.strip()]
+        return self.space(name).read_events(last)
 
     # snapshots / undo
     def _snapshot(self, name: str, seq: int) -> None:
-        src = self.state_path(name)
-        if not src.exists():
+        sp = self.space(name)
+        src = sp.read_state_text()
+        if src is None:
             return
-        d = self.snap_dir(name)
-        d.mkdir(parents=True, exist_ok=True)
-        atomic_write_text(d / f"{seq:06d}.json", src.read_text(encoding="utf-8"))
-        snaps = sorted(d.glob("*.json"))
-        for old in snaps[:-SNAPSHOT_KEEP]:
-            old.unlink()
+        sp.put_snapshot(seq, src)
+        for old in sp.snapshot_seqs()[:-SNAPSHOT_KEEP]:
+            sp.drop_snapshot(old)
 
     def undo(self, name: str) -> dict:
-        d = self.snap_dir(name)
-        snaps = sorted(d.glob("*.json")) if d.exists() else []
+        sp = self.space(name)
+        snaps = sp.snapshot_seqs()
         if not snaps:
             raise RuleError("Nothing to undo: no snapshots left.", rule="undo")
         latest = snaps[-1]
+        stem = f"{latest:06d}"
         before = self.load(name)
-        restored = json.loads(latest.read_text(encoding="utf-8"))
+        restored = json.loads(sp.get_snapshot(latest))
         # keep the sequence counter monotonic so later snapshots never collide
         restored.setdefault("meta", {})["seq"] = before.get("meta", {}).get("seq", 0) + 1
         self.save(name, restored)
-        latest.unlink()
+        sp.drop_snapshot(latest)
         changes = diff(before, restored)
         changes.pop("meta.seq", None)
-        undone = int(latest.stem) + 1  # the change made after this snapshot
+        undone = latest + 1  # the change made after this snapshot
         struck = self.strike_journal(name, undone)
         self.append_log(name, [{"ts": now(), "seq": restored["meta"]["seq"], "tool": "undo_last", "type": "undo",
-                                "reason": f"restored snapshot {latest.stem}", "changes": changes,
+                                "reason": f"restored snapshot {stem}", "changes": changes,
                                 "undone_seq": undone, "journal_struck": struck}])
-        return {"restored_snapshot": latest.stem, "undone_log": undone, "journal_struck": struck, "changes": changes,
+        return {"restored_snapshot": stem, "undone_log": undone, "journal_struck": struck, "changes": changes,
                 "state": restored}
+
+    def read_journal(self, name: str) -> str | None:
+        return self.space(name).read_journal()
+
+    def write_journal(self, name: str, text: str) -> None:
+        self.space(name).write_journal(text)
 
     def strike_journal(self, name: str, seq: int) -> int:
         """Mark transcript entries of an undone change as struck through: heading and dice line ~~struck~~,
         '(undone)' in the tag, pending placeholder dropped; prose is kept (it may be reused)."""
-        p = self.transcript_path(name)
-        if not p.exists():
+        raw = self.read_journal(name)
+        if raw is None:
             return 0
-        lines = p.read_text(encoding="utf-8").split("\n")
+        lines = raw.split("\n")
         out, n, inside = [], 0, False
         tag = f"(log #{seq},"
         for line in lines:
@@ -243,7 +247,7 @@ class CampaignStore:
                 continue
             out.append(line)
         if n:
-            atomic_write_text(p, "\n".join(out))
+            self.write_journal(name, "\n".join(out))
         return n
 
     # the one write path
@@ -280,16 +284,11 @@ class CampaignStore:
         return self.dir(name) / "recent.json"
 
     def load_recent(self, name: str) -> dict:
-        p = self.recent_path(name)
-        if p.exists():
-            try:
-                return json.loads(p.read_text(encoding="utf-8"))
-            except json.JSONDecodeError:
-                return {}
-        return {}
+        v = self.space(name).load_json("recent.json", {})
+        return v if isinstance(v, dict) else {}
 
     def save_recent(self, name: str, recent: dict) -> None:
-        atomic_write_json(self.recent_path(name), recent)
+        self.space(name).save_json("recent.json", recent)
 
     # journal (rich narrative transcript; never undone, never changes state)
     def transcript_path(self, name: str) -> Path:
@@ -302,7 +301,8 @@ class CampaignStore:
         seq = state.get("meta", {}).get("seq", 0)
         ref: int | str = f"{seq}.{sub}" if sub else seq
         p = self.transcript_path(name)
-        new_file = not p.exists()
+        sp = self.space(name)
+        new_file = not sp.exists("transcript.md")
         parts = []
         if new_file:
             parts.append(f"# {(state.get('crew') or {}).get('name') or name} — Transcript\n")
@@ -312,8 +312,7 @@ class CampaignStore:
             parts.append(f"> {dice_line}\n")
         if text:
             parts.append(text.rstrip() + "\n")
-        with open(p, "a", encoding="utf-8") as f:
-            f.write(("" if new_file else "\n") + "\n".join(parts))
+        sp.append_journal(("" if new_file else "\n") + "\n".join(parts))
         self.append_log(name, [{"ts": now(), "seq": seq, "tool": "journal", "type": "journal", "reason": title or "",
                                 "chars": len(text or ""), "dice_line": dice_line, "ref": str(ref)}])
         return {"path": str(p), "log_ref": ref}
@@ -324,15 +323,15 @@ class CampaignStore:
         tagged log #<log_ref> (the latest pending entry when log_ref is None; title narrows the match).
         log_ref 'N.k' addresses item k of a batch; a bare N that has several pending items is rejected (ambiguous).
         check_quality: filler ('see summary', < 40 chars) is rejected unless override."""
-        p = self.transcript_path(name)
-        if not p.exists():
+        raw = self.read_journal(name)
+        if raw is None:
             raise RuleError("No transcript yet.", rule="input")
         if check_quality and not override:
             why = filler_problem(text)
             if why:
                 raise RuleError(f"Journal fill rejected: {why}. Narrate the beat (a full paragraph), or pass "
                                 "override=true (CLI --override) to keep it.", rule="journal")
-        lines = p.read_text(encoding="utf-8").split("\n")
+        lines = raw.split("\n")
         heads = [i for i, l in enumerate(lines) if l.startswith("###")]
         if isinstance(log_ref, str):
             log_ref = log_ref.strip().lstrip("#")
@@ -375,7 +374,7 @@ class CampaignStore:
             while j > h + 1 and not lines[j - 1].strip():
                 j -= 1
             lines.insert(j, body)
-        atomic_write_text(p, "\n".join(lines))
+        self.write_journal(name, "\n".join(lines))
         seq = self.load(name).get("meta", {}).get("seq", 0)
         self.append_log(name, [{"ts": now(), "seq": seq, "tool": "journal", "type": "journal_fill",
                                 "reason": lines[h][:80], "chars": len(text)}])
@@ -383,11 +382,11 @@ class CampaignStore:
 
     def skip_narration(self, name: str, refs: list) -> int:
         """Mark the placeholders of these log refs as deliberately skipped (they stop counting as pending)."""
-        p = self.transcript_path(name)
-        if not p.exists():
+        raw = self.read_journal(name)
+        if raw is None:
             return 0
         want = {str(r).strip().lstrip("#") for r in refs if str(r).strip()}
-        lines = p.read_text(encoding="utf-8").split("\n")
+        lines = raw.split("\n")
         cur, n = None, 0
         for i, l in enumerate(lines):
             if l.startswith("###"):
@@ -397,26 +396,26 @@ class CampaignStore:
                 lines[i] = "_(no narration: skipped by the GM)_"
                 n += 1
         if n:
-            atomic_write_text(p, "\n".join(lines))
+            self.write_journal(name, "\n".join(lines))
             self.append_log(name, [{"ts": now(), "seq": self.load(name).get("meta", {}).get("seq", 0), "tool": "journal",
                                     "type": "narration_skipped", "reason": ", ".join(sorted(want)), "count": n}])
         return n
 
     def journal_tail(self, name: str, lines: int = 12) -> list[str]:
-        p = self.transcript_path(name)
-        if not p.exists():
+        raw = self.read_journal(name)
+        if raw is None:
             return []
-        rows = [r for r in p.read_text(encoding="utf-8").splitlines() if r.strip()]
+        rows = [r for r in raw.splitlines() if r.strip()]
         return rows[-lines:]
 
     def create(self, name: str, state: dict, overwrite: bool = False, reason: str = "create") -> None:
         if self.exists(name) and not overwrite:
             raise RuleError(f"Campaign '{name}' already exists (pass overwrite=true to replace it).", rule="campaign")
-        d = self.dir(name)
-        if overwrite and d.exists():
-            for p in (self.snap_dir(name).glob("*.json") if self.snap_dir(name).exists() else []):
-                p.unlink()
-            if self.log_path(name).exists():
+        sp = self.space(name)
+        if overwrite:
+            for old in sp.snapshot_seqs():
+                sp.drop_snapshot(old)
+            if sp.exists("log.jsonl"):
                 self.append_log(name, [{"ts": now(), "seq": 0, "tool": "import", "type": "overwrite", "reason": reason}])
         state = copy.deepcopy(state)
         state.setdefault("meta", {})["campaign"] = name

@@ -154,21 +154,25 @@ def media_dir(store, campaign: str) -> Path:
     return store.dir(campaign) / "media"
 
 
+def _space(media: Path):
+    """The campaign storage of a campaign's media dir (<campaign dir>/media): the index lives there, the bytes stay
+    files in the media dir."""
+    from .storage import space_for_dir
+
+    return space_for_dir(Path(media).parent)
+
+
 def append_index(store, campaign: str, rec: dict) -> None:
-    d = media_dir(store, campaign)
-    d.mkdir(parents=True, exist_ok=True)
-    with open(d / "index.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({"ts": _now(), **rec}, ensure_ascii=False) + "\n")
+    store.space(campaign).append_media({"ts": _now(), **rec})
 
 
 def read_index(media: Path) -> dict[str, dict]:
     """ref -> merged record (later lines update earlier ones)."""
     out: dict[str, dict] = {}
-    try:
-        lines = (media / "index.jsonl").read_text(encoding="utf-8").splitlines()
-    except OSError:
+    text = _space(media).read_text("media/index.jsonl")
+    if text is None:
         return out
-    for l in lines:
+    for l in text.splitlines():
         try:
             r = json.loads(l)
         except ValueError:
@@ -283,9 +287,7 @@ class Watcher:
         self.thread: threading.Thread | None = None
 
     def _record(self, rec: dict) -> None:
-        self.media.mkdir(parents=True, exist_ok=True)
-        with open(self.media / "index.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": _now(), **rec}, ensure_ascii=False) + "\n")
+        _space(self.media).append_media({"ts": _now(), **rec})
 
     def handle(self, job: dict) -> dict | None:
         """One avis job body -> the media event posted (None when it is not ours or not final)."""

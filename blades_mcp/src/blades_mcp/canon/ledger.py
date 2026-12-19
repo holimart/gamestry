@@ -20,14 +20,20 @@ STOP = {"the", "and", "for", "with", "that", "this", "what", "who", "about", "fr
 
 
 class Ledger:
-    def __init__(self, campaign_dir: str | Path):
+    REL = "canon/ledger.jsonl"
+
+    def __init__(self, campaign_dir: str | Path, space=None):
+        from ..storage import space_for_dir
+
         self.path = Path(campaign_dir) / "canon" / "ledger.jsonl"
+        self.space = space or space_for_dir(campaign_dir)
 
     def events(self) -> list[dict]:
-        if not self.path.exists():
+        text = self.space.read_text(self.REL)
+        if text is None:
             return []
         out = []
-        for line in self.path.read_text(encoding="utf-8").splitlines():
+        for line in text.splitlines():
             if line.strip():
                 try:
                     out.append(json.loads(line))
@@ -36,10 +42,8 @@ class Ledger:
         return out
 
     def _append(self, ev: dict) -> dict:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         ev = {**ev, "ts": ev.get("ts") or now()}
-        with open(self.path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(ev, ensure_ascii=False) + "\n")
+        self.space.append_jsonl(self.REL, [ev])
         return ev
 
     def items(self) -> list[dict]:

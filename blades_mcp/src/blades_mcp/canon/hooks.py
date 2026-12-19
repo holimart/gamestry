@@ -48,23 +48,21 @@ def flags(store, name: str) -> dict:
 
 
 def _hs(store, name: str) -> dict:
-    p = store.dir(name) / "hook_state.json"
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
+    return store.space(name).hook_state()
 
 
 def _save_hs(store, name: str, hs: dict) -> None:
-    from ..store import atomic_write_json
-
-    atomic_write_json(store.dir(name) / "hook_state.json", hs)
+    store.space(name).save_hook_state(hs)
 
 
 # ------------------------------------------------------------------ prompt
 def on_prompt(store, name: str, inp: dict) -> str:
     """Capture the prompt (+ catch up the previous turn), then GM-only context: new errata, canon-check rule once
     per session, auto-injected canon for player-named entities."""
+    try:  # D10: the Claude Code session id is a master key of the play data (SQLite backend; no-op for files)
+        store.space(name).touch_session("claude", inp.get("session_id") or "", play=True)
+    except Exception:  # noqa: BLE001 - never break a hook
+        pass
     c = canon_of(store, name)
     if c is None:
         return ""
@@ -113,7 +111,7 @@ def inject(c: Canon, prompt: str, max_names: int = 3, budget: int = 3600) -> str
 
 def take_errata(store, name: str, c: Canon, wait: bool = False) -> str:
     """Errata appended since the last delivery (checker = last reply; auditor = between sessions)."""
-    pend = c.log.dir / ".check_pending"
+    pend = c.log.dir / ".check_pending"  # raw-io: scratch marker of the background check
     if wait and pend.exists():
         t0 = time.time()
         while pend.exists() and time.time() - t0 < CHECK_WAIT:
@@ -187,8 +185,9 @@ def start_check(c: Canon, text: str, ref: str) -> None:
     """Run the checker in the background; its errata land in the narration log for the next prompt."""
     pend = c.log.dir / ".check_pending"
     draft = c.log.dir / ".check_draft.txt"
-    draft.write_text(text, encoding="utf-8")
-    pend.write_text(ref, encoding="utf-8")
+    draft.parent.mkdir(parents=True, exist_ok=True)
+    draft.write_text(text, encoding="utf-8")  # raw-io: scratch (draft handed to the background checker)
+    pend.write_text(ref, encoding="utf-8")  # raw-io: scratch marker
     cmd = [sys.executable, "-m", "blades_mcp.canon.cli", "--dir", str(c.cdir), "bg-check", ref, str(draft)]
     if os.environ.get("BLADES_CHECK_SYNC"):
         subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, timeout=300)
@@ -201,7 +200,7 @@ def bg_check(cdir: str, ref: str, draft_path: str) -> dict:
     c = Canon(cdir)
     pend = c.log.dir / ".check_pending"
     try:
-        text = Path(draft_path).read_text(encoding="utf-8")
+        text = Path(draft_path).read_text(encoding="utf-8")  # raw-io: scratch draft
         res = c.check_draft(text, exclude={ref} if ref else None)
         # only contradictions become errata: UNSUPPORTED = a new invented detail, which is the GM's job (canonlab v4:
         # errata on UNSUPPORTED made the GM open 10 of 16 replies with a correction, several about true canon)
@@ -209,9 +208,9 @@ def bg_check(cdir: str, ref: str, draft_path: str) -> dict:
                 and "silent" not in i.get("canon", "").lower()]
         if hard:
             c.add_errata(hard, [ref] if ref else [], by="checker")
-        with open(c.log.dir / "checks.jsonl", "a", encoding="utf-8") as fh:
-            fh.write(json.dumps({"ts": time.time(), "ref": ref, "names": res.get("names"), "issues": res["issues"],
-                                 "cost": res.get("cost", 0), "error": res.get("error")}, ensure_ascii=False) + "\n")
+        c.log.space.append_jsonl("narration/checks.jsonl", [
+            {"ts": time.time(), "ref": ref, "names": res.get("names"), "issues": res["issues"],
+             "cost": res.get("cost", 0), "error": res.get("error")}])
         return res
     finally:
         try:

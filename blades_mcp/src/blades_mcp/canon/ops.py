@@ -27,7 +27,8 @@ class Canon:
     def __init__(self, campaign_dir: str | Path):
         self.cdir = Path(campaign_dir)
         self.log = NarrationLog(self.cdir)
-        self.ledger = Ledger(self.cdir)
+        self.space = self.log.space
+        self.ledger = Ledger(self.cdir, space=self.space)
         self._lore = None
 
     # ------------------------------------------------------------------ context
@@ -37,7 +38,7 @@ class Canon:
 
     def state(self) -> dict:
         try:
-            st = json.loads((self.cdir / "state.json").read_text(encoding="utf-8"))
+            st = json.loads(self.space.read_state_text() or "")
         except (OSError, json.JSONDecodeError):
             return {}
         if not st.get("aliases"):
@@ -51,7 +52,7 @@ class Canon:
 
     @property
     def lore(self):
-        if self._lore is None and (self.cdir / "lore").exists():
+        if self._lore is None and self.space.is_dir("lore"):
             from ..lore.store import LoreStore
 
             self._lore = LoreStore(self.cdir / "lore")
@@ -62,7 +63,7 @@ class Canon:
         if self.lore is None:
             from ..lore.store import LoreStore
 
-            (self.cdir / "lore").mkdir(parents=True, exist_ok=True)
+            self.space.mkdir("lore")
             self._lore = LoreStore(self.cdir / "lore")
             try:
                 from ..lore.campaign import link_state

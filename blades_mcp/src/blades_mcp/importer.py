@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .errors import RuleError
 from .export import render_status
-from .store import CampaignStore, atomic_write_text
+from .store import CampaignStore
 
 SEEDS_DIR = Path(__file__).resolve().parents[2] / "seeds"
 
@@ -24,7 +24,7 @@ def seed_path(seed: str) -> Path:
 
 def import_seed(store: CampaignStore, seed: str, name: str | None = None, overwrite: bool = False) -> dict:
     p = seed_path(seed)
-    state = json.loads(p.read_text(encoding="utf-8"))
+    state = json.loads(p.read_text(encoding="utf-8"))  # raw-io: seed file (package data)
     name = name or state.get("meta", {}).get("campaign") or p.stem
     state.setdefault("meta", {}).setdefault("seed", p.stem)
     store.create(name, state, overwrite=overwrite, reason=f"imported from {p.name}")
@@ -35,5 +35,5 @@ def export_markdown(store: CampaignStore, name: str) -> dict:
     state = store.load(name)
     md = render_status(state)
     out = store.dir(name) / "status.md"
-    atomic_write_text(out, md)
+    store.space(name).write_text("status.md", md)
     return {"path": str(out), "markdown": md}

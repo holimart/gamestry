@@ -69,10 +69,11 @@ def rel(p: Path, base: Path | None) -> str:
 def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunks: bool = True, facts: bool = True) -> dict:
     files = list(iter_files(paths))
     stats = dict(files=len(files), chunks=0, facts_before=len(store.facts))
-    db = store.db() if index_chunks else None
+    db = store.fts if index_chunks else None
+    rows: list[tuple] = []
     if db:
         for f in files:
-            db.execute("delete from chunks where file = ?", (rel(f, base),))
+            db.delete_where("file", rel(f, base))
     # pass 1: entities
     texts = {f: f.read_text(errors="replace") for f in files}
     if facts:
@@ -92,7 +93,7 @@ def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunk
         s = session_of(r, t)
         if db:
             for c in chunks_of(t):
-                db.execute("insert into chunks(file, session, text) values (?,?,?)", (r, s, c))
+                rows.append((r, s, c))
                 stats["chunks"] += 1
         if not facts:
             continue
@@ -148,7 +149,7 @@ def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunk
                     store.add_fact(ents[0], attr, m.group(2), kind="trait", session=s, source=r, origin="parse",
                                    retcon=True, obj=ents[1] if len(ents) > 1 else None, quote=m.group(2))
     if db:
-        db.commit(); db.close()
+        db.insert(rows)
     store.save_entities()
     store.recompute(); store.save_facts()
     stats["facts_after"] = len(store.facts)
@@ -206,7 +207,7 @@ def parse_jsonl(text: str) -> list[dict]:
 def llm_extract(store: LoreStore, paths, base: Path | None = None, model: str = "haiku", workers: int = 4,
                 batch_chars: int = 11000, log=print) -> dict:
     files = list(iter_files(paths))
-    cache = store.root / "llm_cache"; cache.mkdir(exist_ok=True)
+    cache = store.root / "llm_cache"; cache.mkdir(parents=True, exist_ok=True)  # raw-io: LLM cache (scratch)
     # group files into batches (big files alone, small files packed together)
     batches, cur, size = [], [], 0
     for f in files:

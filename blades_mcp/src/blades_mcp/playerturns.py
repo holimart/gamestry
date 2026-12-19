@@ -22,8 +22,9 @@ from .agency import player_text
 
 
 class TurnStore:
-    def __init__(self, path: str | os.PathLike | None = None, max_age: float = 6 * 3600):
+    def __init__(self, path: str | os.PathLike | None = None, max_age: float = 6 * 3600, space=None):
         self.path = Path(path) if path else None
+        self.space = space  # D10: the campaign storage also records every turn (player_turn table in SQLite)
         self.max_age = max_age
         self.lock = threading.Lock()
         self.cur: dict | None = None        # the turn in progress {prompt, session_id, ts}
@@ -33,7 +34,7 @@ class TurnStore:
     def _load(self) -> None:
         if self.path and self.path.exists():
             try:
-                d = json.loads(self.path.read_text(encoding="utf-8"))
+                d = json.loads(self.path.read_text(encoding="utf-8"))  # raw-io: runtime state (not campaign data)
                 self.cur, self.last = d.get("cur"), d.get("last")
             except (OSError, ValueError):
                 pass
@@ -43,7 +44,8 @@ class TurnStore:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps({"cur": self.cur, "last": self.last}, ensure_ascii=False), encoding="utf-8")
+        tmp.write_text(json.dumps({"cur": self.cur, "last": self.last}, ensure_ascii=False),  # raw-io: runtime state
+                       encoding="utf-8")
         os.replace(tmp, self.path)
 
     def start(self, prompt: str, session_id: str = "", message_id: str = "") -> None:
@@ -51,6 +53,15 @@ class TurnStore:
             self.cur = {"prompt": player_text(prompt), "session_id": session_id, "message_id": message_id,
                         "ts": time.time()}
             self._save()
+        self._record("turn.start", prompt, "", session_id, "", message_id)
+
+    def _record(self, event: str, prompt: str, answer: str, session_id: str, turn_id: str, message_id: str) -> None:
+        if self.space is None:
+            return
+        try:
+            self.space.record_turn(event, player_text(prompt), answer or "", session_id, turn_id, message_id)
+        except Exception:  # noqa: BLE001 - the turn bookkeeping must never break the webhook
+            pass
 
     def finish(self, prompt: str, answer: str, session_id: str = "", turn_id: str = "") -> None:
         with self.lock:
@@ -61,6 +72,7 @@ class TurnStore:
             if self.cur and (self.cur.get("prompt") == self.last["prompt"] or self.cur["ts"] < self.last["ts"] - 2):
                 self.cur = None
             self._save()
+        self._record("turn.end", prompt, answer, session_id, turn_id, "")
 
     def latest(self) -> tuple[str, str] | None:
         with self.lock:
@@ -86,7 +98,7 @@ class ClaudeTranscriptSource:
         if not name:
             return None
         try:
-            hs = json.loads((self.store.dir(name) / "hook_state.json").read_text(encoding="utf-8"))
+            hs = self.store.space(name).hook_state()
         except (OSError, ValueError):
             return None
         sid = hs.get("last_prompt_session")
