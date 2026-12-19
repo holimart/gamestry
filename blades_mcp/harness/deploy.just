@@ -33,7 +33,7 @@ deploy-units:
     @bash "{{glt_harness}}/install-systemd.sh" --apply
 
 # the whole deploy: preview, Cloudflare, units, health (waits for the services)
-deploy: deploy-plan deploy-cf deploy-units
+deploy: deploy-plan deploy-cf deploy-units deploy-purge
     @GLT_HEALTH_RETRIES=15 bash "{{glt_harness}}/deploy.sh" health
 
 # local origins up, public hosts behind Access (302/403, never 200)
@@ -49,6 +49,11 @@ deploy-logs *args:
 
 deploy-restart:
     @bash "{{glt_harness}}/deploy.sh" restart
+    @just deploy-purge
+
+# purge Cloudflare's cache for the voice-table hosts (best effort; the UI is served no-cache anyway)
+deploy-purge:
+    @python3 -I "{{glt_harness}}/cf_purge.py" "{{GAMESTRY_ENV_FILE}}" "{{ADVISORY_ROOT}}/.env" "{{GLT_DOMAIN}}" "{{GLT_DASH_DOMAIN}}"
 
 # stop the units (still installed + enabled), then snapshot the story to the tracked files (BLADES_AUTO_SNAPSHOT=0: skip)
 deploy-stop:
