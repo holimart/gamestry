@@ -13,7 +13,7 @@ import os
 import re
 from pathlib import Path
 
-from .store import LoreStore, slug
+from .store import LoreStore, pronoun_for, pronoun_parts, slug
 
 SEEDS = Path(__file__).resolve().parents[3] / "seeds"
 INTRO_REV = re.compile(r"\b(?:[Hh]is|[Hh]er|[Tt]heir|[Tt]he|[Aa]n?) ((?:late |old |young )?[a-z][a-z]{2,20}(?: [a-z]{3,20})?), "
@@ -96,6 +96,10 @@ def link_state(st: LoreStore, state_path: Path) -> str:
         pid = person or st.add_entity(alias, "npc", eid=slug(alias))
         st.add_fact(pid, "faction", st.name(target), kind="trait", obj=target, origin="blades",
                     source="blades:aliases")
+        named = [(w, pr) for w, pr in pronoun_parts(f.get("pronouns")) if w]  # only a named part is this person's
+        p = pronoun_for("; ".join(f"{w} {pr}" for w, pr in named), [alias]) if named else None
+        if p and not any(g["entity"] == pid and g["attr"] == "pronouns" and g.get("origin") == "blades" for g in st.facts):
+            st.add_fact(pid, "pronouns", p, origin="blades", source="blades:aliases", dedupe=False)
         n += 1
     st.save_entities(); st.recompute(); st.save_facts()
     return msg + f"; {n} NPCs/places/leaders"

@@ -1269,7 +1269,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
     def note(campaign: str, kind: Literal["note", "fact", "thread", "log", "asset", "section", "npc", "place"], text: str = "",
              subject: str | None = None, op: Literal["add", "close", "update", "remove"] = "add",
              ref: str | None = None, title: str | None = None, tags: list[str] | None = None, reason: str = "",
-             pronouns: str | None = None, verbosity: Verbosity | None = None) -> Any:
+             pronouns: str | None = None, source: str | None = None, verbosity: Verbosity | None = None) -> Any:
         """Structured narrative memory (prose goes to journal). npc / place: subject = name, text = who/what (created,
         or a fact added if it exists; pronouns='she/her'). fact: subject = an EXISTING PC, NPC, faction, place or asset
         (case-insensitive, fuzzy: 'marr' finds 'Old Marr'); unknown names are rejected, never created.
@@ -1277,7 +1277,8 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         section: titled markdown block. tags help hooks find it later.
         Example: mcp__blades__note(campaign='lantern_tide', kind='fact', subject='Old Marr', text='believes the crew leaves for Severos')
         Example: mcp__blades__note(campaign='lantern_tide', kind='thread', op='close', ref='t7', text='kept paying Marr, fed the lie')"""
-        return run(campaign, f"note:{kind}", lambda e: e.note(kind, text, subject, op, ref, title, tags or [], reason, pronouns),
+        return run(campaign, f"note:{kind}", lambda e: e.note(kind, text, subject, op, ref, title, tags or [], reason, pronouns,
+                                                          source=source),
                    locals(), exclude=[text] if text else None)
 
     @mcp.tool()
@@ -1532,7 +1533,9 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
                             sigma: float | None = None, line: str | None = None, approve: bool = False) -> str:
             """Give a character a voice (a draft with a preview sample; approve it to use it). One of: like = a built-in
             speaker to vary slightly ("Claribel Dervla"), mix = weighted speakers ("Damien Black:0.6,Ana Florence:0.4"),
-            spec = a voice spec JSON. fx = effects "pitch=-2,room=small"; gen = sampling "temperature=0.7,speed=0.95";
+            spec = a voice spec JSON. fx = avis effects "pitch_st=-2,room=small,filters=ghost" (also
+            eq=200:-3:1+3000:2, bass_db, treble_db, reverb=60:0.3, volume_db; filters radio|telephone|megaphone|ghost|
+            giant|uncanny joined by +; room none|small|medium|hall|cave); gen = sampling "temperature=0.7,speed=0.95";
             sigma = variation (0 = exactly the speaker); line = the sample sentence.
             Example: mcp__blades__character_voice(campaign='lantern_tide', name='Old Marr', like='Damien Black', fx='pitch=-2')"""
             r = _chr(campaign, _chars.set_voice, store, campaign, name, like=like, mix=mix, spec=spec, fx=fx, gen=gen,

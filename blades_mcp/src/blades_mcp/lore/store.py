@@ -20,12 +20,55 @@ from pathlib import Path
 
 # attributes that hold one value at a time: a newer fact supersedes an older one
 SINGLE = {"pronouns", "eyes", "hair", "build", "role", "faction", "hometown", "status", "leader", "safehouse",
-          "holder", "property", "date", "value", "location", "owner", "attire", "voice", "age", "district", "real_name"}
+          "holder", "property", "date", "value", "location", "owner", "attire", "voice", "age", "district", "real_name",
+          "portrait_extra"}
 ATTR_ALIASES = {"pronoun": "pronouns", "eye_color": "eyes", "eye colour": "eyes", "eye_colour": "eyes", "eye color": "eyes",
                 "leadership": "leader", "origin": "hometown", "from": "hometown", "alive": "status", "clock": "value",
                 "home": "location", "where": "location", "occupation": "role", "job": "role", "affiliation": "faction",
                 "family": "relation", "sibling": "relation", "appearance": "mark", "feature": "mark"}
 PCS = {"ash": "Ash", "ilaria": "Ilaria", "crew": "the crew"}
+# lore retype: friendly names -> stored entity types (link_state stores places as `location`)
+TYPE_ALIASES = {"person": "npc", "character": "npc", "people": "npc", "place": "location", "org": "faction",
+                "organization": "faction", "group": "faction", "thing": "item", "object": "item"}
+PRONOUN = re.compile(r"\b(?:he/him|she/her|they/them|it/its|[a-z]+/[a-z]+)\b", re.I)
+
+
+def pronoun_parts(raw: str | None) -> list[tuple[str, str]]:
+    """'Pell he/him; Sister Ines she/her' -> [('Pell', 'he/him'), ('Sister Ines', 'she/her')]; 'she/her' -> [('', 'she/her')]"""
+    out = []
+    parts = [p for p in re.split(r"\s*;\s*", (raw or "").strip()) if p.strip()]
+    for part in parts:
+        m = PRONOUN.search(part)
+        if not m:
+            continue
+        who = part[: m.start()].strip(" :,-")
+        out.append((who, part.strip() if not who and len(parts) == 1 else m.group(0)))
+    return out
+
+
+def pronoun_for(raw: str | None, names=()) -> str | None:
+    """The pronouns of one person in a blades pronoun string. 'she/her' -> 'she/her' (whoever asks);
+    'Pell he/him; Sister Ines she/her' -> 'she/her' for names ['Sister Ines'] or ['Ines'], None for a name not in it."""
+    parts = pronoun_parts(raw)
+    if len(parts) == 1 and not parts[0][0]:
+        return parts[0][1]
+    keys = {norm(n) for n in names if n}
+    named = [(w, p) for w, p in parts if w]
+    for who, p in named:  # exact name first, then a word overlap ('Ines' ~ 'Sister Ines', 'Old Marr' ~ 'Marr')
+        if norm(who) in keys:
+            return p
+    hits = set()
+    for who, p in named:
+        w = set(norm(who).split()) - TITLE_WORDS
+        for k in keys:
+            kw = set(k.split()) - TITLE_WORDS
+            if w and kw and (w <= kw or kw <= w):
+                hits.add(p)
+    return hits.pop() if len(hits) == 1 else None  # 'Pell + Sister Ines' names two people: no single answer
+
+
+TITLE_WORDS = {"the", "old", "sister", "brother", "master", "mistress", "mother", "father", "lady", "lord", "baron",
+               "captain", "lt", "lieutenant", "councilman", "inspector", "dr", "doctor", "saint", "young"}
 
 
 def norm(s: str) -> str:
@@ -84,7 +127,10 @@ class LoreStore:
     def _name_index(self):
         if getattr(self, "_index", None) is None:
             idx, firsts, lasts = {}, {}, {}
+            merged = {eid: self.canonical(eid) for eid, e in self.entities.items() if e.get("merged_into")}
             for eid, e in self.entities.items():
+                if eid in merged:  # its names live on as aliases of the entity it was merged into
+                    continue
                 names = [e["name"]] + e.get("aliases", [])
                 for n in names:
                     idx[norm(n)] = eid
@@ -98,6 +144,8 @@ class LoreStore:
                 for k, v in d.items():
                     if len(v) == 1 and k not in idx and len(k) > 2:
                         idx[k] = next(iter(v))
+            for eid, into in merged.items():
+                idx[eid] = into
             pc_ents = {str(e.get("blades_id"))[11:]: eid for eid, e in self.entities.items()
                        if str(e.get("blades_id") or "").startswith("characters.")}
             for pc in PCS:  # PC names never resolve to an NPC entity (a PC's own entity, if it has one, wins)
@@ -116,7 +164,105 @@ class LoreStore:
         if n2 in idx:
             return idx[n2]
         s = slug(name)
-        return s if s in self.entities else None
+        return self.canonical(s) if s in self.entities else None
+
+    # ---------- curation: merge / hide / retype / rename (each also appends a `lore_edit` event fact) ----------
+    def canonical(self, eid: str) -> str:
+        """The entity an id stands for now: follows `merged_into` (marr -> old_marr)."""
+        seen = set()
+        while eid in self.entities and self.entities[eid].get("merged_into") and eid not in seen:
+            seen.add(eid)
+            eid = self.entities[eid]["merged_into"]
+        return eid
+
+    def members(self, eid: str) -> set[str]:
+        """eid and every entity merged into it (directly or through a chain)."""
+        eid = self.canonical(eid)
+        return {eid} | {x for x, e in self.entities.items() if e.get("merged_into") and self.canonical(x) == eid}
+
+    def _need(self, eid: str) -> str:
+        if eid not in self.entities:
+            hit = self.resolve(eid)
+            if not hit or hit not in self.entities:
+                raise KeyError(f"no lore entity '{eid}'")
+            eid = hit
+        return eid
+
+    def _edit(self, eid: str, what: str, source: str = "") -> dict | None:
+        return self.add_fact(eid, "lore_edit", what, kind="event", origin="manual", source=source or "lore",
+                             dedupe=False)
+
+    def merge(self, src: str, dst: str, source: str = "") -> dict:
+        """src becomes an alias of dst: its name and aliases join dst's, its facts point at dst (each keeps
+        `merged_from`), src stays in entities.json with `merged_into` so old ids and assets still resolve."""
+        src, dst = self._need(src), self._need(dst)
+        src, dst = self.canonical(src), self.canonical(dst)
+        if src == dst:
+            raise ValueError(f"'{src}' is already '{dst}'")
+        es, ed = self.entities[src], self.entities[dst]
+        added = []
+        for n in [es.get("name")] + list(es.get("aliases") or []):
+            if n and n != ed.get("name") and n not in ed.setdefault("aliases", []):
+                ed["aliases"].append(n)
+                added.append(n)
+        if es.get("blades_id") and not ed.get("blades_id"):
+            ed["blades_id"] = es["blades_id"]
+        es["merged_into"] = dst
+        moved = 0
+        for f in self.facts:
+            if f.get("entity") == src:
+                f["merged_from"] = f.get("merged_from") or src
+                f["entity"] = dst
+                moved += 1
+            if f.get("obj") == src:
+                f["obj"] = dst
+        self._edit(dst, f"merged {src} ({es.get('name')}) into {dst}", source)
+        self._index = None
+        return {"from": src, "into": dst, "aliases_added": added, "facts_moved": moved}
+
+    def hide(self, eid: str, reason: str = "", source: str = "", hidden: bool = True) -> str:
+        """Hidden entities drop out of character lists and the dashboard; they still resolve (recall, lore who)."""
+        eid = self.canonical(self._need(eid))
+        e = self.entities[eid]
+        if hidden:
+            e["hidden"] = True
+            if reason:
+                e["hidden_reason"] = reason
+        else:
+            e.pop("hidden", None)
+            e.pop("hidden_reason", None)
+        self._edit(eid, ("hidden" + (f": {reason}" if reason else "")) if hidden else "unhidden", source)
+        return eid
+
+    def retype(self, eid: str, type_: str, source: str = "") -> tuple[str, str, str]:
+        eid = self.canonical(self._need(eid))
+        t = slug(type_)
+        t = TYPE_ALIASES.get(t, t)
+        if not t:
+            raise ValueError("retype needs a type (person, faction, place, spirit, ...)")
+        old = self.entities[eid].get("type") or ""
+        self.entities[eid]["type"] = t
+        self._edit(eid, f"retyped {old or '?'} -> {t}", source)
+        self._index = None
+        return eid, old, t
+
+    def rename(self, eid: str, name: str, source: str = "") -> tuple[str, str, str]:
+        """New display name; the id stays and the old name becomes an alias."""
+        eid = self.canonical(self._need(eid))
+        name = (name or "").strip()
+        if not name:
+            raise ValueError("rename needs a name")
+        e = self.entities[eid]
+        old = e.get("name") or eid
+        al = e.setdefault("aliases", [])
+        if old != name and old not in al:
+            al.append(old)
+        if name in al:
+            al.remove(name)
+        e["name"] = name
+        self._edit(eid, f"renamed {old} -> {name}", source)
+        self._index = None
+        return eid, old, name
 
     def find_mentions(self, text: str, limit: int = 30) -> list[str]:
         """entity ids named in free text, in order of first mention"""
@@ -166,6 +312,7 @@ class LoreStore:
                  source: str = "", origin: str = "manual", obj: str | None = None, quote: str = "",
                  retcon: bool = False, dedupe: bool = True) -> dict | None:
         attr = ATTR_ALIASES.get(attr.lower().strip(), attr.lower().strip().replace(" ", "_"))
+        entity = self.canonical(entity) if entity else entity  # a merged id writes to the entity it became
         if kind == "trait" and attr == "mark":
             kind = "mark"
         f = dict(id=self.next_id(), entity=entity, attr=attr, value=str(value).strip(), kind=kind, obj=obj,
@@ -190,7 +337,8 @@ class LoreStore:
         for (ent, attr), fs in groups.items():
             fs.sort(key=lambda f: (f.get("retcon", False) and 1 or 0, f.get("session") or 0, int(f["id"][1:]) if f["id"][1:].isdigit() else 0))
             # retcons always win; then later session wins
-            fs.sort(key=lambda f: (f.get("session") or 0) + (1000 if f.get("retcon") else 0) + (2000 if f.get("origin") == "blades" else 0))
+            fs.sort(key=lambda f: (f.get("session") or 0) + (1000 if f.get("retcon") else 0) + (2000 if f.get("origin") == "blades" else 0)
+                    + (4000 if attr == "pronouns" and f.get("origin") == "manual" else 0))  # `lore add X pronouns` wins
             top = fs[-1]
             for f in fs:
                 if f is top:

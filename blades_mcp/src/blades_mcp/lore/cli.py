@@ -7,7 +7,10 @@
   conflicts [--all]                         open contradictions for the GM to rule on
   scene "<who/where/what>" [--budget N]     size-capped dossier for a scene
   check "<draft>" [--llm]                   flag contradictions / unknown names in a draft reply
-  add <entity> <attr> <value...> [--kind K] [--session N] [--retcon]
+  add <entity> <attr> <value...> [--kind K] [--session N] [--retcon] [--source "<note>"]
+  merge <from> <into> [--source ..]          <from> becomes an alias of <into> (facts move, assets follow)
+  hide <entity> [--reason ..] | unhide <entity>   hidden: out of character lists (still resolves)
+  retype <entity> <person|faction|place|spirit|...>   rename <entity> "<display name>"  (the id stays)
   pending | accept <pid...|all> | reject <pid...|all>
   link <blades state.json>                  link lore entities to blades_mcp state (read-only)
   wiki <outdir>                             render a per-entity markdown wiki
@@ -90,10 +93,38 @@ def main(argv=None):
         out = check(st, " ".join(rest), llm=llm)
     elif cmd == "add":
         kind = _opt(rest, "--kind", "trait"); sess = _opt(rest, "--session", None, int); ret = _flag(rest, "--retcon")
+        source = _opt(rest, "--source", "manual")
+        if len(rest) < 3:
+            print("usage: add <entity> <attr> <value...> [--kind K] [--session N] [--retcon] [--source ..]"); return 2
         eid = st.resolve(rest[0]) or st.add_entity(rest[0])
-        f = st.add_fact(eid, rest[1], " ".join(rest[2:]), kind=kind, session=sess, retcon=ret, origin="manual", source="manual")
+        f = st.add_fact(eid, rest[1], " ".join(rest[2:]), kind=kind, session=sess, retcon=ret, origin="manual", source=source)
         st.save_entities(); st.recompute(); st.save_facts()
         out = f"added {f['id']}" if f else "already known"
+    elif cmd in ("merge", "hide", "unhide", "retype", "rename"):
+        source = _opt(rest, "--source", "")
+        reason = _opt(rest, "--reason", "")
+        need = {"merge": 2, "hide": 1, "unhide": 1, "retype": 2, "rename": 2}[cmd]
+        if len(rest) < need:
+            print(f"usage: {cmd} " + {"merge": "<from> <into>", "hide": "<entity> [--reason ..]", "unhide": "<entity>",
+                                      "retype": "<entity> <type>", "rename": '<entity> "<display name>"'}[cmd]); return 2
+        try:
+            if cmd == "merge":
+                r = st.merge(rest[0], rest[1], source)
+                out = (f"merged {r['from']} into {r['into']}: {r['facts_moved']} facts moved"
+                       + (f"; aliases added: {', '.join(r['aliases_added'])}" if r["aliases_added"] else ""))
+            elif cmd in ("hide", "unhide"):
+                eid = st.hide(rest[0], reason, source, hidden=cmd == "hide")
+                out = f"{cmd} {eid}" + (f" ({reason})" if reason and cmd == "hide" else "")
+                out = out.replace("hide ", "hidden ", 1) if cmd == "hide" else out.replace("unhide ", "unhidden ", 1)
+            elif cmd == "retype":
+                eid, old, new = st.retype(rest[0], rest[1], source)
+                out = f"retyped {eid}: {old or '?'} -> {new}"
+            else:
+                eid, old, new = st.rename(rest[0], " ".join(rest[1:]), source)
+                out = f"renamed {eid}: {old} -> {new} (the old name stays an alias)"
+        except (KeyError, ValueError) as e:
+            print(f"ERROR: {e.args[0] if e.args else e}"); return 1
+        st.save_entities(); st.recompute(); st.save_facts()
     elif cmd == "pending":
         p = st.pending()
         out = "\n".join(f"{x['pid']}: [{x['kind']}] {st.name(x['entity']) if x.get('entity') else ''} {x['value'][:160]}" for x in p) or "No pending facts."

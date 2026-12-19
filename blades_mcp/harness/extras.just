@@ -71,7 +71,14 @@ music *args:
 #   just character card "Lady Vanna Strell"        facts, identity prompt, assets, voice (any name / alias / id)
 #   just character list [q]                        PCs and NPCs with portrait / voice status
 #   just character portrait "<name>" [--n 4]       N candidates (drafts); the player picks: just character approve <aid>
-#   just character voice "<name>" --like "Damien Black" | --mix "a:0.6,b:0.4" | --spec f.json [--fx pitch=-2,room=small]
+#   just character voice "<name>" --like "Damien Black" | --mix "a:0.6,b:0.4" | --spec f.json
+#        [--fx pitch_st=-2,room=small,filters=ghost] [--gen temperature=0.7]   (fx keys = avis's: pitch_st eq bass_db
+#        treble_db filters room reverb volume_db)
 #   just character upload "<name>" <file> [--kind reference]      just character retire <aid>      just character sync
 character *args:
     @"{{extras_bin}}" character "$@"
+
+# the state alias map ('Old Marr' -> faction rival_smugglers): just alias list [q] | alias set "<alias>" <faction|npc|place>
+# <id> | alias drop "<alias>"   (logged; just undo reverts it). Lore curation: just lore merge|hide|unhide|retype|rename
+alias *args:
+    @"{{extras_bin}}" alias "$@"

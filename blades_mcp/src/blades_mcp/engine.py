@@ -122,12 +122,13 @@ def build_aliases(state: dict) -> dict[str, dict]:
     out: dict[str, dict] = {}
     facs = state.get("factions") or {}
     fac_names = {f["name"].lower() for f in facs.values()}
+    blocked = {str(a).lower() for a in state.get("alias_blocked") or []}  # `alias drop` keeps them out
     pcs = {c["name"].lower() for c in (state.get("characters") or {}).values()}
     pr = re.compile(r"\b(?:he/him|she/her|they/them|it/its)\b", re.I)
 
     def add(name: str, fid: str) -> None:
         name = name.strip(" :,-.;")
-        if len(name) < 3 or name.lower() in fac_names or name.lower() in pcs:
+        if len(name) < 3 or name.lower() in fac_names or name.lower() in pcs or name.lower() in blocked:
             return
         out.setdefault(name, {"kind": "faction", "id": fid})
     for fid, f in facs.items():
@@ -3120,9 +3121,52 @@ class Engine:
         self.event("pending_cancelled", reason, target=character, pending=dropped)
         return {"cancelled": dropped, "pending": pend}
 
+    # ================================================================== ALIASES
+    def set_alias(self, op: str, alias: str, kind: str | None = None, target: str | None = None,
+                  reason: str = "") -> dict:
+        """The state alias map {alias: {kind, id}} ('Old Marr' -> faction rival_smugglers). set: map an alias to an
+        existing faction / npc / place; drop: remove it and keep it out of the automatic alias builder."""
+        st = self.state
+        alias = (alias or "").strip()
+        if not alias:
+            raise RuleError("alias needs the alias text", rule="input")
+        aliases = st.setdefault("aliases", {})
+        key = next((a for a in aliases if a.lower() == alias.lower()), None)
+        blocked = st.setdefault("alias_blocked", [])
+        if op == "drop":
+            if key is None and alias.lower() in {b.lower() for b in blocked}:
+                raise RuleError(f"'{alias}' is not an alias (already dropped)", rule="input")
+            old = aliases.pop(key, None) if key is not None else None
+            if alias.lower() not in {b.lower() for b in blocked}:
+                blocked.append(key or alias)
+            self.event("alias", reason, op="drop", alias=key or alias, old=old)
+            self.announce(f"alias '{key or alias}' dropped" + (f" (was {old['kind']} {old['id']})" if old else ""))
+            return {"dropped": key or alias, "old": old}
+        if op != "set":
+            raise RuleError("alias op is set or drop", rule="input")
+        tables = {"faction": "factions", "npc": "npcs", "place": "places"}
+        if kind not in tables:
+            raise RuleError("alias set \"<alias>\" <faction|npc|place> <id or name>", rule="input")
+        tbl = st.get(tables[kind]) or {}
+        tid = target if target in tbl else None
+        if tid is None and target:
+            hit = self.resolve_entity(target, kinds=(kind,))
+            tid = hit[1] if hit else None
+        if tid is None:
+            raise RuleError(f"no {kind} '{target}' (have: {', '.join(sorted(tbl))})", rule="input")
+        old = aliases.pop(key, None) if key is not None else None
+        aliases[alias] = {"kind": kind, "id": tid}
+        st["alias_blocked"] = [b for b in blocked if b.lower() != alias.lower()]
+        if not st["alias_blocked"]:
+            st.pop("alias_blocked")
+        self.event("alias", reason, op="set", alias=alias, old=old, new=aliases[alias])
+        self.announce(f"alias '{alias}' -> {kind} {tid}" + (f" (was {old['kind']} {old['id']})" if old else ""))
+        return {"alias": alias, "kind": kind, "id": tid, "old": old}
+
     # ================================================================== NOTES
     def note(self, kind: str, text: str = "", subject: str | None = None, op: str = "add", ref: str | None = None,
-             title: str | None = None, tags: Sequence[str] = (), reason: str = "", pronouns: str | None = None) -> dict:
+             title: str | None = None, tags: Sequence[str] = (), reason: str = "", pronouns: str | None = None,
+             source: str | None = None) -> dict:
         kinds = ("note", "fact", "thread", "log", "asset", "section", "npc", "place")
         if kind not in kinds:
             raise RuleError(f"Note kind must be one of {kinds} (prose goes to the journal tool).", rule="input")
@@ -3191,8 +3235,10 @@ class Engine:
                     where = f"{'npcs' if k == 'npc' else 'places'}.{eid}"
                 subject = {"faction": lambda: st["factions"][eid]["name"], "asset": lambda: st["assets"][int(eid)]["name"],
                            "npc": lambda: st["npcs"][eid]["name"], "place": lambda: st["places"][eid]["name"]}[k]()
-            self.event("fact", reason, subject=subject, text=text, tags=tags)
-            return {"added": text, "to": where}
+            ev = self.event("fact", reason, subject=subject, text=text, tags=tags)
+            if source:  # where the fact comes from ('session 3 recap', 'player correction')
+                ev["source"] = source
+            return {"added": text, "to": where, **({"source": source} if source else {})}
         if kind == "thread":
             if op == "add":
                 n = len(st["threads"]) + 1

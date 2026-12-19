@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 from .engine import split_top
+from .errors import RuleError
 
 HELP = """blades - Blades in the Dark bookkeeping (campaign: -c NAME, $BLADES_CAMPAIGN, or the only one)
 Options are --name value (dashes = underscores); lists: a,b or repeat; dicts: k=v,k2=v2; flags: --push-with-special-armor
@@ -186,9 +187,13 @@ EXTRA_USAGE: dict[str, tuple[str, list[str]]] = {
 EXTRA_USAGE["character"] = (
     'character card|list|portrait|approve|retire|voice|upload|sync ...   card <name> | list [q] | portrait <name> [--n 4] '
     '[--extra ".."] | approve <aid> | retire <aid> | voice <name> --like "<speaker>" | --mix "a:0.6,b:0.4" | --spec f.json '
-    '[--fx pitch=-2,room=small] [--gen temperature=0.7] [--sigma 0.02] [--line ".."] [--approve] | '
+    '[--fx pitch_st=-2,room=small,filters=ghost (avis fx keys)] [--gen temperature=0.7] [--sigma 0.02] [--line ".."] [--approve] | '
     'upload <name> <file> [--kind reference] [--approve] | sync (record finished portrait jobs)',
     ['character card "Lady Vanna Strell"', 'character voice "Old Marr" --like "Damien Black" --fx pitch=-2,room=small'])
+EXTRA_USAGE["alias"] = (
+    'alias list [q] | alias set "<alias>" <faction|npc|place> <id or name> | alias drop "<alias>"   (the state alias '
+    'map; logged, undo works; a dropped alias stays out of the automatic alias builder) [--reason ..]',
+    ['alias drop "Baron Glass"', 'alias set "Marr" faction rival_smugglers'])
 MEDIA_CMDS = ("scene", "art", "music")
 CANON_CMDS = ("narr", "recall", "dossier", "retcon", "ledger", "check-draft", "ideate", "audit-session", "capture")
 
@@ -642,6 +647,8 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
             return canon_run(store.dir(name), [cmd] + rest, table_dir=store.root.parent)
         if cmd == "character":
             return run_character(rest, store, pick_campaign(store, campaign))
+        if cmd == "alias":
+            return run_alias(rest, store, pick_campaign(store, campaign))
         if cmd in EXTRA_USAGE:
             return run_extra(cmd, rest, store, campaign)
         if cmd == "lint":
@@ -753,10 +760,36 @@ def run_lore(rest: list[str], store, campaign: str | None) -> tuple[int, str]:
         return 0, json.dumps(stats, ensure_ascii=False)
     if rest[0] == "link" and len(rest) == 1:
         return 0, lc.link_state(st, store.state_path(name))
+    if rest[0] in ("merge", "hide", "unhide", "retype", "rename"):
+        rest = _lore_ensure(rest, store, name)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         code = lore_main(list(rest))
     return code or 0, buf.getvalue().rstrip()
+
+
+def _lore_ensure(rest: list[str], store, name: str) -> list[str]:
+    """Curation commands name characters the way the table does (a PC, a state NPC, a lore alias): resolve those to
+    entity ids, creating the lore entity of a state NPC on first use (`lore hide "Saint Ilvra"`)."""
+    from . import characters as C
+
+    args, i, pos_idx = list(rest), 1, []
+    while i < len(args):
+        if args[i] in ("--source", "--reason", "--dir"):
+            i += 2
+            continue
+        pos_idx.append(i)
+        i += 1
+    n = 2 if args[0] == "merge" else 1
+    try:
+        cast = C.Cast(store, name)
+        for j in pos_idx[:n]:
+            eid = cast.resolve(args[j])
+            if eid:
+                args[j] = cast.ensure(eid)
+    except Exception:  # noqa: BLE001 - leave the names to the lore store's own resolution and its error message
+        pass
+    return args
 
 
 def run_extra(cmd: str, rest: list[str], store, campaign: str | None) -> tuple[int, str]:
@@ -799,6 +832,35 @@ def run_media(cmd: str, pos: list[str], opts: dict, store, name: str) -> tuple[i
     if r.get("error"):
         return 1, "ERROR: " + r["error"]
     return 0, r["markdown"] + "".join(f"\nwarning: {r[k]}" for k in ("note", "cast_note") if r.get(k))
+
+
+def run_alias(rest: list[str], store, name: str) -> tuple[int, str]:
+    """blades alias list|set|drop: fix the state alias map (a state change: snapshot + log, so `undo` reverts it)."""
+    pos, opts = parse_options(rest)
+    op = pos[0] if pos else "list"
+    if op == "list":
+        st = store.load(name)
+        q = " ".join(pos[1:]).lower()
+        rows = [f"{a:<28} {r.get('kind')} {r.get('id')}" for a, r in sorted((st.get("aliases") or {}).items())
+                if not q or q in a.lower() or q in str(r.get("id"))]
+        blocked = st.get("alias_blocked") or []
+        return 0, "\n".join(rows or ["no aliases"]) + (f"\ndropped: {', '.join(blocked)}" if blocked and not q else "")
+    reason = str(opts.get("reason") or "")
+    if op == "set":
+        if len(pos) < 4:
+            raise CliError('alias set "<alias>" <faction|npc|place> <id or name>')
+        fn = lambda e: e.set_alias("set", pos[1], pos[2], " ".join(pos[3:]), reason)  # noqa: E731
+    elif op == "drop":
+        if len(pos) < 2:
+            raise CliError('alias drop "<alias>"')
+        fn = lambda e: e.set_alias("drop", " ".join(pos[1:]), reason=reason)  # noqa: E731
+    else:
+        raise CliError(f"unknown alias command '{op}'")
+    try:
+        r, _, eng = store.transact(name, f"alias:{op}", fn)
+    except RuleError as e:
+        return 1, f"ERROR: {e}"
+    return 0, "\n".join(eng.auto) or json.dumps(r, ensure_ascii=False)
 
 
 def run_character(rest: list[str], store, name: str) -> tuple[int, str]:

@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from .store import LoreStore, slug
+from .store import LoreStore, pronoun_for, pronoun_parts, slug
 
 
 def link(st: LoreStore, state_path: str) -> str:
@@ -31,7 +31,15 @@ def link(st: LoreStore, state_path: str) -> str:
             n_link += 1
         st.entities[eid]["blades_id"] = bid
         if e.get("pronouns"):
-            st.add_fact(eid, "pronouns", e["pronouns"], origin="blades", source=f"blades:{bid}", dedupe=False)
+            # 'Pell he/him; Sister Ines she/her' is per person: each part goes to the entity it names
+            ent = st.entities[eid]
+            own = pronoun_for(e["pronouns"], [raw, name, ent.get("name")] + list(ent.get("aliases") or []))
+            if own:
+                st.add_fact(eid, "pronouns", own, origin="blades", source=f"blades:{bid}", dedupe=False)
+            for who, p in pronoun_parts(e["pronouns"]):
+                person = st.resolve(who) if who else None
+                if person and person != eid and person in st.entities:
+                    st.add_fact(person, "pronouns", p, origin="blades", source=f"blades:{bid}", dedupe=False)
         if e.get("status") is not None:
             st.add_fact(eid, "standing", str(e["status"]), origin="blades", source=f"blades:{bid}", dedupe=False)
         if e.get("notes"):

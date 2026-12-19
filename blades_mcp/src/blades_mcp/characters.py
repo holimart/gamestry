@@ -36,12 +36,20 @@ from pathlib import Path
 from typing import Any
 
 from . import media as M
-from .lore.store import LoreStore, norm, slug
+from .lore.store import LoreStore, norm, pronoun_for, slug
 
 KINDS = ("portrait", "reference", "sheet", "voice", "voice_spec", "leitmotif")
 IMAGE_KINDS = ("portrait", "reference", "sheet")
 STATUSES = ("draft", "approved", "retired")
 APPEARANCE = ("age", "build", "hair", "eyes", "attire", "mark")
+ROSTER_TYPES = ("npc", "pc", "spirit")
+# marks an image model misreads: 'one eye' draws a cyclops; say what is missing and that the face is otherwise human
+MARK_FIX = [
+    (re.compile(r"^\s*(?:has |with |missing |lost )?(?:only )?one[- ]eyed?\s*$|^\s*(?:missing|lost) (?:an|one) eye\s*$", re.I),
+     "one eye lost (an empty, scarred eye socket on one side; a normal human face with two eye sockets)"),
+    (re.compile(r"^\s*(?:has |with |missing |lost )?(?:only )?one[- ](arm|hand|leg)(?:ed)?\s*$|^\s*(?:missing|lost) (?:an|one|a) (arm|hand|leg)\s*$", re.I),
+     None),
+]
 ASSETS = "lore/assets.jsonl"
 MAX_CAST_REFS = 3
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
@@ -135,14 +143,14 @@ class Cast:
             e = (self.state.get("npcs") or {})[nid]
             return self.lore.resolve(e.get("name") or nid) or slug(e.get("name") or nid)
         if slug(name) in self.lore.entities:
-            return slug(name)
+            return self.lore.canonical(slug(name))
         return None
 
     def ensure(self, eid: str) -> str:
         """Make sure the entity exists in lore (a PC or a state NPC gets one on first use)."""
         ents = self.lore.entities
         if eid in ents:
-            return eid
+            return self.lore.canonical(eid)
         for pid, ch in self.pcs().items():
             if self.pc_eid(pid) == eid:
                 full = self.pc_full_name(ch)
@@ -166,7 +174,16 @@ class Cast:
 
     # ---------------------------------------------------------------- facts / identity
     def _state_entry(self, eid: str) -> tuple[str, dict]:
-        """('pc'|'npc'|'faction'|'', state record) of an entity."""
+        """('pc'|'npc'|'faction'|'', state record) of an entity (else of an entity merged into it)."""
+        got = self._state_entry1(eid)
+        if not got[0]:
+            for m in sorted(self.lore.members(eid) - {eid}):
+                got = self._state_entry1(m)
+                if got[0]:
+                    break
+        return got
+
+    def _state_entry1(self, eid: str) -> tuple[str, dict]:
         bid = (self.lore.entities.get(eid) or {}).get("blades_id") or ""
         for pid, ch in self.pcs().items():
             if bid == f"characters.{pid}" or self.pc_eid(pid) == eid:
@@ -205,7 +222,7 @@ class Cast:
         f = self.facts(eid)
         kind, rec = self._state_entry(eid)
         bits = []
-        pron = f.get("pronouns") or rec.get("pronouns") or ""
+        pron = self.pronouns(eid, f, rec) or ""
         who = {"she/her": "a woman", "he/him": "a man", "they/them": "a person"}.get(pron.split(",")[0].strip(), "")
         role = f.get("role") or (rec.get("playbook") and f"{rec.get('heritage') or ''} {rec['playbook']}".strip()) or ""
         lead = ", ".join(x for x in (who, role) if x)
@@ -219,11 +236,30 @@ class Cast:
                 v = f"{v} {a}"
             elif a == "age" and re.fullmatch(r"\d+", v):
                 v = f"{v} years old"
+            elif a == "mark":
+                v = "; ".join(clarify_mark(m) for m in v.split("; "))
             bits.append(v)
         desc = rec.get("desc") or ""
         if desc and len(bits) < 3:
             bits.append(re.sub(r"\s*\((?:she|he|they)/\w+\)", "", desc)[:200])
+        if f.get("portrait_extra"):  # `lore add <id> portrait_extra "an eyepatch over the missing eye"`
+            bits.append(f["portrait_extra"])
         return ", ".join(b for b in bits if b)
+
+    def pronouns(self, eid: str, f: dict | None = None, rec: dict | None = None) -> str | None:
+        """The entity's own pronouns: its lore fact, else its part of the state's pronoun string
+        ('Pell he/him; Sister Ines she/her' -> she/her for Ines, 'Darmot he/him' -> he/him for Darmot)."""
+        f = self.facts(eid) if f is None else f
+        if rec is None:
+            rec = self._state_entry(eid)[1]
+        e = self.lore.entities.get(eid) or {}
+        names = [self.name_of(eid), e.get("name"), rec.get("name"), re.sub(r"\s*\(.*?\)", "", rec.get("name") or ""),
+                 *(e.get("aliases") or [])]
+        for raw in (f.get("pronouns"), rec.get("pronouns")):
+            p = pronoun_for(raw, names)
+            if p:
+                return p
+        return None
 
     # ---------------------------------------------------------------- assets
     def asset_rows(self) -> list[dict]:
@@ -237,7 +273,10 @@ class Cast:
             if aid:
                 merged[aid] = {**merged.get(aid, {}), **r, "_order": i}
         out = sorted(merged.values(), key=lambda r: r["_order"])
-        return [r for r in out if eid is None or r.get("entity") == eid]
+        if eid is None:
+            return out
+        group = self.lore.members(eid)  # assets of an entity merged into this one are its assets now
+        return [r for r in out if r.get("entity") in group]
 
     def asset(self, aid: str) -> dict:
         for r in self.assets():
@@ -298,15 +337,20 @@ class Cast:
     def voice_map(self) -> dict[str, str]:
         """entity id -> preset id of every character with an approved (current) voice."""
         out = {}
-        for eid in sorted({r["entity"] for r in self.assets() if r.get("kind") == "voice" and r.get("entity")}):
+        canon = self.lore.canonical
+        for eid in sorted({canon(r["entity"]) for r in self.assets() if r.get("kind") == "voice" and r.get("entity")}):
             cur = self.current(eid, "voice")
             if cur:
-                out[eid] = (cur.get("params") or {}).get("preset") or eid
+                preset = (cur.get("params") or {}).get("preset") or cur.get("entity") or eid
+                out[eid] = preset
+                for m in sorted(self.lore.members(eid) - {eid}):  # an old [[voice:<merged id>]] tag still speaks
+                    out[m] = preset
         return out
 
     # ---------------------------------------------------------------- views
     def entry(self, eid: str) -> dict:
         """One character for lists: id, name, type, pronouns, short desc, portrait + voice availability."""
+        eid = self.lore.canonical(eid)
         e = self.lore.entities.get(eid) or {}
         kind, rec = self._state_entry(eid)
         f = self.facts(eid)
@@ -320,28 +364,31 @@ class Cast:
         if kind == "pc":
             aliases += [x for x in (rec.get("name"), rec.get("alias")) if x and x not in aliases and x != self.name_of(eid)]
         return {"id": eid, "name": self.name_of(eid), "type": "pc" if kind == "pc" else (e.get("type") or kind or "npc"),
-                "aliases": aliases, "pronouns": f.get("pronouns") or rec.get("pronouns"),
+                "aliases": aliases, "pronouns": self.pronouns(eid, f, rec), "hidden": bool(e.get("hidden")),
                 "desc": rec.get("desc") or rec.get("notes") or f.get("role") or (rec.get("playbook") or ""),
                 "portrait": _url(portrait.get("file")) if portrait and portrait.get("file") else None,
                 "portrait_status": portrait.get("status") if portrait else None,
                 "voice": bool(voice), "assets": len(assets)}
 
-    def roster(self, q: str = "") -> list[dict]:
+    def roster(self, q: str = "", include_hidden: bool = False) -> list[dict]:
         """PCs, then NPCs (state + lore entities of type npc/pc), then factions that have assets."""
         ids: list[str] = [self.pc_eid(p) for p in self.pcs()]
         for nid, e in (self.state.get("npcs") or {}).items():
             ids.append(self.lore.resolve(e.get("name") or nid) or slug(e.get("name") or nid))
         for eid, e in sorted(self.lore.entities.items(), key=lambda x: x[1].get("name") or x[0]):
-            if e.get("type") in ("npc", "pc"):
+            if e.get("type") in ROSTER_TYPES:
                 ids.append(eid)
         have = {r.get("entity") for r in self.asset_rows()}
         ids += sorted(e for e in have if e)
         seen, out = set(), []
         qn = norm(q) if q else ""
         for eid in ids:
+            eid = self.lore.canonical(eid)  # merged ids show as the entity they became
             if eid in seen:
                 continue
             seen.add(eid)
+            if (self.lore.entities.get(eid) or {}).get("hidden") and not include_hidden:
+                continue
             row = self.entry(eid)
             if qn and qn not in norm(" ".join([row["name"], eid, row["desc"] or ""] + row["aliases"])):
                 continue
@@ -350,6 +397,7 @@ class Cast:
 
     def card(self, eid: str) -> dict:
         """Everything about one character: facts, identity prompt, assets (current first), voice, scene media."""
+        eid = self.lore.canonical(eid)
         base = self.entry(eid)
         kind, rec = self._state_entry(eid)
         facts = self.facts(eid)
@@ -362,14 +410,27 @@ class Cast:
         current = {k: v["aid"] for k, v in current.items() if v}
         voice = self.current(eid, "voice")
         scene_media = []
+        group = self.lore.members(eid)
         for ref, m in M.read_index(self.media).items():
-            if eid in (m.get("cast") or []) and m.get("status") == "ready" and m.get("file"):
+            if group & set(m.get("cast") or []) and m.get("status") == "ready" and m.get("file"):
                 scene_media.append({"ref": ref, "kind": m.get("kind"), "caption": m.get("caption"),
                                     "url": _url(m["file"])})
         return {**base, "facts": facts, "identity": self.identity(eid), "voice_desc": facts.get("voice"),
                 "playbook": rec.get("playbook") if kind == "pc" else None, "assets": assets, "current": current,
                 "voice_preset": ((voice.get("params") or {}).get("preset") or eid) if voice else None,
                 "scene_media": scene_media}
+
+
+def clarify_mark(mark: str) -> str:
+    """A mark fact as an image prompt reads it unambiguously ('one eye' -> one eye lost, a normal two-eyed face)."""
+    for rx, fixed in MARK_FIX:
+        m = rx.match(mark or "")
+        if m:
+            if fixed:
+                return fixed
+            limb = next(g for g in m.groups() if g)
+            return f"missing one {limb.lower()} (an amputee; the other {limb.lower()} normal)"
+    return mark
 
 
 def _sha(p: Path) -> str | None:
@@ -384,7 +445,8 @@ def _url(rel: str) -> str:
 
 
 def render_card(c: dict) -> str:
-    lines = [f"{c['name']} ({c['type']}, id {c['id']})" + (f" · {c['pronouns']}" if c.get("pronouns") else "")]
+    lines = [f"{c['name']} ({c['type']}, id {c['id']})" + (f" · {c['pronouns']}" if c.get("pronouns") else "")
+             + (" · hidden" if c.get("hidden") else "")]
     if c.get("aliases"):
         lines.append("aka: " + ", ".join(c["aliases"]))
     if c.get("desc"):
@@ -514,30 +576,110 @@ def upload(store, campaign: str, name: str, file: str, kind: str = "reference", 
 
 
 # ====================================================================== voices
-FX_KEYS = {"pitch": "pitch_st", "pitch_st": "pitch_st", "room": "room", "tempo": "tempo", "speed": "tempo",
-           "eq": "eq", "chorus": "chorus", "vibrato": "vibrato", "gain": "gain"}
+# avis voice effects (avis/voices.py fx_chain, contract C5): exactly these keys, validated here with avis's ranges so
+# a bad knob fails at the table, not at compile time. CLI: --fx pitch_st=-2,room=small,filters=ghost+radio,
+# eq=200:-3:1+3000:2 (bands f:g[:q]), bass_db=3, treble_db=-2, reverb=60:0.3 (delay_ms:decay), volume_db=-1.
+FX_KEYS = {"pitch_st": "pitch_st", "pitch": "pitch_st", "eq": "eq", "bass_db": "bass_db", "bass": "bass_db",
+           "treble_db": "treble_db", "treble": "treble_db", "filters": "filters", "filter": "filters", "room": "room",
+           "reverb": "reverb", "volume_db": "volume_db", "volume": "volume_db"}
+FX_FILTERS = ("radio", "telephone", "megaphone", "ghost", "giant", "uncanny")
+FX_ROOMS = ("none", "small", "medium", "hall", "cave")
+FX_RANGES = {"pitch_st": (-12, 12), "bass_db": (-24, 24), "treble_db": (-24, 24), "volume_db": (-30, 20)}
 GEN_KEYS = {"temperature": "temperature", "temp": "temperature", "top_k": "top_k", "topk": "top_k", "top_p": "top_p",
             "topp": "top_p", "repetition_penalty": "repetition_penalty", "rep": "repetition_penalty",
             "length_penalty": "length_penalty", "speed": "speed"}
+GEN_RANGES = {"temperature": (0.05, 2.0), "top_k": (1, 1000), "top_p": (0.01, 1.0), "repetition_penalty": (0.5, 50.0),
+              "length_penalty": (0.1, 10.0), "speed": (0.5, 2.0)}
 
 
-def _kv(text: str | dict | None, keys: dict) -> dict:
+def _num(v: Any, lo: float, hi: float, what: str) -> float:
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        raise CharacterError(f"{what} must be a number (got {v!r})") from None
+    if not (lo <= x <= hi) or x != x:
+        raise CharacterError(f"{what} must be in {lo:g}..{hi:g} (got {v})")
+    return int(x) if x == int(x) and not isinstance(v, float) and "." not in str(v) else x
+
+
+def _items(text: str | dict | None) -> list[tuple[str, Any]]:
     if not text:
-        return {}
+        return []
     if isinstance(text, dict):
-        items = text.items()
-    else:
-        items = [p.split("=", 1) for p in str(text).split(",") if "=" in p]
-    out = {}
-    for k, v in items:
+        return list(text.items())
+    out = []
+    for p in str(text).split(","):
+        if not p.strip():
+            continue
+        if "=" not in p:
+            raise CharacterError(f"bad knob '{p.strip()}' (use key=value)")
+        k, v = p.split("=", 1)
+        out.append((k, v.strip()))
+    return out
+
+
+def parse_fx(text: str | dict | None) -> dict:
+    """--fx text (or a spec's fx object) -> an avis fx object, validated like avis/voices.py fx_chain."""
+    out: dict[str, Any] = {}
+    for k, v in _items(text):
         k = str(k).strip().lower()
-        if k not in keys:
-            raise CharacterError(f"unknown knob '{k}' (known: {', '.join(sorted(set(keys)))})")
-        v = str(v).strip() if not isinstance(v, (int, float)) else v
-        try:
-            out[keys[k]] = int(v) if re.fullmatch(r"-?\d+", str(v)) else float(v)
-        except ValueError:
-            out[keys[k]] = v
+        if k not in FX_KEYS:
+            raise CharacterError(f"unknown knob '{k}' for fx (avis fx: pitch_st, eq, bass_db, treble_db, filters, room, "
+                                 "reverb, volume_db)")
+        key = FX_KEYS[k]
+        if key in FX_RANGES:
+            out[key] = _num(v, *FX_RANGES[key], f"fx.{key}")
+        elif key == "room":
+            r = str(v).strip().lower()
+            if r not in FX_ROOMS:
+                raise CharacterError(f"fx.room must be one of {', '.join(FX_ROOMS)} (got {v})")
+            out["room"] = r
+        elif key == "filters":
+            names = v if isinstance(v, list) else [x for x in re.split(r"[+|/ ]+", str(v).strip().lower()) if x]
+            bad = [n for n in names if n not in FX_FILTERS]
+            if bad or not names:
+                raise CharacterError(f"unknown fx filter {', '.join(map(str, bad)) or '(none)'} "
+                                     f"(have: {', '.join(FX_FILTERS)})")
+            out["filters"] = list(dict.fromkeys(out.get("filters", []) + list(names)))
+        elif key == "eq":
+            bands = v if isinstance(v, list) else [b for b in re.split(r"[+|]", str(v)) if b.strip()]
+            parsed = []
+            for b in bands:
+                if isinstance(b, dict):
+                    f, g, q = b.get("f"), b.get("g", 0), b.get("q", 1.0)
+                else:
+                    bits = [x for x in str(b).split(":")]
+                    if len(bits) not in (2, 3):
+                        raise CharacterError(f"fx.eq band '{b}' must be f:g or f:g:q (e.g. eq=200:-3:1+3000:2)")
+                    f, g, q = bits[0], bits[1], bits[2] if len(bits) == 3 else 1.0
+                parsed.append({"f": _num(f, 20, 20000, "fx.eq.f"), "g": _num(g, -24, 24, "fx.eq.g"),
+                               "q": _num(q, 0.1, 20, "fx.eq.q")})
+            if not parsed or len(parsed) > 10:
+                raise CharacterError("fx.eq takes 1..10 bands")
+            out["eq"] = parsed
+        elif key == "reverb":
+            if isinstance(v, dict):
+                d, dk = v.get("delay_ms", 60), v.get("decay", 0.3)
+            else:
+                bits = str(v).split(":")
+                if len(bits) != 2:
+                    raise CharacterError("fx.reverb is delay_ms:decay (e.g. reverb=60:0.3)")
+                d, dk = bits
+            out["reverb"] = {"delay_ms": _num(d, 1, 1000, "fx.reverb.delay_ms"),
+                             "decay": _num(dk, 0.01, 0.9, "fx.reverb.decay")}
+    return out
+
+
+def parse_gen(text: str | dict | None) -> dict:
+    """--gen text (or a spec's gen object) -> XTTS sampling defaults, validated like avis/voices.py GEN."""
+    out: dict[str, Any] = {}
+    for k, v in _items(text):
+        k = str(k).strip().lower()
+        if k not in GEN_KEYS:
+            raise CharacterError(f"unknown knob '{k}' for gen (known: {', '.join(GEN_RANGES)})")
+        key = GEN_KEYS[k]
+        x = _num(v, *GEN_RANGES[key], f"gen.{key}")
+        out[key] = int(x) if key == "top_k" else float(x)
     return out
 
 
@@ -588,8 +730,8 @@ def build_spec(eid: str, like: str | None = None, mix: str | None = None, spec: 
             out["noise"] = {"sigma": float(sigma), "seed": zlib.crc32(eid.encode()) % 10000}
     if not (out.get("refs") or (out.get("timbre_refs") and out.get("delivery_refs"))):
         raise CharacterError("a voice spec needs refs (or timbre_refs + delivery_refs)")
-    out["fx"] = {**(out.get("fx") or {}), **_kv(fx, FX_KEYS)}
-    out["gen"] = {**(out.get("gen") or {}), **_kv(gen, GEN_KEYS)}
+    out["fx"] = {**parse_fx(out.get("fx")), **parse_fx(fx)}
+    out["gen"] = {**parse_gen(out.get("gen")), **parse_gen(gen)}
     for k in ("fx", "gen"):
         if not out[k]:
             out.pop(k)
