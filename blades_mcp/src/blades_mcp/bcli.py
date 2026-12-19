@@ -645,6 +645,10 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
 
             name = pick_campaign(store, campaign)
             return canon_run(store.dir(name), [cmd] + rest, table_dir=store.root.parent)
+        if cmd == "history":  # carry the story into a new voice-table chat (apphistory.py)
+            from .apphistory import run as history_run
+
+            return history_run(rest, store, pick_campaign(store, campaign))
         if cmd == "character":
             return run_character(rest, store, pick_campaign(store, campaign))
         if cmd == "alias":

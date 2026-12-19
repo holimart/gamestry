@@ -165,6 +165,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "ADVISORY_SERVICE_TOKEN": svc_tok,
         "ADVISORY_SERVICE_EMAIL": dev_email,
         "UI_VIEW": "book",
+        "ADVISORY_SESSION_IMPORT": "1",  # `just app-history import` seeds a conversation with the story so far (C6)
         "ADVISORY_MODEL": env0.get("VOICE_TABLE_MODEL", DEFAULT_MODEL),
         "OPENCODE_BIN": oc,
     }
