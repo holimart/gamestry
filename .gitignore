@@ -51,3 +51,7 @@ canonlab/runs/*/campaigns/
 
 # voice table runtime: advisory data dir (DB, opencode home), game-service state, logs (outside table/)
 /.voice/
+/.backups/
+**/gamestry.db
+**/gamestry.db-wal
+**/gamestry.db-shm
