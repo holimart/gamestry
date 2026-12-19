@@ -258,6 +258,12 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "ADVISORY_MODEL": env0.get("VOICE_TABLE_MODEL", DEFAULT_MODEL),
         "NARRATOR_MODEL": env0.get("VOICE_TABLE_NARRATOR_MODEL", NARRATOR_MODEL),
         "NARRATOR_FALLBACK_MODEL": env0.get("VOICE_TABLE_NARRATOR_FALLBACK_MODEL", NARRATOR_FALLBACK_MODEL),
+        # read the GM text aloud exactly as printed (paragraph by paragraph), never an LLM summary of it
+        "NARRATOR_FINAL": env0.get("VOICE_TABLE_NARRATOR_FINAL", "chunked_full"),
+        "NARRATOR_LEVEL": "final_only", "NARRATOR_THINKING": "off", "NARRATOR_TOOLS": "off",
+        # the table talks freely: speech is collected as a draft and sent only on "Send now"; talk while the GM works queues
+        "FLOW_SEND_MODE": env0.get("VOICE_TABLE_SEND_MODE", "manual"), "FLOW_INTERRUPT": "queue",
+        "UI_VOICE_MODES": "onoff",  # speech Off / On only: the advisory mode presets would override the settings above
         "OPENCODE_BIN": oc,
     }
     if deploy:
