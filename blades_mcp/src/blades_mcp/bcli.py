@@ -41,7 +41,7 @@ SCORE   score start "<name>" --target "<who>" --tier 2 [--plan stealth] [--detai
         score position <risky> [<effect>]     score abort
         score payoff <coin> [--heat quiet|standard|loud|chaos] [--loot "ledgers,Corve's slip"] [--retire-clocks]
 HARM    harm <pc> <level> "<desc>" [--resist prowess|special]       harm clear <pc> ["<desc>"]
-CLOCKS  clock tick "<clock>" [n]    clock create "<name>" <size> [--owner ..]    clock freeze|unfreeze|complete|remove "<clock>"
+CLOCKS  clock create "<name>" <size> --scope scene|score|session|long [--links t3,<clock>]   clock tick|archive|restore "<clock>" [n]   clock list [--archived]   scene end ["<summary>"]
 DOWN    downtime start [--with-entanglement]    downtime entanglement    downtime end
         downtime <pc> <indulge|train|recover|acquire_asset|long_term_project|reduce_heat> [--track insight] [--clock ..]
              [--bonus 1 --reason "Roslyn helps"] [--coin 1]   downtime <pc> action "<custom>"   (aliases: vice, heal, project)
@@ -120,8 +120,11 @@ USAGE: dict[str, tuple[str, list[str]]] = {
                'score payoff 4 --heat quiet --loot "three ledgers"']),
     "harm": ("harm <pc> <level> <desc...> [--resist attr|special] | harm clear <pc> [desc]",
              ['harm ash 2 "knife in the ribs" --resist special', 'harm clear ash "knife in the ribs"']),
-    "clock": ("clock <tick|create|freeze|unfreeze|complete|remove> <clock> [n|size|reason]",
-              ['clock tick "Ledger House falls" 2', 'clock create "Watch closes in" 6 --owner bluecoats']),
+    "clock": ("clock <tick|create|freeze|unfreeze|complete|update|archive|restore|remove> <clock> [n|size|reason] "
+              "[--scope scene|score|session|long] [--links tN,<clock>] [--on-link-complete remind|archive] | "
+              "clock list [--archived]",
+              ['clock tick "Ledger House falls" 2',
+               'clock create "Watch closes in" 6 --scope long --owner bluecoats --links t4']),
     "downtime": ("downtime start|entanglement|end | downtime <pc> <activity> [--track ..|--clock ..|--action ..] | downtime batch '<json list>'",
                  ["downtime ash indulge", "downtime batch '[{\"character\":\"ash\",\"activity\":\"train\",\"track\":\"prowess\"}]'"]),
     "advance": ("advance session_end [--xp pc=track:N ...] [--crew-xp N] [--force] | advance choose <pc> <choice> | "
@@ -175,7 +178,8 @@ EXTRA_USAGE: dict[str, tuple[str, list[str]]] = {
     "capture": ("capture [--days 3] [--dry-run] [--file session.jsonl]   (sweep sessions that played this table)",
                 ["capture --dry-run", "capture --days 7"]),
     # voice table: scene art and music (avis jobs; placeholders that fill in on the voice table's book page)
-    "scene": ('scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"] [--cast id1,id2]   (logs the '
+    "scene": ('scene end ["<summary>"]   (the scene is over: scene and completed clocks are archived) | '
+              'scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"] [--cast id1,id2]   (logs the '
               "scene; prints the placeholder markdown; up to 3 cast keep their approved faces)",
               ['scene start "The Drowned Chapel" --art "flooded chapel, green lamplight" --music "slow dripping dread"',
                'scene start "Dawn at the docks" --music "grey gulls, low brass"']),
@@ -459,8 +463,16 @@ def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
         if isinstance(args.get("description"), list):
             args["description"] = " ".join(args["description"])
         return "harm", args
+    if cmd == "scene":  # scene end ["<summary>"] (scene start is a media command)
+        args["op"] = "scene_end"
+        if len(pos) > 1:
+            args["clock"] = " ".join(pos[1:])
+        return "clock", args
     if cmd == "clock":
         op = pos[0] if pos else ""
+        if op == "list":
+            _assign(["op"], pos, args)
+            return "clock", args
         third = {"tick": "n", "create": "size"}.get(op, "*reason")
         _assign(["op", "clock", third], pos, args)
         if isinstance(args.get("reason"), list):
@@ -649,7 +661,7 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
             return run_character(rest, store, pick_campaign(store, campaign))
         if cmd == "alias":
             return run_alias(rest, store, pick_campaign(store, campaign))
-        if cmd in EXTRA_USAGE:
+        if cmd in EXTRA_USAGE and not (cmd == "scene" and rest[:1] == ["end"]):
             return run_extra(cmd, rest, store, campaign)
         if cmd == "lint":
             from .lint import lint_campaign
@@ -817,7 +829,7 @@ def run_media(cmd: str, pos: list[str], opts: dict, store, name: str) -> tuple[i
 
     if cmd == "scene":
         if not pos or pos[0] != "start" or len(pos) < 2:
-            raise CliError('scene start "<title>" [--art ..] [--music ..]')
+            raise CliError('scene start "<title>" [--art ..] [--music ..]  | scene end ["<summary>"]')
         r = media.open_scene(store, name, " ".join(pos[1:]), opts.get("art"), opts.get("music"), cast=opts.get("cast"))
         if r.get("error"):
             return 1, "ERROR: " + r["error"]

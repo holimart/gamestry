@@ -249,6 +249,7 @@ def test_zero_stress_flashback_position_warns(eng):
 def test_payoff_rep_warning_hints_loot_and_clocks(eng):
     eng.start_score("job", target="Ledger House", target_tier=2, manual=[4, 4])
     eng.create_clock("Muscle arrives", 4)
+    del eng.state["clocks"]["muscle_arrives"]["scope"]  # a clock from before scopes: still nagged about at payoff
     r = eng.payoff(4, "quiet", rep=2, loot=["three ledgers", "Corve's slip"], entanglement=False)
     assert any("rep 2 differs" in w and "= 3" in w for w in eng.warnings)
     assert {"above_station", "reputation"} <= set(eng.state["session"]["crew_xp_hints"])

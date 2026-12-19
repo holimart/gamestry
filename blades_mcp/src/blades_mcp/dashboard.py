@@ -105,7 +105,14 @@ def event_line(e: dict, chars: dict) -> str | None:
     if t == "clock_tick":
         return f"◔ Clock {str(e.get('clock')).replace('_', ' ')} +{e.get('delta')} → {e.get('filled')} ({r})"
     if t == "clock_created":
-        return f"○ New clock {str(e.get('clock')).replace('_', ' ')} 0/{e.get('size')}"
+        return (f"○ New clock {str(e.get('clock')).replace('_', ' ')} {e.get('filled') or 0}/{e.get('size')}"
+                + (f" ({e['scope']})" if e.get("scope") else ""))
+    if t == "clock_archived":
+        return f"▣ Clock {str(e.get('clock')).replace('_', ' ')} archived ({e.get('why') or r})"
+    if t == "clock_restored":
+        return f"◔ Clock {str(e.get('clock')).replace('_', ' ')} restored"
+    if t == "scene_end":
+        return "— Scene ends" + (f": {e.get('summary')}" if e.get("summary") else "")
     if t == "payoff":
         return f"\U0001F4B0 Payoff: +{e.get('coin')} coin, +{e.get('rep')} rep, heat {e.get('heat')} — {r}"
     if t == "xp":
@@ -141,6 +148,27 @@ def _text(src: str | Path | None) -> str | None:
         t = read_path(src)
         return t.encode("utf-8", "replace").decode("utf-8") if t is not None else None
     return src
+
+
+def _clocks(st: dict) -> dict:
+    """Active clocks (with scope + readable link chips) and the finished ones: completed live + archived (newest
+    first). Clocks made before scopes existed count as long."""
+    live = st.get("clocks") or {}
+    arch = st.get("archived_clocks") or {}
+    threads = {t["id"]: t for t in st.get("threads", [])}
+
+    def chip(lid: str) -> str:
+        if lid in threads:
+            return f"{lid}: {threads[lid].get('text', '')[:40]}"
+        c = live.get(lid) or arch.get(lid)
+        return c["name"] if c else lid
+
+    def row(c: dict, why: str | None = None) -> dict:
+        return {**c, "scope": c.get("scope") or "long", "link_names": [chip(x) for x in c.get("links") or []],
+                **({"why": why} if why else {})}
+    done = [row(c, "completed") for c in live.values() if c.get("completed")]
+    done += [row(c, (c.get("archived") or {}).get("why")) for c in reversed(list(arch.values()))]
+    return {"clocks": [row(c) for c in live.values() if not c.get("completed")], "clocks_done": done[:30]}
 
 
 def events(text: str | Path | None, chars: dict, n: int = FEED_N) -> list[dict]:
@@ -263,7 +291,7 @@ def snapshot(store: CampaignStore, name: str) -> dict:
         "downtime": ({"entanglement_pending": dt.get("entanglement_pending")} if dt else None),
         "pcs": [_pc(ch, eng, sc, dt) for ch in chars.values()],
         "crew": crew,
-        "clocks": [c for c in (st.get("clocks") or {}).values()],
+        **_clocks(st),
         "waiting": waiting,
         "events": events(store.space(name).read_text("log.jsonl", errors="replace"), chars),
         "story": story(store.space(name).read_text("transcript.md", errors="replace")),
@@ -587,7 +615,9 @@ font:11px system-ui;padding:0 3px;vertical-align:middle}.boxes span.on{backgroun
 .feed .warn{color:var(--warn);font-size:12px;margin-left:1rem}
 .flash{animation:fl 2.2s ease-out}@keyframes fl{0%{background:#c9a24a55}100%{background:transparent}}
 .clocks{display:flex;flex-wrap:wrap;gap:.6rem}.clock{width:96px;text-align:center;font:11px system-ui}
-.clock.frozen svg{opacity:.45}.clock.done .nm{color:var(--ok)}.clock .nm{display:block;margin-top:2px}
+.clock.frozen{opacity:.5}.clock.done .nm{color:var(--ok)}.clock .nm{display:block;margin-top:2px}
+.clockgrp h3{font:11px system-ui;color:var(--dim);margin:.4rem 0 .2rem;text-transform:uppercase;letter-spacing:.05em}
+details.done summary{cursor:pointer;font:12px system-ui;color:var(--dim);margin-top:.5rem}
 .story article{margin-bottom:.6rem}.story h4{margin:0;color:var(--brass);font-size:.9rem}.story .dice{font:12px system-ui;color:var(--ghost)}
 .story p{margin:.25rem 0}
 .wait{margin-bottom:.5rem}.wait b{color:var(--warn)}.wait ul{margin:.2rem 0 0;padding-left:1.1rem;font:12px system-ui}
@@ -619,7 +649,7 @@ justify-content:center;border:1px dashed var(--line);color:var(--dim);font:12px 
 <section id="waiting" class="wide"><h2>Waiting on the player</h2><div id="waitbody"></div></section>
 <div id="pcs" style="display:contents"></div>
 <section><h2>Crew</h2><div id="crewbody"></div></section>
-<section><h2>Clocks</h2><div id="clocks" class="clocks"></div></section>
+<section><h2>Clocks</h2><div id="clocks"></div></section>
 <section class="wide"><h2>Events</h2><ul id="feed" class="feed"></ul></section>
 <section class="wide story"><h2>Story</h2><div id="story"></div></section>
 <section><h2>Reminders &amp; hooks</h2><ul id="rem" class="plain"></ul></section>
@@ -680,7 +710,11 @@ function render(d){
   <div class="small">upkeep: ${(c.upkeep||[]).map(u=>`${esc(u.to)} ${u.coin}/${esc(u.per)}${u.owed?` <span class="err">owed ${u.owed}</span>`:""}${u.paid_manually?" (paid by hand)":""}`).join("; ")||"none"}</div>
   <div>${(c.upgrades||[]).map(u=>`<span class="chip">${esc(u)}</span>`).join("")}${(c.cohorts||[]).map(u=>`<span class="chip ready">${esc(u.name||u.type||u)}</span>`).join("")}</div>
   <div class="small">${(c.abilities||[]).map(esc).join(", ")}${d.assets.length?" · assets: "+d.assets.map(esc).join(", "):""}</div>`;
- $("clocks").innerHTML=d.clocks.map(k=>`<div class="clock ${k.frozen?"frozen":""} ${k.completed?"done":""}" title="${esc((k.on_complete||"")+(k.frozen_reason?" — frozen: "+k.frozen_reason:""))}">${pie(k)}<span class="nm">${esc(k.name)} ${k.filled}/${k.size}${k.frozen?" ❄":""}${k.completed?" ✓":""}</span>${(k.links||[]).length?`<span class="small">↔ ${k.links.map(esc).join(", ")}</span>`:""}</div>`).join("")||'<span class="small">no clocks</span>';
+ {const ck=k=>`<div class="clock ${k.frozen?"frozen":""} ${k.completed?"done":""}" title="${esc((k.on_complete||"")+(k.frozen_reason?" — frozen: "+k.frozen_reason:"")+(k.why?" — "+k.why:""))}">${pie(k)}<span class="nm">${esc(k.name)} ${k.filled}/${k.size}${k.frozen?" ❄":""}${k.completed?" ✓":""}</span>${(k.link_names||[]).map(l=>`<span class="chip" title="linked">↔ ${esc(l)}</span>`).join("")}</div>`;
+  const grp=[["long","Long-term"],["session","This session"],["scene·score","This scene · score"]].map(([g,t])=>{const ks=d.clocks.filter(k=>g==="scene·score"?(k.scope==="scene"||k.scope==="score"):k.scope===g);return ks.length?`<div class="clockgrp"><h3>${t}</h3><div class="clocks">${ks.map(ck).join("")}</div></div>`:""}).join("");
+  const done=d.clocks_done||[],wasOpen=!!document.querySelector("#clocks details.done[open]");
+  $("clocks").innerHTML=(grp||'<span class="small">no clocks</span>')+(done.length?`<details class="done"><summary>finished (${done.length})</summary><div class="clocks">${done.map(ck).join("")}</div></details>`:"");
+  if(wasOpen&&done.length)document.querySelector("#clocks details.done").open=true;}
  $("feed").innerHTML=d.events.map(e=>{const isNew=!first&&!seen.has(e.id);return `<li class="${isNew?"flash":""}">${esc(e.text)}<span class="s">#${e.seq}</span>${e.auto.map(a=>`<div class="auto">↳ ${esc(a)}</div>`).join("")}${e.warnings.map(a=>`<div class="warn">⚠ ${esc(a)}</div>`).join("")}</li>`}).join("");
  d.events.forEach(e=>seen.add(e.id));first=false;
  $("story").innerHTML=d.story.map(s=>`<article><h4>${esc(s.title)} <span class="small">${esc(s.tag)}</span></h4>${s.dice?`<div class="dice">${esc(s.dice)}</div>`:""}${s.text.split(/\n\s*\n/).map(p=>`<p>${md(p)}</p>`).join("")}</article>`).join("")||'<span class="small">no journal yet</span>';

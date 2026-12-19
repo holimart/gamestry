@@ -158,11 +158,21 @@ Short beats, NPCs with their own voice and price, the dice in the open, and the 
 @@end
 @@claude
 - **Ideas when stuck:** `just oracle bargain | complication | npc | district <name> | entanglement <faction>`.
-- **End of a scene or session:** `just handoff` writes a short "previously on..." for the next session;
+- **Clocks have a lifetime.** Every new clock states its scope and what it belongs to:
+  `just clock create "<name>" 4 --scope scene|score|session|long --links t3,<other clock>` (scene = this scene only,
+  score = this job, session = tonight, long = a faction, project or danger). Long clocks only leave by hand or when
+  their linked thread closes (`just note thread close t3`). Finished and out-of-scope clocks are archived for you.
+- **End of a scene or session:** `just scene end "<one line>"` when a scene is over (its scene clocks and completed
+  clocks are archived); `just handoff` writes a short "previously on..." for the next session;
   `just advance session_end --xp ash=playbook:2 --crew-xp 1` closes the session.
 @@opencode
 - **Ideas when stuck:** `blades_oracle(kind="bargain" | "complication" | "npc" | "district" | "entanglement", subject=...)`.
-- **End of a scene or session:** `blades_handoff` writes a short "previously on..." for the next session;
+- **Clocks have a lifetime.** Every new clock states its scope and what it belongs to:
+  `blades_clock(op="create", clock="<name>", size=4, scope="scene"|"score"|"session"|"long", links=["t3", "<clock>"])`
+  (scene = this scene only, score = this job, session = tonight, long = a faction, project or danger). Long clocks
+  only leave by hand or when their linked thread closes. Finished and out-of-scope clocks are archived for you.
+- **End of a scene or session:** `blades_clock(op="scene_end", clock="<one line>")` when a scene is over (its scene
+  clocks and completed clocks are archived); `blades_handoff` writes a short "previously on..." for the next session;
   `blades_advance(op="session_end", ...)` closes the session.
 @@end
 

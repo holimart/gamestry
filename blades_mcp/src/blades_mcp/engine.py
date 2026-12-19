@@ -55,6 +55,9 @@ def split_top(text: str, seps: str = ",;") -> list[str]:
     return [x.strip() for x in out if x.strip()]
 
 
+CLOCK_SCOPES = ("scene", "score", "session", "long")
+
+
 def new_session(n: int = 1) -> dict:
     return {"n": n, "desperate": {}, "actions": {}, "rolls": 0, "clock_ticks": {}}
 
@@ -69,6 +72,7 @@ def new_state(name: str) -> dict:
         "crew": None,
         "factions": {},
         "clocks": {},
+        "archived_clocks": {},
         "assets": [],
         "threads": [],
         "notes": [],
@@ -325,6 +329,7 @@ class Engine:
         self.overrides: list[str] = []
         self.auto: list[str] = []
         self.notes_for_gm: list[str] = []  # contextual reminders produced by this call
+        self.next_notes: list[str] = []    # '⚠ ...' lines for the response's `next` (think first)
         self.narrations: list[dict] = []   # per-item prose (batched downtime) for the journal
         self.touched: set[str] = set()     # names of entities involved (for hooks)
         self.recent_text = ""              # recent journal prose (set by the server; for reminders)
@@ -1191,6 +1196,7 @@ class Engine:
         elif phase == "downtime":
             self.check(False, "Downtime was still open; it was closed to start the score.", "phase")
             self.state["downtime"] = None
+        self._phase_boundary(phase, "score", "score replaced" if phase == "score" else "score started")
         ids = [self.char(p)["id"] for p in participants] if participants else [
             c["id"] for c in self.state["characters"].values() if c["status"] == "active"]
         for cid in ids:
@@ -1457,9 +1463,12 @@ class Engine:
                  and cid not in live]
         if live and retire_clocks:
             for cid in live:
-                self.state["clocks"].pop(cid)
+                self.archive_clock(cid, why="score retired (retire_clocks)")
             self.announce("Score clocks retired: " + ", ".join(live) + ".")
-        elif live:
+            live = []
+        self._phase_boundary("score", "downtime", "score ended")
+        live = [cid for cid in live if cid in self.state["clocks"] and "scope" not in self.state["clocks"][cid]]
+        if live:  # only clocks made before scopes existed: scoped ones went (score/scene) or carry on (session/long)
             self.announce("Score clocks still open: " + ", ".join(
                 f"{self.state['clocks'][c]['name']} {self.state['clocks'][c]['filled']}/{self.state['clocks'][c]['size']}"
                 for c in live) + " - retire them (payoff retire_clocks=true, or clock op=remove) unless they carry on.")
@@ -1483,6 +1492,7 @@ class Engine:
         if not self.check(self.state.get("score") is not None, "No score is running.", "phase"):
             return {"aborted": None}
         name = self.state["score"]["name"]
+        self._phase_boundary("score", "free_play", "score aborted")
         self.state["score"] = None
         self.state["phase"] = "free_play"
         self.event("score_aborted", reason, name=name)
@@ -1586,6 +1596,7 @@ class Engine:
         if phase == "score":
             self.check(False, "A score was running with no payoff; it was closed.", "phase")
             self.state["score"] = None
+        self._phase_boundary(phase, "downtime", "score ended" if phase == "score" else "downtime started")
         res = self.begin_downtime(entanglement, upkeep)
         self.event("downtime_start", reason, entanglement=entanglement)
         if not entanglement:
@@ -1856,7 +1867,7 @@ class Engine:
             if cid is None:
                 if not clock_size:
                     raise RuleError(f"No clock '{clock}'. Pass clock_size to start a new project clock.", rule="input")
-                cid = self.create_clock(clock, clock_size, kind="project", owner=ch["id"])["id"]
+                cid = self.create_clock(clock, clock_size, kind="project", owner=ch["id"], scope="long")["id"]
             roll = roll_pool(self.dice, ch["actions"][action.lower()] + dice_bonus, manual)
             ticks = self._ticks(roll)
             res.update(roll=roll, clock=self.tick_clock(cid, ticks, f"project: {action}"))
@@ -1941,6 +1952,7 @@ class Engine:
         self.state["downtime"] = None
         self.state["phase"] = "free_play"
         self.state["session"]["downtime_done"] = True
+        self._phase_boundary("downtime", "free_play", "downtime ended")
         self.event("downtime_end", reason, unused=unused)
         return {"phase": "free_play", "unused_free_activities": unused}
 
@@ -2062,7 +2074,8 @@ class Engine:
         return cid
 
     def create_clock(self, name: str, size: int, filled: int = 0, kind: str = "", owner: str | None = None,
-                     on_complete: str = "", links: Sequence[str] = (), reason: str = "") -> dict:
+                     on_complete: str = "", links: Sequence[str] = (), reason: str = "", scope: str | None = None,
+                     on_link_complete: str | None = None) -> dict:
         size, filled = _int(size, "size"), _int(filled, "filled")
         if not 1 <= size <= 20:
             raise RuleError("Clock size must be between 1 and 20 (usually 4, 6 or 8).", rule="input")
@@ -2073,14 +2086,191 @@ class Engine:
         cid = slug(name)
         if cid in self.state["clocks"]:
             raise RuleError(f"A clock '{cid}' already exists (tick it, or pick another name).", rule="input")
+        given = self._scope(scope) if scope else None
+        olc = self._on_link_complete(on_link_complete)
+        link_ids = self._link_ids(links, cid)
+        if given is None:
+            given, why = self._infer_scope(kind, owner)
+            self.next_notes.append(f"\u26a0 clock '{name}' has no scope: assumed {given} ({why}). State it: "
+                                   f"clock update \"{name}\" --scope scene|score|session|long [--links tN,<clock>]")
         self.state["clocks"][cid] = {"id": cid, "name": name, "size": size, "filled": filled, "kind": kind,
                                      "owner": owner, "frozen": False, "frozen_reason": None,
-                                     "completed": filled >= size, "on_complete": on_complete, "links": list(links)}
+                                     "completed": filled >= size, "on_complete": on_complete, "links": link_ids,
+                                     "scope": given, "on_link_complete": olc,
+                                     "created_session": (self.state.get("session") or {}).get("n", 1)}
         self.touched.add(name)
         if self.state.get("score") is not None:
             self.state["score"].setdefault("clocks", []).append(cid)
-        self.event("clock_created", reason, clock=cid, size=size, filled=filled)
+        self.event("clock_created", reason, clock=cid, size=size, filled=filled, scope=given, links=link_ids)
         return self.state["clocks"][cid]
+
+    # ---------------------------------------------------- clock lifecycle (round 16)
+    SCOPE_ALIASES = {"long_term": "long", "longterm": "long", "long-term": "long", "lt": "long", "faction": "long",
+                     "project": "long", "danger": "long", "campaign": "long", "in_session": "session",
+                     "in-session": "session", "sess": "session", "in_scene": "scene", "in-scene": "scene",
+                     "job": "score", "heist": "score"}
+    LONG_KINDS = {"faction", "project", "danger", "long", "long_term", "long_term_project", "campaign"}
+
+    def _scope(self, scope: str) -> str:
+        sc = str(scope).strip().lower()
+        sc = self.SCOPE_ALIASES.get(sc, sc)
+        if sc not in CLOCK_SCOPES:
+            raise RuleError(f"Clock scope '{scope}': scene | score | session | long.", rule="input")
+        return sc
+
+    @staticmethod
+    def _on_link_complete(v: str | None) -> str:
+        v = str(v or "remind").strip().lower()
+        if v not in ("remind", "archive"):
+            raise RuleError("on_link_complete: remind (default) or archive.", rule="input")
+        return v
+
+    @staticmethod
+    def clock_scope(c: dict) -> str:
+        """A clock's scope; clocks made before round 16 have none and count as long (never auto-archived by scope)."""
+        return c.get("scope") or "long"
+
+    def _infer_scope(self, kind: str, owner: str | None) -> tuple[str, str]:
+        k = (kind or "").strip().lower()
+        if k in CLOCK_SCOPES:
+            return k, f"kind {k}"
+        if k in self.LONG_KINDS:
+            return "long", f"kind {k}"
+        if owner and (self.is_char(owner) or owner == "crew" or self.find_faction(owner)):
+            return "long", f"owner {owner}"
+        if self.state.get("score") is not None:
+            return "score", "a score is running"
+        return "session", "no score, no faction/PC owner"
+
+    def _link_ids(self, links: Sequence[str] | str | None, cid: str | None = None) -> list[str]:
+        """Validate links: thread ids (tN) and clock ids/names (live or archived) -> ids."""
+        if isinstance(links, str):
+            links = [links]
+        tids = {t["id"].lower(): t["id"] for t in self.state.get("threads", [])}
+        out: list[str] = []
+        for raw in links or []:
+            for ref in split_top(str(raw), ","):
+                ref = ref.strip()
+                if not ref:
+                    continue
+                if cid and slug(ref) == cid:
+                    raise RuleError("A clock can't link to itself.", rule="input")
+                lid = tids.get(ref.lower()) or self.find_clock(ref, missing_ok=True) or self._find_archived(ref)
+                if lid is None:
+                    raise RuleError(f"Link '{ref}' is neither a thread ({', '.join(tids.values()) or 'none'}) nor a "
+                                    f"clock ({', '.join(self.state['clocks']) or 'none'}).", rule="input")
+                if lid == cid:
+                    raise RuleError("A clock can't link to itself.", rule="input")
+                if lid not in out:
+                    out.append(lid)
+        return out
+
+    def _find_archived(self, ref: str) -> str | None:
+        arch = self.state.get("archived_clocks") or {}
+        if ref in arch:
+            return ref
+        if slug(ref) in arch:
+            return slug(ref)
+        hits = [k for k, c in arch.items() if c.get("id") == slug(ref) or c["name"].lower() == str(ref).lower()]
+        return hits[-1] if hits else None
+
+    def archive_clock(self, ref: str, reason: str = "", why: str = "", auto: bool = False) -> dict:
+        """Move a clock to archived_clocks (kept, listed, restorable; undo reverts)."""
+        cid = self.find_clock(ref)
+        c = self.state["clocks"].pop(cid)
+        arch = self.state.setdefault("archived_clocks", {})
+        key, n = cid, 2
+        while key in arch:
+            key, n = f"{cid}~{n}", n + 1
+        why = why or reason or "archived by the GM"
+        c["archived"] = {"why": why, "session": (self.state.get("session") or {}).get("n", 1),
+                         "seq": (self.state.get("meta") or {}).get("seq", 0)}
+        arch[key] = c
+        if auto:
+            self.announce(f"archived clock '{c['name']}' ({why})")
+        self.event("clock_archived", reason or why, clock=cid, key=key, why=why, auto=auto,
+                   filled=c["filled"], size=c["size"])
+        return {"archived": cid, "key": key, "why": why}
+
+    def restore_clock(self, ref: str, reason: str = "") -> dict:
+        key = self._find_archived(ref)
+        if key is None:
+            raise RuleError(f"No archived clock '{ref}'. Archived: "
+                            f"{', '.join(self.state.get('archived_clocks') or {}) or 'none'}.", rule="clock")
+        c = self.state["archived_clocks"][key]
+        if c["id"] in self.state["clocks"]:
+            raise RuleError(f"A live clock '{c['id']}' already exists: archive or rename it first.", rule="input")
+        self.state["archived_clocks"].pop(key)
+        c.pop("archived", None)
+        self.state["clocks"][c["id"]] = c
+        self.touched.add(c["name"])
+        self.event("clock_restored", reason, clock=c["id"], key=key)
+        return c
+
+    def list_clocks(self, archived: bool = False) -> dict:
+        src = (self.state.get("archived_clocks") or {}) if archived else self.state["clocks"]
+        rows = []
+        for key, c in src.items():
+            row = {"id": key, "name": c["name"], "clock": f"{c['filled']}/{c['size']}", "scope": self.clock_scope(c)}
+            for k in ("links", "frozen", "completed", "on_complete"):
+                if c.get(k):
+                    row[k] = c[k]
+            if archived:
+                row["why"] = (c.get("archived") or {}).get("why")
+            rows.append(row)
+        return {"archived" if archived else "clocks": rows}
+
+    def sweep_clocks(self, why: str, scopes: Sequence[str]) -> list[str]:
+        """A lifecycle boundary: archive completed clocks and live clocks whose scope ended."""
+        if not self.auto_on("auto_clock_archive"):
+            return []
+        gone = []
+        for cid, c in list(self.state["clocks"].items()):
+            if c.get("completed"):
+                self.archive_clock(cid, why=f"completed; {why}", auto=True)
+            elif self.clock_scope(c) in scopes:
+                self.archive_clock(cid, why=why, auto=True)
+            else:
+                continue
+            gone.append(cid)
+        return gone
+
+    def _phase_boundary(self, old: str, new: str, why: str = "") -> list[str]:
+        """A phase change ends the scene (scene clocks go); leaving a score ends its score clocks too."""
+        if old == new and old != "score":
+            return []
+        return self.sweep_clocks(why or f"{old} -> {new}", ["scene"] + (["score"] if old == "score" else []))
+
+    def scene_end(self, summary: str = "", reason: str = "") -> dict:
+        gone = self.sweep_clocks("scene ended", ["scene"])
+        if not gone:
+            self.announce("Scene ended; no scene or completed clocks to clear.")
+        self.event("scene_end", reason or summary, summary=summary, archived=gone)
+        return {"scene_end": summary or "scene over", "archived": gone}
+
+    def _linked_complete(self, cid: str) -> None:
+        """Clock cid just completed: its linked clocks get a reminder, or archive (on_link_complete=archive)."""
+        c = self.state["clocks"][cid]
+        for oid, o in list(self.state["clocks"].items()):
+            if oid == cid or o.get("completed") or not (cid in (o.get("links") or []) or oid in (c.get("links") or [])):
+                continue
+            if o.get("on_link_complete") == "archive" and self.auto_on("auto_clock_archive"):
+                self.archive_clock(oid, why=f"linked clock '{c['name']}' completed", auto=True)
+            else:
+                self.notes_for_gm.append(f"Linked clock '{o['name']}' {o['filled']}/{o['size']}: '{c['name']}' "
+                                         f"completed. Does it carry on? Tick it, complete it, or clock archive "
+                                         f"\"{o['name']}\".")
+
+    def _thread_closed(self, tid: str) -> list[str]:
+        if not self.auto_on("auto_clock_archive"):
+            return []
+        th = next((t for t in self.state["threads"] if t["id"] == tid), {})
+        gone = []
+        for cid, c in list(self.state["clocks"].items()):
+            if tid in (c.get("links") or []) or th.get("clock") == cid or cid in (th.get("tags") or []):
+                self.archive_clock(cid, why=f"thread {tid} closed", auto=True)
+                gone.append(cid)
+        return gone
 
     def tick_clock(self, ref: str, n: int = 1, reason: str = "") -> dict:
         cid = self.find_clock(ref)
@@ -2096,9 +2286,13 @@ class Engine:
         overflow = max(0, raw - c["size"])
         res = {"id": cid, "name": c["name"], "old": old, "filled": c["filled"], "size": c["size"], "overflow": overflow}
         if c["filled"] >= c["size"]:
-            if not c["completed"]:
-                self.announce(f"CLOCK COMPLETE: '{c['name']}'" + (f" -> {c['on_complete']}" if c.get("on_complete") else "") + ".")
+            newly = not c["completed"]
+            if newly:
+                self.announce(f"CLOCK COMPLETE: '{c['name']}'" + (f" -> {c['on_complete']}" if c.get("on_complete") else "")
+                              + " (archived at the next scene end / phase change).")
             c["completed"] = True
+            if newly:
+                self._linked_complete(cid)
             res["completed"] = True
             res["triggered"] = {"on_complete": c.get("on_complete"), "links": c.get("links", [])}
         else:
@@ -2121,8 +2315,11 @@ class Engine:
     def complete_clock(self, ref: str, reason: str = "") -> dict:
         cid = self.find_clock(ref)
         c = self.state["clocks"][cid]
+        newly = not c.get("completed")
         c.update(filled=c["size"], completed=True, frozen=False)
         self.event("clock_completed", reason, clock=cid)
+        if newly:
+            self._linked_complete(cid)
         return {"id": cid, "completed": True, "triggered": {"on_complete": c.get("on_complete"), "links": c.get("links", [])}}
 
     def remove_clock(self, ref: str, reason: str = "") -> dict:
@@ -2131,14 +2328,19 @@ class Engine:
         self.event("clock_removed", reason, clock=cid)
         return {"removed": c}
 
-    def update_clock(self, ref: str, on_complete: str | None = None, links: Sequence[str] | None = None, reason: str = "") -> dict:
+    def update_clock(self, ref: str, on_complete: str | None = None, links: Sequence[str] | None = None, reason: str = "",
+                     scope: str | None = None, on_link_complete: str | None = None) -> dict:
         cid = self.find_clock(ref)
         c = self.state["clocks"][cid]
         if on_complete is not None:
             c["on_complete"] = on_complete
         if links is not None:
-            c["links"] = list(links)
-        self.event("clock_updated", reason, clock=cid)
+            c["links"] = self._link_ids(links, cid)
+        if scope:
+            c["scope"] = self._scope(scope)
+        if on_link_complete:
+            c["on_link_complete"] = self._on_link_complete(on_link_complete)
+        self.event("clock_updated", reason, clock=cid, scope=c.get("scope"), links=c.get("links"))
         return c
 
     # ============================================================ ADVANCEMENT
@@ -2259,7 +2461,10 @@ class Engine:
         if hints and not crew_given:
             out.append(("crew_xp", "crew XP not given; this session suggests "
                         + "; ".join(f"{k} 1 ({v})" for k, v in hints.items()) + " (pass crew_xp, or crew_xp=0 for none)"))
+        n_now = (st.get("session") or {}).get("n", 1)
         done = [c for c in (st.get("clocks") or {}).values() if c.get("completed")]
+        done += [c for c in (st.get("archived_clocks") or {}).values()  # completed + archived this session
+                 if c.get("completed") and (c.get("archived") or {}).get("session") == n_now]
         for t in st.get("threads", []):
             if t.get("status") != "open":
                 continue
@@ -2546,6 +2751,7 @@ class Engine:
                 total += v
             out["crew"] = self.mark_crew_xp(total, "end of session")
             self.announce(f"Crew XP +{total} -> {self.crew['xp']}/{self.cfg['crew_xp_track']}.")
+        out["archived_clocks"] = self.sweep_clocks("session ended", ["scene", "session"])
         s = self.state["session"]
         out["session_summary"] = {"n": s.get("n", 1), "rolls": s.get("rolls", 0), "desperate": s.get("desperate", {}),
                                   "from_seq": s.get("from_seq"), "consequences": s.get("consequences", []),
@@ -3257,6 +3463,7 @@ class Engine:
                 th["status"] = "closed"
                 if text:
                     th["resolution"] = text
+                self._thread_closed(th["id"])
             elif op == "update":
                 th["text"] = text
             else:

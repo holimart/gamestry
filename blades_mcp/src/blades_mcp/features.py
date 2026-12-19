@@ -35,6 +35,9 @@ FLAGS: dict[str, tuple[Any, str, Any]] = {
     "auto_entanglement": (True, "payoff rolls the entanglement", bool),
     "auto_downtime_start": (True, "payoff opens downtime (else back to free play)", bool),
     "auto_trauma": (True, "stress at max -> trauma + stress cleared (else stress caps and the GM is told)", bool),
+    "auto_clock_archive": (True, "lifecycle events archive clocks: completed ones and scene clocks at a scene end / "
+                           "phase change, score clocks at payoff/abort, session clocks at session end, linked "
+                           "clocks when their thread closes (undo restores; clock restore brings one back)", bool),
     "auto_announce": (True, "list automatic effects (`auto`/`auto_applied`); off = silent (still logged)", bool),
     "pre_action_warnings": (True, "warning lines before risky calls (overindulge, trauma risk, no coin); deduped like reminders", bool),
     "next_options": ("phase_change", "off | phase_change (+ warnings and resist hint) | always (short list) | full",

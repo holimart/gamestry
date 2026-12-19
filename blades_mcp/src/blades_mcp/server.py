@@ -400,6 +400,9 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
             nxt = [o for o in nxt if not o["move"].startswith("\u26a0")]
         if mode != "off":
             out["next_options" if full else "next"] = dedupe_warnings(eng, option_labels(nxt), recent)
+        if eng.next_notes:  # round 16: this call's own think-first lines (never deduped away)
+            key = "next_options" if full else "next"
+            out[key] = list(eng.next_notes) + list(out.get(key) or [])
         return out
 
     def terse_brief(eng: Engine, campaign: str, checklist: bool, checklist_for: str | None, jl: int) -> str:
@@ -947,7 +950,8 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         position: set current position/effect.
         payoff: coin, heat_profile + heat_extras, target_tier or rep (a rep off the formula warns). One call: payoff,
           heat, downtime start, upkeep, entanglement roll (entanglement=false to skip; entanglement_dice for physical
-          dice), passive heat. loot=['ledgers', ...] saves assets; retire_clocks=true removes this score's clocks.
+          dice), passive heat. loot=['ledgers', ...] saves assets; scope=score clocks are archived;
+          retire_clocks=true also archives this score's other open clocks.
           Suggests crew XP (above station, reputation) for session end.
           Example: mcp__blades__score(..., op='payoff', coin=4, heat_profile='quiet')
         abort: end without payoff."""
@@ -1051,19 +1055,36 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         return run(campaign, f"harm:{op}", fn, locals(), narration=narration, override=override, reason=reason)
 
     @mcp.tool()
-    def clock(campaign: str, op: Literal["create", "tick", "freeze", "unfreeze", "complete", "remove", "update"],
-              clock: str, size: int | None = None, n: int = 1, filled: int = 0, kind: str = "",
+    def clock(campaign: str,
+              op: Literal["create", "tick", "freeze", "unfreeze", "complete", "remove", "update", "archive", "restore",
+                          "list", "scene_end"],
+              clock: str = "", size: int | None = None, n: int = 1, filled: int = 0, kind: str = "",
               owner: str | None = None, on_complete: str | None = None, links: list[str] | None = None,
+              scope: Literal["scene", "score", "session", "long"] | None = None,
+              on_link_complete: Literal["remind", "archive"] | None = None, archived: bool = False,
               reason: str = "", override: bool = False,
             verbosity: Verbosity | None = None) -> Any:
-        """Clocks. create: clock=name, size, filled, kind, owner, on_complete note, links. tick: n (negative unticks).
+        """Clocks. create: clock=name, size, scope (ALWAYS: scene = this scene only | score = this score | session =
+        this session | long = faction/project/danger), links (thread ids tN and/or clock ids it belongs with),
+        filled, kind, owner, on_complete note, on_link_complete (remind | archive: what happens when a linked clock
+        completes). tick: n (negative unticks). update: scope / links / on_complete / on_link_complete.
         freeze: reason = the freeze condition (reminders flag it when its subject comes up).
-        Example: mcp__blades__clock(campaign='lantern_tide', op='tick', clock='ledger_house_falls', n=1, reason='ledgers to Hask')"""
+        Lifecycle (auto): completed + scene clocks are archived at scene_end and at every phase change; score clocks
+        at payoff/abort; session clocks at session end; a closed thread archives its linked clocks.
+        archive / restore: by hand (kept, not deleted). list: live clocks, archived=true the archive.
+        scene_end: the scene is over (clock = a one-line summary, optional).
+        Example: mcp__blades__clock(campaign='lantern_tide', op='create', clock='Corve smells the trap', size=4,
+        scope='scene', links=['t9'])"""
         def fn(e: Engine):
+            if op in ("list", "scene_end"):
+                return e.list_clocks(archived) if op == "list" else e.scene_end(clock, reason)
+            if not clock:
+                raise RuleError(f"clock op={op} needs clock=<name or id>.", rule="input")
             if op == "create":
                 if not size:
                     raise RuleError("create needs size.", rule="input")
-                return e.create_clock(clock, size, filled, kind, owner, on_complete or "", links or [], reason)
+                return e.create_clock(clock, size, filled, kind, owner, on_complete or "", links or [], reason,
+                                      scope=scope, on_link_complete=on_link_complete)
             if op == "tick":
                 return e.tick_clock(clock, n, reason)
             if op in ("freeze", "unfreeze"):
@@ -1071,7 +1092,11 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
             if op == "complete":
                 return e.complete_clock(clock, reason)
             if op == "update":
-                return e.update_clock(clock, on_complete, links, reason)
+                return e.update_clock(clock, on_complete, links, reason, scope=scope, on_link_complete=on_link_complete)
+            if op == "archive":
+                return e.archive_clock(clock, reason)
+            if op == "restore":
+                return e.restore_clock(clock, reason)
             return e.remove_clock(clock, reason)
         return run(campaign, f"clock:{op}", fn, locals(), override=override, reason=reason)
 
