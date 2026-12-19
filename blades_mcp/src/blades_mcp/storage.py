@@ -821,10 +821,6 @@ class SqliteSpace(Space):
                                                (self.name, limit))]
         return rows[::-1]
 
-    # -- typed fast paths
-    def read_events(self, last=None):
-        return super().read_events(last)
-
 
 def _now_iso() -> str:
     import datetime as _dt
