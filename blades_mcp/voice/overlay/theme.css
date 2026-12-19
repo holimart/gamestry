@@ -1,8 +1,8 @@
 /* Voice table theme: Doskvol as a book. Served by advisory at /overlay/theme.css (ADVISORY_UI_OVERLAY_DIR).
    Dark ink on warm paper, serif type, ornamental scene headers, figure plates for the scene art, a brass music
    ribbon. Only the book view is restyled; the chat view and advisory's controls keep their own look.
-   Selectors: the book view container ([data-view="book"] / .book-view / .book), answer pages (.page / article),
-   media placeholders (figure[data-media-ref], [data-media-kind="audio"]) from advisory's markdown renderer (C2). */
+   Selectors (advisory C2): body[data-view="book"|"chat"], <article class="page"> per answer,
+   <figure data-media-ref data-media-status="pending|ready|failed">, music ribbon [data-media-kind="audio"]. */
 
 :root {
   --doskvol-paper: #efe4cc;
@@ -16,13 +16,13 @@
   --doskvol-serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
-:is([data-view="book"], .book-view, .book) {
+body[data-view="book"] {
   background: radial-gradient(ellipse at 50% 0%, #2a2219 0%, var(--doskvol-night) 70%);
   color: var(--doskvol-ink);
 }
 
 /* a page = one GM beat */
-:is([data-view="book"], .book-view, .book) :is(.page, article) {
+body[data-view="book"] article.page {
   max-width: 44rem;
   margin: 1.6rem auto;
   padding: 2.4rem 3rem 2.2rem;
@@ -37,9 +37,9 @@
   text-align: justify;
 }
 
-:is([data-view="book"], .book-view, .book) :is(.page, article) p { margin: 0 0 .85em; text-indent: 1.3em; }
-:is([data-view="book"], .book-view, .book) :is(.page, article) p:first-of-type { text-indent: 0; }
-:is([data-view="book"], .book-view, .book) :is(.page, article) > p:first-of-type::first-letter {
+body[data-view="book"] article.page p { margin: 0 0 .85em; text-indent: 1.3em; }
+body[data-view="book"] article.page p:first-of-type { text-indent: 0; }
+body[data-view="book"] article.page > p:first-of-type::first-letter {
   float: left;
   font-size: 3.3em;
   line-height: .85;
@@ -48,7 +48,7 @@
 }
 
 /* scene headers: small caps between ornamental rules */
-:is([data-view="book"], .book-view, .book) :is(h1, h2, h3) {
+body[data-view="book"] :is(h1, h2, h3) {
   font-family: var(--doskvol-serif);
   font-variant: small-caps;
   letter-spacing: .08em;
@@ -57,27 +57,27 @@
   margin: .2em 0 .9em;
   font-weight: 600;
 }
-:is([data-view="book"], .book-view, .book) :is(h1, h2)::before,
-:is([data-view="book"], .book-view, .book) :is(h1, h2)::after {
+body[data-view="book"] :is(h1, h2)::before,
+body[data-view="book"] :is(h1, h2)::after {
   content: "\2767";  /* rotated floral heart */
   color: var(--doskvol-rule);
   font-size: .8em;
   margin: 0 .6em;
   vertical-align: .1em;
 }
-:is([data-view="book"], .book-view, .book) hr {
+body[data-view="book"] hr {
   border: 0;
   text-align: center;
   margin: 1.2em 0;
 }
-:is([data-view="book"], .book-view, .book) hr::after { content: "\2042"; color: var(--doskvol-rule); }
+body[data-view="book"] hr::after { content: "\2042"; color: var(--doskvol-rule); }
 
-:is([data-view="book"], .book-view, .book) strong { color: #1c140e; }
-:is([data-view="book"], .book-view, .book) em { color: var(--doskvol-ink); }
-:is([data-view="book"], .book-view, .book) a { color: var(--doskvol-blood); }
+body[data-view="book"] strong { color: #1c140e; }
+body[data-view="book"] em { color: var(--doskvol-ink); }
+body[data-view="book"] a { color: var(--doskvol-blood); }
 
 /* NPC lines (blockquotes) */
-:is([data-view="book"], .book-view, .book) blockquote {
+body[data-view="book"] blockquote {
   margin: .8em 1.4em;
   padding: 0 0 0 .9em;
   border-left: 2px solid var(--doskvol-rule);
@@ -86,15 +86,15 @@
 }
 
 /* options tables: a ledger */
-:is([data-view="book"], .book-view, .book) table {
+body[data-view="book"] table {
   width: 100%;
   border-collapse: collapse;
   margin: 1em 0;
   font-size: .92em;
   text-align: left;
 }
-:is([data-view="book"], .book-view, .book) :is(th, td) { padding: .3em .5em; border-bottom: 1px solid var(--doskvol-rule); }
-:is([data-view="book"], .book-view, .book) th {
+body[data-view="book"] :is(th, td) { padding: .3em .5em; border-bottom: 1px solid var(--doskvol-rule); }
+body[data-view="book"] th {
   font-variant: small-caps;
   letter-spacing: .05em;
   color: var(--doskvol-ink-dim);
@@ -102,7 +102,7 @@
 }
 
 /* dice lines: inline code reads as a printer's ornament */
-:is([data-view="book"], .book-view, .book) code {
+body[data-view="book"] code {
   font: .9em/1.4 var(--doskvol-serif);
   background: none;
   color: var(--doskvol-brass);
@@ -110,7 +110,7 @@
 }
 
 /* figure plates: the picture fades in when ready; the caption alone stays if it failed */
-:is([data-view="book"], .book-view, .book) figure,
+body[data-view="book"] figure,
 figure[data-media-ref] {
   margin: 1.2em auto 1.4em;
   padding: .55rem .55rem .4rem;
@@ -120,6 +120,7 @@ figure[data-media-ref] {
   box-shadow: 0 0 0 4px var(--doskvol-paper), 0 0 0 5px var(--doskvol-rule), 0 6px 14px rgba(0, 0, 0, .25);
   text-align: center;
 }
+figure[data-media-ref][data-media-status="ready"] img { animation: doskvol-develop 1.6s ease-out; }
 figure[data-media-ref] :is(img, .plate) {
   display: block;
   width: 100%;
@@ -129,7 +130,6 @@ figure[data-media-ref] :is(img, .plate) {
     repeating-linear-gradient(45deg, transparent 0 9px, rgba(138, 106, 42, .08) 9px 10px),
     linear-gradient(#e9dcc0, #dccaa4);
   filter: sepia(.25) contrast(1.05);
-  animation: doskvol-develop 1.6s ease-out;
 }
 figure[data-media-ref] figcaption {
   margin-top: .45em;
@@ -137,6 +137,12 @@ figure[data-media-ref] figcaption {
   color: var(--doskvol-ink-dim);
 }
 figure[data-media-ref] figcaption::before { content: "Plate \2014  "; font-style: normal; font-variant: small-caps; }
+/* pending: an empty plate that breathes; failed: the caption alone, like a plate the printer left out */
+figure[data-media-ref][data-media-status="pending"] :is(img, .plate) { animation: doskvol-wait 2.4s ease-in-out infinite; }
+figure[data-media-ref][data-media-status="pending"] figcaption::after { content: " \2026"; }
+figure[data-media-ref][data-media-status="failed"] { box-shadow: none; background: none; border-style: dashed; }
+figure[data-media-ref][data-media-status="failed"] :is(img, .plate) { display: none; }
+@keyframes doskvol-wait { 50% { opacity: .55; } }
 @keyframes doskvol-develop { from { opacity: 0; filter: sepia(1) blur(3px); } to { opacity: 1; } }
 
 /* music ribbon */
@@ -153,5 +159,6 @@ figure[data-media-ref] figcaption::before { content: "Plate \2014  "; font-style
 }
 
 @media (prefers-reduced-motion: reduce) {
-  figure[data-media-ref] :is(img, .plate) { animation: none; }
+  figure[data-media-ref] :is(img, .plate),
+  figure[data-media-ref][data-media-status="pending"] :is(img, .plate) { animation: none; }
 }

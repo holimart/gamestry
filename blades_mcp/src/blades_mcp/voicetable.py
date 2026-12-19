@@ -2,7 +2,7 @@
 
     game service  blades-mcp service: MCP over HTTP (:8771/mcp) + turn webhook + media watcher + dashboard (:8777)
     advisory      an advisory instance specialised for the game (:8750, opencode :8752, AUTH_MODE=dev,
-                  data in table/.voice, workspace table/, agent gm, book view, the dashboard as a side panel)
+                  data in <repo>/.voice/advisory (outside the workspace), workspace table/, agent gm, book view, the dashboard as a side panel)
 
 Preflight is warn-only. Ctrl-C stops what this started. --dry-run prints the env and commands, starts nothing.
 Paths: ADVISORY_ROOT (default ../advisory next to the repo), AVIS_ROOT (default ../avis).
@@ -26,7 +26,7 @@ from pathlib import Path
 BLADES = Path(__file__).resolve().parents[2]      # blades_mcp/
 REPO = BLADES.parent
 VOICE = BLADES / "voice"
-SECRET_KEYS = ("ANTHROPIC_API_KEY", "ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEBHOOK_TOKEN", "BLADES_TURN_TOKEN")
+SECRET_KEYS = ("ANTHROPIC_API_KEY", "ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEBHOOK_TOKEN")
 DEFAULT_MODEL = "anthropic/claude-opus-5-5"
 
 
@@ -83,7 +83,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
     table = REPO / "table"
     campaigns = Path(env0.get("BLADES_CAMPAIGNS_DIR") or table / "campaigns")
     camp = campaign_of(campaigns, args.campaign or env0.get("BLADES_CAMPAIGN"))
-    data = table / ".voice"
+    data = REPO / ".voice"        # runtime, gitignored, OUTSIDE the agent's workspace (table/)
     run = data / "run"
     warn: list[str] = []
 
@@ -126,8 +126,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
             warn.append(f"port {args.dashboard_port} in use: an existing dashboard is reused")
 
     # ---- env
-    svc_tok, hook_tok, turn_tok = (env0.get("ADVISORY_SERVICE_TOKEN") or secrets.token_hex(24),
-                                   secrets.token_hex(24), secrets.token_hex(16))
+    svc_tok, hook_tok = env0.get("ADVISORY_SERVICE_TOKEN") or secrets.token_hex(24), secrets.token_hex(24)
     dev_email = env0.get("VOICE_TABLE_EMAIL", "player@table.local")
     mcp_url = f"http://127.0.0.1:{args.mcp_port}"
     env_service = {
@@ -139,7 +138,6 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "BLADES_AVIS_URL": avis_job,
         "ADVISORY_SERVICE_TOKEN": svc_tok,
         "ADVISORY_TURN_WEBHOOK_TOKEN": hook_tok,
-        "BLADES_TURN_TOKEN": turn_tok,
     }
     overlay = run / "opencode-overlay-blades.json"
     env_adv = {
@@ -149,7 +147,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "DEV_EMAIL": dev_email,
         "NODE_ENV": "development",
         "DOTENV_CONFIG_PATH": str(run / "empty.env"),  # advisory's own .env (production) must not leak in
-        "ADVISORY_DATA_DIR": str(data),
+        "ADVISORY_DATA_DIR": str(data / "advisory"),
         "ADVISORY_WORKSPACE_DIR": str(table),
         "ADVISORY_AGENT": "gm",
         "ADVISORY_CONFIG_DIR": str(VOICE / "config"),
@@ -186,7 +184,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
     return {"advisory_root": adv, "avis_root": avis, "campaign": camp, "data": data, "run": run,
             "overlay": overlay, "overlay_json": overlay_json, "env_service": env_service, "env_advisory": env_adv,
             "cmd_service": cmd_service, "cmd_advisory": cmd_adv, "warnings": warn, "key_source": key_src,
-            "url": f"http://127.0.0.1:{args.port}/", "mcp_url": mcp_url, "turn_token_file": data / "game" / "turn.token"}
+            "url": f"http://127.0.0.1:{args.port}/", "mcp_url": mcp_url}
 
 
 def shown(env: dict, key_source: str = "env") -> dict:

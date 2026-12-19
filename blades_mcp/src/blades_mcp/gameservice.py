@@ -1,15 +1,16 @@
 """The voice table's game service (contract C3): one process with
 
     /mcp          the blades MCP tools over streamable HTTP (+ media and table extras; roll guard inside the tools)
-    /turn         advisory's turn webhook: the finished turn goes into narration.jsonl (play mode only, OOC skipped)
-                  and becomes the "previous GM reply" for the next agency check
-    /turn/start   a player message arrived (table/.opencode/plugin/blades-turns.js): the prompt the agency checks use
+    /turn         advisory's turn webhook (ADVISORY_TURN_WEBHOOK). {"event":"turn.start", prompt, ...} arrives before
+                  the prompt is dispatched: it is the player message the roll guard in the tools checks against.
+                  {"event":"turn.end", prompt, answer, ...} (or no event: the older body) after the turn: the answer
+                  becomes the "previous GM reply", and in play mode the turn goes into narration.jsonl (OOC skipped)
     /health       {ok, campaign, play, dashboard, watcher}
     + the media watcher (avis /v1/events -> advisory media events) and the dashboard (:8777) in threads.
 
     blades-mcp service [--port 8771] [--dashboard-port 8777|0] [--state-dir DIR] [--dev]
-Play mode: BLADES_PLAY=1 (set by `just voice-table`; `--dev` turns it off). Tokens: ADVISORY_TURN_WEBHOOK_TOKEN
-(checked on /turn when set), BLADES_TURN_TOKEN (checked on /turn/start when set; written to <state-dir>/turn.token).
+Play mode: BLADES_PLAY=1 (set by `just voice-table`; `--dev` turns it off). ADVISORY_TURN_WEBHOOK_TOKEN is checked
+on /turn when set.
 """
 from __future__ import annotations
 
@@ -73,23 +74,19 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
         return JSONResponse({"ok": True, "campaign": campaign, "play": playing(), "dashboard": dashboard_url,
                              "watcher": bool(watcher and watcher.thread and watcher.thread.is_alive())})
 
-    @mcp.custom_route("/turn/start", methods=["POST"])
-    async def turn_start(req: Request) -> JSONResponse:
-        if not token_ok(req, "x-blades-turn-token", "BLADES_TURN_TOKEN"):
-            return JSONResponse({"error": "bad token"}, status_code=401)
-        d = await body(req)
-        if not isinstance(d.get("prompt"), str):
-            return JSONResponse({"error": "prompt required"}, status_code=400)
-        turns.start(d["prompt"], str(d.get("session_id") or ""), str(d.get("message_id") or ""))
-        return JSONResponse({"ok": True})
-
     @mcp.custom_route("/turn", methods=["POST"])
     async def turn(req: Request) -> JSONResponse:
         if not token_ok(req, "x-advisory-webhook-token", "ADVISORY_TURN_WEBHOOK_TOKEN"):
             return JSONResponse({"error": "bad token"}, status_code=401)
         d = await body(req)
+        event = d.get("event") or "turn.end"
+        if event not in ("turn.start", "turn.end"):
+            return JSONResponse({"ok": True, "ignored": event})
         if not isinstance(d.get("prompt"), str) or not isinstance(d.get("answer", ""), str):
-            return JSONResponse({"error": "prompt and answer required"}, status_code=400)
+            return JSONResponse({"error": "prompt (and answer) required"}, status_code=400)
+        if event == "turn.start":
+            turns.start(d["prompt"], str(d.get("session_id") or ""), str(d.get("turn_id") or ""))
+            return JSONResponse({"ok": True, "event": event})
         turns.finish(d["prompt"], d.get("answer") or "", str(d.get("session_id") or ""), str(d.get("turn_id") or ""))
         out: dict[str, Any] = {"ok": True, "saved": False}
         if not playing():
@@ -118,14 +115,13 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
 
 def main(argv: list[str] | None = None) -> int:
     import argparse
-    import secrets
 
     ap = argparse.ArgumentParser(prog="blades-mcp service")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8771)
     ap.add_argument("--dashboard-port", type=int, default=8777, help="0 = no dashboard")
     ap.add_argument("--campaign")
-    ap.add_argument("--state-dir", help="runtime state (turns.json, turn.token); default <campaigns>/../.voice/game")
+    ap.add_argument("--state-dir", help="runtime state (turns.json); default <repo>/.voice/game")
     ap.add_argument("--dev", action="store_true", help="dev table: nothing is saved to the story")
     ap.add_argument("--no-watcher", action="store_true")
     a = ap.parse_args(argv)
@@ -139,14 +135,8 @@ def main(argv: list[str] | None = None) -> int:
 
     store = CampaignStore(dice=_dice())
     name = _campaign(store, a.campaign)
-    state = Path(a.state_dir) if a.state_dir else store.root.parent / ".voice" / "game"
+    state = Path(a.state_dir) if a.state_dir else Path(__file__).resolve().parents[3] / ".voice" / "game"
     state.mkdir(parents=True, exist_ok=True)
-    if not os.environ.get("BLADES_TURN_TOKEN"):
-        os.environ["BLADES_TURN_TOKEN"] = secrets.token_hex(16)
-    tf = state / "turn.token"
-    tf.write_text(os.environ["BLADES_TURN_TOKEN"], encoding="utf-8")
-    os.chmod(tf, 0o600)
-    (state / "turn.url").write_text(f"http://127.0.0.1:{a.port}/turn/start", encoding="utf-8")
     dash_url = ""
     if a.dashboard_port:
         try:

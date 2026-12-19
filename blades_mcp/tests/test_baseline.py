@@ -84,7 +84,8 @@ def test_gm_rules_generated_files_do_not_drift():
     assert "blades_recall" in agents and "just recall" not in agents and "@@" not in agents
     assert "blades_scene" in agents and "media:" in agents
     cfg = json.loads(t[ROOT / "voice" / "config" / "opencode.base.json"])
-    assert cfg["default_agent"] == "gm" and cfg["agent"]["gm"]["prompt"] == agents
+    assert cfg["default_agent"] == "gm" and "AGENTS.md" in cfg["agent"]["gm"]["prompt"]
+    assert len(cfg["agent"]["gm"]["prompt"]) < 400  # opencode loads table/AGENTS.md itself: no second copy
     with pytest.raises(ValueError):
         gen_rules.render("@@claude\nx\n", "claude")
 

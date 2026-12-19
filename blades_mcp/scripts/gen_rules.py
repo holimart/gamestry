@@ -5,7 +5,8 @@
 
 Targets: table/CLAUDE.md + blades_mcp/play/CLAUDE.md (Claude Code: `just ...`), table/AGENTS.md +
 blades_mcp/play/AGENTS.md (opencode: blades MCP tools) and blades_mcp/voice/config/opencode.base.json (the
-voice table's opencode config; agent `gm` gets the opencode rules as its prompt).
+voice table's opencode config; agent `gm` gets a short persona pointer: opencode already loads table/AGENTS.md from
+the workspace, so the rules are not repeated in the prompt).
 Source syntax: lines after `@@claude` (up to `@@opencode` or `@@end`) are Claude Code only, `@@opencode` ... `@@end` opencode only,
 the rest is shared. A leading HTML comment is dropped.
 """
@@ -45,7 +46,12 @@ def render(source: str, agent: str) -> str:
     return "\n".join(out)
 
 
-def opencode_config(prompt: str) -> str:
+GM_PROMPT = ("You are the GM of a Blades in the Dark game at the voice table. Your table rules are in AGENTS.md "
+             "(loaded with your instructions): follow them exactly, above all the player's hands.\n"
+             "Game mechanics go through the blades_* tools; start a session with blades_session_brief.")
+
+
+def opencode_config(prompt: str = GM_PROMPT) -> str:
     """The voice table's opencode.base.json (ADVISORY_CONFIG_DIR): advisory's base, with the GM as default agent."""
     cfg = {
         "$schema": "https://opencode.ai/config.json",
@@ -81,7 +87,7 @@ def targets(source: str | None = None) -> dict[Path, str]:
         BLADES / "play" / "CLAUDE.md": claude,
         REPO / "table" / "AGENTS.md": oc,
         BLADES / "play" / "AGENTS.md": oc,
-        BLADES / "voice" / "config" / "opencode.base.json": opencode_config(oc),
+        BLADES / "voice" / "config" / "opencode.base.json": opencode_config(),
     }
 
 

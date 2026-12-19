@@ -49,9 +49,5 @@ canonlab/runs/*/campaigns/
 .opencode/
 *_backup_*/
 
-# voice table: advisory data dir (DB, opencode home) and game-service runtime
-table/.voice/
-# ...except the voice table's opencode plugin (loaded by opencode from the table workspace)
-!table/.opencode/
-table/.opencode/*
-!table/.opencode/plugin/
+# voice table runtime: advisory data dir (DB, opencode home), game-service state, logs (outside table/)
+/.voice/

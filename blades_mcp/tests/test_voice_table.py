@@ -421,7 +421,7 @@ def wait_http_mcp(port, proc, secs=20):
 def test_game_service_turns_guard_and_capture(camp, tmp_path, dev):
     NarrationLog(camp.dir("lt")).init()
     port = free_port()
-    env = _env(tmp_path, BLADES_PLAY="1", ADVISORY_TURN_WEBHOOK_TOKEN="hook", BLADES_TURN_TOKEN="turn")
+    env = _env(tmp_path, BLADES_PLAY="1", ADVISORY_TURN_WEBHOOK_TOKEN="hook")
     p = _spawn(["service", "--port", str(port), "--dashboard-port", "0", "--no-watcher",
                 "--state-dir", str(tmp_path / "state")] + (["--dev"] if dev else []), env)
     base = f"http://127.0.0.1:{port}"
@@ -429,26 +429,34 @@ def test_game_service_turns_guard_and_capture(camp, tmp_path, dev):
         wait_http(base + "/health")
         h = json.loads(urllib.request.urlopen(base + "/health").read())
         assert h["campaign"] == "lt" and h["play"] is (not dev)
-        assert (tmp_path / "state" / "turn.token").read_text() == "turn"
-        assert (tmp_path / "state" / "turn.url").read_text() == base + "/turn/start"
-        assert post(base + "/turn/start", {"prompt": "x"})[0] == 401
-        assert post(base + "/turn/start", {"prompt": "I look around", "session_id": "oc"},
-                    {"x-blades-turn-token": "turn"})[0] == 200
+        H = {"x-advisory-webhook-token": "hook"}
+        assert post(base + "/turn", {"event": "turn.start", "prompt": "x"})[0] == 401
+        assert post(base + "/turn", {"event": "turn.other"}, H)[1].get("ignored") == "turn.other"
+        code, out = post(base + "/turn", {"event": "turn.start", "session_id": "oc", "turn_id": "T1",
+                                          "prompt": "[10:00:00] I look around <!-- advise-seg:1 -->",
+                                          "started_at": "2026-12-19T09:59:59Z"}, H)
+        assert code == 200 and out["event"] == "turn.start"
+        assert NarrationLog(camp.dir("lt")).entries == []  # nothing is saved at turn start
 
         async def steps(s):
             names = {t.name for t in (await s.list_tools()).tools}
             bad = await s.call_tool("action_roll", {"campaign": "lt", "character": "ash", "action": "wreck"})
-            return names, bad
-        names, bad = asyncio.run(_mcp_session(base + "/mcp", steps))
+            ok = await s.call_tool("action_roll", {"campaign": "lt", "character": "ash", "action": "survey"})
+            return names, bad, ok
+        names, bad, ok = asyncio.run(_mcp_session(base + "/mcp", steps))
+        assert not (getattr(ok, "isError", False) or getattr(ok, "is_error", False)), ok.content[0].text
         assert {"scene", "art", "music", "recall", "explain", "sheet"} <= names
         assert (getattr(bad, "isError", False) or getattr(bad, "is_error", False)) and "hasn't picked" in bad.content[0].text
         assert post(base + "/turn", {"prompt": "x", "answer": "y"})[0] == 401
-        code, out = post(base + "/turn", {"session_id": "oc", "turn_id": "T1", "prompt": "I look around",
-                                          "answer": "Rain. What does Ash do?", "finished_at": "2026-12-19T10:00:00Z"},
-                         {"x-advisory-webhook-token": "hook"})
+        code, out = post(base + "/turn", {"event": "turn.end", "session_id": "oc", "turn_id": "T1",
+                                          "prompt": "[10:00:00] I look around <!-- advise-seg:1 -->",
+                                          "answer": "Rain. What does Ash do?", "finished_at": "2026-12-19T10:00:00Z"}, H)
         assert code == 200 and out["saved"] is (not dev)
         ents = NarrationLog(camp.dir("lt")).entries
         assert [e["key"] for e in ents] == ([] if dev else ["p:T1", "g:T1"])
+        # the older body (no event) is a turn end too
+        code, out = post(base + "/turn", {"turn_id": "T2", "prompt": "hm", "answer": "Rain."}, H)
+        assert code == 200 and out["saved"] is (not dev)
     finally:
         p.terminate()
         p.wait(10)
@@ -493,7 +501,11 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert ea["AUTH_MODE"] == "dev" and ea["ADVISORY_MODEL"] == "anthropic/claude-opus-5-5"
     assert ea["PORT"] == "8750" and ea["OPENCODE_PORT"] == "8752" and ea["ADVISORY_AGENT"] == "gm"
     assert ea["UI_VIEW"] == "book" and ea["ADVISORY_TURN_WEBHOOK"] == "http://127.0.0.1:8771/turn"
-    assert ea["ADVISORY_DATA_DIR"].endswith("table/.voice") and ea["ADVISORY_WORKSPACE_DIR"].endswith("/table")
+    assert ea["ADVISORY_WORKSPACE_DIR"].endswith("/table")
+    data = Path(ea["ADVISORY_DATA_DIR"])
+    assert data == vt.REPO / ".voice" / "advisory"  # outside the agent's workspace
+    assert not data.is_relative_to(Path(ea["ADVISORY_WORKSPACE_DIR"]))
+    assert not Path(p["overlay"]).is_relative_to(Path(ea["ADVISORY_WORKSPACE_DIR"]))
     assert ea["ADVISORY_CONFIG_DIR"].endswith("blades_mcp/voice/config")
     assert ea["ADVISORY_UI_OVERLAY_DIR"].endswith("blades_mcp/voice/overlay")
     assert json.loads(ea["ADVISORY_PANELS"])[0]["url"] == "http://127.0.0.1:8777"

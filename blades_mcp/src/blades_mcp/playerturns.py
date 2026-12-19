@@ -1,9 +1,9 @@
 """Where the tools learn the player's latest message (for the agency checks inside the tools, contract C3).
 
-    TurnStore              voice table: fed by the game service. `start` = a player message arrived (the opencode
-                           plugin table/.opencode/plugin/blades-turns.js posts it at turn start); `finish` = advisory's
-                           turn webhook (prompt + answer, after the turn). The finished answer is the GM reply the
-                           next prompt answers ("1" / "yes" to an offer).
+    TurnStore              voice table: fed by advisory's turn webhook through the game service. `start` =
+                           turn.start (the player message, before it is dispatched to the GM); `finish` = turn.end
+                           (prompt + answer). The finished answer is the GM reply the next prompt answers ("1" / "yes"
+                           to an offer).
     ClaudeTranscriptSource Claude Code: the session JSONL of the last prompt the table's hooks saw.
 
 `latest()` -> (prompt, previous GM reply) or None when the source does not know the current turn (then the tools do
