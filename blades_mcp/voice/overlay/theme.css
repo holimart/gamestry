@@ -1,0 +1,157 @@
+/* Voice table theme: Doskvol as a book. Served by advisory at /overlay/theme.css (ADVISORY_UI_OVERLAY_DIR).
+   Dark ink on warm paper, serif type, ornamental scene headers, figure plates for the scene art, a brass music
+   ribbon. Only the book view is restyled; the chat view and advisory's controls keep their own look.
+   Selectors: the book view container ([data-view="book"] / .book-view / .book), answer pages (.page / article),
+   media placeholders (figure[data-media-ref], [data-media-kind="audio"]) from advisory's markdown renderer (C2). */
+
+:root {
+  --doskvol-paper: #efe4cc;
+  --doskvol-paper-edge: #d9c9a6;
+  --doskvol-ink: #2a211a;
+  --doskvol-ink-dim: #6b5a48;
+  --doskvol-rule: #b49a6a;
+  --doskvol-brass: #8a6a2a;
+  --doskvol-blood: #7d2a22;
+  --doskvol-night: #14110e;
+  --doskvol-serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+:is([data-view="book"], .book-view, .book) {
+  background: radial-gradient(ellipse at 50% 0%, #2a2219 0%, var(--doskvol-night) 70%);
+  color: var(--doskvol-ink);
+}
+
+/* a page = one GM beat */
+:is([data-view="book"], .book-view, .book) :is(.page, article) {
+  max-width: 44rem;
+  margin: 1.6rem auto;
+  padding: 2.4rem 3rem 2.2rem;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .06), transparent 6%, transparent 94%, rgba(0, 0, 0, .06)),
+    radial-gradient(ellipse at 30% 20%, #f6eedb 0%, var(--doskvol-paper) 55%, var(--doskvol-paper-edge) 100%);
+  color: var(--doskvol-ink);
+  font: 1.12rem/1.62 var(--doskvol-serif);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 #fff8 inset, 0 10px 30px rgba(0, 0, 0, .55);
+  hyphens: auto;
+  text-align: justify;
+}
+
+:is([data-view="book"], .book-view, .book) :is(.page, article) p { margin: 0 0 .85em; text-indent: 1.3em; }
+:is([data-view="book"], .book-view, .book) :is(.page, article) p:first-of-type { text-indent: 0; }
+:is([data-view="book"], .book-view, .book) :is(.page, article) > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.3em;
+  line-height: .85;
+  padding: .06em .08em 0 0;
+  color: var(--doskvol-blood);
+}
+
+/* scene headers: small caps between ornamental rules */
+:is([data-view="book"], .book-view, .book) :is(h1, h2, h3) {
+  font-family: var(--doskvol-serif);
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  text-align: center;
+  color: var(--doskvol-blood);
+  margin: .2em 0 .9em;
+  font-weight: 600;
+}
+:is([data-view="book"], .book-view, .book) :is(h1, h2)::before,
+:is([data-view="book"], .book-view, .book) :is(h1, h2)::after {
+  content: "\2767";  /* rotated floral heart */
+  color: var(--doskvol-rule);
+  font-size: .8em;
+  margin: 0 .6em;
+  vertical-align: .1em;
+}
+:is([data-view="book"], .book-view, .book) hr {
+  border: 0;
+  text-align: center;
+  margin: 1.2em 0;
+}
+:is([data-view="book"], .book-view, .book) hr::after { content: "\2042"; color: var(--doskvol-rule); }
+
+:is([data-view="book"], .book-view, .book) strong { color: #1c140e; }
+:is([data-view="book"], .book-view, .book) em { color: var(--doskvol-ink); }
+:is([data-view="book"], .book-view, .book) a { color: var(--doskvol-blood); }
+
+/* NPC lines (blockquotes) */
+:is([data-view="book"], .book-view, .book) blockquote {
+  margin: .8em 1.4em;
+  padding: 0 0 0 .9em;
+  border-left: 2px solid var(--doskvol-rule);
+  font-style: italic;
+  color: #3a2c20;
+}
+
+/* options tables: a ledger */
+:is([data-view="book"], .book-view, .book) table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: .92em;
+  text-align: left;
+}
+:is([data-view="book"], .book-view, .book) :is(th, td) { padding: .3em .5em; border-bottom: 1px solid var(--doskvol-rule); }
+:is([data-view="book"], .book-view, .book) th {
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  color: var(--doskvol-ink-dim);
+  border-bottom: 2px solid var(--doskvol-brass);
+}
+
+/* dice lines: inline code reads as a printer's ornament */
+:is([data-view="book"], .book-view, .book) code {
+  font: .9em/1.4 var(--doskvol-serif);
+  background: none;
+  color: var(--doskvol-brass);
+  padding: 0;
+}
+
+/* figure plates: the picture fades in when ready; the caption alone stays if it failed */
+:is([data-view="book"], .book-view, .book) figure,
+figure[data-media-ref] {
+  margin: 1.2em auto 1.4em;
+  padding: .55rem .55rem .4rem;
+  max-width: 100%;
+  background: #f8f1df;
+  border: 1px solid var(--doskvol-rule);
+  box-shadow: 0 0 0 4px var(--doskvol-paper), 0 0 0 5px var(--doskvol-rule), 0 6px 14px rgba(0, 0, 0, .25);
+  text-align: center;
+}
+figure[data-media-ref] :is(img, .plate) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(138, 106, 42, .08) 9px 10px),
+    linear-gradient(#e9dcc0, #dccaa4);
+  filter: sepia(.25) contrast(1.05);
+  animation: doskvol-develop 1.6s ease-out;
+}
+figure[data-media-ref] figcaption {
+  margin-top: .45em;
+  font: italic .9rem/1.3 var(--doskvol-serif);
+  color: var(--doskvol-ink-dim);
+}
+figure[data-media-ref] figcaption::before { content: "Plate \2014  "; font-style: normal; font-variant: small-caps; }
+@keyframes doskvol-develop { from { opacity: 0; filter: sepia(1) blur(3px); } to { opacity: 1; } }
+
+/* music ribbon */
+[data-media-kind="audio"], .music-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin: .3em 0 .9em;
+  padding: .2em .9em .2em .7em;
+  font: italic .9rem/1.4 var(--doskvol-serif);
+  color: #f4ead2;
+  background: linear-gradient(90deg, var(--doskvol-blood), #5a1e18);
+  clip-path: polygon(0 0, 100% 0, calc(100% - .6em) 50%, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  figure[data-media-ref] :is(img, .plate) { animation: none; }
+}

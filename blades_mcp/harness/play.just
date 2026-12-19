@@ -139,3 +139,8 @@ lint *args:
 # any command: just b roll ash prowl
 b *args:
     @"{{blades_bin}}" "$@"
+
+# the VOICE TABLE in the browser (advisory + opencode + the blades tools): speak or type, read it as a book.
+# just voice-table [--dev] [--dry-run] [--campaign NAME] [--open]   (--dev = nothing saved to the story)
+voice-table *args:
+    @bash "{{source_directory()}}/voice_table.sh" "$@"

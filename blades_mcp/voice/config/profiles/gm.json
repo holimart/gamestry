@@ -1,0 +1,22 @@
+{
+  "name": "gm",
+  "description": "Voice-table GM: the blades MCP tools (and advisory_*) only. No shell, no edits, no web. Never asks.",
+  "interactive": false,
+  "rules": {
+    "*": "allow",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": "deny",
+    "bash": "deny",
+    "task": "deny",
+    "todowrite": "deny",
+    "lsp": "deny",
+    "skill": "deny",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "codesearch": "deny"
+  },
+  "prompt": "## Table mode\n\n- You are the GM at a Blades in the Dark table. Game mechanics go through the `blades_*` tools only; you have no shell and cannot edit files.\n- When a tool refuses (a line marked GM-only), act on it quietly and keep the scene in the fiction."
+}

@@ -9,7 +9,8 @@ via `claudeMdExcludes`). The GM's instructions are generated (see "GM rules").
 - `blades_mcp/` Python toolkit (uv). `src/blades_mcp/`: `engine.py` rules, `server.py` MCP tools (stdio or HTTP),
   `bcli.py` the `blades` CLI behind `just`, `cchooks.py` Claude Code hooks (roll guard, narration capture, gated by
   `BLADES_PLAY`), `canon/` hash-chained narration log, `dashboard.py` (:8777), `features.py` flags, `agency.py`
-  player-pick checks, `media.py` avis/advisory media, `voice/` the voice-table game service.
+  player-pick checks, `media.py` scene art/music (avis + advisory), `gameservice.py` the voice-table service,
+  `voicetable.py` its launcher.
 - `blades_mcp/harness/` just recipes, `gm-rules.md` (GM rules source), `voice_table.sh` launcher.
 - `blades_mcp/voice/` voice-table config for advisory (opencode config, profile, UI overlay).
 - `docs/` design; `docs/CONTRACTS-voice-table.md` is binding for the advisory / avis / gamestry seams.
