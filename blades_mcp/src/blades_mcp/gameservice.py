@@ -136,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     store = CampaignStore(dice=_dice())
     name = _campaign(store, a.campaign)
     state = Path(a.state_dir) if a.state_dir else Path(__file__).resolve().parents[3] / ".voice" / "game"
-    state.mkdir(parents=True, exist_ok=True)
+    state.mkdir(parents=True, exist_ok=True)  # raw-io: runtime state dir
     dash_url = ""
     if a.dashboard_port:
         try:

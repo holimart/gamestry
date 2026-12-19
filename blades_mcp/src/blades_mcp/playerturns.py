@@ -42,11 +42,11 @@ class TurnStore:
     def _save(self) -> None:
         if not self.path:
             return
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.parent.mkdir(parents=True, exist_ok=True)  # raw-io: runtime state
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps({"cur": self.cur, "last": self.last}, ensure_ascii=False),  # raw-io: runtime state
                        encoding="utf-8")
-        os.replace(tmp, self.path)
+        os.replace(tmp, self.path)  # raw-io: runtime state
 
     def start(self, prompt: str, session_id: str = "", message_id: str = "") -> None:
         with self.lock:
@@ -104,7 +104,7 @@ class ClaudeTranscriptSource:
         sid = hs.get("last_prompt_session")
         if not sid:
             return None
-        files = glob.glob(str(self.projects / "*" / f"{sid}.jsonl"))
+        files = glob.glob(str(self.projects / "*" / f"{sid}.jsonl"))  # raw-io: Claude Code projects
         if not files:
             return None
         prompt, prev, _cur = last_exchange(files[0])

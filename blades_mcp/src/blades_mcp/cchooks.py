@@ -591,13 +591,13 @@ def on_table_guard(inp: dict) -> dict:
             return {}
     marker = Path(os.environ.get("TMPDIR", "/tmp")) / f"blades_table_guard_{inp.get('session_id', 'x')}"
     try:
-        last = marker.stat().st_mtime
+        last = marker.stat().st_mtime  # raw-io: tmp marker
     except OSError:
         last = 0
     if event != "SessionStart" and time.time() - last < TABLE_HINT_MIN_GAP:
         return {}
     try:
-        marker.touch()
+        marker.touch()  # raw-io: tmp marker
     except OSError:
         pass
     sid = inp.get("session_id") or "<session-id>"

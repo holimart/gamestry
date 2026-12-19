@@ -424,6 +424,7 @@ class FileStorage:
 # ---------------------------------------------------------------------- sqlite
 _INITED: set[str] = set()
 _INIT_LOCK = threading.Lock()
+_LOCAL = threading.local()
 
 
 def _schema() -> str:
@@ -506,26 +507,41 @@ class SqliteStorage:
         self.root = Path(root)
         self.db = Path(db) if db else db_path(self.root)
 
-    # connections: one per operation (hooks are short-lived processes; servers are threaded)
-    @contextlib.contextmanager
-    def connect(self, write: bool = False) -> Iterator[sqlite3.Connection]:
-        self._init()
-        c = sqlite3.connect(self.db, timeout=30, isolation_level=None)
-        try:
+    # connections: cached per thread (hooks are short-lived processes; the servers are threaded)
+    def _conn(self) -> sqlite3.Connection:
+        conns = getattr(_LOCAL, "conns", None)
+        if conns is None or getattr(_LOCAL, "pid", None) != os.getpid():
+            conns = _LOCAL.conns = {}
+            _LOCAL.pid = os.getpid()
+        key = str(self.db)
+        c = conns.pop(key, None)
+        if c is None or not self.db.exists():
+            if c is not None:
+                c.close()
+            self._init()
+            c = sqlite3.connect(self.db, timeout=30, isolation_level=None, check_same_thread=False)
             c.execute("pragma foreign_keys=on")
             c.execute("pragma busy_timeout=30000")
-            if write:
-                c.execute("begin immediate")
-                try:
-                    yield c
-                    c.execute("commit")
-                except BaseException:
-                    c.execute("rollback")
-                    raise
-            else:
-                yield c
-        finally:
-            c.close()
+            c.execute("pragma synchronous=normal")
+        conns[key] = c  # most recently used last
+        while len(conns) > 4:
+            conns.pop(next(iter(conns))).close()
+        return c
+
+    @contextlib.contextmanager
+    def connect(self, write: bool = False) -> Iterator[sqlite3.Connection]:
+        c = self._conn()
+        c.row_factory = None
+        if not write:
+            yield c
+            return
+        c.execute("begin immediate")
+        try:
+            yield c
+            c.execute("commit")
+        except BaseException:
+            c.execute("rollback")
+            raise
 
     def _init(self) -> None:
         key = str(self.db.resolve()) if self.db.exists() else ""
@@ -1048,21 +1064,27 @@ def _is_data(rel: str) -> bool:
     return not (SCRATCH_RE.search(rel) or MEDIA_BYTES_RE.match(rel) or FTS_FILE_RE.search(rel))
 
 
-def copy_campaign(src: Space, dst: Space) -> dict:
+def copy_campaign(src: Space, dst: Space, skip: tuple[str, ...] = ()) -> dict:
     """Copy every campaign file (exact text), the empty dirs and the FTS rows of one campaign between backends.
-    Media bytes and scratch files are not copied (they stay under the campaign dir)."""
+    Media bytes and scratch files are not copied (they stay under the campaign dir). skip: path prefixes to leave."""
     n = 0
     for d in src.dirs():
-        if _is_data(d + "/x") and not d.startswith("media/") and d != "media" or d in ("media",):
+        if _is_data(d + "/x") and not d.startswith(("media/", "llm_cache")) and "/llm_cache" not in d \
+                and not (d + "/").startswith(skip):
             dst.mkdir(d)
+    keep = set()
     for rel in src.files():
-        if not _is_data(rel):
+        if not _is_data(rel) or rel.startswith(skip):
             continue
         text = src.read_text(rel)
         if text is None:
             continue
         dst.write_text(rel, text)
+        keep.add(rel)
         n += 1
+    pruned = [rel for rel in dst.files() if _is_data(rel) and rel not in keep and not rel.startswith(skip)]
+    for rel in pruned:  # the copy is exact: stale files of an earlier copy go
+        dst.delete(rel)
     fts = {}
     for name, (frel, _, _, has_meta) in FTS_SPECS.items():
         prefixes = [""] if name == "narration" else ["lore/"]
@@ -1080,7 +1102,7 @@ def copy_campaign(src: Space, dst: Space) -> dict:
                 if any(v is not None for v in meta.values()):
                     d.meta_set({k: v for k, v in meta.items() if v is not None})
             fts[name] = len(rows)
-    return {"files": n, "fts_rows": fts}
+    return {"files": n, "fts_rows": fts, "pruned": pruned}
 
 
 def compare(a: Space, b: Space) -> list[str]:

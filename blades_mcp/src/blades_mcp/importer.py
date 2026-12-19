@@ -17,7 +17,7 @@ def seed_path(seed: str) -> Path:
         return p
     p = SEEDS_DIR / f"{seed}.json"
     if not p.exists():
-        avail = sorted(x.stem for x in SEEDS_DIR.glob("*.json"))
+        avail = sorted(x.stem for x in SEEDS_DIR.glob("*.json"))  # raw-io: seed files
         raise RuleError(f"No seed '{seed}'. Available seeds: {avail}.", rule="import")
     return p
 

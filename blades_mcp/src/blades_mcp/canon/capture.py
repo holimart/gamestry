@@ -37,7 +37,7 @@ def last_prompt_lines(path: str | Path, n_prompts: int = 1) -> int:
     from .importers import prompt_text
 
     try:
-        lines = Path(path).read_text(encoding="utf-8").splitlines()
+        lines = Path(path).read_text(encoding="utf-8").splitlines()  # raw-io: Claude Code session JSONL
     except OSError:
         return 0
     seen = 0
@@ -90,7 +90,7 @@ def capture_transcript(log: NarrationLog, path: str | None, n_prompts: int = 1, 
         from .importers import prompt_text
 
         try:
-            lines = Path(path).read_text(encoding="utf-8").splitlines()
+            lines = Path(path).read_text(encoding="utf-8").splitlines()  # raw-io: Claude Code session JSONL
             ev = json.loads(lines[start]) if start < len(lines) else {}
             if OOC_RE.match(prompt_text(ev) or ""):
                 return {"added": 0, "ooc": True}
@@ -119,7 +119,7 @@ def game_turns(path: str | Path, table_dir: str | Path, campaigns_dir: str | Pat
     cur = None
     in_table = False
     try:
-        fh = open(path, encoding="utf-8")
+        fh = open(path, encoding="utf-8")  # raw-io: Claude Code session JSONL
     except OSError:
         return set()
     with fh:
@@ -157,9 +157,9 @@ def sweep(log: NarrationLog, table_dir: str | Path, days: float = 3.0, projects:
     after the last one (players talk between commands; dev chatter after the game is left out)."""
     projects = Path(projects or os.path.expanduser("~/.claude/projects"))
     cands = [Path(f) for f in files] if files else \
-        [p for p in projects.glob("*/*.jsonl") if time.time() - p.stat().st_mtime < days * 86400]
+        [p for p in projects.glob("*/*.jsonl") if time.time() - p.stat().st_mtime < days * 86400]  # raw-io: Claude Code projects
     report = {"sessions": [], "added": 0}
-    for p in sorted(cands, key=lambda x: x.stat().st_mtime):
+    for p in sorted(cands, key=lambda x: x.stat().st_mtime):  # raw-io: Claude Code projects
         gt = game_turns(p, table_dir)
         if gt is not None and not gt:
             continue

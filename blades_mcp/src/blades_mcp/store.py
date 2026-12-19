@@ -1,4 +1,5 @@
-"""Campaign storage: state.json (atomic), log.jsonl (append-only), snapshots for undo."""
+"""Campaign store: state (atomic), event log (append-only), snapshots for undo, the journal. Persistence goes through
+storage.py (files by default; SQLite gamestry.db with BLADES_STORAGE=sqlite)."""
 from __future__ import annotations
 
 import copy
@@ -6,7 +7,6 @@ import datetime as _dt
 import json
 import os
 import re
-import tempfile
 from pathlib import Path
 from typing import Any, Callable
 
@@ -28,30 +28,6 @@ def campaigns_root(explicit: str | os.PathLike | None = None) -> Path:
 
 def now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
-
-
-def atomic_write_json(path: Path, obj: Any) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=".tmp-", suffix=".json", dir=path.parent)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(obj, f, indent=2, ensure_ascii=False)
-            f.write("\n")
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, path)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
-
-
-def atomic_write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=path.parent)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        f.write(text)
-    os.replace(tmp, path)
 
 
 def diff(old: Any, new: Any, path: str = "", out: dict | None = None, limit: int = 60) -> dict:

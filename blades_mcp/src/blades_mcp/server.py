@@ -608,7 +608,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         """List campaigns in the data dir (env BLADES_CAMPAIGNS_DIR) and available seeds.
         Example: mcp__blades__list_campaigns()"""
         return {"campaigns_dir": str(store.root), "campaigns": store.list(),
-                "seeds": sorted(p.stem for p in SEEDS_DIR.glob("*.json"))}
+                "seeds": sorted(p.stem for p in SEEDS_DIR.glob("*.json"))}  # raw-io: seed files
 
     @mcp.tool()
     def session_brief(campaign: str, checklist: bool = False,

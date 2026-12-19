@@ -46,7 +46,7 @@ def avis_token_file() -> Path:
 
 def avis_token() -> str:
     try:
-        return avis_token_file().read_text(encoding="utf-8").strip()
+        return avis_token_file().read_text(encoding="utf-8").strip()  # raw-io: avis token
     except OSError:
         return ""
 
@@ -214,7 +214,7 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
     except ValueError as e:
         return {"error": str(e)}
     out = media_dir(store, campaign)
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)  # raw-io: media bytes dir
     avis = avis or Avis()
     try:
         job = avis.submit(kind, params, str(out.resolve()), model=model, group=group,

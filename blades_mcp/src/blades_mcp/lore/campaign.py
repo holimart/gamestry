@@ -61,7 +61,7 @@ def open_lore(store, name: str) -> LoreStore:
 
 def seed_files(seed: str) -> list[Path]:
     d = SEEDS / f"{seed}_lore"
-    return sorted(d.glob("*.md")) if d.exists() else []
+    return sorted(d.glob("*.md")) if d.exists() else []  # raw-io: seed files
 
 
 def link_state(st: LoreStore, state_path: Path) -> str:
@@ -128,7 +128,7 @@ def seed(st: LoreStore, files: list[Path], state_path: Path | None = None) -> di
 
     if state_path and read_path(state_path) is not None:
         stats["link"] = link_state(st, Path(state_path))
-    texts = {f.name: f.read_text(encoding="utf-8", errors="replace") for f in files}
+    texts = {f.name: f.read_text(encoding="utf-8", errors="replace") for f in files}  # raw-io: seed files
     added = 0
     # 1. faction / NPC status table rows (status.md)
     for name, t in texts.items():

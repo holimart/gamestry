@@ -116,8 +116,8 @@ def take_errata(store, name: str, c: Canon, wait: bool = False) -> str:
         t0 = time.time()
         while pend.exists() and time.time() - t0 < CHECK_WAIT:
             try:
-                if time.time() - pend.stat().st_mtime > 300:  # stale marker
-                    pend.unlink()
+                if time.time() - pend.stat().st_mtime > 300:  # stale marker  # raw-io: scratch marker
+                    pend.unlink()  # raw-io: scratch marker
                     break
             except OSError:
                 break
@@ -185,7 +185,7 @@ def start_check(c: Canon, text: str, ref: str) -> None:
     """Run the checker in the background; its errata land in the narration log for the next prompt."""
     pend = c.log.dir / ".check_pending"
     draft = c.log.dir / ".check_draft.txt"
-    draft.parent.mkdir(parents=True, exist_ok=True)
+    draft.parent.mkdir(parents=True, exist_ok=True)  # raw-io: scratch dir
     draft.write_text(text, encoding="utf-8")  # raw-io: scratch (draft handed to the background checker)
     pend.write_text(ref, encoding="utf-8")  # raw-io: scratch marker
     cmd = [sys.executable, "-m", "blades_mcp.canon.cli", "--dir", str(c.cdir), "bg-check", ref, str(draft)]
@@ -214,7 +214,7 @@ def bg_check(cdir: str, ref: str, draft_path: str) -> dict:
         return res
     finally:
         try:
-            pend.unlink()
+            pend.unlink()  # raw-io: scratch marker
         except OSError:
             pass
 

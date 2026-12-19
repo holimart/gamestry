@@ -54,7 +54,7 @@ def iter_files(paths):
     for p in paths:
         p = Path(p)
         if p.is_dir():
-            yield from sorted(x for x in p.rglob("*") if x.is_file() and x.suffix in (".md", ".txt"))
+            yield from sorted(x for x in p.rglob("*") if x.is_file() and x.suffix in (".md", ".txt"))  # raw-io: source files
         elif p.is_file():
             yield p
 
@@ -75,7 +75,7 @@ def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunk
         for f in files:
             db.delete_where("file", rel(f, base))
     # pass 1: entities
-    texts = {f: f.read_text(errors="replace") for f in files}
+    texts = {f: f.read_text(errors="replace") for f in files}  # raw-io: source files
     if facts:
         for f, t in texts.items():
             fm = frontmatter(t)
@@ -211,7 +211,7 @@ def llm_extract(store: LoreStore, paths, base: Path | None = None, model: str = 
     # group files into batches (big files alone, small files packed together)
     batches, cur, size = [], [], 0
     for f in files:
-        t = f.read_text(errors="replace")
+        t = f.read_text(errors="replace")  # raw-io: source files
         pieces = chunks_of(t, 9000) if len(t) > batch_chars else [t]
         for piece in pieces:
             if size + len(piece) > batch_chars and cur:
@@ -227,13 +227,13 @@ def llm_extract(store: LoreStore, paths, base: Path | None = None, model: str = 
         h = hashlib.sha1((model + EXTRACT_SYS + body).encode()).hexdigest()[:16]
         cp = cache / f"{h}.json"
         if cp.exists():
-            return batch, json.loads(cp.read_text()), 0.0
+            return batch, json.loads(cp.read_text()), 0.0  # raw-io: LLM cache (scratch)
         prompt = f"Known entity names (use these spellings): {roster}\n\n{body}\n\nExtract the facts as JSONL. Put the FILE name in each object as field f."
         for attempt in range(3):
             try:
                 txt, cost = _claude(prompt, EXTRACT_SYS, model)
                 items = parse_jsonl(txt)
-                cp.write_text(json.dumps(items))
+                cp.write_text(json.dumps(items))  # raw-io: LLM cache (scratch)
                 return batch, items, cost
             except Exception as e:  # noqa
                 err = str(e)

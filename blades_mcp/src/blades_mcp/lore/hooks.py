@@ -25,7 +25,7 @@ def last_assistant_text(transcript_path: str | None) -> str:
     if not transcript_path or not os.path.exists(transcript_path):
         return ""
     last = ""
-    with open(transcript_path) as fh:
+    with open(transcript_path) as fh:  # raw-io: Claude Code session JSONL
         for line in fh:
             try:
                 d = json.loads(line)

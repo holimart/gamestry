@@ -621,6 +621,8 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
             return 0, usage_text(cmd)
         if cmd in LOCAL_CMDS:
             return run_local(cmd, rest, store, campaign)
+        if cmd == "storage":  # D10 developer command (not in the GM's cheat-sheet)
+            return run_storage(rest, store, campaign)
         if cmd == "lore":
             return run_lore(rest, store, campaign)
         if cmd == "dashboard":
@@ -921,7 +923,7 @@ def doctor(store, name: str) -> tuple[int, str]:
     settings = table / ".claude" / "settings.json"
     hooks: dict = {}
     try:
-        hooks = json.loads(settings.read_text(encoding="utf-8")).get("hooks", {})
+        hooks = json.loads(settings.read_text(encoding="utf-8")).get("hooks", {})  # raw-io: table settings
     except (OSError, json.JSONDecodeError):
         pass
     ok(bool(hooks), f"table hooks configured ({', '.join(sorted(hooks))})", f"no hooks in {settings}")
@@ -942,7 +944,7 @@ def doctor(store, name: str) -> tuple[int, str]:
     else:
         lines.append("-- not inside Claude Code (hook check skipped)")
     try:
-        jf = (table / "justfile").read_text(encoding="utf-8")
+        jf = (table / "justfile").read_text(encoding="utf-8")  # raw-io: table justfile
         ok("lore.just" in jf, "lore recipes imported", f"`just lore` missing: import lore.just in {table / 'justfile'}")
     except OSError:
         lines.append(f"!! no justfile in {table}")
@@ -960,4 +962,64 @@ def doctor(store, name: str) -> tuple[int, str]:
     except OSError:
         lines.append("-- dashboard not running (optional): just dashboard")
     lines.append("All good." if not bad else f"{bad} thing(s) to fix (see !! lines).")
+    return (1 if bad else 0), "\n".join(lines)
+
+
+# ------------------------------------------------------------------ D10: storage backend (developer command)
+STORAGE_HELP = """blades storage status | import [--to sqlite] | export [--to files] [--out DIR] [--db PATH]
+  status                     backend in use (BLADES_STORAGE), campaigns in files and in gamestry.db, play sessions
+  import --to sqlite         copy campaigns (all, or -c NAME) from files into the DB ($BLADES_DB or
+                             <campaigns dir>/gamestry.db); exact text, FTS rows, empty dirs; chain verified
+  export --to files          copy campaigns from the DB back to files (into the campaigns dir, or --out DIR)
+Media bytes and scratch files (locks, LLM caches) stay files. Then switch: BLADES_STORAGE=sqlite (or files)."""
+
+
+def _opt(rest: list[str], flag: str) -> str | None:
+    if flag in rest:
+        i = rest.index(flag)
+        return rest[i + 1] if i + 1 < len(rest) else None
+    for t in rest:
+        if t.startswith(flag + "="):
+            return t.split("=", 1)[1]
+    return None
+
+
+def run_storage(rest: list[str], store, campaign: str | None) -> tuple[int, str]:
+    from . import storage as S
+
+    sub = rest[0] if rest else "status"
+    if sub in ("help", "-h", "--help"):
+        return 0, STORAGE_HELP
+    db = _opt(rest, "--db")
+    if sub == "status":
+        fs = S.FileStorage(store.root)
+        sq = S.SqliteStorage(store.root, db or S.db_path(store.root))
+        lines = [f"backend: {S.storage_kind()} (BLADES_STORAGE)", f"campaigns dir: {store.root}",
+                 f"files: {', '.join(fs.campaigns()) or '-'}",
+                 f"sqlite {sq.db}: {', '.join(sq.campaigns()) or '-'}"]
+        for n in sq.campaigns():
+            ss = sq.campaign(n).sessions()
+            if ss:
+                lines.append(f"  {n}: {len(ss)} play session(s): " + ", ".join(
+                    f"{x['kind']}:{x['external_id'][:12]} ({x['entries']} entries)" for x in ss[-5:]))
+        return 0, "\n".join(lines)
+    if sub not in ("import", "export"):
+        raise CliError(f"unknown storage command '{sub}'\n{STORAGE_HELP}")
+    to = _opt(rest, "--to") or ("sqlite" if sub == "import" else "files")
+    if to not in S.KINDS:
+        raise CliError(f"--to must be one of {', '.join(S.KINDS)}")
+    res = S.export_campaigns(store.root, to, [campaign] if campaign else None, out=_opt(rest, "--out"), db=db)
+    bad = 0
+    lines = []
+    for r in res:
+        ok = not r["diff"] and r.get("chain", "ok") == "ok"
+        bad += 0 if ok else 1
+        lines.append(f"{'OK' if ok else '!!'} {r['campaign']} -> {r['target']}: {r['files']} files, "
+                     f"fts {r['fts_rows'] or '-'}, narration chain {r.get('chain', 'n/a')}"
+                     + (f", pruned {len(r['pruned'])}" if r["pruned"] else "")
+                     + ("" if not r["diff"] else "\n   " + "\n   ".join(r["diff"][:10])))
+    if not res:
+        lines.append("no campaigns to copy")
+    elif not bad:
+        lines.append(f"round-trip check: identical text in both backends. Use it with BLADES_STORAGE={to}.")
     return (1 if bad else 0), "\n".join(lines)

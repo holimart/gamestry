@@ -9,7 +9,7 @@ from .query import dossier
 
 def render(st: LoreStore, out: str, min_facts: int = 1) -> int:
     o = Path(out)
-    o.mkdir(parents=True, exist_ok=True)
+    o.mkdir(parents=True, exist_ok=True)  # raw-io: wiki export
     index = {}
     n = 0
     for eid, e in sorted(st.entities.items()):
@@ -18,7 +18,7 @@ def render(st: LoreStore, out: str, min_facts: int = 1) -> int:
             continue
         typ = e.get("type", "npc")
         d = o / f"{typ}s"
-        d.mkdir(exist_ok=True)
+        d.mkdir(exist_ok=True)  # raw-io: wiki export
         cur = {f["attr"]: f["value"] for f in fs if f["entity"] == eid and f["status"] == "current" and f["kind"] in ("trait", "status")}
         fm = ["---", f"id: {eid}", f"name: {e['name']}", f"type: {typ}"]
         for k in ("pronouns", "faction", "role", "status"):
@@ -28,7 +28,7 @@ def render(st: LoreStore, out: str, min_facts: int = 1) -> int:
             fm.append(f"aliases: {', '.join(e['aliases'][:5])}")
         fm.append("---")
         body = dossier(st, eid, budget=12000, events=30)
-        (d / f"{eid}.md").write_text("\n".join(fm) + "\n" + body + "\n")
+        (d / f"{eid}.md").write_text("\n".join(fm) + "\n" + body + "\n")  # raw-io: wiki export
         index.setdefault(typ, []).append((e["name"], f"{typ}s/{eid}.md", cur.get("role") or cur.get("faction") or ""))
         n += 1
     lines = ["# Campaign wiki index", "", "One page per entity. Pages list current facts first; 'outdated' lines were superseded.", ""]
@@ -36,5 +36,5 @@ def render(st: LoreStore, out: str, min_facts: int = 1) -> int:
         lines.append(f"## {typ}s ({len(rows)})")
         lines += [f"- [{nm}]({p})" + (f" — {extra[:60]}" if extra else "") for nm, p, extra in sorted(rows)]
         lines.append("")
-    (o / "index.md").write_text("\n".join(lines))
+    (o / "index.md").write_text("\n".join(lines))  # raw-io: wiki export
     return n

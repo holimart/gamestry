@@ -45,7 +45,7 @@ class LoreStore:
         if self.pre:
             self.space.mkdir(self.pre.rstrip("/"))
         else:
-            self.root.mkdir(parents=True, exist_ok=True)
+            self.root.mkdir(parents=True, exist_ok=True)  # raw-io: a plain lore dir outside the campaign store
         self._entities = None
         self._facts = None
 

@@ -110,7 +110,7 @@ def run(cdir: str | Path, argv: list[str], table_dir: str | Path | None = None) 
             _need(c)
             f = _opt(rest, "--file")
             model = _opt(rest, "--model", None)
-            draft = Path(f).read_text(encoding="utf-8") if f else " ".join(rest)
+            draft = Path(f).read_text(encoding="utf-8") if f else " ".join(rest)  # raw-io: draft file given on the command line
             if not draft.strip():
                 raise CanonError('usage: check-draft "<draft reply>" | --file draft.txt')
             r = c.check_draft(draft, model=model)
