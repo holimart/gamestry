@@ -44,4 +44,8 @@ cd "$cwd"
 args=(--resume "$sid" --settings "$table/.claude/settings.json" --append-system-prompt-file "$extra" --add-dir "$table")
 [ -n "$agents" ] && args+=(--agents "$agents")
 echo "resuming $sid in $cwd with table $table" >&2
+py="$(dirname "${BASH_SOURCE[0]}")/../.venv/bin/python"
+if [ -x "$py" ]; then  # refused while the voice table holds the campaign; this session holds it while it runs
+  BLADES_CAMPAIGNS_DIR="${BLADES_CAMPAIGNS_DIR:-$table/campaigns}" "$py" -m blades_mcp.tablelock guard claude-play --pid $$ || exit 1
+fi
 BLADES_PLAY=1 claude "${args[@]}" "$@"  # a play session: saved to the story

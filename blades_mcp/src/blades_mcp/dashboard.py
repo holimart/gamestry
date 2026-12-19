@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 import threading
@@ -406,8 +407,14 @@ def make_handler(store: CampaignStore, name: str):
         def log_message(self, *a: Any) -> None:  # quiet
             pass
 
+        def _frame_policy(self) -> None:
+            fa = os.environ.get("BLADES_DASHBOARD_FRAME_ANCESTORS", "").strip()
+            if fa:  # who may frame the dashboard (the voice table's side panel); unset = no header (any)
+                self.send_header("Content-Security-Policy", f"frame-ancestors {fa}")
+
         def _send(self, code: int, body: bytes = b"", ctype: str = "application/json", etag: str | None = None) -> None:
             self.send_response(code)
+            self._frame_policy()
             self.send_header("Content-Type", ctype + "; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
             if etag:

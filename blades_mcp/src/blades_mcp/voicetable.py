@@ -5,6 +5,13 @@
                   data in <repo>/.voice/advisory (outside the workspace), workspace table/, agent gm, book view, the dashboard as a side panel)
 
 Preflight is warn-only. Ctrl-C stops what this started. --dry-run prints the env and commands, starts nothing.
+
+--deploy: the production profile (https://glt.artisens.eu behind Cloudflare Access; systemd units from
+harness/install-systemd.sh run `--deploy --run service|advisory`, one component each, in the foreground):
+AUTH_MODE=cf with CF_ACCESS_TEAM_DOMAIN + ALLOWED_EMAIL(S) read (only those keys) from $ADVISORY_ROOT/.env,
+CF_ACCESS_AUD + the persistent ADVISORY_SERVICE_TOKEN / ADVISORY_TURN_WEBHOOK_TOKEN from $GAMESTRY_ENV_FILE
+(default ~/.config/gamestry/env, 0600; `--deploy --init-env` writes the tokens once), NODE_ENV=production, BLADES_PLAY=1,
+the dashboard panel at https://$GLT_DASH_DOMAIN (default glt-dash.artisens.eu), avis speech (XTTS, Piper fallback).
 Paths: ADVISORY_ROOT (default ../advisory next to the repo), AVIS_ROOT (default ../avis).
 The Anthropic key: $ANTHROPIC_API_KEY, else ONLY that one line of $ADVISORY_ROOT/.env (never the whole file: it
 holds production settings). Its value is never printed.
@@ -26,7 +33,9 @@ from pathlib import Path
 BLADES = Path(__file__).resolve().parents[2]      # blades_mcp/
 REPO = BLADES.parent
 VOICE = BLADES / "voice"
-SECRET_KEYS = ("ANTHROPIC_API_KEY", "ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEBHOOK_TOKEN")
+SECRET_KEYS = ("ANTHROPIC_API_KEY", "ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEBHOOK_TOKEN", "CF_ACCESS_AUD")
+DEPLOY_TOKENS = ("ADVISORY_SERVICE_TOKEN", "ADVISORY_TURN_WEBHOOK_TOKEN")
+GLT_DOMAIN, GLT_DASH_DOMAIN = "glt.artisens.eu", "glt-dash.artisens.eu"
 DEFAULT_MODEL = "anthropic/claude-opus-5-5"
 
 
@@ -51,6 +60,48 @@ def read_env_var(path: Path, name: str) -> str | None:
             v = v.split(" #", 1)[0].strip()
         val = v  # the last assignment wins, as in dotenv
     return val or None
+
+
+def env_file(environ: dict | None = None) -> Path:
+    env = os.environ if environ is None else environ
+    return Path(env.get("GAMESTRY_ENV_FILE") or Path(env.get("HOME") or Path.home()) / ".config" / "gamestry" / "env")
+
+
+def upsert_env(path: Path, updates: dict) -> list[str]:
+    """Set KEY=value lines in a dotenv file (other lines kept), atomically, mode 0600 (dir 0700). Returns the keys
+    written. Values are never printed."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)  # raw-io: deploy env file dir
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()  # raw-io: deploy env file
+    except OSError:
+        lines = []
+    todo = dict(updates)
+    out = []
+    for line in lines:
+        k = line.strip().removeprefix("export ").split("=", 1)[0].strip()
+        if k in todo:
+            out.append(f"{k}={todo.pop(k)}")
+        else:
+            out.append(line)
+    out += [f"{k}={v}" for k, v in todo.items()]
+    tmp = path.with_name(path.name + ".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)  # raw-io: deploy env file
+    return list(updates)
+
+
+def init_deploy_env(environ: dict | None = None) -> tuple[Path, list[str]]:
+    """Generate the persistent service + webhook tokens once (kept when present). Returns (file, keys written)."""
+    path = env_file(environ)
+    missing = {k: secrets.token_hex(24) for k in DEPLOY_TOKENS if not read_env_var(path, k)}
+    if missing or not path.exists():
+        upsert_env(path, missing)
+    os.chmod(path, 0o600)
+    return path, list(missing)
 
 
 def _up(url: str, timeout: float = 1.5) -> dict | None:
@@ -103,6 +154,11 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         warn.append(f"avis not found at {avis} (set AVIS_ROOT); no scene art or music")
     if not camp:
         warn.append(f"which campaign? --campaign NAME or BLADES_CAMPAIGN (in {campaigns})")
+    from . import tablelock
+
+    held = tablelock.conflict("voice-table", camp, tablelock.lock_dir(env0))
+    if held:
+        warn.append(f"{tablelock.message(held)}: two tables would write the same story")
     key_src = "env"
     key = env0.get("ANTHROPIC_API_KEY")
     if not key:
@@ -127,8 +183,38 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         if not port_free(args.dashboard_port):
             warn.append(f"port {args.dashboard_port} in use: an existing dashboard is reused")
 
+    deploy = bool(getattr(args, "deploy", False))
+    dep: dict = {}
+    if deploy:
+        if args.dev:
+            warn.append("--deploy is a play table: --dev is ignored")
+            args.dev = False
+        gfile = env_file(env0)
+        dep = {"file": gfile, "dash": env0.get("GLT_DASH_DOMAIN") or read_env_var(gfile, "GLT_DASH_DOMAIN")
+               or GLT_DASH_DOMAIN, "domain": env0.get("GLT_DOMAIN") or read_env_var(gfile, "GLT_DOMAIN") or GLT_DOMAIN}
+        team = read_env_var(adv / ".env", "CF_ACCESS_TEAM_DOMAIN")
+        emails = read_env_var(adv / ".env", "ALLOWED_EMAILS") or read_env_var(adv / ".env", "ALLOWED_EMAIL") or ""
+        emails = ",".join(e.strip() for e in emails.split(",") if e.strip())
+        aud = read_env_var(gfile, "CF_ACCESS_AUD")
+        toks = {k: read_env_var(gfile, k) for k in DEPLOY_TOKENS}
+        if not gfile.exists():
+            warn.append(f"{gfile} missing: run `just deploy-cf` (CF_ACCESS_AUD, TUNNEL_TOKEN) and `just deploy-units`")
+        if not team:
+            warn.append(f"CF_ACCESS_TEAM_DOMAIN missing in {adv / '.env'}")
+        if not emails:
+            warn.append(f"ALLOWED_EMAILS / ALLOWED_EMAIL missing in {adv / '.env'}")
+        if not aud:
+            warn.append(f"CF_ACCESS_AUD missing in {gfile}: run `just deploy-cf`")
+        for k, v in toks.items():
+            if not v:
+                warn.append(f"{k} missing in {gfile}: `just deploy-units` (or --deploy --init-env) writes it once")
+        dep.update(team=team, emails=emails, aud=aud, toks=toks)
+
     # ---- env
-    svc_tok, hook_tok = env0.get("ADVISORY_SERVICE_TOKEN") or secrets.token_hex(24), secrets.token_hex(24)
+    if deploy:
+        svc_tok, hook_tok = dep["toks"]["ADVISORY_SERVICE_TOKEN"] or "", dep["toks"]["ADVISORY_TURN_WEBHOOK_TOKEN"] or ""
+    else:
+        svc_tok, hook_tok = env0.get("ADVISORY_SERVICE_TOKEN") or secrets.token_hex(24), secrets.token_hex(24)
     dev_email = env0.get("VOICE_TABLE_EMAIL", "player@table.local")
     mcp_url = f"http://127.0.0.1:{args.mcp_port}"
     env_service = {
@@ -168,6 +254,19 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "ADVISORY_MODEL": env0.get("VOICE_TABLE_MODEL", DEFAULT_MODEL),
         "OPENCODE_BIN": oc,
     }
+    if deploy:
+        svc_email = dep["emails"].split(",")[0].lower() if dep["emails"] else ""
+        for k in ("DEV_EMAIL",):
+            env_adv.pop(k, None)
+        env_adv.update({
+            "AUTH_MODE": "cf", "NODE_ENV": "production",
+            "CF_ACCESS_TEAM_DOMAIN": dep["team"] or "", "ALLOWED_EMAILS": dep["emails"],
+            "CF_ACCESS_AUD": dep["aud"] or "", "ADVISORY_SERVICE_EMAIL": svc_email,
+            "ADVISORY_PANELS": json.dumps([{"id": "dashboard", "title": "Dashboard", "url": f"https://{dep['dash']}",
+                                            "openInNewTab": True}]),
+        })
+        env_service["BLADES_DASHBOARD_FRAME_ANCESTORS"] = f"'self' https://{dep['domain']}"
+        tts_up = True  # avis speech: started by avis-serve.service (ordered before us); Piper covers a gap
     if key:
         env_adv["ANTHROPIC_API_KEY"] = key
     if tts_up:
@@ -182,20 +281,22 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
     cmd_service = [str(py if py.exists() else sys.executable), "-m", "blades_mcp.cli", "service",
                    "--port", str(args.mcp_port), "--dashboard-port", str(args.dashboard_port),
                    "--state-dir", str(data / "game")] + (["--dev"] if args.dev else [])
-    cmd_adv = ["node", str(adv / "server" / "index.js")]
+    node = env0.get("NODE_BIN") or (shutil.which("node", path=env0.get("PATH")) if deploy else None) or "node"
+    cmd_adv = [node, str(adv / "server" / "index.js")]
     return {"advisory_root": adv, "avis_root": avis, "campaign": camp, "data": data, "run": run,
             "overlay": overlay, "overlay_json": overlay_json, "env_service": env_service, "env_advisory": env_adv,
             "cmd_service": cmd_service, "cmd_advisory": cmd_adv, "warnings": warn, "key_source": key_src,
-            "url": f"http://127.0.0.1:{args.port}/", "mcp_url": mcp_url}
+            "url": f"https://{dep['domain']}/" if deploy else f"http://127.0.0.1:{args.port}/", "mcp_url": mcp_url,
+            "deploy": deploy, "env_file": dep.get("file")}
 
 
-def shown(env: dict, key_source: str = "env") -> dict:
+def shown(env: dict, key_source: str = "env", deploy: bool = False) -> dict:
     out = {}
     for k, v in env.items():
         if k == "ANTHROPIC_API_KEY":
             out[k] = "<set from advisory .env>" if key_source == "advisory .env" else "<set from environment>"
         elif k in SECRET_KEYS:
-            out[k] = "<random token>"
+            out[k] = ("<set>" if v else "<missing>") if deploy else "<random token>"
         else:
             out[k] = v
     if "ANTHROPIC_API_KEY" not in env and "AUTH_MODE" in env:
@@ -204,13 +305,16 @@ def shown(env: dict, key_source: str = "env") -> dict:
 
 
 def dry_run_text(p: dict) -> str:
-    L = ["voice table (dry run: nothing started)",
+    dep = p.get("deploy", False)
+    L = ["voice table" + (" DEPLOY profile" if dep else "") + " (dry run: nothing started)",
          f"campaign: {p['campaign'] or '?'}    advisory: {p['advisory_root']}    avis: {p['avis_root']}", ""]
     L += [f"warning: {w}" for w in p["warnings"]]
     L += ["", "# game service (cwd blades_mcp/)"]
-    L += [f"{k}={v}" for k, v in shown(p["env_service"]).items()]
+    if dep:
+        L.append(f"env file: {p['env_file']}")
+    L += [f"{k}={v}" for k, v in shown(p["env_service"], deploy=dep).items()]
     L += [" ".join(p["cmd_service"]), "", f"# advisory (cwd {p['advisory_root']})"]
-    L += [f"{k}={v}" for k, v in shown(p["env_advisory"], p["key_source"]).items()]
+    L += [f"{k}={v}" for k, v in shown(p["env_advisory"], p["key_source"], deploy=dep).items()]
     L += [" ".join(p["cmd_advisory"]), "", f"# {p['overlay']}", json.dumps(p["overlay_json"]), "",
           f"open: {p['url']}"]
     return "\n".join(L)
@@ -239,8 +343,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--avis-port", type=int, default=8760)
     ap.add_argument("--avis-tts-port", type=int, default=8742)
     ap.add_argument("--open", action="store_true", help="open the browser")
+    ap.add_argument("--deploy", action="store_true", help="production profile (Cloudflare Access, systemd units)")
+    ap.add_argument("--run", choices=("service", "advisory"),
+                    help="run ONE component in the foreground (exec; for the systemd units)")
+    ap.add_argument("--init-env", action="store_true",
+                    help="with --deploy: write the persistent service/webhook tokens to the env file once, then exit")
     a = ap.parse_args(argv)
-    p = plan(a)
+    if a.init_env:
+        if not a.deploy:
+            ap.error("--init-env needs --deploy")
+        path, written = init_deploy_env()
+        print(f"{path}: {', '.join(written) + ' written' if written else 'tokens already present'} (values not shown)")
+        return 0
+    p = plan(a, probe=not a.run)  # a unit runs one component: the other's port is busy by design
     if a.dry_run:
         print(dry_run_text(p))
         return 0
@@ -248,11 +363,25 @@ def main(argv: list[str] | None = None) -> int:
         print(f"warning: {w}", file=sys.stderr)
     if not p["campaign"]:
         return 2
+    if p["deploy"]:
+        need = [k for k, v in (("CF_ACCESS_TEAM_DOMAIN", p["env_advisory"]["CF_ACCESS_TEAM_DOMAIN"]),
+                               ("ALLOWED_EMAILS", p["env_advisory"]["ALLOWED_EMAILS"]),
+                               ("CF_ACCESS_AUD", p["env_advisory"]["CF_ACCESS_AUD"]),
+                               ("ADVISORY_SERVICE_TOKEN", p["env_service"]["ADVISORY_SERVICE_TOKEN"]),
+                               ("ADVISORY_TURN_WEBHOOK_TOKEN", p["env_service"]["ADVISORY_TURN_WEBHOOK_TOKEN"])) if not v]
+        if need:
+            print(f"deploy profile incomplete, missing: {', '.join(need)} (see the warnings)", file=sys.stderr)
+            return 2
     p["run"].mkdir(parents=True, exist_ok=True)  # raw-io: runtime dir
     media = Path(p["env_advisory"]["ADVISORY_MEDIA_DIRS"].split("=", 1)[1])
     media.mkdir(parents=True, exist_ok=True)  # advisory checks that the media dir exists  # raw-io: media bytes dir
     (p["run"] / "empty.env").write_text("", encoding="utf-8")  # raw-io: runtime config
     p["overlay"].write_text(json.dumps(p["overlay_json"], indent=2) + "\n", encoding="utf-8")  # raw-io: runtime config
+    if a.run:  # one component, in the foreground (systemd): exec, so signals and the exit code are its own
+        cmd, cwd, env = ((p["cmd_service"], BLADES, p["env_service"]) if a.run == "service"
+                         else (p["cmd_advisory"], p["advisory_root"], p["env_advisory"]))
+        os.chdir(cwd)
+        os.execvpe(cmd[0], cmd, {**os.environ, **env})
     procs: list[subprocess.Popen] = []
 
     def stop(*_a) -> None:

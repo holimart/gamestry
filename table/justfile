@@ -2,3 +2,4 @@
 import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/play.just'
 import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/extras.just'
 import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/lore.just'
+import '/mnt/work4t/Projects/gamestry/blades_mcp/harness/deploy.just'
