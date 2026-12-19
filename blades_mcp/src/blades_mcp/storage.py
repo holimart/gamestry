@@ -92,8 +92,21 @@ FTS_FILE_RE = re.compile(r"(^|/)(index|chunks)\.sqlite(-wal|-shm|-journal)?\Z")
 SESSION_KINDS = ("claude", "opencode", "advisory", "other")
 
 
-def storage_kind(kind: str | None = None) -> str:
-    k = (kind or os.environ.get("BLADES_STORAGE") or "files").strip().lower()
+MARKER = ".storage"  # in the campaigns root: "sqlite" or "files"; every process (hooks, just, MCP) agrees on it
+
+
+def marker_kind(root: str | os.PathLike | None) -> str | None:
+    if root is None:
+        return None
+    try:
+        return (Path(root) / MARKER).read_text().strip() or None  # raw-io: backend marker, not campaign data
+    except OSError:
+        return None
+
+
+def storage_kind(kind: str | None = None, root: str | os.PathLike | None = None) -> str:
+    """Backend: explicit kind > $BLADES_STORAGE > <campaigns root>/.storage marker > files."""
+    k = (kind or os.environ.get("BLADES_STORAGE") or marker_kind(root) or "files").strip().lower()
     k = {"file": "files", "fs": "files", "db": "sqlite", "sqlite3": "sqlite"}.get(k, k)
     if k not in KINDS:
         raise ValueError(f"BLADES_STORAGE must be one of {KINDS}, not {k!r}")
@@ -959,8 +972,8 @@ _CACHE: dict[tuple, Any] = {}
 
 
 def get_storage(root: str | os.PathLike, kind: str | None = None, db: str | os.PathLike | None = None):
-    k = storage_kind(kind)
     root = Path(root)
+    k = storage_kind(kind, root)
     if k == "files":
         key = (k, str(root))
         if key not in _CACHE:
@@ -982,7 +995,7 @@ def space_for_dir(cdir: str | os.PathLike, kind: str | None = None) -> Space:
 def lore_space(root: str | os.PathLike) -> tuple[Space, str]:
     """(space, path prefix) of a lore dir: a campaign's lore/ (stored with the campaign), else a plain directory."""
     root = Path(root)
-    if root.name == "lore" and storage_kind() == "sqlite":
+    if root.name == "lore" and storage_kind(None, root.parent.parent) == "sqlite":
         sp = space_for_dir(root.parent)
         if sp.exists("state.json"):
             return sp, "lore/"

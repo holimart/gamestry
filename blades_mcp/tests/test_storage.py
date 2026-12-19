@@ -233,3 +233,18 @@ def test_no_raw_campaign_io_outside_storage():
             bad.append(f"{rel}:{i}: {line.strip()}")
     assert bad == [], "raw IO outside storage.py (route it through storage, or mark it # raw-io: <why>):\n" + \
         "\n".join(bad)
+
+
+def test_storage_marker_picks_backend_without_env(tmp_path, monkeypatch):
+    from blades_mcp import storage as S
+    monkeypatch.delenv("BLADES_STORAGE", raising=False)
+    root = tmp_path / "campaigns"
+    root.mkdir()
+    assert S.storage_kind(None, root) == "files"
+    (root / S.MARKER).write_text("sqlite\n")
+    assert S.storage_kind(None, root) == "sqlite"
+    S._CACHE.clear()
+    assert type(S.get_storage(root)).__name__ == "SqliteStorage"
+    monkeypatch.setenv("BLADES_STORAGE", "files")
+    assert S.storage_kind(None, root) == "files"
+    S._CACHE.clear()

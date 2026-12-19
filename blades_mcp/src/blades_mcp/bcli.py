@@ -994,7 +994,7 @@ def run_storage(rest: list[str], store, campaign: str | None) -> tuple[int, str]
     if sub == "status":
         fs = S.FileStorage(store.root)
         sq = S.SqliteStorage(store.root, db or S.db_path(store.root))
-        lines = [f"backend: {S.storage_kind()} (BLADES_STORAGE)", f"campaigns dir: {store.root}",
+        lines = [f"backend: {S.storage_kind(None, store.root)} (BLADES_STORAGE or {store.root}/.storage)", f"campaigns dir: {store.root}",
                  f"files: {', '.join(fs.campaigns()) or '-'}",
                  f"sqlite {sq.db}: {', '.join(sq.campaigns()) or '-'}"]
         for n in sq.campaigns():
