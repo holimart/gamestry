@@ -10,9 +10,12 @@ via `claudeMdExcludes`). The GM's instructions are generated (see "GM rules").
   `bcli.py` the `blades` CLI behind `just`, `cchooks.py` Claude Code hooks (roll guard, narration capture, gated by
   `BLADES_PLAY`), `canon/` hash-chained narration log, `dashboard.py` (:8777), `features.py` flags, `agency.py`
   player-pick checks, `media.py` scene art/music (avis + advisory), `gameservice.py` the voice-table service,
-  `voicetable.py` its launcher.
-- `blades_mcp/harness/` just recipes, `gm-rules.md` (GM rules source), `voice_table.sh` launcher, `deploy.just` +
-  `install-systemd.sh` + `deploy.sh` (the deployed table, see Deploy). `src/blades_mcp/tablelock.py` campaign lock.
+  `voicetable.py` its launcher, `storage.py` campaign storage (files | SQLite, media blobs, git snapshot),
+  `characters.py` portraits + voices, `lore/` world memory (facts, entities, curation), `apphistory.py` the story
+  into a voice-table conversation, `tablelock.py` campaign lock.
+- `blades_mcp/harness/` just recipes (imported by `table/justfile`): `play.just` (game, `just help`), `extras.just`
+  (canon, scene/art/music, `character`, `alias`), `lore.just`, `history.just` (`app-history`, `campaign-snapshot`,
+  `storage`), `deploy.just`; `gm-rules.md` (GM rules source), `voice_table.sh`, `install-systemd.sh` + `deploy.sh`.
 - `blades_mcp/voice/` voice-table config for advisory (opencode config, profile, UI overlay).
 - `docs/` design; `docs/CONTRACTS-voice-table.md` is binding for the advisory / avis / gamestry seams.
 - `biglab/`, `canonlab/`, `playtest/` experiments and evals.
@@ -39,14 +42,53 @@ via `claudeMdExcludes`). The GM's instructions are generated (see "GM rules").
 - **SQLite** (`BLADES_STORAGE=sqlite`): one `gamestry.db` (WAL, foreign keys) at `$BLADES_DB` or
   `<campaigns dir>/gamestry.db`. Each campaign path is routed to its own table (`storage.ROUTES`); rows keep the exact
   text, so reading back gives the same bytes. `game_session` holds Claude Code / opencode / advisory session ids;
-  narration rows and `player_turn` rows point at them. FTS lives in `narration_fts` / `lore_chunks_fts`. Media bytes,
-  locks, check markers and LLM caches stay files under the campaign dir.
+  narration rows and `player_turn` rows point at them. FTS lives in `narration_fts` / `lore_chunks_fts`. Locks,
+  check markers and LLM caches stay files under the campaign dir; media bytes: see below.
 - **Never add raw file IO on campaign files.** Use the Space. Any other file operation (Claude Code transcripts,
   seeds, scratch, media bytes) carries a `# raw-io: <what>` marker; `test_storage.py` greps for unmarked ones.
 - **Switch a campaign:** `just storage-import --campaigns-dir ../table/campaigns [-c NAME]` copies files -> DB
   (verifies text + narration chain), then run with `BLADES_STORAGE=sqlite` (for the table: in the `env` of
   `table/.claude/settings.json` and of the game service). Back: `just storage-export [--out DIR]`.
   `blades storage status` shows both stores. The files stay after an import (a backup); nothing reads them on SQLite.
+- **The live table is on SQLite:** `table/campaigns/.storage` = `sqlite` (the marker; every process agrees on it, no
+  env needed), the story in `table/campaigns/gamestry.db` (gitignored; back it up with the sqlite `.backup` command,
+  never `cp` while the service runs).
+- **Media bytes live in the DB too** (SQLite): content-addressed `blob(sha, mime, size, data)` + `media_file(campaign,
+  path, sha)`, path relative to the media dir (`characters/<eid>/portrait-v2.png`, `voice-v1.json`,
+  `voice-v1-sample.wav`, scene art, `characters/cast-plan.json`). Writers call `space.media_put(rel, bytes)` (bytes we
+  make) or `space.media_ingest(rel)` (a file avis wrote); readers call `space.media_file(rel)` -> a real path,
+  materialized from the DB when the cache lacks it. `campaigns/<c>/media/` is a gitignored cache; the game service
+  materializes it at start (advisory serves it as files). Files backend: the media dir is the store (no change).
+  `blades storage import-media` ingests a media dir (idempotent, every blob re-read and hash-checked);
+  `blades storage materialize` rebuilds the cache; `storage export --to files` writes media too.
+  The cast plan (`media/characters/cast-plan.json`, written by the GM agent when casting) is a media file: it is in
+  the DB after `import-media`; edit the file, then import again.
+- **Git snapshot:** `just campaign-snapshot` (= `blades storage snapshot [--out DIR]`) writes the story from the DB as
+  the tracked files under `table/campaigns/<c>/` (state.json, log.jsonl, transcript.md, handoff.md, narration/,
+  lore/, canon/); unchanged files are not rewritten, stale story files go, the narration chain of the copy is
+  verified. It never commits; commit the diff yourself. It runs by itself after `advance session_end` (silent) and
+  `just deploy-stop`; `BLADES_AUTO_SNAPSHOT=0` turns both off. Not in git: hook_state.json, recent.json,
+  snapshots/ (undo), media/, the DB.
+
+## Characters, lore, history
+- **Characters** (`characters.py`, `just character ...`): one face and one voice per character. Assets are rows in
+  `lore/assets.jsonl` (append-only; aid `<eid>.<kind>.v<n>`, status draft|approved|retired; the latest approved is
+  current). `character portrait "<name>" [--n 4]` posts an avis job; the media watcher turns results into drafts;
+  the player picks, `character approve <aid>`. `character voice "<name>" --like|--mix|--spec [--fx] [--gen]` compiles
+  an avis voice + preview sample; approve pushes the voice map to advisory (`[[voice:<id>]]` tags). Approved
+  portraits are subject refs for scene art (`--cast`). `character card|list|upload|retire|sync`.
+- **Lore tools** (`just lore ...`, `just alias ...`): `lore merge <from> <into>` (alias + facts/assets follow),
+  `hide|unhide`, `retype`, `rename` (id stays), `who`, `search`, `conflicts`, `ingest`; `alias list|set|drop` edits
+  the state alias map (logged, undoable).
+- **App history** (`just app-history export|import`, contract C6): the story so far (narration log, never raw
+  transcripts) seeded as a new voice-table conversation "<Campaign> — continued"; the GM then skips the recap.
+
+## Voice table
+`cd table && just voice-table [--dev]` starts the game service (`gameservice.py`: MCP over HTTP :8771, turn webhook,
+media watcher, dashboard :8777; holds the campaign lock in play mode) and advisory (:8750, opencode :8752) with the
+game profile from `blades_mcp/voice/` (agent config, Doskvol book theme, GM rules = generated `table/AGENTS.md`).
+Turns reach narration through advisory's turn webhook (contract C2); art/music are avis jobs (C1) that fill
+placeholders; characters C5; history seed C6. `--dev` saves nothing. `just voice-table --dry-run` prints the env and commands.
 
 ## Deploy (https://glt.artisens.eu)
 The voice table as a service: same processes as `just voice-table` (play mode), behind Cloudflare Access, as systemd
@@ -76,7 +118,8 @@ user units. Recipes in `blades_mcp/harness/deploy.just` (imported by `table/just
 4. `just deploy-health` (local origins 2xx; public hosts answer 302/403 = Access, never 200). `just deploy` = 1-4.
 Upgrades: `git pull`, `uv sync`, `just deploy-units` (rewrites units), `just deploy-restart`.
 
-**Ops:** `deploy-status`, `deploy-logs [N|-f]`, `deploy-restart`, `deploy-stop` (stopped, still enabled),
+**Ops:** `deploy-status`, `deploy-logs [N|-f]`, `deploy-restart`, `deploy-stop` (stopped, still enabled; then a
+campaign snapshot),
 `deploy-down` (disabled + stopped; Cloudflare objects stay), `table-lock` (who holds the campaign).
 **Campaign lock:** while the game service runs in play mode (deployed or `just voice-table`), `just play` /
 `just resume` refuse (`<repo>/.voice/locks/<campaign>.lock`, pid + start time, stale locks ignored); the voice-table
@@ -87,7 +130,7 @@ Cloudflare dashboard. The campaign itself is only ever written through the game 
 session); back up `table/campaigns/` before the first deploy.
 
 ## Test
-`cd blades_mcp && env -u BLADES_CAMPAIGNS_DIR -u BLADES_CAMPAIGN -u BLADES_CLI_PREFIX uv run pytest -q`
+`cd blades_mcp && env -u BLADES_CAMPAIGNS_DIR -u BLADES_CAMPAIGN -u BLADES_CLI_PREFIX -u BLADES_STORAGE uv run pytest -q`
 (conftest sets `BLADES_PLAY=1`). Add `--storage sqlite` (or `just test-sqlite`) to run the whole suite on the SQLite
 backend; both must pass. The system python is old; use the venv. Bind only random ports in tests; never
 8730/8732/8741/8742/8750/8752/8760/8771/8777.
