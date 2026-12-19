@@ -70,6 +70,9 @@ def event_line(e: dict, chars: dict) -> str | None:
         return (f"\U0001F3B2 {nm(e.get('character'))} · {str(e.get('action')).title()} {e.get('pool')}d "
                 f"({e.get('position')}/{e.get('effect')}) {_d(dice)} → {res} {OUTCOME.get(e.get('outcome'), e.get('outcome'))}"
                 + (f" — {r}" if r else ""))
+    if t == "scene":  # voice table: a scene opened (art / music requested)
+        return "\u2767 Scene: " + str(e.get("title") or "") + ("".join(
+            f" · {k} {e[k]!r}" for k in ("art", "music") if e.get(k)))
     if t == "amend_roll":
         return f"\U0001F3B2 {nm(e.get('character'))} {e.get('mode', '').replace('_', ' ')} → {_d(dice)} {OUTCOME.get(e.get('outcome'), '')}"
     if t == "resist_roll":

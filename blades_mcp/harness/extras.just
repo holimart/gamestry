@@ -53,3 +53,16 @@ audit-session *args:
 # sweep recent Claude Code sessions that played this table (also outside it): just capture [--dry-run]
 capture *args:
     @"{{extras_bin}}" capture "$@"
+
+# ---- voice table: scene art and music (avis jobs; the picture/music fill in on the book page when ready)
+# open a scene: just scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"]
+scene *args:
+    @"{{extras_bin}}" scene "$@"
+
+# a picture for this moment: just art "<what it shows>" [--caption ".."]
+art *args:
+    @"{{extras_bin}}" art "$@"
+
+# new background music (instrumental): just music "<mood>" [--caption ".."]
+music *args:
+    @"{{extras_bin}}" music "$@"

@@ -173,7 +173,17 @@ EXTRA_USAGE: dict[str, tuple[str, list[str]]] = {
                       ["audit-session", "audit-session 3 --model haiku"]),
     "capture": ("capture [--days 3] [--dry-run] [--file session.jsonl]   (sweep sessions that played this table)",
                 ["capture --dry-run", "capture --days 7"]),
+    # voice table: scene art and music (avis jobs; placeholders that fill in on the voice table's book page)
+    "scene": ('scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"]   (logs the scene; prints '
+              "the placeholder markdown)",
+              ['scene start "The Drowned Chapel" --art "flooded chapel, green lamplight" --music "slow dripping dread"',
+               'scene start "Dawn at the docks" --music "grey gulls, low brass"']),
+    "art": ('art "<what the picture shows>" [--caption ".."]', ['art "Marr\'s man in the doorway, rain" --caption "The offer"',
+                                                               'art "the counting house at night"']),
+    "music": ('music "<mood>" [--caption ".."]   (instrumental, loops)', ['music "tense rooftop chase, rain"',
+                                                                         'music "quiet tavern, fiddle" --caption "Kestrel\'s"']),
 }
+MEDIA_CMDS = ("scene", "art", "music")
 CANON_CMDS = ("narr", "recall", "dossier", "retcon", "ledger", "check-draft", "ideate", "audit-session", "capture")
 
 
@@ -742,6 +752,8 @@ def run_lore(rest: list[str], store, campaign: str | None) -> tuple[int, str]:
 def run_extra(cmd: str, rest: list[str], store, campaign: str | None) -> tuple[int, str]:
     pos, opts = parse_options(rest)
     name = pick_campaign(store, campaign)
+    if cmd in MEDIA_CMDS:
+        return run_media(cmd, pos, opts, store, name)
     if cmd == "oracle":
         from .oracle import oracle, render as render_oracle
 
@@ -755,6 +767,28 @@ def run_extra(cmd: str, rest: list[str], store, campaign: str | None) -> tuple[i
     from .handoff import write_handoff
 
     return 0, write_handoff(store, name)
+
+
+def run_media(cmd: str, pos: list[str], opts: dict, store, name: str) -> tuple[int, str]:
+    from . import media
+
+    if cmd == "scene":
+        if not pos or pos[0] != "start" or len(pos) < 2:
+            raise CliError('scene start "<title>" [--art ..] [--music ..]')
+        r = media.open_scene(store, name, " ".join(pos[1:]), opts.get("art"), opts.get("music"))
+        if r.get("error"):
+            return 1, "ERROR: " + r["error"]
+        lines = [f"scene: {r['scene']}"] + ([r["markdown"]] if r.get("markdown") else [])
+        lines += [f"warning: {e}" for e in r.get("errors") or []]
+        return 0, "\n".join(lines)
+    if not pos:
+        raise CliError(f"{cmd} needs a prompt")
+    text = " ".join(pos)
+    r = media.request(store, name, "image" if cmd == "art" else "music", text, opts.get("caption") or "",
+                      group=None if cmd == "art" else "scene-music")
+    if r.get("error"):
+        return 1, "ERROR: " + r["error"]
+    return 0, r["markdown"] + (f"\nwarning: {r['note']}" if r.get("note") else "")
 
 
 def main(argv: list[str] | None = None) -> None:

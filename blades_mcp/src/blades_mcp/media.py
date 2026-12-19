@@ -1,0 +1,358 @@
+"""Scene art and music for the voice table (contracts C1-C3 in docs/CONTRACTS-voice-table.md).
+
+    request(store, campaign, kind, prompt, caption)   post an avis job (image: sdxl 768x512; music: sa3 instrumental
+                                                      90 s loop), record it in campaigns/<c>/media/index.jsonl, post a
+                                                      `pending` media event to advisory, return the placeholder markdown
+    Watcher                                           follows avis /v1/events and posts `ready` / `failed` to advisory
+
+Everything degrades: avis down -> {"error": ...} with a clear message and no placeholder; advisory down -> the
+pending/ready event is skipped (the page attaches media late or not at all; the story never waits).
+Config (env): BLADES_AVIS_URL (http://127.0.0.1:8760), AVIS_SERVE_TOKEN_FILE ($XDG_RUNTIME_DIR/avis-serve.token),
+BLADES_ADVISORY_URL (unset = no media events), ADVISORY_SERVICE_TOKEN, BLADES_MEDIA_IMAGE_MODEL (sdxl),
+BLADES_MEDIA_IMAGE_SIZE (768x512), BLADES_MEDIA_MUSIC_MODEL (sa3), BLADES_MEDIA_MUSIC_SECONDS (90).
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any, Callable, Iterator
+
+REF_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,80}$")
+KIND_EVENT = {"image": "image", "music": "audio", "video": "video"}
+TIMEOUT = 4.0
+
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def avis_url() -> str:
+    return os.environ.get("BLADES_AVIS_URL", "http://127.0.0.1:8760").rstrip("/")
+
+
+def avis_token_file() -> Path:
+    f = os.environ.get("AVIS_SERVE_TOKEN_FILE")
+    if f:
+        return Path(f)
+    return Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "avis-serve.token"
+
+
+def avis_token() -> str:
+    try:
+        return avis_token_file().read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+def advisory_url() -> str:
+    return os.environ.get("BLADES_ADVISORY_URL", "").rstrip("/")
+
+
+class MediaError(Exception):
+    pass
+
+
+def _http(method: str, url: str, body: Any = None, headers: dict | None = None, timeout: float = TIMEOUT) -> Any:
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method,
+                                 headers={"Content-Type": "application/json", **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read() or b"{}").get("error") or e.reason
+        except (ValueError, AttributeError):
+            msg = e.reason
+        raise MediaError(f"HTTP {e.code}: {msg}") from None
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        raise MediaError(f"unreachable ({getattr(e, 'reason', e)})") from None
+    return json.loads(raw) if raw.strip() else {}
+
+
+# ------------------------------------------------------------------ avis (C1)
+class Avis:
+    def __init__(self, url: str | None = None, token: str | None = None):
+        self.url = (url or avis_url()).rstrip("/")
+        self._token = token
+
+    @property
+    def token(self) -> str:
+        return self._token if self._token is not None else avis_token()
+
+    def _h(self) -> dict:
+        return {"Authorization": f"Bearer {self.token}"} if self.token else {}
+
+    def health(self) -> dict:
+        return _http("GET", self.url + "/health")
+
+    def submit(self, kind: str, params: dict, out_dir: str, model: str | None = None, name: str | None = None,
+               group: str | None = None, priority: int = 0) -> dict:
+        body: dict[str, Any] = {"kind": kind, "params": params, "out_dir": out_dir, "priority": priority}
+        for k, v in (("model", model), ("name", name), ("group", group)):
+            if v:
+                body[k] = v
+        return _http("POST", self.url + "/v1/jobs", body, self._h())
+
+    def job(self, jid: str) -> dict:
+        return _http("GET", f"{self.url}/v1/jobs/{jid}", headers=self._h())
+
+    def events(self, timeout: float = 60.0) -> Iterator[dict]:
+        """Job bodies from the SSE stream (`event: job`); returns when the stream ends."""
+        req = urllib.request.Request(self.url + "/v1/events", headers={**self._h(), "Accept": "text/event-stream"})
+        try:
+            resp = urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as e:
+            raise MediaError(f"HTTP {e.code}") from None
+        except (urllib.error.URLError, OSError) as e:
+            raise MediaError(f"unreachable ({getattr(e, 'reason', e)})") from None
+        with resp:
+            event, data = "", []
+            for raw in resp:
+                line = raw.decode("utf-8", "replace").rstrip("\r\n")
+                if not line:
+                    if event in ("", "job") and data:
+                        try:
+                            yield json.loads("\n".join(data))
+                        except ValueError:
+                            pass
+                    event, data = "", []
+                    continue
+                if line.startswith(":"):
+                    continue
+                k, _, v = line.partition(":")
+                v = v[1:] if v.startswith(" ") else v
+                if k == "event":
+                    event = v
+                elif k == "data":
+                    data.append(v)
+
+
+# ------------------------------------------------------------------ advisory (C2)
+def post_event(ev: dict, url: str | None = None, token: str | None = None) -> str | None:
+    """POST /api/media/events. Returns an error string, or None on success (or when no advisory is configured)."""
+    url = (url if url is not None else advisory_url()).rstrip("/")
+    if not url:
+        return None
+    token = token if token is not None else os.environ.get("ADVISORY_SERVICE_TOKEN", "")
+    try:
+        _http("POST", url + "/api/media/events", ev, {"x-advisory-service-token": token} if token else {})
+    except MediaError as e:
+        return f"advisory media event not delivered: {e}"
+    return None
+
+
+# ------------------------------------------------------------------ index (campaigns/<c>/media/index.jsonl)
+def media_dir(store, campaign: str) -> Path:
+    return store.dir(campaign) / "media"
+
+
+def append_index(store, campaign: str, rec: dict) -> None:
+    d = media_dir(store, campaign)
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "index.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps({"ts": _now(), **rec}, ensure_ascii=False) + "\n")
+
+
+def read_index(media: Path) -> dict[str, dict]:
+    """ref -> merged record (later lines update earlier ones)."""
+    out: dict[str, dict] = {}
+    try:
+        lines = (media / "index.jsonl").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return out
+    for l in lines:
+        try:
+            r = json.loads(l)
+        except ValueError:
+            continue
+        if r.get("ref"):
+            out[r["ref"]] = {**out.get(r["ref"], {}), **r}
+    return out
+
+
+def placeholder(kind: str, ref: str, caption: str) -> str:
+    cap = re.sub(r"[\[\]\n]+", " ", caption or "").strip() or ("scene" if kind == "image" else "music")
+    return f"![{cap}](media:{ref})" if kind == "image" else f"[♪ {cap}](media:{ref})"
+
+
+def params_for(kind: str, prompt: str) -> tuple[str, dict]:
+    if kind == "image":
+        return (os.environ.get("BLADES_MEDIA_IMAGE_MODEL", "sdxl"),
+                {"prompt": prompt, "size": os.environ.get("BLADES_MEDIA_IMAGE_SIZE", "768x512"),
+                 "negative": "text, watermark, signature, modern clothing"})
+    if kind == "music":
+        return (os.environ.get("BLADES_MEDIA_MUSIC_MODEL", "sa3"),
+                {"caption": prompt, "duration": int(os.environ.get("BLADES_MEDIA_MUSIC_SECONDS", "90")),
+                 "instrumental": True})
+    raise ValueError("video is not available yet (it takes ~13 min per clip)")
+
+
+IMAGE_STYLE = "Blades in the Dark, Doskvol, industrial gothic city, oil painting, muted colours, dramatic light: "
+MUSIC_STYLE = "instrumental ambient loop, dark victorian fantasy, no vocals: "
+
+
+def request(store, campaign: str, kind: str, prompt: str, caption: str = "", group: str | None = None,
+            scene: str | None = None, avis: Avis | None = None) -> dict:
+    """Post one art/music job. -> {ref, kind, markdown} or {error}."""
+    prompt = (prompt or "").strip()
+    if not prompt:
+        return {"error": f"{kind}: empty prompt"}
+    try:
+        model, params = params_for(kind, (IMAGE_STYLE if kind == "image" else MUSIC_STYLE) + prompt)
+    except ValueError as e:
+        return {"error": str(e)}
+    out = media_dir(store, campaign)
+    out.mkdir(parents=True, exist_ok=True)
+    avis = avis or Avis()
+    try:
+        job = avis.submit(kind, params, str(out.resolve()), model=model, group=group,
+                          priority=1 if kind == "music" else 0)
+    except MediaError as e:
+        hint = ""
+        if "out_dir" in str(e):
+            hint = f" (avis serve must allow {out.resolve()} in AVIS_SERVE_OUT_ROOTS)"
+        return {"error": f"{kind} unavailable: avis serve at {avis.url} {e}{hint}"}
+    ref = str(job.get("id") or "")
+    if not REF_RE.match(ref):
+        return {"error": f"{kind} unavailable: avis returned no usable job id ({job})"}
+    caption = (caption or prompt)[:120]
+    append_index(store, campaign, {"ref": ref, "kind": kind, "status": "pending", "caption": caption,
+                                   "prompt": prompt, "model": model, "group": group, "scene": scene})
+    ev = {"ref": ref, "kind": KIND_EVENT[kind], "status": "pending", "caption": caption}
+    if kind == "music":
+        ev["loop"] = True
+    note = post_event(ev)
+    r = {"ref": ref, "kind": kind, "markdown": placeholder(kind, ref, caption)}
+    if note:
+        r["note"] = note
+    return r
+
+
+def open_scene(store, campaign: str, title: str, art: str | None = None, music: str | None = None,
+               avis: Avis | None = None) -> dict:
+    """Log a scene start; post its art and music jobs (groups scene-art / scene-music: a new scene supersedes the
+    old scene's still-queued jobs). -> {scene, markdown, art?, music?, errors?}"""
+    from .store import now
+
+    title = (title or "").strip()
+    if not title:
+        return {"error": "scene needs a title"}
+    st = store.load(campaign)
+    seq = (st.get("meta") or {}).get("seq", 0)
+    store.append_log(campaign, [{"ts": now(), "seq": seq, "tool": "scene", "type": "scene", "title": title,
+                                 "art": art or None, "music": music or None}])
+    out: dict[str, Any] = {"scene": title}
+    md, errors = [], []
+    for kind, prompt, group in (("image", art, "scene-art"), ("music", music, "scene-music")):
+        if not prompt:
+            continue
+        r = request(store, campaign, kind, prompt, caption=title if kind == "image" else f"{title}: {prompt}",
+                    group=group, scene=title, avis=avis)
+        out["art" if kind == "image" else "music"] = r
+        if r.get("markdown"):
+            md.append(r["markdown"])
+        if r.get("error"):
+            errors.append(r["error"])
+    out["markdown"] = "\n\n".join(md)
+    if errors:
+        out["errors"] = errors
+    return out
+
+
+# ------------------------------------------------------------------ watcher
+class Watcher:
+    """Follow avis job events; for jobs in the campaign's media index post ready/failed to advisory and record them.
+    Runs in a daemon thread; reconnects with backoff; catches up on pending jobs at every (re)connect."""
+
+    def __init__(self, media: Path, url_prefix: str = "/media/campaign", avis: Avis | None = None,
+                 post: Callable[[dict], str | None] | None = None, log: Callable[[str], None] | None = None):
+        self.media = Path(media)
+        self.prefix = url_prefix.rstrip("/")
+        self.avis = avis or Avis()
+        self.post = post or post_event
+        self.log = log or (lambda m: None)
+        self._stop = threading.Event()
+        self.thread: threading.Thread | None = None
+
+    def _record(self, rec: dict) -> None:
+        self.media.mkdir(parents=True, exist_ok=True)
+        with open(self.media / "index.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": _now(), **rec}, ensure_ascii=False) + "\n")
+
+    def handle(self, job: dict) -> dict | None:
+        """One avis job body -> the media event posted (None when it is not ours or not final)."""
+        ref = str(job.get("id") or "")
+        status = job.get("status")
+        known = read_index(self.media).get(ref)
+        if not known or status not in ("done", "failed", "cancelled") or known.get("status") in ("ready", "failed"):
+            return None
+        kind = known.get("kind") or job.get("kind") or "image"
+        ev: dict[str, Any] = {"ref": ref, "kind": KIND_EVENT.get(kind, "image"), "caption": known.get("caption", "")}
+        if kind == "music":
+            ev["loop"] = True
+        files = [Path(f) for f in job.get("files") or []]
+        if kind == "music":  # prefer mp3 for the browser
+            files.sort(key=lambda p: p.suffix != ".mp3")
+        rel = None
+        for f in files:
+            try:
+                rel = f.resolve().relative_to(self.media.resolve()).as_posix()
+                break
+            except ValueError:
+                continue
+        if status == "done" and rel:
+            ev.update(status="ready", url=f"{self.prefix}/{rel}")
+            self._record({"ref": ref, "status": "ready", "file": rel, "seconds": job.get("seconds")})
+        else:
+            ev["status"] = "failed"
+            err = job.get("error") or (status if status != "done" else "no file under the campaign media dir")
+            self._record({"ref": ref, "status": "failed", "error": err})
+        note = self.post(ev)
+        if note:
+            self.log(note)
+        return ev
+
+    def catch_up(self) -> int:
+        n = 0
+        for ref, rec in read_index(self.media).items():
+            if rec.get("status") != "pending":
+                continue
+            try:
+                if self.handle(self.avis.job(ref)):
+                    n += 1
+            except MediaError:
+                continue
+        return n
+
+    def run(self) -> None:
+        delay = 2.0
+        while not self._stop.is_set():
+            try:
+                self.catch_up()
+                for job in self.avis.events():
+                    delay = 2.0
+                    if self._stop.is_set():
+                        return
+                    self.handle(job)
+            except MediaError as e:
+                self.log(f"media watcher: avis {e}; retrying in {int(delay)} s")
+            except Exception as e:  # noqa: BLE001 - never die
+                self.log(f"media watcher: {e}")
+            self._stop.wait(delay)
+            delay = min(delay * 2, 60.0)
+
+    def start(self) -> "Watcher":
+        self.thread = threading.Thread(target=self.run, name="media-watcher", daemon=True)
+        self.thread.start()
+        return self
+
+    def stop(self) -> None:
+        self._stop.set()
