@@ -247,7 +247,7 @@ The Claude Code hooks do three jobs. Here is how each moves:
 - `just voice-table [campaign]` in `table/` runs `blades_mcp/harness/voice_table.sh`, which:
   1. checks that advisory, avis and opencode exist and that the GPU lock is free (warn only);
   2. starts the game service (MCP-HTTP + dashboard + media worker);
-  3. starts advisory with `AUTH_MODE=dev`, `ADVISORY_DATA_DIR=table/.voice/`, `PORT=8750`, `ADVISORY_WORKSPACE_DIR=table`, `ADVISORY_CONFIG_DIR=blades_mcp/voice/config`, the overlays (mcp.blades), the UI overlay dir, and the agent name `gm`;
+  3. starts advisory with `AUTH_MODE=dev`, `ADVISORY_DATA_DIR=<repo>/.voice/advisory` (outside the workspace), `PORT=8750`, `ADVISORY_WORKSPACE_DIR=table`, `ADVISORY_CONFIG_DIR=blades_mcp/voice/config`, the overlays (mcp.blades), the UI overlay dir, and the agent name `gm`;
   4. sets `BLADES_PLAY=1` semantics (saved to story);
   5. prints the URL; Ctrl-C stops everything it started.
 - `just voice-table --dev` is the unsaved dev mode, mirroring today's play/dev split.
