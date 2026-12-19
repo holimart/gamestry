@@ -55,3 +55,12 @@ canonlab/runs/*/campaigns/
 **/gamestry.db
 **/gamestry.db-wal
 **/gamestry.db-shm
+
+# live campaign runtime (table/campaigns): the story itself is in gamestry.db and committed as text by
+# `just campaign-snapshot` (state, log, narration, lore, canon, transcript). Runtime state is not story:
+/table/campaigns/*/hook_state.json
+/table/campaigns/*/recent.json
+# media bytes: in gamestry.db (blob + media_file); the media dir is a cache rebuilt on demand
+# (`just storage materialize`). On the files backend media/ is the store: back it up yourself.
+**/campaigns/*/media/
+**/gamestry.db-locks/
