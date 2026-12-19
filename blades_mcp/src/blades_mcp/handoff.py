@@ -9,7 +9,7 @@ import re
 
 from .engine import Engine, is_decision_thread
 from .reminders import pronouns_in
-from .store import CampaignStore, atomic_write_text
+from .store import CampaignStore
 
 LIMIT = 1500
 
@@ -25,10 +25,10 @@ def _sentences(text: str, max_chars: int) -> str:
 
 
 def last_scene(store: CampaignStore, name: str, entries: int = 3, max_chars: int = 520) -> str:
-    p = store.transcript_path(name)
-    if not p.exists():
+    raw = store.read_journal(name)
+    if raw is None:
         return ""
-    sections = re.split(r"^### ", p.read_text(encoding="utf-8"), flags=re.M)[1:]
+    sections = re.split(r"^### ", raw, flags=re.M)[1:]
     prose: list[str] = []
     for sec in reversed(sections):
         head, _, body = sec.partition("\n")
@@ -97,5 +97,5 @@ def build_handoff(store: CampaignStore, name: str, limit: int = LIMIT) -> str:
 
 def write_handoff(store: CampaignStore, name: str) -> str:
     text = build_handoff(store, name)
-    atomic_write_text(store.dir(name) / "handoff.md", text + "\n")
+    store.space(name).write_text("handoff.md", text + "\n")
     return text

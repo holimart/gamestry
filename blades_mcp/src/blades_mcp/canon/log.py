@@ -66,40 +66,36 @@ class TamperError(Exception):
 class NarrationLog:
     """Append-only narration log of one campaign directory."""
 
-    def __init__(self, campaign_dir: str | os.PathLike):
+    REL = "narration/narration.jsonl"
+    HEAD = "narration/HEAD"
+
+    def __init__(self, campaign_dir: str | os.PathLike, space=None):
+        from ..storage import space_for_dir
+
         self.cdir = Path(campaign_dir)
-        self.dir = self.cdir / "narration"
+        self.space = space or space_for_dir(self.cdir)
+        self.dir = self.cdir / "narration"  # scratch files (check markers) live here in both backends
         self.path = self.dir / "narration.jsonl"
         self._entries: list[dict] | None = None
         self._keys: dict[str, dict] | None = None
 
     # ------------------------------------------------------------------ basics
     def exists(self) -> bool:
-        return self.path.exists()
+        return self.space.exists(self.REL)
 
     def init(self) -> bool:
         """Create the narration dir (capture and the other canon features switch on when it exists)."""
-        self.dir.mkdir(parents=True, exist_ok=True)
-        if not self.path.exists():
-            self.path.touch()
-            (self.dir / "HEAD").write_text(json.dumps({"seq": 0, "h": GENESIS}) + "\n", encoding="utf-8")
+        self.space.mkdir("narration")
+        if not self.space.exists(self.REL):
+            self.space.write_text(self.REL, "")
+            self.space.write_text(self.HEAD, json.dumps({"seq": 0, "h": GENESIS}) + "\n")
             return True
         return False
 
     @contextlib.contextmanager
     def lock(self) -> Iterator[None]:
-        self.dir.mkdir(parents=True, exist_ok=True)
-        lf = open(self.dir / ".lock", "a+")
-        try:
-            try:
-                import fcntl
-
-                fcntl.flock(lf, fcntl.LOCK_EX)
-            except ImportError:  # pragma: no cover - non-posix
-                pass
+        with self.space.lock("narration/.lock"):
             yield
-        finally:
-            lf.close()
 
     def reload(self) -> None:
         self._entries = None
@@ -109,8 +105,9 @@ class NarrationLog:
     def entries(self) -> list[dict]:
         if self._entries is None:
             out = []
-            if self.path.exists():
-                for line in self.path.read_text(encoding="utf-8").splitlines():
+            text = self.space.read_text(self.REL)
+            if text is not None:
+                for line in text.splitlines():
                     if line.strip():
                         try:
                             out.append(json.loads(line))
@@ -205,12 +202,8 @@ class NarrationLog:
                 e["extra"] = extra
             e["prev"] = last.get("h", GENESIS) if last else GENESIS
             e["h"] = chain_hash(e["prev"], e)
-            self.dir.mkdir(parents=True, exist_ok=True)
-            with open(self.path, "a", encoding="utf-8") as f:
-                f.write(json.dumps(e, ensure_ascii=False) + "\n")
-                f.flush()
-                os.fsync(f.fileno())
-            (self.dir / "HEAD").write_text(json.dumps({"seq": e["seq"], "h": e["h"]}) + "\n", encoding="utf-8")
+            self.space.append_pair(self.REL, json.dumps(e, ensure_ascii=False) + "\n",
+                                   self.HEAD, json.dumps({"seq": e["seq"], "h": e["h"]}) + "\n", fsync=True)
             ents.append(e)
             self.keys[key] = e
             return e
@@ -240,10 +233,10 @@ class NarrationLog:
             ids.add(e.get("id"))
             seq = e.get("seq", seq)
             prev = e.get("h", prev)
-        head = self.dir / "HEAD"
-        if head.exists():
+        head = self.space.read_text(self.HEAD)
+        if head is not None:
             try:
-                hd = json.loads(head.read_text(encoding="utf-8"))
+                hd = json.loads(head)
                 if hd.get("seq") != seq or hd.get("h", GENESIS) != prev:
                     problems.append(f"HEAD says seq {hd.get('seq')} but the log ends at {seq} "
                                     "(entries were removed from the end, or HEAD was edited)")
@@ -253,11 +246,11 @@ class NarrationLog:
 
     def verify_tail(self) -> None:
         """Cheap check before an append: the last entry matches HEAD."""
-        head = self.dir / "HEAD"
-        if not head.exists():
+        head = self.space.read_text(self.HEAD)
+        if head is None:
             return
         try:
-            hd = json.loads(head.read_text(encoding="utf-8"))
+            hd = json.loads(head)
         except (OSError, json.JSONDecodeError):
             return
         last = self.entries[-1] if self.entries else None
@@ -352,10 +345,8 @@ def render_session(log: NarrationLog, session: int) -> str:
 
 def render_all(log: NarrationLog) -> list[Path]:
     out = []
-    d = log.dir / "sessions"
-    d.mkdir(parents=True, exist_ok=True)
+    log.space.mkdir("narration/sessions")
     for s in sorted(log.sessions()):
-        p = d / f"s{s}.md"
-        p.write_text(render_session(log, s), encoding="utf-8")
-        out.append(p)
+        log.space.write_text(f"narration/sessions/s{s}.md", render_session(log, s))
+        out.append(log.dir / "sessions" / f"s{s}.md")
     return out

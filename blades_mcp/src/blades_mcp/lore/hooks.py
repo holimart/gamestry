@@ -25,7 +25,7 @@ def last_assistant_text(transcript_path: str | None) -> str:
     if not transcript_path or not os.path.exists(transcript_path):
         return ""
     last = ""
-    with open(transcript_path) as fh:
+    with open(transcript_path) as fh:  # raw-io: Claude Code session JSONL
         for line in fh:
             try:
                 d = json.loads(line)
@@ -49,15 +49,15 @@ def inject(st: LoreStore, payload: dict) -> dict | None:
     if os.environ.get("LORE_INJECT_LAST_REPLY", "1") == "1":
         from_reply = [e for e in st.find_mentions(last_assistant_text(payload.get("transcript_path")), 20)
                       if e not in ("ash", "ilaria", "crew") and e not in named_now]
-    memp = st.root / "inject_recent.json"
-    mem = json.loads(memp.read_text()) if memp.exists() else {"turn": 0, "seen": {}}
+    raw = st.read("inject_recent.json")
+    mem = json.loads(raw) if raw is not None else {"turn": 0, "seen": {}}
     mem["turn"] += 1
     t = mem["turn"]
     # entities from the last reply: only well-documented NPCs/factions, not seen recently
     from_reply = [e for e in from_reply if t - mem["seen"].get(e, -99) > cooldown
                   and st.entities.get(e, {}).get("type") in ("npc", "faction") and len(st.about(e)) >= 4]
     if not named_now and not from_reply:
-        memp.write_text(json.dumps(mem)); return None
+        st.write("inject_recent.json", json.dumps(mem)); return None
     parts, used = [], 0
     # the player's named entities get most of the budget (full dossiers up to 2000 chars each)
     main_budget = int(budget * (0.8 if from_reply else 1.0))
@@ -73,11 +73,10 @@ def inject(st: LoreStore, payload: dict) -> dict | None:
         d = dossier(st, e, min(350, budget - used), events=0)
         parts.append(d); used += len(d); mem["seen"][e] = t
     chosen = named_now[:6] + from_reply[:6]
-    memp.write_text(json.dumps(mem))
+    st.write("inject_recent.json", json.dumps(mem))
     ctx = ("LORE (auto-injected records for entities in this scene; records beat memory — keep NPCs consistent with them, "
            "and have NPCs act on promises/lies/secrets they know):\n" + "\n".join(parts))
-    with open(st.root / "inject.log", "a") as fh:
-        fh.write(json.dumps({"t": time.time(), "turn": t, "entities": chosen, "chars": len(ctx)}) + "\n")
+    st.append("inject.log", json.dumps({"t": time.time(), "turn": t, "entities": chosen, "chars": len(ctx)}) + "\n")
     return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": ctx}}
 
 

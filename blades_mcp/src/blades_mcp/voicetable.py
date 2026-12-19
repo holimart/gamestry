@@ -34,7 +34,7 @@ def read_env_var(path: Path, name: str) -> str | None:
     """The value of ONE variable in a dotenv file (export prefix, quotes and inline comments handled); nothing else
     of the file is read into the environment."""
     try:
-        lines = Path(path).read_text(encoding="utf-8").splitlines()
+        lines = Path(path).read_text(encoding="utf-8").splitlines()  # raw-io: env file
     except OSError:
         return None
     val = None
@@ -71,7 +71,9 @@ def port_free(port: int, host: str = "127.0.0.1") -> bool:
 def campaign_of(campaigns: Path, requested: str | None) -> str | None:
     if requested:
         return requested
-    names = sorted(p.name for p in campaigns.glob("*") if (p / "state.json").exists()) if campaigns.exists() else []
+    from .storage import get_storage
+
+    names = get_storage(campaigns).campaigns()
     return names[0] if len(names) == 1 else None
 
 
@@ -246,11 +248,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"warning: {w}", file=sys.stderr)
     if not p["campaign"]:
         return 2
-    p["run"].mkdir(parents=True, exist_ok=True)
+    p["run"].mkdir(parents=True, exist_ok=True)  # raw-io: runtime dir
     media = Path(p["env_advisory"]["ADVISORY_MEDIA_DIRS"].split("=", 1)[1])
-    media.mkdir(parents=True, exist_ok=True)  # advisory checks that the media dir exists
-    (p["run"] / "empty.env").write_text("", encoding="utf-8")
-    p["overlay"].write_text(json.dumps(p["overlay_json"], indent=2) + "\n", encoding="utf-8")
+    media.mkdir(parents=True, exist_ok=True)  # advisory checks that the media dir exists  # raw-io: media bytes dir
+    (p["run"] / "empty.env").write_text("", encoding="utf-8")  # raw-io: runtime config
+    p["overlay"].write_text(json.dumps(p["overlay_json"], indent=2) + "\n", encoding="utf-8")  # raw-io: runtime config
     procs: list[subprocess.Popen] = []
 
     def stop(*_a) -> None:
@@ -270,10 +272,10 @@ def main(argv: list[str] | None = None) -> int:
                     pass
 
     logs = p["data"] / "logs"
-    logs.mkdir(parents=True, exist_ok=True)
+    logs.mkdir(parents=True, exist_ok=True)  # raw-io: runtime logs
     try:
         procs.append(subprocess.Popen(p["cmd_service"], cwd=str(BLADES), env={**os.environ, **p["env_service"]},
-                                      stdout=open(logs / "game-service.log", "ab"), stderr=subprocess.STDOUT,
+                                      stdout=open(logs / "game-service.log", "ab"), stderr=subprocess.STDOUT,  # raw-io: runtime log
                                       start_new_session=True))
         if not _wait(p["mcp_url"] + "/health", 20):
             print(f"game service did not come up; see {logs / 'game-service.log'}", file=sys.stderr)
@@ -281,7 +283,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         procs.append(subprocess.Popen(p["cmd_advisory"], cwd=str(p["advisory_root"]),
                                       env={**os.environ, **p["env_advisory"]},
-                                      stdout=open(logs / "advisory.log", "ab"), stderr=subprocess.STDOUT,
+                                      stdout=open(logs / "advisory.log", "ab"), stderr=subprocess.STDOUT,  # raw-io: runtime log
                                       start_new_session=True))
         print(f"voice table ({'DEV: nothing saved' if a.dev else 'PLAY: saved to the story'}), campaign "
               f"{p['campaign']}: {p['url']}   (logs: {logs}; Ctrl-C stops it)")

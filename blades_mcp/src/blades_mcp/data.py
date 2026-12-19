@@ -11,8 +11,8 @@ DATA_DIR = Path(__file__).parent / "data"
 
 @lru_cache(maxsize=None)
 def _load(name: str) -> dict:
-    with open(DATA_DIR / f"{name}.json", encoding="utf-8") as f:
-        return json.load(f)
+    with open(DATA_DIR / f"{name}.json", encoding="utf-8") as f:  # raw-io: package data
+        return json.load(f)  # raw-io: package data
 
 
 def load(name: str) -> dict:

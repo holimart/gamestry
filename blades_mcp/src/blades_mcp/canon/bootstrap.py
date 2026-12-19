@@ -48,7 +48,7 @@ def bootstrap(c: Canon, args: list[str], table_dir=None) -> str:
     out.append(f"index: +{r['indexed_paragraphs']} paragraphs")
     c.lore_store()
     if retcons:
-        items = json.loads(Path(retcons).read_text(encoding="utf-8"))
+        items = json.loads(Path(retcons).read_text(encoding="utf-8"))  # raw-io: import file
         n = 0
         for it in items:
             try:
@@ -59,7 +59,7 @@ def bootstrap(c: Canon, args: list[str], table_dir=None) -> str:
                 pass
         out.append(f"retcons: +{n} of {len(items)}")
     if ledger:
-        items = json.loads(Path(ledger).read_text(encoding="utf-8"))
+        items = json.loads(Path(ledger).read_text(encoding="utf-8"))  # raw-io: import file
         n = 0
         for it in items:
             ref = it.get("ref")

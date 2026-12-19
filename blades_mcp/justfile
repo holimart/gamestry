@@ -20,3 +20,15 @@ new-table *args:
 # regenerate the GM instructions (table/CLAUDE.md, table/AGENTS.md, play/*, voice config) from harness/gm-rules.md
 gen-rules *args:
     uv run python scripts/gen_rules.py "$@"
+
+# run the whole suite on the SQLite storage backend (D10)
+test-sqlite *args:
+    uv run pytest -q --storage sqlite "$@"
+
+# copy campaigns from files into gamestry.db (D10): just storage-import [--campaigns-dir ../table/campaigns] [-c NAME]
+storage-import *args:
+    uv run blades storage import --to sqlite "$@"
+
+# copy campaigns from gamestry.db back to files: just storage-export [--campaigns-dir DIR] [-c NAME] [--out DIR]
+storage-export *args:
+    uv run blades storage export --to files "$@"

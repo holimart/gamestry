@@ -55,7 +55,7 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
     from .playerturns import TurnStore
     from .server import build_server
 
-    turns = TurnStore(state_dir / "turns.json")
+    turns = TurnStore(state_dir / "turns.json", space=store.space(campaign) if playing() else None)
     mcp = build_server(store, "mcp", player_source=turns, extra_tools=VOICE_EXTRAS)
 
     def token_ok(req: Request, header: str, env: str) -> bool:
@@ -136,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     store = CampaignStore(dice=_dice())
     name = _campaign(store, a.campaign)
     state = Path(a.state_dir) if a.state_dir else Path(__file__).resolve().parents[3] / ".voice" / "game"
-    state.mkdir(parents=True, exist_ok=True)
+    state.mkdir(parents=True, exist_ok=True)  # raw-io: runtime state dir
     dash_url = ""
     if a.dashboard_port:
         try:

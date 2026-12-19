@@ -382,7 +382,8 @@ def _spawn(args, env, cwd=ROOT):
 
 
 def _env(tmp_path, **extra):
-    env = {k: v for k, v in os.environ.items() if not k.startswith(("BLADES_", "ADVISORY_", "AVIS_"))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("BLADES_", "ADVISORY_", "AVIS_"))
+           or k == "BLADES_STORAGE"}  # the storage backend under test (D10)
     env.update(BLADES_CAMPAIGNS_DIR=str(tmp_path / "table" / "campaigns"), BLADES_CAMPAIGN="lt", **extra)
     return env
 

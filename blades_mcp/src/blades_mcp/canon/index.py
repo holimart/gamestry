@@ -36,49 +36,32 @@ class Index:
     def __init__(self, log: NarrationLog):
         self.log = log
         self.path = log.dir / "index.sqlite"
-
-    def db(self) -> sqlite3.Connection:
-        c = sqlite3.connect(self.path)
-        c.execute("create virtual table if not exists para using fts5(eid unindexed, seq unindexed, session unindexed, "
-                  "speaker unindexed, kind unindexed, pno unindexed, text, tokenize='porter unicode61')")
-        c.execute("create table if not exists meta(k text primary key, v text)")
-        return c
+        self.fts = log.space.fts("narration")
 
     def rebuild(self) -> dict:
-        if self.path.exists():
-            self.path.unlink()
+        self.fts.reset()
         return self.ensure()
 
     def ensure(self) -> dict:
         """Index entries newer than the last indexed seq (and rebuild if the log was replaced)."""
-        self.log.dir.mkdir(parents=True, exist_ok=True)
-        c = self.db()
-        try:
-            row = c.execute("select v from meta where k='seq'").fetchone()
-            hrow = c.execute("select v from meta where k='h'").fetchone()
-            done = int(row[0]) if row else 0
-            ents = self.log.entries
-            if done and (len(ents) < done or (hrow and ents[done - 1].get("h") != hrow[0])):
-                c.close()
-                self.path.unlink()
-                c = self.db()
-                done = 0
-            n = 0
-            ex = self.log.excluded()
-            for e in ents[done:]:
-                if "_bad" in e or e.get("id") in ex:
-                    continue
-                for i, p in enumerate(paragraphs(e.get("text", ""))):
-                    c.execute("insert into para values (?,?,?,?,?,?,?)",
-                              (e["id"], e["seq"], e.get("session"), e.get("speaker"), e.get("kind"), i, p))
-                    n += 1
-            if ents:
-                c.execute("insert or replace into meta values ('seq', ?)", (str(ents[-1]["seq"]),))
-                c.execute("insert or replace into meta values ('h', ?)", (ents[-1].get("h", ""),))
-            c.commit()
-            return {"indexed_paragraphs": n, "entries": len(ents)}
-        finally:
-            c.close()
+        fts = self.fts
+        row, hrow = fts.meta_get("seq"), fts.meta_get("h")
+        done = int(row) if row else 0
+        ents = self.log.entries
+        if done and (len(ents) < done or (hrow and ents[done - 1].get("h") != hrow)):
+            fts.reset()
+            done = 0
+        rows = []
+        ex = self.log.excluded()
+        for e in ents[done:]:
+            if "_bad" in e or e.get("id") in ex:
+                continue
+            for i, p in enumerate(paragraphs(e.get("text", ""))):
+                rows.append((e["id"], e["seq"], e.get("session"), e.get("speaker"), e.get("kind"), i, p))
+        fts.insert(rows)
+        if ents:
+            fts.meta_set({"seq": str(ents[-1]["seq"]), "h": ents[-1].get("h", "")})
+        return {"indexed_paragraphs": len(rows), "entries": len(ents)}
 
     def search(self, query: str, k: int = 6, speakers: tuple = ("player", "gm", "system"),
                sessions: list[int] | None = None) -> list[dict]:
@@ -87,14 +70,10 @@ class Index:
             return []
         self.ensure()
         q = " OR ".join('"' + w.replace('"', "") + '"' for w in words)
-        c = self.db()
         try:
-            rows = c.execute("select eid, seq, session, speaker, kind, pno, text, bm25(para) as r from para "
-                             "where para match ? order by r limit ?", (q, k * 6)).fetchall()
+            rows = self.fts.query("eid, seq, session, speaker, kind, pno, text, bm25({t}) as r", q, "r", k * 6)
         except sqlite3.OperationalError:
             return []
-        finally:
-            c.close()
         out, seen = [], set()
         names = {w.lower() for w in words if w[0].isupper()}
         ex = self.log.excluded()

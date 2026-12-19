@@ -19,17 +19,25 @@ TEMPLATE = Path(__file__).resolve().parents[2] / "play"
 def new_table(target: str | Path, seed: str | None = "lantern_tide", from_campaign: str | None = None,
               name: str | None = None, force: bool = False) -> dict:
     target = Path(target).resolve()
-    if target.exists() and any(target.iterdir()) and not force:
+    if target.exists() and any(target.iterdir()) and not force:  # raw-io: table scaffold
         raise SystemExit(f"{target} is not empty (use --force)")
-    target.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(TEMPLATE, target, dirs_exist_ok=True)
+    target.mkdir(parents=True, exist_ok=True)  # raw-io: table scaffold
+    shutil.copytree(TEMPLATE, target, dirs_exist_ok=True)  # raw-io: table scaffold (template)
     camp_root = target / "campaigns"
-    camp_root.mkdir(exist_ok=True)
+    camp_root.mkdir(exist_ok=True)  # raw-io: table scaffold
     if from_campaign:
         src = Path(from_campaign).resolve()
         name = name or src.name
-        shutil.copytree(src, camp_root / name, dirs_exist_ok=force,
-                        ignore=shutil.ignore_patterns("snapshots", "hook_state.json", "recent.json"))
+        from .storage import copy_campaign, space_for_dir, storage_kind
+
+        if storage_kind() == "files":
+            shutil.copytree(src, camp_root / name, dirs_exist_ok=force,  # raw-io: files backend: copy the campaign dir as is
+                            ignore=shutil.ignore_patterns("snapshots", "hook_state.json", "recent.json"))
+        else:  # D10: copy the campaign between stores (media bytes stay files)
+            copy_campaign(space_for_dir(src), space_for_dir(camp_root / name),
+                          skip=("snapshots/", "hook_state.json", "recent.json"))
+            if (src / "media").is_dir():  # raw-io: media bytes
+                shutil.copytree(src / "media", camp_root / name / "media", dirs_exist_ok=True)  # raw-io: media bytes
     else:
         from .importer import import_seed
         from .store import CampaignStore
@@ -41,7 +49,7 @@ def new_table(target: str | Path, seed: str | None = "lantern_tide", from_campai
 
     NarrationLog(camp_root / name).init()
     sp = target / ".claude" / "settings.json"
-    sp.write_text(sp.read_text(encoding="utf-8").replace("{{TABLE_DIR}}", str(target)).replace("{{CAMPAIGN}}", name),
+    sp.write_text(sp.read_text(encoding="utf-8").replace("{{TABLE_DIR}}", str(target)).replace("{{CAMPAIGN}}", name),  # raw-io: table settings
                   encoding="utf-8")
     return {"dir": str(target), "campaign": name}
 

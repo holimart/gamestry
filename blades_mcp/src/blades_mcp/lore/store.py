@@ -38,21 +38,37 @@ def slug(s: str) -> str:
 
 class LoreStore:
     def __init__(self, root: str | os.PathLike | None = None):
+        from ..storage import lore_space
+
         self.root = Path(root or os.environ.get("LORE_DIR", "lore"))
-        self.root.mkdir(parents=True, exist_ok=True)
+        self.space, self.pre = lore_space(self.root)
+        if self.pre:
+            self.space.mkdir(self.pre.rstrip("/"))
+        else:
+            self.root.mkdir(parents=True, exist_ok=True)  # raw-io: a plain lore dir outside the campaign store
         self._entities = None
         self._facts = None
+
+    # ---------- files (through the campaign storage when this is a campaign's lore dir) ----------
+    def read(self, rel: str) -> str | None:
+        return self.space.read_text(self.pre + rel)
+
+    def write(self, rel: str, text: str) -> None:
+        self.space.write_text(self.pre + rel, text)
+
+    def append(self, rel: str, text: str) -> None:
+        self.space.append_text(self.pre + rel, text)
 
     # ---------- entities ----------
     @property
     def entities(self) -> dict:
         if self._entities is None:
-            p = self.root / "entities.json"
-            self._entities = json.loads(p.read_text()) if p.exists() else {}
+            t = self.read("entities.json")
+            self._entities = json.loads(t) if t is not None else {}
         return self._entities
 
     def save_entities(self):
-        (self.root / "entities.json").write_text(json.dumps(self.entities, indent=0, sort_keys=True))
+        self.write("entities.json", json.dumps(self.entities, indent=0, sort_keys=True))
 
     def add_entity(self, name: str, type_: str = "npc", aliases=(), eid: str | None = None) -> str:
         eid = eid or slug(name)
@@ -133,14 +149,12 @@ class LoreStore:
     @property
     def facts(self) -> list[dict]:
         if self._facts is None:
-            p = self.root / "facts.jsonl"
-            self._facts = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+            t = self.read("facts.jsonl")
+            self._facts = [json.loads(l) for l in t.splitlines() if l.strip()] if t is not None else []
         return self._facts
 
     def save_facts(self):
-        tmp = self.root / "facts.jsonl.tmp"
-        tmp.write_text("".join(json.dumps(f, ensure_ascii=False) + "\n" for f in self.facts))
-        tmp.replace(self.root / "facts.jsonl")
+        self.write("facts.jsonl", "".join(json.dumps(f, ensure_ascii=False) + "\n" for f in self.facts))
 
     def next_id(self) -> str:
         n = max([int(f["id"][1:]) for f in self.facts if f["id"][1:].isdigit()] or [0]) + 1
@@ -203,7 +217,7 @@ class LoreStore:
                 for g in old:
                     conflicts.append(dict(entity=f["entity"], attr=f["attr"], values=[(g["value"], g["source"]), (f["value"], f["source"])],
                                           why="retconned (resolved: newest wins)", resolved=True))
-        (self.root / "conflicts.json").write_text(json.dumps(conflicts, indent=0))
+        self.write("conflicts.json", json.dumps(conflicts, indent=0))
         return conflicts
 
     def about(self, eid: str, include_superseded=False) -> list[dict]:
@@ -212,30 +226,25 @@ class LoreStore:
 
     # ---------- pending ----------
     def pending(self) -> list[dict]:
-        p = self.root / "pending.jsonl"
-        return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+        t = self.read("pending.jsonl")
+        return [json.loads(l) for l in t.splitlines() if l.strip()] if t is not None else []
 
     def save_pending(self, items: list[dict]):
-        (self.root / "pending.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items))
+        self.write("pending.jsonl", "".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items))
 
     # ---------- chunks / FTS ----------
-    def db(self) -> sqlite3.Connection:
-        c = sqlite3.connect(self.root / "chunks.sqlite")
-        c.execute("create virtual table if not exists chunks using fts5(file, session unindexed, text, tokenize='porter')")
-        return c
+    @property
+    def fts(self):
+        """chunks(file, session, text): lore/chunks.sqlite, or the lore_chunks_fts table of gamestry.db."""
+        return self.space.fts("lore_chunks", self.pre)
 
     def search_chunks(self, query: str, k: int = 6) -> list[tuple]:
         words = [w for w in re.findall(r"[A-Za-z0-9']+", query) if len(w) > 2 and w.lower() not in STOP]
         if not words:
             return []
         q = " OR ".join(f'"{w}"' for w in words)
-        c = self.db()
-        try:
-            rows = c.execute("select file, session, snippet(chunks, 2, '[', ']', ' … ', 40), text, bm25(chunks) as r "
-                             "from chunks where chunks match ? order by r limit ?", (q, k)).fetchall()
-        finally:
-            c.close()
-        return rows
+        return self.fts.query("file, session, snippet({t}, 2, '[', ']', ' … ', 40), text, bm25({t}) as r",
+                              q, "r", k)
 
 
 STOP = set("the and for are was were with that this what who where when how did does our we you they them their his her she "

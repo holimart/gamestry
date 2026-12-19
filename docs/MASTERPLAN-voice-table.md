@@ -242,6 +242,12 @@ The Claude Code hooks do three jobs. Here is how each moves:
   3. SqliteStorage behind `BLADES_STORAGE=sqlite`;
   4. a two-way export/import tool.
 - **This is the biggest refactor; it comes last.** The voice table works on files first.
+- **Status (P7, branch `storage-sqlite`): built.** `blades_mcp/storage.py` (Storage/Space interface; FileStorage =
+  today, byte-identical; SqliteStorage = `gamestry.db` behind `BLADES_STORAGE=sqlite`, `$BLADES_DB`). Every module routes
+  campaign IO through it (grep test). Whole suite green on both backends (`pytest --storage sqlite`). `blades storage
+  import|export --to sqlite|files` (`just storage-import` / `storage-export`) round-trips the golden scene and a copy of
+  lantern_tide byte-for-byte, narration chain verified. Not done: read-only ATTACH of opencode.db, content-addressed
+  media names (avis names the files), switching a running table without a restart.
 
 ### D11. Launch (G8)
 - `just voice-table [campaign]` in `table/` runs `blades_mcp/harness/voice_table.sh`, which:

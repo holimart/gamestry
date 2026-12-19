@@ -27,7 +27,8 @@ class Canon:
     def __init__(self, campaign_dir: str | Path):
         self.cdir = Path(campaign_dir)
         self.log = NarrationLog(self.cdir)
-        self.ledger = Ledger(self.cdir)
+        self.space = self.log.space
+        self.ledger = Ledger(self.cdir, space=self.space)
         self._lore = None
 
     # ------------------------------------------------------------------ context
@@ -37,7 +38,7 @@ class Canon:
 
     def state(self) -> dict:
         try:
-            st = json.loads((self.cdir / "state.json").read_text(encoding="utf-8"))
+            st = json.loads(self.space.read_state_text() or "")
         except (OSError, json.JSONDecodeError):
             return {}
         if not st.get("aliases"):
@@ -51,7 +52,7 @@ class Canon:
 
     @property
     def lore(self):
-        if self._lore is None and (self.cdir / "lore").exists():
+        if self._lore is None and self.space.is_dir("lore"):
             from ..lore.store import LoreStore
 
             self._lore = LoreStore(self.cdir / "lore")
@@ -62,7 +63,7 @@ class Canon:
         if self.lore is None:
             from ..lore.store import LoreStore
 
-            (self.cdir / "lore").mkdir(parents=True, exist_ok=True)
+            self.space.mkdir("lore")
             self._lore = LoreStore(self.cdir / "lore")
             try:
                 from ..lore.campaign import link_state
@@ -363,7 +364,7 @@ class Canon:
 
         lo = self.lore_store()
         cache = lo.root / "llm_cache"
-        cache.mkdir(exist_ok=True)
+        cache.mkdir(exist_ok=True)  # raw-io: LLM cache (scratch)
         roster = ", ".join(sorted({v for v in self.known_names().values()}))[:5000]
         batches = self.batches(sessions, since_seq)
         sysm = CLAIMS_SYS if gm_only_claims else EXTRACT_SYS
@@ -374,7 +375,7 @@ class Canon:
             h = hashlib.sha1((model + sysm + body).encode()).hexdigest()[:16]
             cp = cache / f"canon-{h}.json"
             if cp.exists():
-                return batch, json.loads(cp.read_text()), 0.0
+                return batch, json.loads(cp.read_text()), 0.0  # raw-io: LLM cache (scratch)
             prompt = (f"Known names (use these spellings): {roster}\n\nNARRATION (ids in brackets):\n{body}\n\n"
                       "Extract now (JSONL only).")
             err = ""
@@ -384,7 +385,7 @@ class Canon:
                     from ..lore.ingest import parse_jsonl
 
                     items = parse_jsonl(txt)
-                    cp.write_text(json.dumps(items))
+                    cp.write_text(json.dumps(items))  # raw-io: LLM cache (scratch)
                     return batch, items, cost
                 except Exception as e:  # noqa: BLE001
                     err = str(e)

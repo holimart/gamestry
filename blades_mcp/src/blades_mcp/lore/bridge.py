@@ -15,7 +15,9 @@ from .store import LoreStore, slug
 
 
 def link(st: LoreStore, state_path: str) -> str:
-    state = json.loads(Path(state_path).read_text())
+    from ..storage import read_path
+
+    state = json.loads(read_path(state_path) or "{}")
     n_link = n_new = 0
     # drop previous blades facts (re-sync)
     st._facts = [f for f in st.facts if f.get("origin") != "blades"]

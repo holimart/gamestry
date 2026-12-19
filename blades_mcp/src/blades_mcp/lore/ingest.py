@@ -54,7 +54,7 @@ def iter_files(paths):
     for p in paths:
         p = Path(p)
         if p.is_dir():
-            yield from sorted(x for x in p.rglob("*") if x.is_file() and x.suffix in (".md", ".txt"))
+            yield from sorted(x for x in p.rglob("*") if x.is_file() and x.suffix in (".md", ".txt"))  # raw-io: source files
         elif p.is_file():
             yield p
 
@@ -69,12 +69,13 @@ def rel(p: Path, base: Path | None) -> str:
 def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunks: bool = True, facts: bool = True) -> dict:
     files = list(iter_files(paths))
     stats = dict(files=len(files), chunks=0, facts_before=len(store.facts))
-    db = store.db() if index_chunks else None
+    db = store.fts if index_chunks else None
+    rows: list[tuple] = []
     if db:
         for f in files:
-            db.execute("delete from chunks where file = ?", (rel(f, base),))
+            db.delete_where("file", rel(f, base))
     # pass 1: entities
-    texts = {f: f.read_text(errors="replace") for f in files}
+    texts = {f: f.read_text(errors="replace") for f in files}  # raw-io: source files
     if facts:
         for f, t in texts.items():
             fm = frontmatter(t)
@@ -92,7 +93,7 @@ def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunk
         s = session_of(r, t)
         if db:
             for c in chunks_of(t):
-                db.execute("insert into chunks(file, session, text) values (?,?,?)", (r, s, c))
+                rows.append((r, s, c))
                 stats["chunks"] += 1
         if not facts:
             continue
@@ -148,7 +149,7 @@ def deterministic(store: LoreStore, paths, base: Path | None = None, index_chunk
                     store.add_fact(ents[0], attr, m.group(2), kind="trait", session=s, source=r, origin="parse",
                                    retcon=True, obj=ents[1] if len(ents) > 1 else None, quote=m.group(2))
     if db:
-        db.commit(); db.close()
+        db.insert(rows)
     store.save_entities()
     store.recompute(); store.save_facts()
     stats["facts_after"] = len(store.facts)
@@ -206,11 +207,11 @@ def parse_jsonl(text: str) -> list[dict]:
 def llm_extract(store: LoreStore, paths, base: Path | None = None, model: str = "haiku", workers: int = 4,
                 batch_chars: int = 11000, log=print) -> dict:
     files = list(iter_files(paths))
-    cache = store.root / "llm_cache"; cache.mkdir(exist_ok=True)
+    cache = store.root / "llm_cache"; cache.mkdir(parents=True, exist_ok=True)  # raw-io: LLM cache (scratch)
     # group files into batches (big files alone, small files packed together)
     batches, cur, size = [], [], 0
     for f in files:
-        t = f.read_text(errors="replace")
+        t = f.read_text(errors="replace")  # raw-io: source files
         pieces = chunks_of(t, 9000) if len(t) > batch_chars else [t]
         for piece in pieces:
             if size + len(piece) > batch_chars and cur:
@@ -226,13 +227,13 @@ def llm_extract(store: LoreStore, paths, base: Path | None = None, model: str = 
         h = hashlib.sha1((model + EXTRACT_SYS + body).encode()).hexdigest()[:16]
         cp = cache / f"{h}.json"
         if cp.exists():
-            return batch, json.loads(cp.read_text()), 0.0
+            return batch, json.loads(cp.read_text()), 0.0  # raw-io: LLM cache (scratch)
         prompt = f"Known entity names (use these spellings): {roster}\n\n{body}\n\nExtract the facts as JSONL. Put the FILE name in each object as field f."
         for attempt in range(3):
             try:
                 txt, cost = _claude(prompt, EXTRACT_SYS, model)
                 items = parse_jsonl(txt)
-                cp.write_text(json.dumps(items))
+                cp.write_text(json.dumps(items))  # raw-io: LLM cache (scratch)
                 return batch, items, cost
             except Exception as e:  # noqa
                 err = str(e)

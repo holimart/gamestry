@@ -267,7 +267,7 @@ def last_exchange(path: str | None) -> tuple[str, str, list[str]]:
     if not path:
         return "", "", []
     try:
-        lines = Path(path).read_text(encoding="utf-8").splitlines()
+        lines = Path(path).read_text(encoding="utf-8").splitlines()  # raw-io: Claude Code session JSONL
     except OSError:
         return "", "", []
     for line in lines:

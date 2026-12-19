@@ -100,7 +100,7 @@ def parse_claude_session(path: str | Path, since: str | None = None, until: str 
         gm = None
 
     try:
-        raw = path.read_text(encoding="utf-8").splitlines()
+        raw = path.read_text(encoding="utf-8").splitlines()  # raw-io: import file
     except OSError:
         return out
     for i, line in enumerate(raw):
@@ -198,7 +198,7 @@ def parse_chat_text(text: str, default_speaker: str = "gm") -> list[tuple[str, s
 
 def parse_chat_file(path: str | Path, default_speaker: str = "gm", turns: tuple[int, int] | None = None) -> list[Utt]:
     path = Path(path)
-    pairs = parse_chat_text(path.read_text(encoding="utf-8", errors="replace"), default_speaker)
+    pairs = parse_chat_text(path.read_text(encoding="utf-8", errors="replace"), default_speaker)  # raw-io: import file
     seen: dict[str, int] = {}
     out = []
     for n, (sp, body) in enumerate(pairs):

@@ -1,5 +1,6 @@
 """Start the real server over stdio with the MCP client SDK and drive a few tools."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -28,7 +29,7 @@ async def _session_run(data_dir: Path):
     params = StdioServerParameters(
         command=sys.executable,
         args=["-m", "blades_mcp.cli", "--campaigns-dir", str(data_dir), "serve"],
-        env={"BLADES_SEED": "7", "BLADES_VERBOSITY": "full"},
+        env={"BLADES_SEED": "7", "BLADES_VERBOSITY": "full", "BLADES_STORAGE": os.environ.get("BLADES_STORAGE", "files")},
         cwd=str(ROOT),
     )
     out = {}

@@ -570,13 +570,13 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
                 last = e.get("seq", 0)
         eng.saved_this_session = {str(e.get("faction") or e.get("subject") or "").lower() for e in log
                                   if e.get("seq", 0) > last and e.get("type") in ("faction", "fact", "npc", "place")}
-        p = store.transcript_path(campaign)
-        if not p.exists():
+        raw = store.read_journal(campaign)
+        if raw is None:
             return [], "", []
         import re as _re
 
         pend, prose = [], []
-        for sec in _re.split(r"^### ", p.read_text(encoding="utf-8"), flags=_re.M)[1:]:
+        for sec in _re.split(r"^### ", raw, flags=_re.M)[1:]:
             head, _, body = sec.partition("\n")
             m = _re.search(r"\(log #(\d+)((?:\.\d+)?),", head)
             if not m or (last and int(m.group(1)) <= last) or "undone" in head:
@@ -608,7 +608,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         """List campaigns in the data dir (env BLADES_CAMPAIGNS_DIR) and available seeds.
         Example: mcp__blades__list_campaigns()"""
         return {"campaigns_dir": str(store.root), "campaigns": store.list(),
-                "seeds": sorted(p.stem for p in SEEDS_DIR.glob("*.json"))}
+                "seeds": sorted(p.stem for p in SEEDS_DIR.glob("*.json"))}  # raw-io: seed files
 
     @mcp.tool()
     def session_brief(campaign: str, checklist: bool = False,
