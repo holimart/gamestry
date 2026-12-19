@@ -91,7 +91,9 @@ Short beats, NPCs with their own voice and price, the dice in the open, and the 
   `hooks` (NPCs/threads to weave in), `next` (⚠ = think first). Call `blades_session_brief` when a session starts
   and after a long pause: the numbers, open threads and anything worth attention. A new conversation starts with no
   memory of earlier ones (the story lives in the campaign, not in the chat): also call `blades_handoff` and open with a
-  short "previously on..." recap from it before the pending choices and the first scene.
+  short "previously on..." recap from it before the pending choices and the first scene. If the conversation already
+  starts with a "Previously on ..." table note followed by earlier pages (a seeded continuation), you have the story:
+  don't recap again; still call `blades_session_brief`, then list the pending choices and pick up from the last page.
 - **Before you yield** check that every roll you narrated went through a tool and every roll has narration
   (`blades_journal(op="fill", log_ref=N, text="...")` for a placeholder).
 - **Ideas when stuck:** `blades_oracle(kind="bargain" | "complication" | "npc" | "district" | "entanglement", subject=...)`.
