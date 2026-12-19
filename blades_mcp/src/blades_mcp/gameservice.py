@@ -6,7 +6,8 @@
                   {"event":"turn.end", prompt, answer, ...} (or no event: the older body) after the turn: the answer
                   becomes the "previous GM reply", and in play mode the turn goes into narration.jsonl (OOC skipped)
     /health       {ok, campaign, play, dashboard, watcher}
-    + the media watcher (avis /v1/events -> advisory media events) and the dashboard (:8777) in threads.
+    + the media watcher (avis /v1/events -> advisory media events; finished portrait jobs become draft character
+      assets) and the dashboard (:8777) in threads; at start the character voice map goes to advisory.
 
     blades-mcp service [--port 8771] [--dashboard-port 8777|0] [--state-dir DIR] [--dev]
 Play mode: BLADES_PLAY=1 (set by `just voice-table`; `--dev` turns it off). ADVISORY_TURN_WEBHOOK_TOKEN is checked
@@ -21,7 +22,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-VOICE_EXTRAS = ("canon", "handoff", "oracle", "media", "table")
+VOICE_EXTRAS = ("canon", "handoff", "oracle", "media", "table", "characters")
 
 
 def log(msg: str) -> None:
@@ -40,6 +41,19 @@ def _campaign(store, requested: str | None) -> str:
     if not name or not store.exists(name):
         raise SystemExit(f"blades service needs one campaign: --campaign NAME or BLADES_CAMPAIGN (have {names})")
     return name
+
+
+def push_voices(store, campaign: str) -> str | None:
+    """Send the approved character voices {entity id: preset id} to advisory (POST /api/tts/voice-map)."""
+    from .characters import push_voice_map
+
+    try:
+        note = push_voice_map(store, campaign)
+    except Exception as e:  # noqa: BLE001 - never block the service
+        note = f"voice map: {e}"
+    if note:
+        log(note)
+    return note
 
 
 def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashboard_url: str = "") -> Any:
@@ -148,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     watcher = None
     if not a.no_watcher:
         watcher = media.Watcher(media.media_dir(store, name), log=log).start()
+    threading.Thread(target=push_voices, args=(store, name), name="voice-map", daemon=True).start()
     app = build_app(store, name, state, watcher, dash_url)
     log(f"campaign {name} ({'PLAY: saved to the story' if playing() else 'DEV: nothing saved'}); "
         f"MCP http://{a.host}:{a.port}/mcp; webhook /turn; dashboard {dash_url or 'off'}")

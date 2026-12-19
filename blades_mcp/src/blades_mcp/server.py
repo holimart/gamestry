@@ -1427,39 +1427,127 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
                 lines.append(f"{GM_ONLY} {e} (carry on without it)")
             if r.get("note"):
                 lines.append(f"{GM_ONLY} {r['note']}")
+            if r.get("cast_note"):
+                lines.append(f"{GM_ONLY} {r['cast_note']}")
             return "\n".join(lines) or "scene opened"
 
         @mcp.tool()
-        def scene(campaign: str, title: str, art: str | None = None, music: str | None = None) -> str:
+        def scene(campaign: str, title: str, art: str | None = None, music: str | None = None,
+                  cast: str | None = None) -> str:
             """Open a scene: logs it and starts its picture (art = what the image shows) and its music (music = the
             mood; instrumental). Returns placeholder markdown: put it at the top of the page, under the scene title,
             exactly as returned. The picture/music fill in by themselves later; never wait for them.
+            cast = the characters in the picture, comma separated (names or ids; up to 3 keep their approved faces).
             Example: mcp__blades__scene(campaign='lantern_tide', title='The Drowned Chapel', art='a flooded chapel
             under green lamplight, a rowboat at the altar', music='slow dripping dread, low strings')"""
             if not store.exists(campaign):
                 raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
-            r = _media.open_scene(store, campaign, title, art, music)
+            r = _media.open_scene(store, campaign, title, art, music, cast=cast)
             if r.get("error"):
                 raise ToolError(f"{GM_ONLY} {r['error']}")
             return _media_out(r)
 
         @mcp.tool()
-        def art(campaign: str, prompt: str, caption: str = "") -> str:
+        def art(campaign: str, prompt: str, caption: str = "", cast: str | None = None) -> str:
             """A picture for this moment of the story ("book feeling"). prompt = what the image shows; caption = the
-            plate's caption. Returns `![caption](media:<id>)`: place it where the picture belongs in your text.
+            plate's caption; cast = characters in it, comma separated (up to 3 keep their approved faces). Returns `![caption](media:<id>)`: place it where the picture belongs in your text.
             Example: mcp__blades__art(campaign='lantern_tide', prompt="Marr's man in the doorway, rain", caption='The offer')"""
             if not store.exists(campaign):
                 raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
-            return _media_out(_media.request(store, campaign, "image", prompt, caption))
+            return _media_out(_media.request(store, campaign, "image", prompt, caption, cast=cast))
 
         @mcp.tool()
-        def music(campaign: str, mood: str, caption: str = "") -> str:
+        def music(campaign: str, mood: str, caption: str = "", cast: str | None = None) -> str:
             """New background music (instrumental, loops; never interrupts speech). mood = the feel; caption = its
             label. Returns `[♪ caption](media:<id>)`: put it in your text.
             Example: mcp__blades__music(campaign='lantern_tide', mood='tense chase over rooftops, rain', caption='Pursuit')"""
             if not store.exists(campaign):
                 raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
-            return _media_out(_media.request(store, campaign, "music", mood, caption or mood, group="scene-music"))
+            return _media_out(_media.request(store, campaign, "music", mood, caption or mood, group="scene-music",
+                                             cast=cast))
+
+    if "characters" in extras:  # one face and one voice per character (lore entity + approved assets)
+        from . import characters as _chars
+
+        def _chr(campaign: str, fn, *a, **kw) -> Any:
+            if not store.exists(campaign):
+                raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
+            try:
+                return fn(*a, **kw)
+            except _chars.CharacterError as e:
+                raise ToolError(f"{GM_ONLY} {e}") from None
+
+        def _notes(r: dict) -> list[str]:
+            return [f"{GM_ONLY} {n}" for n in (r.get("notes") or []) + ([r["note"]] if r.get("note") else [])]
+
+        @mcp.tool()
+        def character_card(campaign: str, name: str) -> str:
+            """A character's card: who they are (PC or NPC, aliases), appearance facts, the identity prompt, the approved
+            portrait and voice, every asset (draft/approved/retired). name = any name, alias or id.
+            Example: mcp__blades__character_card(campaign='lantern_tide', name='Vanna')"""
+            def go():
+                cast = _chars.Cast(store, campaign)
+                return _chars.render_card(cast.card(cast.need(name)))
+            return _chr(campaign, go)
+
+        @mcp.tool()
+        def character_list(campaign: str, q: str = "") -> Any:
+            """The cast: PCs and NPCs with their ids, whether a portrait / voice is approved. q filters.
+            Example: mcp__blades__character_list(campaign='lantern_tide', q='kestrel')"""
+            return _chr(campaign, lambda: terse_json({"characters": [
+                {k: r[k] for k in ("id", "name", "type", "portrait_status", "voice")} for r in
+                _chars.Cast(store, campaign).roster(q)]}))
+
+        @mcp.tool()
+        def character_portrait(campaign: str, name: str, n: int = 4, extra: str = "") -> str:
+            """Start N portrait candidates for a character from their appearance facts (a minute or more). They arrive
+            as drafts; show them to the player and approve the one they pick with character_approve. Returns the
+            placeholder markdown of the candidates. extra = words added to the prompt.
+            Example: mcp__blades__character_portrait(campaign='lantern_tide', name='Lady Vanna Strell', n=4)"""
+            r = _chr(campaign, _chars.request_portrait, store, campaign, name, n, extra)
+            if r.get("error"):
+                raise ToolError(f"{GM_ONLY} {r['error']}. Carry on without it.")
+            return "\n".join([r["markdown"], f"{GM_ONLY} portrait candidates for {r['entity']} (job {r['ref']}); "
+                              "they arrive as drafts (character_card lists them)"] + _notes(r))
+
+        @mcp.tool()
+        def character_approve(campaign: str, aid: str) -> str:
+            """Approve an asset the player picked (aid from character_card, e.g. lady_vanna_strell.portrait.v3): it
+            becomes the character's current portrait / voice. An approved voice speaks their quoted lines.
+            Example: mcp__blades__character_approve(campaign='lantern_tide', aid='lady_vanna_strell.portrait.v3')"""
+            r = _chr(campaign, _chars.approve_asset, store, campaign, aid)
+            return "\n".join([f"approved {r['approved']}" + (f" (replaces {r['supersedes']})" if r.get("supersedes")
+                                                             else "")] + _notes(r))
+
+        @mcp.tool()
+        def character_retire(campaign: str, aid: str) -> str:
+            """Retire an asset (it is kept but never used again).
+            Example: mcp__blades__character_retire(campaign='lantern_tide', aid='lady_vanna_strell.portrait.v1')"""
+            r = _chr(campaign, _chars.retire_asset, store, campaign, aid)
+            return "\n".join([f"retired {r['retired']}"] + _notes(r))
+
+        @mcp.tool()
+        def character_voice(campaign: str, name: str, like: str | None = None, mix: str | None = None,
+                            spec: str | None = None, fx: str | None = None, gen: str | None = None,
+                            sigma: float | None = None, line: str | None = None, approve: bool = False) -> str:
+            """Give a character a voice (a draft with a preview sample; approve it to use it). One of: like = a built-in
+            speaker to vary slightly ("Claribel Dervla"), mix = weighted speakers ("Damien Black:0.6,Ana Florence:0.4"),
+            spec = a voice spec JSON. fx = effects "pitch=-2,room=small"; gen = sampling "temperature=0.7,speed=0.95";
+            sigma = variation (0 = exactly the speaker); line = the sample sentence.
+            Example: mcp__blades__character_voice(campaign='lantern_tide', name='Old Marr', like='Damien Black', fx='pitch=-2')"""
+            r = _chr(campaign, _chars.set_voice, store, campaign, name, like=like, mix=mix, spec=spec, fx=fx, gen=gen,
+                     sigma=sigma, line=line, approve=approve)
+            a = r["asset"]
+            return "\n".join([f"voice {a['aid']} ({a['status']}) for {r['entity']}"] + _notes(r))
+
+        @mcp.tool()
+        def character_upload(campaign: str, name: str, file: str, kind: str = "reference",
+                             approve: bool = False) -> str:
+            """Store a file the player gave (image, reference wav, leitmotif clip) as a character asset.
+            kind = portrait | reference | sheet | voice_spec | leitmotif.
+            Example: mcp__blades__character_upload(campaign='lantern_tide', name='Ash', file='/tmp/ash.png', kind='portrait')"""
+            r = _chr(campaign, _chars.upload, store, campaign, name, file, kind, approve)
+            return f"stored {r['aid']} ({r['status']}): {r['file']}"
 
     if "table" in extras:  # voice table: the CLI's local helpers as tools
         @mcp.tool()

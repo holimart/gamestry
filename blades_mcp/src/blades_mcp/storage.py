@@ -55,6 +55,7 @@ ROUTES: list[tuple[re.Pattern, str, str]] = [(re.compile(rx + r"\Z"), t, s) for 
     (r"media/index\.jsonl", "media", LINES),
     (r"lore/facts\.jsonl", "lore_fact", LINES),
     (r"lore/pending\.jsonl", "lore_pending", LINES),
+    (r"lore/assets\.jsonl", "character_asset", LINES),
     (r"lore/.+", "lore_doc", DOC),
     (r".+", "doc", DOC),
 )]
@@ -72,6 +73,8 @@ EXTRA_COLS: dict[str, list[tuple[str, str]]] = {
               ("file", "text"), ("sha256", "text"), ("prompt", "text"), ("caption", "text"), ("model", "text"),
               ("seed", "text"), ("scene", "text")],
     "lore_fact": [("fid", "text"), ("entity", "text"), ("attr", "text"), ("status", "text")],
+    "character_asset": [("aid", "text"), ("entity", "text"), ("kind", "text"), ("version", "integer"),
+                        ("status", "text"), ("file", "text"), ("sha256", "text"), ("job_id", "text")],
 }
 DOC_TABLES = sorted({t for _, t, s in ROUTES if s == DOC})
 LINE_TABLES = sorted({t for _, t, s in ROUTES if s == LINES})
@@ -320,6 +323,13 @@ class Space:
     def media_index(self) -> list[dict]:
         return self.read_jsonl("media/index.jsonl")
 
+    # character assets (lore/assets.jsonl, append-only; the bytes stay files under media/characters/<entity>/)
+    def append_asset(self, rec: dict) -> None:
+        self.append_jsonl("lore/assets.jsonl", [rec])
+
+    def asset_rows(self) -> list[dict]:
+        return self.read_jsonl("lore/assets.jsonl")
+
 
 # ---------------------------------------------------------------------- files
 class DirSpace(Space):
@@ -471,6 +481,7 @@ def _schema() -> str:
             "create index if not exists narration_eid on narration(campaign, eid);",
             "create index if not exists narration_session on narration(campaign, game_session_id);",
             "create index if not exists media_ref on media(campaign, ref);",
+            "create index if not exists character_asset_entity on character_asset(campaign, entity, kind);",
             "create index if not exists player_turn_c on player_turn(campaign, id);"]
     for name, (_, _, cols, _) in FTS_SPECS.items():
         body, tok = cols.split("|")

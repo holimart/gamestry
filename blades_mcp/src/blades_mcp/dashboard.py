@@ -4,7 +4,10 @@
 
 Stdlib HTTP server. GET / = one static page (inline CSS/JS, no CDN); GET /api/snapshot = everything the page shows,
 read live from the campaign files (state.json, log.jsonl, transcript.md, recent.json, lore/), with an ETag built
-from their mtimes (304 when nothing changed); GET /api/lore?q= = read-only lore search. No write endpoints.
+from their mtimes (304 when nothing changed); GET /api/lore?q= = read-only lore search. Characters: GET /api/characters?q=
+(PCs + NPCs with their approved portrait / voice), GET /api/character?id=|name= (card: facts, assets, sounds) and
+GET /media/<path> (the campaign media dir, read-only: no traversal, no dotfiles, image/audio/video types only, Range
+for audio). No write endpoints.
 """
 from __future__ import annotations
 
@@ -17,7 +20,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from .store import PLACEHOLDER_PREFIX, CampaignStore
 
@@ -273,6 +276,7 @@ def snapshot(store: CampaignStore, name: str) -> dict:
         "assets": [a.get("name") for a in st.get("assets", [])],
         "lore": store.space(name).exists("lore/entities.json"),
         "canon": canon_summary(store, name),
+        "characters": characters(store, name),
     }
 
 
@@ -351,6 +355,49 @@ def lore_search(store: CampaignStore, name: str, q: str) -> dict:
     return {"q": q, "enabled": True, "who": who, "results": query.search_facts(st, q, 15)}
 
 
+# ------------------------------------------------------------------ characters (one face and one voice each)
+MEDIA_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+               ".gif": "image/gif", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg",
+               ".flac": "audio/flac", ".m4a": "audio/mp4", ".mp4": "video/mp4", ".webm": "video/webm"}
+
+
+def characters(store: CampaignStore, name: str, q: str = "") -> list[dict]:
+    from .characters import Cast
+
+    try:
+        return Cast(store, name).roster(q)
+    except Exception:  # noqa: BLE001 - a broken lore file must not take the page down
+        return []
+
+
+def character_card(store: CampaignStore, name: str, cid: str = "", who: str = "") -> dict:
+    from .characters import Cast
+
+    cast = Cast(store, name)
+    eid = cid if cid and (cid in cast.lore.entities or any(r["id"] == cid for r in cast.roster())) else \
+        cast.resolve(who or cid)
+    if not eid:
+        return {"found": False, "q": who or cid}
+    return {"found": True, **cast.card(eid)}
+
+
+def media_file(store: CampaignStore, name: str, rel: str) -> Path | None:
+    """A file under the campaign media dir, or None (traversal, dotfiles, unknown types, missing)."""
+    rel = unquote(rel or "")
+    parts = rel.split("/")
+    if not rel or "\x00" in rel or "\\" in rel or any(p in ("", ".", "..") or p.startswith(".") for p in parts):
+        return None
+    root = (store.dir(name) / "media").resolve()
+    p = (root / rel).resolve()
+    try:
+        p.relative_to(root)
+    except ValueError:
+        return None
+    if p.suffix.lower() not in MEDIA_TYPES or not p.is_file():  # raw-io: media bytes (read-only)
+        return None
+    return p
+
+
 # ------------------------------------------------------------------ HTTP
 def make_handler(store: CampaignStore, name: str):
     class H(BaseHTTPRequestHandler):
@@ -372,6 +419,37 @@ def make_handler(store: CampaignStore, name: str):
 
         def do_HEAD(self) -> None:
             self.do_GET()
+
+        def _media(self, rel: str) -> None:
+            p = media_file(store, name, rel)
+            if p is None:
+                return self._send(404, b'{"error": "not found"}')
+            data = p.read_bytes()  # raw-io: media bytes (read-only)
+            total, code, start, end = len(data), 200, 0, len(data) - 1
+            m = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "").strip())
+            if m and (m.group(1) or m.group(2)) and total:
+                if m.group(1):
+                    start, end = int(m.group(1)), min(int(m.group(2) or total - 1), total - 1)
+                else:
+                    start, end = max(0, total - int(m.group(2))), total - 1
+                if start > end or start >= total:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{total}")
+                    self.end_headers()
+                    return
+                code = 206
+            body = data[start:end + 1]
+            self.send_response(code)
+            self.send_header("Content-Type", MEDIA_TYPES[p.suffix.lower()])
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            if code == 206:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{total}")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
 
         def do_GET(self) -> None:
             u = urlparse(self.path)
@@ -398,6 +476,15 @@ def make_handler(store: CampaignStore, name: str):
                                                       ensure_ascii=False).encode())
                 if u.path == "/api/dossier":
                     return self._send(200, json.dumps(canon_dossier(store, name, (qs.get("name") or [""])[0]),
+                                                      ensure_ascii=False).encode())
+                if u.path.startswith("/media/"):
+                    return self._media(u.path[len("/media/"):])
+                if u.path == "/api/characters":
+                    return self._send(200, json.dumps({"characters": characters(store, name, (qs.get("q") or [""])[0])},
+                                                      ensure_ascii=False).encode())
+                if u.path == "/api/character":
+                    return self._send(200, json.dumps(character_card(store, name, (qs.get("id") or [""])[0][:120],
+                                                                     (qs.get("name") or [""])[0][:120]),
                                                       ensure_ascii=False).encode())
                 if u.path == "/api/lore":
                     q = (parse_qs(u.query).get("q") or [""])[0]
@@ -496,6 +583,21 @@ ul.plain{margin:0;padding-left:1.1rem}.thread.decision{color:#f2c46b}
 .st.p{background:#24402a;color:#b8dca9}.st.n{background:#4a2420;color:#f3c9c2}.st.z{background:#262d34}
 input[type=search]{width:100%;background:#0f1418;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.3rem .5rem;margin-bottom:.4rem}
 .small{font:12px system-ui;color:var(--dim)}.err{color:var(--blood)}pre{white-space:pre-wrap;font:12px ui-monospace,monospace;margin:0}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.45rem;max-height:330px;overflow:auto}
+.ch{cursor:pointer;text-align:center;font:12px system-ui;border:1px solid var(--line);border-radius:5px;padding:4px;background:var(--panel2)}
+.ch:hover,.ch.sel{border-color:var(--brass)}.ch .face{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#0f1418;display:flex;
+align-items:center;justify-content:center;font:28px Georgia,serif;color:var(--dim)}.ch .nm{display:block;margin-top:3px;line-height:1.15}
+.ch .face.draft{outline:1px dashed var(--warn)}
+#chdetail{margin-top:.6rem;border-top:1px solid var(--line);padding-top:.6rem}#chdetail:empty{display:none}
+.cd{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:.8rem}@media(max-width:720px){.cd{grid-template-columns:1fr}}
+.cd .main{width:100%;border-radius:4px;cursor:zoom-in;background:#0f1418}.cd .noface{aspect-ratio:3/4;display:flex;align-items:center;
+justify-content:center;border:1px dashed var(--line);color:var(--dim);font:12px system-ui;border-radius:4px;text-align:center;padding:.5rem}
+.cd h3{margin:0;color:var(--brass)}.gal{display:flex;flex-wrap:wrap;gap:4px;margin:.4rem 0}.gal figure{margin:0;width:64px;text-align:center}
+.gal img{width:64px;height:84px;object-fit:cover;border-radius:3px;cursor:zoom-in;border:1px solid var(--line)}
+.gal img.approved{border-color:var(--ok)}.gal img.retired{opacity:.4}.gal figcaption{font:10px system-ui;color:var(--dim)}
+.snd{display:flex;align-items:center;gap:.5rem;margin:.25rem 0;font:12px system-ui}.snd audio{height:30px;max-width:260px}
+#lb{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#lb[hidden]{display:none}#lb img{max-width:94vw;max-height:88vh;border-radius:4px}#lb div{position:absolute;bottom:1rem;color:#ddd;font:13px system-ui}
 </style></head><body>
 <header><h1 id="crew">Blades</h1><span id="phase" class="tag"></span><span id="sess" class="tag"></span>
 <span id="scoreinfo" class="small"></span><span id="status">connecting…</span></header>
@@ -508,6 +610,7 @@ input[type=search]{width:100%;background:#0f1418;color:var(--ink);border:1px sol
 <section class="wide story"><h2>Story</h2><div id="story"></div></section>
 <section><h2>Reminders &amp; hooks</h2><ul id="rem" class="plain"></ul></section>
 <section><h2>Threads</h2><ul id="threads" class="plain"></ul></section>
+<section id="charbox" class="wide"><h2>Characters</h2><input type="search" id="chq" placeholder="search characters (name, alias, id)…"><div id="chars" class="chars"></div><div id="chdetail"></div></section>
 <section><h2>Factions &amp; NPCs</h2><input type="search" id="fq" placeholder="filter names and facts…"><div id="facs"></div></section>
 <section id="canonbox" class="wide" hidden><h2>Canon (verbatim narration)</h2><input type="search" id="cq" placeholder="search what was said… (Marr coin, Kestrel bouncers)"><div id="canon"></div></section>
 <section id="bizbox" hidden><h2>Open business</h2><ul id="biz" class="plain"></ul></section>
@@ -515,6 +618,7 @@ input[type=search]{width:100%;background:#0f1418;color:var(--ink);border:1px sol
 <section id="dossbox" hidden><h2 id="dossname">Dossier</h2><pre id="doss"></pre></section>
 <section id="lorebox" hidden><h2>Lore</h2><input type="search" id="lq" placeholder="search lore (who / what)…"><div id="lore"></div></section>
 </main>
+<div id="lb" hidden><img alt=""><div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -538,7 +642,7 @@ function pcCard(p){
  const vice=p.vice?(typeof p.vice==="object"?`${esc(p.vice.type)}${p.vice.purveyor?" · "+esc(p.vice.purveyor):""}`:esc(p.vice)):"—";
  const load=p.load?`<div class="row"><span>load ${esc(p.load.load)}</span><b>${p.load.used}/${p.load.capacity}</b></div><div class="small">${p.load.items.map(esc).join(", ")||"nothing declared"}</div>`:"";
  const dt=p.downtime?`<div class="row"><span>downtime</span><b>${p.downtime.used}/${p.downtime.free} free${p.downtime.used>=p.downtime.free?` · next costs ${p.downtime.extra_cost}`:""}</b></div>`:"";
- return `<section class="pc"><h3>${esc(p.name)}</h3><div class="sub">${esc(p.playbook)}${p.alias?" · "+esc(p.alias):""}${p.pronouns?" · "+esc(p.pronouns):""}${p.status!=="active"?" · "+esc(p.status):""}</div>
+ return `<section class="pc"><h3>${esc(p.name)} <a href="#" class="chr small" data-n="${esc(p.id)}" title="character card">◐ card</a></h3><div class="sub">${esc(p.playbook)}${p.alias?" · "+esc(p.alias):""}${p.pronouns?" · "+esc(p.pronouns):""}${p.status!=="active"?" · "+esc(p.status):""}</div>
  <div class="row"><span>stress</span><b>${p.stress}/${p.stress_max}</b></div>${bar(p.stress,p.stress_max)}
  <div class="row"><span>trauma</span></div><div class="boxes">${tb}</div>
  <div class="harm">${harm}</div><div>${armor}</div>${xp}
@@ -565,7 +669,7 @@ function render(d){
  $("story").innerHTML=d.story.map(s=>`<article><h4>${esc(s.title)} <span class="small">${esc(s.tag)}</span></h4>${s.dice?`<div class="dice">${esc(s.dice)}</div>`:""}${s.text.split(/\n\s*\n/).map(p=>`<p>${md(p)}</p>`).join("")}</article>`).join("")||'<span class="small">no journal yet</span>';
  $("rem").innerHTML=d.reminders.map(r=>`<li>${esc(r)}</li>`).concat(d.hooks.map(h=>`<li class="small">↪ ${esc(h)}</li>`)).join("")||'<li class="small">nothing</li>';
  $("threads").innerHTML=d.threads.map(t=>`<li class="thread ${t.decision?"decision":""}">${t.decision?"★ ":""}<span class="small">${esc(t.id)}</span> ${esc(t.text)}</li>`).join("")||'<li class="small">none open</li>';
- renderFacs();$("lorebox").hidden=!d.lore;
+ renderFacs();renderChars();refreshChar();$("lorebox").hidden=!d.lore;
  const cn=d.canon||{};["canonbox","bizbox","corrbox"].forEach(i=>$(i).hidden=!cn.enabled);
  if(cn.enabled){$("biz").innerHTML=(cn.open_business||[]).map(b=>`<li><span class="small">${esc(b.lid)} ${esc(b.kind)}</span> ${b.who?`<a href="#" class="who" data-n="${esc(b.who)}">${esc(b.who)}</a>: `:""}${esc(b.text)} ${(b.refs||[]).map(r=>`<a href="#" class="nid small" data-id="${esc(r)}">[${esc(r)}]</a>`).join(" ")}</li>`).join("")||'<li class="small">none recorded</li>';
   $("corr").innerHTML=(cn.corrections||[]).map(x=>`<li><span class="small">${esc(x.id)}</span> ${esc(x.text)} ${(x.refs||[]).map(r=>`<a href="#" class="nid small" data-id="${esc(r)}">[${esc(r)}]</a>`).join(" ")}</li>`).join("")||'<li class="small">none</li>'}}
@@ -575,8 +679,11 @@ async function showNarr(id,el){const r=await (await fetch("/api/narr?id="+encode
  box.innerHTML=(r.entries||[]).map(ent).join("<hr style='border:0;border-top:1px dotted var(--line)'>")||"not found";
  (el||$("canon")).appendChild(box)}
 async function dossier(n){const r=await (await fetch("/api/dossier?name="+encodeURIComponent(n))).json();
- if(!r.enabled)return;$("dossbox").hidden=false;$("dossname").textContent="Dossier: "+n;$("doss").textContent=r.text}
+ if(!r.enabled)return;$("dossbox").hidden=false;$("dossname").innerHTML="Dossier: "+esc(n)+` <a href="#" class="chr" data-n="${esc(n)}">◐ card</a>`;$("doss").textContent=r.text}
 document.addEventListener("click",ev=>{const t=ev.target;if(t.classList.contains("nid")){ev.preventDefault();showNarr(t.dataset.id,t.parentElement)}
+ else if(t.classList.contains("chr")){ev.preventDefault();openChar({name:t.dataset.n},true)}
+ else if(t.closest&&t.closest(".ch")){openChar({id:t.closest(".ch").dataset.id})}
+ else if(t.dataset&&t.dataset.big){ev.preventDefault();const lb=$("lb");lb.querySelector("img").src=t.dataset.big;lb.querySelector("div").textContent=t.dataset.cap||"";lb.hidden=false}
  else if(t.classList.contains("who")){ev.preventDefault();dossier(t.dataset.n)}});
 let ct=null;$("cq").addEventListener("input",()=>{clearTimeout(ct);ct=setTimeout(async()=>{const q=$("cq").value;if(!q){$("canon").innerHTML="";return}
  const r=await (await fetch("/api/recall?q="+encodeURIComponent(q))).json();
@@ -587,8 +694,37 @@ function renderFacs(){if(!data)return;const q=$("fq").value.toLowerCase();
  const hit=x=>!q||[x.name,x.notes,x.pronouns,...(x.facts||[])].join(" ").toLowerCase().includes(q);
  $("facs").innerHTML=all.filter(hit).map(x=>{const st=x.status;const cls=st>0?"p":st<0?"n":"z";
   const facts=q?(x.facts||[]).filter(f=>f.toLowerCase().includes(q)):[];
-  return `<div class="fac"><span><a href="#" class="who" data-n="${esc(String(x.name).replace(/\s*\(.*?\)/,""))}">${esc(x.name)}</a> ${x.pronouns?`<span class="chip">${esc(x.pronouns)}</span>`:""}${x.k==="npc"?'<span class="chip">npc</span>':""}<br><span class="small">${esc(x.notes||"")}</span>${facts.map(f=>`<div class="small">• ${esc(f)}</div>`).join("")}</span>${st===null?"":`<span class="st ${cls}">${st>0?"+":""}${st}</span>`}</div>`}).join("")}
+  return `<div class="fac"><span><a href="#" class="who" data-n="${esc(String(x.name).replace(/\s*\(.*?\)/,""))}">${esc(x.name)}</a> ${x.pronouns?`<span class="chip">${esc(x.pronouns)}</span>`:""}${x.k==="npc"?'<span class="chip">npc</span>':""} <a href="#" class="chr small" data-n="${esc(String(x.name).replace(/\s*\(.*?\)/,""))}" title="character card">◐</a><br><span class="small">${esc(x.notes||"")}</span>${facts.map(f=>`<div class="small">• ${esc(f)}</div>`).join("")}</span>${st===null?"":`<span class="st ${cls}">${st>0?"+":""}${st}</span>`}</div>`}).join("")}
 $("fq").addEventListener("input",renderFacs);
+$("lb").addEventListener("click",()=>{$("lb").hidden=true});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").hidden=true});
+let curChar=null,curSig="";
+const initials=n=>String(n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+function renderChars(){if(!data)return;const q=$("chq").value.toLowerCase();const cs=(data.characters||[]).filter(c=>!q||
+ [c.name,c.id,c.desc,...(c.aliases||[])].join(" ").toLowerCase().includes(q));
+ $("chars").innerHTML=cs.map(c=>`<div class="ch ${curChar===c.id?"sel":""}" data-id="${esc(c.id)}" title="${esc(c.desc||"")}">${c.portrait?`<img class="face ${c.portrait_status==="draft"?"draft":""}" src="${esc(c.portrait)}" alt="" loading="lazy">`:`<div class="face">${esc(initials(c.name))}</div>`}<span class="nm">${esc(c.name)}</span><span class="chip">${esc(c.type)}</span>${c.voice?'<span class="chip ready" title="has a voice">♪</span>':""}</div>`).join("")||'<span class="small">no characters</span>'}
+$("chq").addEventListener("input",renderChars);
+function refreshChar(){if(!curChar||!data)return;const e=(data.characters||[]).find(c=>c.id===curChar);const sig=JSON.stringify(e||{});
+ if(sig!==curSig){curSig=sig;openChar({id:curChar})}}
+function img(a,cap){return `<figure><img class="${esc(a.status||"")}" src="${esc(a.url)}" data-big="${esc(a.url)}" data-cap="${esc(cap)}" alt="" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`}
+async function openChar(q,scroll){const qs=q.id?"id="+encodeURIComponent(q.id):"name="+encodeURIComponent(q.name);
+ const c=await (await fetch("/api/character?"+qs)).json();const box=$("chdetail");
+ if(!c.found){box.innerHTML=`<span class="small">no character card for ${esc(c.q)}</span>`;return}
+ curChar=c.id;curSig=JSON.stringify((data&&data.characters||[]).find(x=>x.id===c.id)||{});renderChars();const imgs=(c.assets||[]).filter(a=>a.url&&/\.(png|jpe?g|webp|gif)$/i.test(a.file||""));
+ const cur=c.current||{};const main=imgs.find(a=>a.aid===cur.portrait)||imgs.find(a=>a.aid===cur.reference)||imgs.slice().reverse().find(a=>a.status==="draft");
+ const ordered=(main?[main]:[]).concat(imgs.filter(a=>a!==main));
+ const sounds=[];(c.assets||[]).forEach(a=>{if(a.kind==="voice"&&a.sample_url)sounds.push({label:`voice v${a.version} · ${a.status}${cur.voice===a.aid?" · current":""}`,url:a.sample_url});
+  if(a.url&&/\.(wav|mp3|ogg|flac|m4a)$/i.test(a.file||""))sounds.push({label:`${a.kind} v${a.version} · ${a.status}`,url:a.url})});
+ (c.scene_media||[]).filter(m=>m.kind==="music").forEach(m=>sounds.push({label:"scene music · "+(m.caption||m.ref),url:m.url}));
+ const scenes=(c.scene_media||[]).filter(m=>m.kind==="image");
+ box.innerHTML=`<div class="cd"><div>${main?`<img class="main" src="${esc(main.url)}" data-big="${esc(main.url)}" data-cap="${esc(c.name+" · "+main.aid+" ("+main.status+")")}" alt="">${main.status!=="approved"?'<div class="small">draft (not approved yet)</div>':""}`:`<div class="noface">no portrait yet</div>`}</div>
+ <div><h3>${esc(c.name)} <span class="chip">${esc(c.type)}</span>${c.pronouns?`<span class="chip">${esc(c.pronouns)}</span>`:""}</h3>
+ <div class="small">id ${esc(c.id)}${(c.aliases||[]).length?" · aka "+c.aliases.map(esc).join(", "):""}${c.playbook?" · "+esc(c.playbook):""}</div>
+ ${c.desc?`<p>${esc(c.desc)}</p>`:""}${Object.keys(c.facts||{}).length?`<div class="small">${Object.entries(c.facts).map(([k,v])=>`<b>${esc(k)}</b> ${esc(v)}`).join(" · ")}</div>`:""}
+ ${c.identity?`<div class="small"><i>look: ${esc(c.identity)}</i></div>`:""}${c.voice_desc?`<div class="small"><i>voice: ${esc(c.voice_desc)}</i></div>`:""}
+ <h2 style="margin-top:.6rem">Sounds</h2>${sounds.map(x=>`<div class="snd"><audio controls preload="none" src="${esc(x.url)}"></audio><span>${esc(x.label)}</span></div>`).join("")||'<div class="small">no voice or music yet</div>'}
+ ${ordered.length>1||scenes.length?`<h2 style="margin-top:.6rem">Images</h2><div class="gal">${ordered.map(a=>img(a,a.kind+" v"+a.version+" · "+a.status)).join("")}${scenes.map(m=>img({url:m.url,status:"scene"},m.caption||"scene")).join("")}</div>`:""}
+ <div class="small"><a href="#" class="who" data-n="${esc(c.name)}">dossier</a></div></div></div>`;
+ if(scroll)$("charbox").scrollIntoView({behavior:"smooth",block:"start"})}
 let lt=null;$("lq").addEventListener("input",()=>{clearTimeout(lt);lt=setTimeout(async()=>{const q=$("lq").value;if(!q){$("lore").innerHTML="";return}
  const r=await (await fetch("/api/lore?q="+encodeURIComponent(q))).json();
  $("lore").innerHTML=(r.who?`<pre>${esc(r.who)}</pre>`:"")+`<ul class="plain">${(r.results||[]).map(x=>`<li class="small">${esc(x)}</li>`).join("")}</ul>`},300)});

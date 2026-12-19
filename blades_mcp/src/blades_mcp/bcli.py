@@ -174,15 +174,21 @@ EXTRA_USAGE: dict[str, tuple[str, list[str]]] = {
     "capture": ("capture [--days 3] [--dry-run] [--file session.jsonl]   (sweep sessions that played this table)",
                 ["capture --dry-run", "capture --days 7"]),
     # voice table: scene art and music (avis jobs; placeholders that fill in on the voice table's book page)
-    "scene": ('scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"]   (logs the scene; prints '
-              "the placeholder markdown)",
+    "scene": ('scene start "<title>" [--art "<what the picture shows>"] [--music "<mood>"] [--cast id1,id2]   (logs the '
+              "scene; prints the placeholder markdown; up to 3 cast keep their approved faces)",
               ['scene start "The Drowned Chapel" --art "flooded chapel, green lamplight" --music "slow dripping dread"',
                'scene start "Dawn at the docks" --music "grey gulls, low brass"']),
-    "art": ('art "<what the picture shows>" [--caption ".."]', ['art "Marr\'s man in the doorway, rain" --caption "The offer"',
+    "art": ('art "<what the picture shows>" [--caption ".."] [--cast id1,id2]', ['art "Marr\'s man in the doorway, rain" --caption "The offer"',
                                                                'art "the counting house at night"']),
-    "music": ('music "<mood>" [--caption ".."]   (instrumental, loops)', ['music "tense rooftop chase, rain"',
+    "music": ('music "<mood>" [--caption ".."] [--cast id]   (instrumental, loops)', ['music "tense rooftop chase, rain"',
                                                                          'music "quiet tavern, fiddle" --caption "Kestrel\'s"']),
 }
+EXTRA_USAGE["character"] = (
+    'character card|list|portrait|approve|retire|voice|upload|sync ...   card <name> | list [q] | portrait <name> [--n 4] '
+    '[--extra ".."] | approve <aid> | retire <aid> | voice <name> --like "<speaker>" | --mix "a:0.6,b:0.4" | --spec f.json '
+    '[--fx pitch=-2,room=small] [--gen temperature=0.7] [--sigma 0.02] [--line ".."] [--approve] | '
+    'upload <name> <file> [--kind reference] [--approve] | sync (record finished portrait jobs)',
+    ['character card "Lady Vanna Strell"', 'character voice "Old Marr" --like "Damien Black" --fx pitch=-2,room=small'])
 MEDIA_CMDS = ("scene", "art", "music")
 CANON_CMDS = ("narr", "recall", "dossier", "retcon", "ledger", "check-draft", "ideate", "audit-session", "capture")
 
@@ -634,6 +640,8 @@ def run(argv: list[str], store=None) -> tuple[int, str]:
 
             name = pick_campaign(store, campaign)
             return canon_run(store.dir(name), [cmd] + rest, table_dir=store.root.parent)
+        if cmd == "character":
+            return run_character(rest, store, pick_campaign(store, campaign))
         if cmd in EXTRA_USAGE:
             return run_extra(cmd, rest, store, campaign)
         if cmd == "lint":
@@ -777,7 +785,7 @@ def run_media(cmd: str, pos: list[str], opts: dict, store, name: str) -> tuple[i
     if cmd == "scene":
         if not pos or pos[0] != "start" or len(pos) < 2:
             raise CliError('scene start "<title>" [--art ..] [--music ..]')
-        r = media.open_scene(store, name, " ".join(pos[1:]), opts.get("art"), opts.get("music"))
+        r = media.open_scene(store, name, " ".join(pos[1:]), opts.get("art"), opts.get("music"), cast=opts.get("cast"))
         if r.get("error"):
             return 1, "ERROR: " + r["error"]
         lines = [f"scene: {r['scene']}"] + ([r["markdown"]] if r.get("markdown") else [])
@@ -787,10 +795,64 @@ def run_media(cmd: str, pos: list[str], opts: dict, store, name: str) -> tuple[i
         raise CliError(f"{cmd} needs a prompt")
     text = " ".join(pos)
     r = media.request(store, name, "image" if cmd == "art" else "music", text, opts.get("caption") or "",
-                      group=None if cmd == "art" else "scene-music")
+                      group=None if cmd == "art" else "scene-music", cast=opts.get("cast"))
     if r.get("error"):
         return 1, "ERROR: " + r["error"]
-    return 0, r["markdown"] + (f"\nwarning: {r['note']}" if r.get("note") else "")
+    return 0, r["markdown"] + "".join(f"\nwarning: {r[k]}" for k in ("note", "cast_note") if r.get(k))
+
+
+def run_character(rest: list[str], store, name: str) -> tuple[int, str]:
+    """blades character <sub> ...: one face and one voice per character (characters.py)."""
+    from . import characters as C
+    from . import media
+
+    if not rest or rest[0] in ("help", "-h", "--help"):
+        return 0, usage_text("character")
+    sub, (pos, opts) = rest[0], parse_options(rest[1:])
+    flag = lambda k: opts.get(k) in (True, "true", "1", "yes")  # noqa: E731
+    try:
+        if sub == "list":
+            rows = C.Cast(store, name).roster(" ".join(pos))
+            return 0, "\n".join(f"{r['id']:<28} {r['type']:<7} {r['name']}"
+                                 + (f"  portrait:{r['portrait_status']}" if r["portrait_status"] else "")
+                                 + ("  voice" if r["voice"] else "") for r in rows) or "no characters"
+        if sub == "sync":
+            n = media.Watcher(media.media_dir(store, name)).catch_up()
+            return 0, f"recorded {n} finished job(s)"
+        if not pos:
+            raise CliError(f"character {sub} needs a name or an asset id")
+        arg = " ".join(pos) if sub in ("card", "portrait", "voice") else pos[0]
+        if sub == "card":
+            cast = C.Cast(store, name)
+            return 0, C.render_card(cast.card(cast.need(arg)))
+        if sub == "portrait":
+            r = C.request_portrait(store, name, arg, int(opts.get("n") or 0) or None, opts.get("extra") or "")
+            if r.get("error"):
+                return 1, "ERROR: " + r["error"]
+            return 0, "\n".join([r["markdown"], f"portrait candidates for {r['entity']} (job {r['ref']}, n={r['n']}); "
+                                 "they arrive as drafts: `character card` lists them, `character approve <aid>` picks one",
+                                 f"prompt: {r['prompt']}"] + ([f"warning: {r['note']}"] if r.get("note") else []))
+        if sub in ("approve", "retire"):
+            r = C.approve_asset(store, name, arg) if sub == "approve" else C.retire_asset(store, name, arg)
+            head = f"{sub}d {arg}" + (f" (replaces {r['supersedes']})" if r.get("supersedes") else "")
+            return 0, "\n".join([head] + [f"warning: {n}" for n in r.get("notes") or []])
+        if sub == "voice":
+            r = C.set_voice(store, name, arg, like=opts.get("like"), mix=opts.get("mix"), spec=opts.get("spec"),
+                            fx=opts.get("fx"), gen=opts.get("gen"),
+                            sigma=float(opts["sigma"]) if opts.get("sigma") not in (None, True) else None,
+                            line=opts.get("line"), approve=flag("approve"))
+            a = r["asset"]
+            return 0, "\n".join([f"voice {a['aid']} ({a['status']}) for {r['entity']}",
+                                 f"spec: {json.dumps(a['params']['spec'], ensure_ascii=False)}"]
+                                + [f"warning: {n}" for n in r.get("notes") or []])
+        if sub == "upload":
+            if len(pos) < 2:
+                raise CliError("character upload <name> <file> [--kind reference]")
+            r = C.upload(store, name, " ".join(pos[:-1]), pos[-1], opts.get("kind") or "reference", flag("approve"))
+            return 0, f"stored {r['aid']} ({r['status']}): {r['file']}"
+    except C.CharacterError as e:
+        return 1, f"ERROR: {e}"
+    raise CliError(f"unknown character command '{sub}'")
 
 
 def main(argv: list[str] | None = None) -> None:
