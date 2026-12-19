@@ -21,7 +21,7 @@ deploy-plan:
 # Cloudflare apply: tunnel glt, ingress (glt -> :8750, glt-dash -> :8777), 2 CNAMEs, Access app GLT (both hosts, one AUD)
 deploy-cf:
     @grep -q -- '--extra-host' "{{GLT_CF_SETUP}}" || { echo "{{GLT_CF_SETUP}} has no --extra-host: merge advisory branch cf-multihost first (or set GLT_CF_SETUP)" >&2; exit 1; }
-    @CF_TUNNEL_NAME=glt node -- "{{GLT_CF_SETUP}}" --apply {{glt_cf_args}}
+    @t="$(sed -n "s/^CLOUDFLARE_API_TOKEN=//p" "{{GAMESTRY_ENV_FILE}}" 2>/dev/null | tail -1)"; [ -n "$t" ] && export CLOUDFLARE_API_TOKEN="$t"; CF_TUNNEL_NAME=glt node -- "{{GLT_CF_SETUP}}" --apply {{glt_cf_args}}
     @printf 'TUNNEL_TOKEN lines: ' && grep -c '^TUNNEL_TOKEN=' "{{GAMESTRY_ENV_FILE}}"
 
 # systemd user units: preview (writes nothing)
