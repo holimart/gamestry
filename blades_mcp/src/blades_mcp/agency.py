@@ -331,3 +331,60 @@ def pc_speech(texts: list[str], names: list[str], prompt: str = "") -> list[str]
             if re.sub(r"[^\w\s]", "", q.lower())[:40].strip() not in pl and not q.startswith("*"):
                 hits.append(q[:80])
     return list(dict.fromkeys(hits))
+
+
+# ------------------------------------------------------------------ voice table: the same checks inside the tools
+def tool_moves(tool: str, args: dict) -> list[dict]:
+    """The player-owned moves of one MCP tool call (same kinds as dice_commands)."""
+    a = args or {}
+    raw = f"{tool} " + " ".join(f"{k}={v}" for k, v in a.items() if k not in ("campaign", "narration"))[:150]
+    manual = bool(a.get("manual_dice"))
+    out: list[dict] = []
+    if tool in ("action_roll", "group_action"):
+        pc = a.get("character") or a.get("leader") or ""
+        if a.get("amend_last"):
+            return [{"kind": "push", "pc": pc, "what": a["amend_last"], "raw": raw}]
+        out.append({"kind": "action", "pc": pc, "what": str(a.get("action") or "").lower(), "raw": raw,
+                    "manual": manual})
+        if a.get("player_chose_resist"):
+            out.append({"kind": "resist", "pc": pc, "what": str(a.get("resist") or ""), "raw": raw})
+        if a.get("push") or a.get("devils_bargain"):
+            out.append({"kind": "push", "pc": pc, "what": a.get("push") or "bargain", "raw": raw})
+    elif tool == "resist":
+        out.append({"kind": "resist", "pc": a.get("character", ""),
+                    "what": str(a.get("attribute") or a.get("armor") or "").lower(), "raw": raw, "manual": manual})
+    elif tool == "consequence" and a.get("op") in ("resist", "accept"):
+        out.append({"kind": "resist", "pc": a.get("character") or a.get("ref") or "",
+                    "what": str(a.get("choice") or a.get("op")).lower(), "raw": raw, "manual": manual})
+    elif tool == "harm" and a.get("resist"):
+        out.append({"kind": "resist", "pc": a.get("character", ""), "what": str(a["resist"]), "raw": raw})
+    elif tool == "downtime" and a.get("op") == "activity" and a.get("character"):
+        out.append({"kind": "activity", "pc": a["character"], "what": str(a.get("activity") or "").lower(),
+                    "raw": raw, "manual": manual})
+    elif tool == "downtime" and a.get("op") == "activities":
+        for it in a.get("activities") or []:
+            if isinstance(it, dict):
+                out.append({"kind": "activity", "pc": it.get("character", ""),
+                            "what": str(it.get("activity", "")).lower(), "raw": raw})
+    elif tool == "advance" and a.get("op") == "choose" and not a.get("cancel"):
+        out.append({"kind": "choose", "pc": a.get("character") or "", "what": str(a.get("choice") or "").lower(),
+                    "raw": raw})
+    elif tool == "score" and a.get("op") == "start":
+        out.append({"kind": "engagement", "pc": "", "what": a.get("plan_type", ""), "raw": raw, "manual": manual})
+    elif tool == "score" and a.get("op") == "flashback":
+        out.append({"kind": "flashback", "pc": a.get("character") or "", "what": "flashback", "raw": raw})
+    return out
+
+
+GUARDED_TOOLS = {"action_roll", "group_action", "resist", "consequence", "harm", "downtime", "advance", "score"}
+
+# advisory prompt framing: `[HH:MM:SS] text <!-- advise-seg:id -->`, `[heard ...]` / `[amend ...]` metadata lines
+_TS = re.compile(r"^\s*\[\d{1,2}:\d{2}(?::\d{2})?\]\s*")
+_META = re.compile(r"^\s*\[(?:heard|amend)\b[^\n]*\]\s*$")
+
+
+def player_text(prompt: str) -> str:
+    """The words the player said or typed, without advisory's framing (timestamps, segment ids, metadata)."""
+    text = re.sub(r"<!--.*?-->", " ", prompt or "", flags=re.S)
+    lines = [_TS.sub("", l).rstrip() for l in text.splitlines() if not _META.match(l)]
+    return "\n".join(l for l in lines if l.strip()).strip()

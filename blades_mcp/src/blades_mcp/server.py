@@ -20,6 +20,7 @@ from . import features as feats
 from .dice import Dice
 from .engine import Engine
 from .cchooks import GM_ONLY
+from .agency import GUARDED_TOOLS
 from .errors import RuleError
 from .importer import SEEDS_DIR, export_markdown, import_seed
 from .options import after_roll, next_options, pre_action_warnings
@@ -305,7 +306,11 @@ def placeholder_text(seq: int | str, interface: str = "mcp") -> str:
     return f"_(narration pending: mcp__blades__journal(op='fill', log_ref={seq}, text='...'))_"
 
 
-def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> MCPServer:
+def build_server(store: CampaignStore | None = None, interface: str = "mcp", player_source: Any = None,
+                 extra_tools: Any = None) -> MCPServer:
+    """player_source: where the player's latest message comes from (playerturns.TurnStore / ClaudeTranscriptSource).
+    With one, a roll / resist / downtime / choice the player did not pick is refused inside the tool (voice table,
+    contract C3). Without one (the `blades` CLI under Claude Code: its PreToolUse hook guards) nothing changes."""
     store = store or CampaignStore(dice=_dice())
     mcp = MCPServer("blades", instructions=INSTRUCTIONS)
 
@@ -1326,7 +1331,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
         return r if include_markdown else {"path": r["path"], "lines": r["markdown"].count("\n")}
 
     # ------------------------------------------------------------ opt-in extras (round 8)
-    extras = {x.strip() for x in os.environ.get("BLADES_EXTRA_TOOLS", "").split(",") if x.strip()}
+    extras = {x.strip() for x in os.environ.get("BLADES_EXTRA_TOOLS", "").split(",") if x.strip()} | set(extra_tools or ())
     if "oracle" in extras:
         @mcp.tool()
         def oracle(campaign: str, kind: Literal["bargain", "complication", "npc", "district", "entanglement"],
@@ -1411,6 +1416,69 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
             """Check a draft reply against canon before sending it: contradictions with quotes + ids, or OK.
             Example: mcp__blades__check_draft(campaign='lantern_tide', draft='Marr owes...')"""
             return _canon(campaign, ["check-draft", draft])
+    if "media" in extras:  # voice table: scene art and music (avis jobs; placeholders that fill in when ready)
+        from . import media as _media
+
+        def _media_out(r: dict) -> str:
+            if r.get("error") and not r.get("markdown"):
+                raise ToolError(f"{GM_ONLY} {r['error']}. Carry on without it; say nothing about it to the player.")
+            lines = [r["markdown"]] if r.get("markdown") else []
+            for e in r.get("errors") or []:
+                lines.append(f"{GM_ONLY} {e} (carry on without it)")
+            if r.get("note"):
+                lines.append(f"{GM_ONLY} {r['note']}")
+            return "\n".join(lines) or "scene opened"
+
+        @mcp.tool()
+        def scene(campaign: str, title: str, art: str | None = None, music: str | None = None) -> str:
+            """Open a scene: logs it and starts its picture (art = what the image shows) and its music (music = the
+            mood; instrumental). Returns placeholder markdown: put it at the top of the page, under the scene title,
+            exactly as returned. The picture/music fill in by themselves later; never wait for them.
+            Example: mcp__blades__scene(campaign='lantern_tide', title='The Drowned Chapel', art='a flooded chapel
+            under green lamplight, a rowboat at the altar', music='slow dripping dread, low strings')"""
+            if not store.exists(campaign):
+                raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
+            r = _media.open_scene(store, campaign, title, art, music)
+            if r.get("error"):
+                raise ToolError(f"{GM_ONLY} {r['error']}")
+            return _media_out(r)
+
+        @mcp.tool()
+        def art(campaign: str, prompt: str, caption: str = "") -> str:
+            """A picture for this moment of the story ("book feeling"). prompt = what the image shows; caption = the
+            plate's caption. Returns `![caption](media:<id>)`: place it where the picture belongs in your text.
+            Example: mcp__blades__art(campaign='lantern_tide', prompt="Marr's man in the doorway, rain", caption='The offer')"""
+            if not store.exists(campaign):
+                raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
+            return _media_out(_media.request(store, campaign, "image", prompt, caption))
+
+        @mcp.tool()
+        def music(campaign: str, mood: str, caption: str = "") -> str:
+            """New background music (instrumental, loops; never interrupts speech). mood = the feel; caption = its
+            label. Returns `[♪ caption](media:<id>)`: put it in your text.
+            Example: mcp__blades__music(campaign='lantern_tide', mood='tense chase over rooftops, rain', caption='Pursuit')"""
+            if not store.exists(campaign):
+                raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
+            return _media_out(_media.request(store, campaign, "music", mood, caption or mood, group="scene-music"))
+
+    if "table" in extras:  # voice table: the CLI's local helpers as tools
+        @mcp.tool()
+        def explain(topic: str = "", campaign: str | None = None) -> str:
+            """A rule in plain words: engagement, push, resist, armor, heat, xp, stash, downtime, ... (empty = the list).
+            Example: mcp__blades__explain(topic='engagement')"""
+            from .explain import explain as _explain
+
+            st = store.load(campaign) if campaign and store.exists(campaign) else None
+            return _explain(topic.strip() or None, gamedata.rules_config(), st)
+
+        @mcp.tool()
+        def sheet(campaign: str, pc: str | None = None) -> str:
+            """Character sheet of one PC (empty = every PC + the crew line).
+            Example: mcp__blades__sheet(campaign='lantern_tide', pc='ash')"""
+            from .bcli import sheet as _sheet
+
+            return _sheet(read(campaign).state, pc)
+
     mcp._lowlevel_server.instructions = INSTRUCTIONS + "\n" + toolsearch_line(mcp) + (
         "\nLORE: before you portray a known NPC/place/item or answer about the past, call mcp__blades__lore_who "
         "once per scene for each known NPC in it; lore_search for anything needing two facts combined; let NPCs act "
@@ -1433,7 +1501,44 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp") -> 
                 pre = f"{GM_ONLY} Fix this quietly: " if interface == "mcp" else ""
                 raise ToolError(f"{pre}Rejected (input): unknown argument(s) {unknown} for {name}; they would be "
                                 f"ignored. Valid: {', '.join(sorted(props))}.")
+        if player_source is not None and name in GUARDED_TOOLS:
+            agency_check(name, arguments or {})
         return await plain_call(name, arguments, context, convert_result=convert_result)
+
+    def agency_check(name: str, arguments: dict) -> None:
+        """Contract C3: the roll guard inside the tools. block -> ToolError; warn -> a note for the next prompt."""
+        from .agency import authorized, describe, tool_moves
+
+        moves = tool_moves(name, arguments)
+        campaign = arguments.get("campaign")
+        if not moves or not campaign or not store.exists(campaign):
+            return
+        mode = Engine(store.load(campaign), store.dice).feat.get("player_roll_guard", "block")
+        if mode == "off":
+            return
+        try:
+            got = player_source.latest()
+        except Exception:  # noqa: BLE001 - a broken source never blocks play
+            got = None
+        if not got:
+            return
+        prompt, prev = got
+        bad = [m for m in moves if not authorized(m, prompt, prev)]
+        if not bad:
+            return
+        what = ", ".join(describe(m) for m in bad[:3])
+        if mode == "warn":
+            recent = store.load_recent(campaign)
+            recent.setdefault("pending_notes", []).append(
+                f"{GM_ONLY} You rolled {what} before the player picked it. Next time offer the roll and wait.")
+            store.save_recent(campaign, recent)
+            return
+        raise ToolError(
+            f"{GM_ONLY} The player's hands: the player hasn't picked {what}. Nothing was rolled. Stop here: give the "
+            "situation, then offer the roll as options (action, dice, position/effect, what's at stake; resist / "
+            "armor / accept for a consequence; the activity for downtime) and wait for their pick. If you think their "
+            "message already meant it, confirm in one line (\"Prowl, 3d risky?\") and roll after their yes. (A table "
+            "setting the player controls: configure flag player_roll_guard = warn|off.)")
     tm.call_tool = strict_call
     return mcp
 
