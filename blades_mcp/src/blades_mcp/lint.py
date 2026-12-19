@@ -81,9 +81,12 @@ def check_state(st: dict, fix: bool) -> tuple[list[str], list[str]]:
             errors.append(f"{w}.size = {c.get('size')!r}")
             continue
         rng(c, "filled", 0, c["size"], w)
+        tids = {t.get("id") for t in st.get("threads", [])}
         for link in c.get("links") or []:
-            if link not in clocks:
-                errors.append(f"{w}.links -> unknown clock '{link}'")
+            if link not in clocks and link not in tids and link not in (st.get("archived_clocks") or {}):
+                errors.append(f"{w}.links -> unknown clock '{link}' (nor a thread)")
+        if c.get("scope") not in (None, "scene", "score", "session", "long"):
+            errors.append(f"{w}.scope = {c.get('scope')!r} (scene | score | session | long)")
         owner = c.get("owner")
         if owner and owner not in chars and owner not in fids and owner.lower() not in fnames and owner != "crew":
             errors.append(f"{w}.owner -> unknown '{owner}' (not a PC, faction id or name)")

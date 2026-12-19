@@ -46,7 +46,11 @@ description: Blades in the Dark rules and `just` command reference for running t
 - Entanglement: pick one option, apply one of its listed choices.
 
 ## Clocks, NPCs, notes, fixes
-- `just clock tick "Ledger House falls" 2`, `just clock create "Watch closes in" 6`.
+- `just clock tick "Ledger House falls" 2`, `just clock create "Watch closes in" 6 --scope long --links t4`
+  (scope: scene | score | session | long; links: threads tN and/or other clocks). `just clock archive|restore "<clock>"`,
+  `just clock list [--archived]`, `just clock update "<clock>" --scope .. --links ..`. `just scene end "<summary>"`
+  archives scene + completed clocks; phase changes do too, payoff takes score clocks, session end session clocks,
+  `note thread close tN` its linked clocks. `--on-link-complete archive`: go when a linked clock fills.
 - `just faction "Old Marr" --delta -1`, `just note npc "Brannock Hale" "watchman"`, `just note thread "..."`.
 - `just adjust crew coin +1 "tip"`, `just adjust ash pending =clear "ruling"`, `just undo`.
 - Session end: `just advance session_end --xp ash=playbook:2 --xp ilaria=insight:1 --crew-xp 1`.
