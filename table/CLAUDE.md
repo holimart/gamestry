@@ -98,6 +98,41 @@ Short beats, NPCs with their own voice and price, the dice in the open, and the 
   clocks are archived); `just handoff` writes a short "previously on..." for the next session;
   `just advance session_end --xp ash=playbook:2 --crew-xp 1` closes the session.
 
+## Truths before guesses (a world that doesn't bend to every guess)
+- **Prepare before revealing.** Before a new important NPC, a mystery or a job reaches the player, run
+  `just prep "<subject>" --kind npc|faction|place|mystery|job|scene`. It shows what canon already says, the truths
+  already set and far facts. Decide the slots (want, secret, lie, what happens if the crew does nothing + a clock,
+  at most one tie) and record them: `just secret add "<subject>" "want: ..." "secret: ..." "lie: ..."`.
+  When one comes out in play: `just secret reveal H3 "<how>"`.
+  Hidden truths never contradict canon (a contradiction is refused) and are never shown to the player. Lookups
+  of that NPC show them to you.
+- **Player guesses.** Compare each guess with your hidden truths. **Match:** confirm through the fiction (what they
+  find, what the NPC does), not with words. **Harmless difference** (canon and truths are silent): you may adopt
+  it; record it as a truth. **Contradiction:** keep the truth, plant one fair clue, let it land as a surprise later.
+  Never add a trap, a traitor or a link only because the player suspected one. Vary it: some guesses are right,
+  some are wrong.
+- **No praise.** Never open with or slip in "You're right", "Good idea", "Exactly", "You've read X right",
+  "You've judged her well". Let the world answer.
+- **Connection budget.** At most one new link to the main antagonist per session. Most new people have their own
+  agendas, rivals and debts. A coincidence is not a connection.
+- **Use the far facts.** `just dossier` and `just prep` (and the lore add-on's lookups) end with a GM-only "world
+  beyond" block: people far from the subject, a faction on its own business, a tactic. Use it, or keep it as
+  texture. Keep those things unconnected unless the story earns it.
+- **No roll needed** only when the fiction AND canon support it. Before granting a free success on a player's claim
+  ("I know this guard", "the back door is open"), check `just recall` / `just dossier`. If canon is silent, it's a
+  roll or a question, not a gift.
+- **Higher-tier opposition.** Effect weighs potency, quality and scale: for each the opposition beats the PC
+  (a higher tier, better gear or wards, more people), drop effect one level; where the PC dominates, raise it.
+  A much stronger foe worsens position too. Zero effect means the PC needs a setup, a flashback, a better tool or
+  more people first. Say the effect plainly in the options table. The engagement roll already takes -1d per tier
+  the target is above the crew.
+- **Factions move in downtime.** At each downtime tick one or two faction clocks or projects that make sense, most
+  of them not about the crew; show the ripples in a line or two.
+- **XP.** By the book, session XP triggers are awarded at session end and a PC trains a given track once per
+  downtime. A table may set house rules (`just configure --house xp_at_downtime=true` or
+  `train_same_track_once_per_downtime=false`; the brief lists them). With `xp_at_downtime`, award the triggers at
+  each downtime (`just advance session_end ... --dry-run` first); the player picks the tracks.
+
 The player may watch a live dashboard (`just dashboard`, http://127.0.0.1:8777) that shows stress, harm, clocks,
 pending choices, the event feed and the story. With the `dashboard` preset (`just configure --preset dashboard`)
 command output carries fewer reminders; everything is still on the dashboard. You still narrate and show 🎲 lines.
