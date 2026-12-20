@@ -19,6 +19,7 @@ CSP frame-ancestors.
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import sys
@@ -122,6 +123,7 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
         if event == "turn.start":
             turns.start(d["prompt"], str(d.get("session_id") or ""), str(d.get("turn_id") or ""))
             return JSONResponse({"ok": True, "event": event})
+        started = (turns.cur or {}).get("ts")
         turns.finish(d["prompt"], d.get("answer") or "", str(d.get("session_id") or ""), str(d.get("turn_id") or ""))
         out: dict[str, Any] = {"ok": True, "saved": False}
         if not playing():
@@ -141,6 +143,19 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
         if not f.get("narration_capture", True):
             out["reason"] = "narration_capture is off"
             return JSONResponse(out)
+        try:  # music placeholders are placed by code: wrong ids repaired, automatic cues written in (the story copy)
+            from .media import place_music
+
+            since = None
+            if started:
+                since = datetime.datetime.fromtimestamp(started - 2, datetime.timezone.utc).isoformat(timespec="seconds")
+            fixed, notes = place_music(store, campaign, d.get("answer") or "", since)
+            if notes:
+                d = {**d, "answer": fixed}
+                out["music_fixed"] = notes
+                log("music placeholders: " + "; ".join(notes))
+        except Exception as e:  # noqa: BLE001 - never blocks a turn
+            log(f"music placement failed: {e}")
         r = capture_turn(nlog, d)
         out.update(saved=bool(r.get("added")), **{k: v for k, v in r.items() if k in ("added", "first", "last", "ooc")})
         return JSONResponse(out)

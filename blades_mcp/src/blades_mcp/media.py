@@ -14,6 +14,10 @@ BLADES_AUTO_MUSIC (unset = off; the voice table sets 1): auto_cue() queues a mus
 starts, once per score / downtime. BLADES_SPEECH_HOLD (seconds; the voice table sets 180; unset = off): turn_hold()
 asks avis to hold GPU jobs during a turn and while its reply is read aloud (speech first); BLADES_SPEECH_HOLD_END=synth
 (the voice table, with advisory TTS_LOOKAHEAD) releases 5 s after the turn ends instead, so pictures render while it is read.
+BLADES_MUSIC_COMPOSER (the voice table sets 1): every music cue's prompt is written by composer.py from the story
+(the mood is an input), with leitmotifs per person / faction; the template prompt when it is off or fails.
+Music placeholders are placed by code: automatic cues write no link for the GM; place_music() (the turn webhook)
+repairs a ♪ link that points at a picture or an unknown id and writes this turn's unlinked music into the story copy.
 """
 from __future__ import annotations
 
@@ -237,13 +241,33 @@ def _with_cast(store, campaign: str, kind: str, model: str, params: dict, cast: 
     return model, params, info
 
 
+def compose_music(store, campaign: str, which: str, mood: str, title: str = "", cast: Any = None,
+                  state: dict | None = None) -> dict | None:
+    """The composer's prompt for a music cue (composer.py; BLADES_MUSIC_COMPOSER), or None (off / failed: the caller
+    keeps its own mood prompt). which: score | downtime | scene | music."""
+    from .characters import split_cast
+    from .composer import compose, composer_on
+
+    if not composer_on():
+        return None
+    try:
+        return compose(store, campaign, which, mood=mood, title=title, cast=split_cast(cast), state=state)
+    except Exception:  # noqa: BLE001 - music never breaks a call
+        return None
+
+
 def request(store, campaign: str, kind: str, prompt: str, caption: str = "", group: str | None = None,
-            scene: str | None = None, avis: Avis | None = None, cast: Any = None, cue: str | None = None) -> dict:
+            scene: str | None = None, avis: Avis | None = None, cast: Any = None, cue: str | None = None,
+            composed: dict | None = None) -> dict:
     """Post one art/music job. -> {ref, kind, markdown} or {error}. cast: character names/ids (images use their
-    approved portraits as references when there are at most 3). cue: an automatic music cue's key (index field)."""
+    approved portraits as references when there are at most 3). cue: an automatic music cue's key (index field).
+    composed: the composer's result (compose_music): its prompt goes to avis, `prompt` is kept as the mood."""
     from .characters import split_cast
 
     prompt = (prompt or "").strip()
+    mood = prompt
+    if composed and composed.get("prompt"):
+        prompt = composed["prompt"].strip()
     if not prompt:
         return {"error": f"{kind}: empty prompt"}
     try:
@@ -252,8 +276,12 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
         return {"error": str(e)}
     cast_names = split_cast(cast)
     info: dict[str, Any] = {}
-    if cast_names:
+    if cast_names and not (composed and kind == "music"):  # the composer already wove the cast's leitmotifs in
         model, params, info = _with_cast(store, campaign, kind, model, params, cast_names)
+    elif cast_names:
+        from .characters import cast_info
+
+        info = {"cast": [m["id"] for m in cast_info(store, campaign, cast_names)[0]]}
     out = media_dir(store, campaign)
     out.mkdir(parents=True, exist_ok=True)  # raw-io: media bytes dir
     avis = avis or Avis()
@@ -275,6 +303,8 @@ def request(store, campaign: str, kind: str, prompt: str, caption: str = "", gro
         rec["cast"] = info["cast"]
     if cue:
         rec["cue"] = cue
+    if composed:
+        rec.update(composer=True, mood=mood, motifs=composed.get("motifs") or [])
     append_index(store, campaign, rec)
     ev = {"ref": ref, "kind": KIND_EVENT[kind], "status": "pending", "caption": caption}
     if kind == "music":
@@ -308,8 +338,10 @@ def open_scene(store, campaign: str, title: str, art: str | None = None, music: 
     for kind, prompt, group in (("image", art, "scene-art"), ("music", music, "scene-music")):
         if not prompt:
             continue
-        r = request(store, campaign, kind, prompt, caption=title if kind == "image" else f"{title}: {prompt}",
-                    group=group, scene=title, avis=avis, cast=cast)
+        comp = compose_music(store, campaign, "scene", prompt, title, cast) if kind == "music" else None
+        cap = title if kind == "image" else f"{title}: {(comp or {}).get('caption') or prompt}"
+        r = request(store, campaign, kind, prompt, caption=cap, group=group, scene=title, avis=avis, cast=cast,
+                    composed=comp)
         out["art" if kind == "image" else "music"] = r
         if r.get("markdown"):
             md.append(r["markdown"])
@@ -321,6 +353,74 @@ def open_scene(store, campaign: str, title: str, art: str | None = None, music: 
     if errors:
         out["errors"] = errors
     return out
+
+
+# ------------------------------------------------------------------ music placeholders, placed by code
+MUSIC_LINK = re.compile(r"\[♪\s*([^\]\n]*)\]\(media:([A-Za-z0-9_.:-]{1,80})\)")
+ANY_LINK = re.compile(r"\]\(media:([A-Za-z0-9_.:-]{1,80})\)")
+_TOP = re.compile(r"\s*(#{1,6} .*|!\[[^\]\n]*\]\(media:[^)]*\)|\[♪[^\]\n]*\]\(media:[^)]*\))\s*")
+
+
+def _recently_placed(store, campaign: str, n: int = 30) -> set[str]:
+    """media refs already in the last GM replies of the story (placed once, never again)."""
+    try:
+        from .canon import NarrationLog
+
+        log = NarrationLog(store.dir(campaign))
+        ents = log.entries[-n:] if log.exists() else []
+    except Exception:  # noqa: BLE001
+        return set()
+    return {m.group(1) for e in ents if e.get("speaker") == "gm" for m in ANY_LINK.finditer(e.get("text") or "")}
+
+
+def place_music(store, campaign: str, answer: str, since: str | None = None) -> tuple[str, list[str]]:
+    """A finished GM reply -> (reply with correct music placeholders, notes). The music jobs of this turn (media
+    index records since `since`, an ISO time; default the last 15 minutes) that the reply does not link: a `[♪ ..]`
+    link whose id is a picture or unknown is pointed at such a job (the real failure: the GM pasted the scene picture's
+    id into the music link, so the track never played), and the ones still unlinked (automatic cues place themselves)
+    go in under the reply's heading / picture. A ♪ link to a picture with no music to take its place is dropped."""
+    if (answer or "").strip() in ("", "[[quiet]]"):
+        return answer, []
+    idx = read_index(media_dir(store, campaign))
+    born: dict[str, str] = {}  # ref -> when it was requested (later index lines carry the ready time)
+    for r in store.space(campaign).media_index():
+        if r.get("ref"):
+            born.setdefault(r["ref"], str(r.get("ts") or ""))
+    if since is None:
+        since = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=15)).isoformat(timespec="seconds")
+    linked = {m.group(1) for m in ANY_LINK.finditer(answer or "")}
+    placed = _recently_placed(store, campaign)
+    todo = sorted((r for r in idx.values() if r.get("kind") == "music" and r.get("status") != "failed"
+                   and born.get(r["ref"], "") >= since and r["ref"] not in linked and r["ref"] not in placed),
+                  key=lambda r: born.get(r["ref"], ""))
+    notes: list[str] = []
+
+    def fix(m: re.Match) -> str:
+        cap, ref = m.group(1), m.group(2)
+        if (idx.get(ref) or {}).get("kind") == "music":
+            return m.group(0)
+        if todo:
+            r = todo.pop(0)
+            notes.append(f"music link {ref} ({(idx.get(ref) or {}).get('kind') or 'unknown'}) -> {r['ref']}")
+            return placeholder("music", r["ref"], cap.strip() or r.get("caption") or "music")
+        notes.append(f"music link {ref} ({(idx.get(ref) or {}).get('kind') or 'unknown'}) dropped: no music")
+        return ""
+    text = MUSIC_LINK.sub(fix, answer or "")
+    if text != (answer or ""):
+        text = re.sub(r"\n{3,}", "\n\n", text).strip("\n")
+    if todo and text.strip():
+        lines = text.split("\n")
+        at = 0
+        for i, l in enumerate(lines[:8]):  # under the leading heading / picture lines
+            if l.strip() and not _TOP.fullmatch(l):
+                break
+            if l.strip():
+                at = i + 1
+        ins = "\n\n".join(placeholder("music", r["ref"], r.get("caption") or "music") for r in todo)
+        head, tail = "\n".join(lines[:at]).rstrip("\n"), "\n".join(lines[at:]).lstrip("\n")
+        text = "\n\n".join(x for x in (head, ins, tail) if x)
+        notes += [f"music {r['ref']} placed" for r in todo]
+    return text, notes
 
 
 # ------------------------------------------------------------------ automatic music cues
@@ -389,7 +489,11 @@ def auto_cue(store, campaign: str, state: dict, which: str, avis: Avis | None = 
     key, prompt, caption = cue
     if any(r.get("cue") == key for r in index.values()):
         return None
-    return request(store, campaign, "music", prompt, caption, group="scene-music", avis=avis, cue=key)
+    comp = compose_music(store, campaign, which, prompt, caption, state=state)
+    if comp and comp.get("caption"):
+        caption = f"{caption}: {comp['caption']}"
+    return request(store, campaign, "music", prompt, caption, group="scene-music", avis=avis, cue=key,
+                   composed=comp)
 
 
 # ------------------------------------------------------------------ speech first (avis speech window)

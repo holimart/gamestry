@@ -876,6 +876,25 @@ def assistant_texts(path: str | None) -> list[str]:
     return out
 
 
+def app_replies(store, name: str, n: int = 200) -> list[str]:
+    """GM replies the player read outside this Claude Code session: the story log's GM entries (the advisory turn
+    webhook captures the app's replies, src type 'advisory') and the recorded app turns (SQLite player_turn)."""
+    out: list[str] = []
+    try:
+        from .canon import NarrationLog
+
+        log = NarrationLog(store.dir(name))
+        if log.exists():
+            out += [e.get("text") or "" for e in log.entries[-n:] if e.get("speaker") == "gm"]
+    except Exception:  # noqa: BLE001 - best effort
+        pass
+    try:
+        out += [t.get("answer") or "" for t in store.space(name).turns(n) if t.get("answer")]
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
 def unshown_rolls(store, name: str, path: str | None, hs: dict) -> list[str]:
     """Rolls logged since the last check whose dice never appeared in the chat (matched per roll by dice list).
     Updates hs['shown_seq']."""
@@ -883,10 +902,13 @@ def unshown_rolls(store, name: str, path: str | None, hs: dict) -> list[str]:
     top = max((e.get("seq", 0) for e in log), default=0)
     since = hs.get("shown_seq")
     hs["shown_seq"] = top
-    if since is None or not path:
+    if since is None:
+        return []
+    texts = assistant_texts(path) + app_replies(store, name)
+    if not texts:
         return []
     shown = {tuple(sorted(int(x) for x in re.findall(r"[1-6]", m.group(1))))
-             for t in assistant_texts(path) for m in DICE_LIST.finditer(t)}
+             for t in texts for m in DICE_LIST.finditer(t)}
     out = []
     for e in log:
         if e.get("seq", 0) <= since or e.get("type") not in ROLL_TYPES:

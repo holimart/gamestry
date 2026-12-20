@@ -537,6 +537,7 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert p["overlay_json"]["mcp"]["blades"]["url"] == "http://127.0.0.1:8771/mcp"
     assert es["BLADES_AUTO_MUSIC"] == "1"  # score / downtime starts cue music at the voice table
     assert es["BLADES_SPEECH_HOLD"] == "180"  # avis holds GPU jobs while a turn is written and read aloud
+    assert es["BLADES_MUSIC_COMPOSER"] == "1" and es["ANTHROPIC_API_KEY"] == ea["ANTHROPIC_API_KEY"]  # the composer
     assert vt.plan(_args(), {**env, "BLADES_AUTO_MUSIC": "0"}, probe=False)["env_service"]["BLADES_AUTO_MUSIC"] == "0"
     assert es["BLADES_PLAY"] == "1" and vt.plan(_args(dev=True), env, probe=False)["env_service"]["BLADES_PLAY"] == "0"
     assert "--dev" in vt.plan(_args(dev=True), env, probe=False)["cmd_service"]
@@ -547,6 +548,7 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert vt.plan(_args(), {**env, "ANTHROPIC_API_KEY": "sk-env"}, probe=False)["env_advisory"]["ANTHROPIC_API_KEY"] == "sk-env"
     (adv / ".env").write_text("AUTH_MODE=cf\n")
     p2 = vt.plan(_args(), env, probe=False)
+    assert "ANTHROPIC_API_KEY" not in p2["env_service"]
     assert "ANTHROPIC_API_KEY" not in p2["env_advisory"] and any("ANTHROPIC_API_KEY missing" in w for w in p2["warnings"])
     assert "ANTHROPIC_API_KEY=<missing>" in vt.dry_run_text(p2)
 
@@ -577,7 +579,7 @@ def test_auto_music_at_score_and_downtime_start(camp, fakes, monkeypatch):
     err, text = call(srv, "score", op="start", name="Counting house", target="Ledger House", target_tier=2,
                      plan_type="stealth", detail="skylight")
     assert not err, text
-    assert "[♪ Counting house](media:j0001)" in text
+    assert "places itself" in text and "media:" not in text  # placed by code, never by the GM
     job = av.jobs["j0001"]
     assert job["kind"] == "music" and job["group"] == "scene-music" and job["params"]["instrumental"] is True
     assert "held breath" in job["params"]["caption"] and "Ledger House" in job["params"]["caption"]
@@ -589,7 +591,7 @@ def test_auto_music_at_score_and_downtime_start(camp, fakes, monkeypatch):
     # payoff opens downtime -> its cue, once
     err, text = call(srv, "score", op="payoff", coin=2, heat_profile="quiet", entanglement=False)
     assert not err, text
-    assert "[♪ Downtime](media:j0002)" in text and "downtime after the job" in av.jobs["j0002"]["params"]["caption"]
+    assert "places itself" in text and "downtime after the job" in av.jobs["j0002"]["params"]["caption"]
     idx = media.read_index(camp.dir("lt") / "media")
     assert idx["j0001"]["cue"].startswith("score:") and idx["j0002"]["cue"] == "downtime:after:" + idx["j0001"]["cue"]
     err, text = call(srv, "downtime", op="start")  # already in downtime: nothing new
