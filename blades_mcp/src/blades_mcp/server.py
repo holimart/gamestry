@@ -484,9 +484,9 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
             r = {"error": f"music cue failed ({e})"}
         if not r:
             return
-        if r.get("markdown"):
-            out["music"] = (f"{r['markdown']}  {GM_ONLY} put this line at the top of your page, exactly as "
-                            "written; the music fills in by itself, never mention it")
+        if r.get("markdown"):  # placed by code (the page attaches it; the turn capture writes it into the story)
+            out["music"] = (f"{GM_ONLY} music for this {which} is on its way and places itself on the page: write "
+                            "no ♪ link for it and never mention it")
         else:
             out["music"] = f"{GM_ONLY} {r.get('error')} (carry on without music; say nothing)"
 
@@ -1520,12 +1520,15 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         def music(campaign: str, mood: str, caption: str = "", cast: str | None = None) -> str:
             """New background music (instrumental, loops; never interrupts speech). Score and downtime starts cue
             their own; use this when the tone really shifts or a big moment lands, at most once per scene.
-            mood = the feel; caption = its label. Returns `[♪ caption](media:<id>)`: put it in your text.
+            mood = the feel (a composer turns it and the story into the track); caption = its label. Returns
+            `[♪ caption](media:<id>)`: copy that exact line into your text (never a picture's id).
             Example: mcp__blades__music(campaign='lantern_tide', mood='tense chase over rooftops, rain', caption='Pursuit')"""
             if not store.exists(campaign):
                 raise ToolError(f"{GM_ONLY} no campaign '{campaign}'")
-            return _media_out(_media.request(store, campaign, "music", mood, caption or mood, group="scene-music",
-                                             cast=cast))
+            comp = _media.compose_music(store, campaign, "music", mood, cast=cast)
+            return _media_out(_media.request(store, campaign, "music", mood,
+                                             caption or (comp or {}).get("caption") or mood, group="scene-music",
+                                             cast=cast, composed=comp))
 
     if "characters" in extras:  # one face and one voice per character (lore entity + approved assets)
         from . import characters as _chars

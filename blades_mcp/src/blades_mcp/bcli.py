@@ -843,8 +843,10 @@ def run_media(cmd: str, pos: list[str], opts: dict, store, name: str) -> tuple[i
     if not pos:
         raise CliError(f"{cmd} needs a prompt")
     text = " ".join(pos)
-    r = media.request(store, name, "image" if cmd == "art" else "music", text, opts.get("caption") or "",
-                      group=None if cmd == "art" else "scene-music", cast=opts.get("cast"))
+    comp = media.compose_music(store, name, "music", text, cast=opts.get("cast")) if cmd != "art" else None
+    r = media.request(store, name, "image" if cmd == "art" else "music", text,
+                      opts.get("caption") or (comp or {}).get("caption") or "",
+                      group=None if cmd == "art" else "scene-music", cast=opts.get("cast"), composed=comp)
     if r.get("error"):
         return 1, "ERROR: " + r["error"]
     return 0, r["markdown"] + "".join(f"\nwarning: {r[k]}" for k in ("note", "cast_note") if r.get(k))

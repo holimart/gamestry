@@ -230,6 +230,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "BLADES_AUTO_MUSIC": env0.get("BLADES_AUTO_MUSIC", "1"),  # music cue at score / downtime start
         "BLADES_SPEECH_HOLD": env0.get("BLADES_SPEECH_HOLD", "180"),  # avis: GPU jobs wait for the turn's speech
         "BLADES_SPEECH_HOLD_END": env0.get("BLADES_SPEECH_HOLD_END", "synth"),  # with TTS_LOOKAHEAD: release soon after the turn
+        "BLADES_MUSIC_COMPOSER": env0.get("BLADES_MUSIC_COMPOSER", "1"),  # music prompts from the story (composer.py)
         "ADVISORY_SERVICE_TOKEN": svc_tok,
         "ADVISORY_TURN_WEBHOOK_TOKEN": hook_tok,
     }
@@ -285,6 +286,7 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         tts_up = True  # avis speech: started by avis-serve.service (ordered before us); Piper covers a gap
     if key:
         env_adv["ANTHROPIC_API_KEY"] = key
+        env_service["ANTHROPIC_API_KEY"] = key  # the music composer (claude-haiku); never printed
     if tts_up:
         env_adv.update({"TTS_ENGINE": "xtts", "TTS_SIDECAR": "external", "TTS_SIDECAR_PORT": str(args.avis_tts_port),
                         "TTS_SIDECAR_TOKEN_FILE": env0.get("AVIS_TTS_TOKEN_FILE") or str(
@@ -328,7 +330,7 @@ def dry_run_text(p: dict) -> str:
     L += ["", "# game service (cwd blades_mcp/)"]
     if dep:
         L.append(f"env file: {p['env_file']}")
-    L += [f"{k}={v}" for k, v in shown(p["env_service"], deploy=dep).items()]
+    L += [f"{k}={v}" for k, v in shown(p["env_service"], p["key_source"], deploy=dep).items()]
     L += [" ".join(p["cmd_service"]), "", f"# advisory (cwd {p['advisory_root']})"]
     L += [f"{k}={v}" for k, v in shown(p["env_advisory"], p["key_source"], deploy=dep).items()]
     L += [" ".join(p["cmd_advisory"]), "", f"# {p['overlay']}", json.dumps(p["overlay_json"]), "",
