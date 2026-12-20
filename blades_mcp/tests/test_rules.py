@@ -288,6 +288,7 @@ def test_two_free_then_cost(eng):
     eng.downtime_activity("ash", "train", track="playbook", pay_with="rep")
     assert crew["rep"] == 7
     crew["coin"], crew["rep"] = 0, 0
+    eng.cfg["train_same_track_once_per_downtime"] = False  # house rule: this test is about the cost
     with pytest.raises(RuleError, match="can't pay"):
         eng.downtime_activity("ash", "train", track="playbook")
 

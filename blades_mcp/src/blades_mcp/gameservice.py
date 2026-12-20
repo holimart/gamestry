@@ -5,6 +5,7 @@
                   the prompt is dispatched: it is the player message the roll guard in the tools checks against.
                   {"event":"turn.end", prompt, answer, ...} (or no event: the older body) after the turn: the answer
                   becomes the "previous GM reply", and in play mode the turn goes into narration.jsonl (OOC skipped)
+                  and a reply that praises the player's guess queues a GM-only note (praise.py)
     /health       {ok, campaign, play, dashboard, watcher}
     /entities     GET: the entity index for advisory's book-view portraits (ADVISORY_ENTITY_INDEX_URL): characters with
                   an approved portrait, [{id, name, names, image: /media/campaign/..., type, pronouns}]
@@ -27,7 +28,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-VOICE_EXTRAS = ("canon", "handoff", "oracle", "media", "table", "characters")
+VOICE_EXTRAS = ("canon", "lore", "handoff", "oracle", "media", "table", "characters")
 
 
 def log(msg: str) -> None:
@@ -61,6 +62,17 @@ def push_voices(store, campaign: str) -> str | None:
     return note
 
 
+def praise_check(store, campaign: str, prompt: str, answer: str) -> bool:
+    """round 16: a GM reply that praises / confirms the player's guess queues a GM-only note (praise.py); OOC turns
+    are table talk and are skipped."""
+    from .canon.capture import OOC_RE
+    from .praise import queue
+
+    if not answer or OOC_RE.match(prompt or ""):
+        return False
+    return queue(store, campaign, answer) is not None
+
+
 def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashboard_url: str = "") -> Any:
     """The Starlette app (MCP + webhook routes). Separate from main() so tests can drive it in-process."""
     import hmac
@@ -74,6 +86,7 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
     from .playerturns import TurnStore
     from .server import build_server
 
+    os.environ.setdefault("BLADES_CAMPAIGN", campaign)  # the lore tools take no campaign argument: this table's
     turns = TurnStore(state_dir / "turns.json", space=store.space(campaign) if playing() else None)
     mcp = build_server(store, "mcp", player_source=turns, extra_tools=VOICE_EXTRAS)
 
@@ -126,6 +139,8 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
         started = (turns.cur or {}).get("ts")
         turns.finish(d["prompt"], d.get("answer") or "", str(d.get("session_id") or ""), str(d.get("turn_id") or ""))
         out: dict[str, Any] = {"ok": True, "saved": False}
+        if playing() and praise_check(store, campaign, d["prompt"], d.get("answer") or ""):
+            out["praise"] = True
         if not playing():
             out["reason"] = "dev table: nothing is saved"
             return JSONResponse(out)

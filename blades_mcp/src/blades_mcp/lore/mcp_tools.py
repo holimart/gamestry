@@ -9,13 +9,16 @@ from __future__ import annotations
 
 from .store import LoreStore
 from . import query as Q
+from .far import gm_footer as far_footer
 
 
 def register(mcp, store_factory=LoreStore):
     @mcp.tool()
     def lore_who(name: str) -> str:
-        """Dossier of an NPC/faction/place/item/clock: current facts, marks, promises, lies, secrets, outdated values."""
-        return Q.who(store_factory(), name)
+        """Dossier of an NPC/faction/place/item/clock: current facts, marks, promises, lies, secrets, outdated values.
+        Ends with a GM-only block of far facts (people and factions NOT linked to this one) and a tactic."""
+        st = store_factory()
+        return Q.who(st, name) + far_footer(st, name)
 
     @mcp.tool()
     def lore_where(place: str) -> str:
@@ -29,13 +32,15 @@ def register(mcp, store_factory=LoreStore):
 
     @mcp.tool()
     def lore_search(text: str) -> str:
-        """Search facts and raw passages (BM25)."""
-        return Q.search(store_factory(), text)
+        """Search facts and raw passages (BM25). Ends with a GM-only far-facts block."""
+        st = store_factory()
+        return Q.search(st, text) + far_footer(st, text)
 
     @mcp.tool()
     def lore_related(entity: str) -> str:
-        """Relationship graph around an entity."""
-        return Q.related(store_factory(), entity)
+        """Relationship graph around an entity. Ends with a GM-only far-facts block (what is NOT related)."""
+        st = store_factory()
+        return Q.related(st, entity) + far_footer(st, entity)
 
     @mcp.tool()
     def lore_obligations(kind: str = "promises", who: str = "") -> str:
@@ -45,8 +50,9 @@ def register(mcp, store_factory=LoreStore):
 
     @mcp.tool()
     def lore_scene(text: str, budget: int = 3500) -> str:
-        """Size-capped dossier for the entities named in a scene description."""
-        return Q.scene(store_factory(), text, budget)
+        """Size-capped dossier for the entities named in a scene description. Ends with a GM-only far-facts block."""
+        st = store_factory()
+        return Q.scene(st, text, budget) + far_footer(st, text)
 
     @mcp.tool()
     def lore_check(draft: str, llm: bool = False) -> str:

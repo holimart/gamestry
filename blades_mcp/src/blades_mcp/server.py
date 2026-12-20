@@ -446,12 +446,30 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         prn = pronouns_in(st, "\n".join(L))
         if prn:
             L.append("Pronouns: " + prn)
+        tl = table_line(eng, campaign)
+        if tl:
+            L.append(tl)
         out: dict[str, Any] = {"brief": "\n".join(L), **side_reminders(eng, campaign),
                                "more": "session_brief(detail=true) or get_state(section=...)"}
         if checklist or checklist_for:
             cl = gamedata.load("gm_checklists")
             out["checklist"] = cl["always"] + cl.get(checklist_for or st["phase"], [])
         return render_text(out) if eng.feat["response_format"] == "text" else terse_json(out)
+
+    def table_line(eng: Engine, campaign: str) -> str:
+        """round 16: house rules that differ from the book, and the GM-only hidden truths still in play."""
+        book = gamedata.rules_config()
+        bits = [f"{k}={json.dumps(eng.cfg.get(k))}" for k in feats.HOUSE_RULES if eng.cfg.get(k) != book.get(k)]
+        out = ("House rules: " + ", ".join(bits)) if bits else ""
+        try:
+            from .canon.secrets import Secrets
+
+            n = sum(1 for i in Secrets(store.dir(campaign), space=store.space(campaign)).items() if i["status"] == "hidden")
+        except Exception:  # noqa: BLE001
+            n = 0
+        if n:
+            out += ("; " if out else "") + f"[GM-only] {n} hidden truth(s) in play (secret list)"
+        return out
 
     def render(eng: Engine, out: dict) -> Any:
         """json: compact one-line JSON (full detail: a dict, as before) | text: plain lines."""
@@ -1250,7 +1268,8 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
     # ------------------------------------------------------------ configuration
     @mcp.tool()
     def configure(campaign: str, op: Literal["get", "set", "reset"] = "get", preset: str | None = None,
-                  flags: dict[str, Any] | None = None, resist_policy: dict[str, str] | None = None) -> Any:
+                  flags: dict[str, Any] | None = None, resist_policy: dict[str, str] | None = None,
+                  house_rules: dict[str, Any] | None = None) -> Any:
         """Helper features for this campaign (each independent). get: every flag with its value and a one-line
         description, the presets, env overrides. set: preset= and/or flags={name: value} (explicit flags win over
         the preset; stored in state.config.features, logged, undoable). reset: back to the default preset.
@@ -1258,13 +1277,23 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         chat gets 1 reminder / 1 hook / 1 auto line; `blades dashboard` shows the rest).
         resist_policy={pc: ask|special_if_in_scope_else_ask|accept_if_no_harm_else_ask} ('*' = everyone): the
         player's standing choice for pending consequences (default ask).
-        Example: mcp__blades__configure(campaign='lantern_tide', op='set', preset='helper_full', flags={'hooks': False})"""
+        house_rules={name: true|false}: table house rules over the book (train_same_track_once_per_downtime: true =
+        RAW, a track once per downtime; xp_at_downtime: true = award session XP at each downtime). Stored in
+        state.config, logged, undoable; reset leaves them alone.
+        Example: mcp__blades__configure(campaign='lantern_tide', op='set', preset='helper_full', flags={'hooks': False})
+        Example: mcp__blades__configure(campaign='lantern_tide', op='set', house_rules={'xp_at_downtime': True})"""
         if op in ("set", "reset"):
             def fn(e: Engine):
                 cfg = e.state.setdefault("config", {})
                 if op == "reset":
                     cfg.pop("features", None)
                     return {"features": "reset to default"}
+                if house_rules:
+                    hr = {k: feats.coerce_house(k, v) for k, v in house_rules.items()}
+                    cfg.update(hr)
+                    e.event("configure", "house_rules", house_rules=hr)
+                    if not preset and not flags and not resist_policy:
+                        return {"house_rules": hr}
                 if resist_policy:
                     pol = dict(cfg.get("resist_policy") or {})
                     for k, v in resist_policy.items():
@@ -1295,6 +1324,7 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
         lines = [f"{k} = {json.dumps(f[k])}  # {desc[k]}" for k in feats.FLAGS]
         out = {"preset": f.get("preset"), "campaign_layer": (eng.state.get("config") or {}).get("features") or {},
                "resist_policy": (eng.state.get("config") or {}).get("resist_policy") or "ask (everyone)",
+               "house_rules": {k: f"{json.dumps(eng.cfg.get(k))}  # {d}" for k, d in feats.HOUSE_RULES.items()},
                "env": feats.env_layers(), "differs_from_preset": feats.custom_flags(f), "flags": lines,
                "presets": {"helper_terse": "default: terse one-line results, new reminders/hooks only",
                            "helper_full": "round 3: full result objects, changed diff, all next_options",
@@ -1476,6 +1506,34 @@ def build_server(store: CampaignStore | None = None, interface: str = "mcp", pla
             """Check a draft reply against canon before sending it: contradictions with quotes + ids, or OK.
             Example: mcp__blades__check_draft(campaign='lantern_tide', draft='Marr owes...')"""
             return _canon(campaign, ["check-draft", draft])
+
+        @mcp.tool()
+        def prep(campaign: str, subject: str,
+                 kind: Literal["npc", "faction", "place", "mystery", "job", "scene"] = "npc") -> str:
+            """GM-only. Before an important new NPC, place, mystery or job reaches the player: what canon already says
+            (never contradict it), hidden truths already set, far facts (people NOT linked to it) with a tactic, and the
+            slots to commit to now (want, secret, lie, if ignored + clock, at most one tie). Then record them with
+            secret(op='add'). Example: mcp__blades__prep(campaign='lantern_tide', subject='Silas Venn', kind='npc')"""
+            return _canon(campaign, ["prep", subject, "--kind", kind])
+
+        @mcp.tool()
+        def secret(campaign: str, op: Literal["add", "list", "all", "reveal", "drop"] = "list", subject: str = "",
+                   truths: list[str] | None = None, kind: str = "npc", sid: str = "", how: str = "", ref: str = "",
+                   force: bool = False, llm_check: bool = False) -> str:
+            """GM-only hidden truths, decided BEFORE the player guesses; never shown to the player.
+            add: subject + truths ['want: ...', 'secret: ...', 'lie: ...', 'if_ignored: ...', 'tie: ...'] (each is
+            checked against canon: dead people, pronouns, outdated values, corrections; llm_check=true also runs the
+            canon draft check, an LLM call; a contradiction is refused unless force=true). list [subject] | all (incl. revealed)
+            | reveal sid (how, ref: it came out in play) | drop sid (how = why).
+            A player's guess that contradicts a hidden truth stays wrong: the truth is your surprise.
+            Example: mcp__blades__secret(campaign='lantern_tide', op='add', subject='Silas Venn',
+            truths=['want: sell the ledger before the Watch finds it', 'lie: says he never met Edric'])"""
+            if op in ("list", "all"):
+                return _canon(campaign, ["secret", "list"] + ([subject] if subject else []) + (["--all"] if op == "all" else []))
+            if op == "add":
+                return _canon(campaign, ["secret", "add", subject, *(truths or []), "--kind", kind]
+                              + (["--force"] if force else []) + (["--llm"] if llm_check else []))
+            return _canon(campaign, ["secret", op, sid, how] + (["--ref", ref] if ref else []))
     if "media" in extras:  # voice table: scene art and music (avis jobs; placeholders that fill in when ready)
         from . import media as _media
 

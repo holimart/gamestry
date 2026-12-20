@@ -19,6 +19,12 @@ RECALL
   retcon "<wrong>" "<right>" [--ref s2.t12]   append a correction (auto-finds the wrong turn without --ref)
   ledger [--all] | ledger add "<text>" [--who X] [--kind offer|promise|debt|favor|choice] [--ref id]
          | ledger settle L3 "<how>" [--ref id] | ledger reopen L3 "<why>" | ledger reconcile (LLM: close stale items)
+HIDDEN TRUTHS (GM-only; never shown to the player)
+  prep "<subject>" [--kind npc|faction|place|mystery|job|scene]   canon + far facts + the slots to commit to
+  secret add "<subject>" "want: ..." "secret: ..." [--kind npc] [--force] [--llm]   (checked against canon first;
+                                              --llm adds the canon draft check, an LLM call)
+  secret [list] [<subject>] [--all] | secret reveal H3 "<how>" [--ref id] | secret drop H3 "<why>"
+  secrets                                     OOC: the player peeks behind the screen (every truth, spoilers)
 CHECKS
   check-draft "<draft>" | --file F [--model haiku]   D1: contradictions with canon (quotes + ids) before you send
   ideate "<situation>"                        D2: ideator + grounder
@@ -95,8 +101,18 @@ def run(cdir: str | Path, argv: list[str], table_dir: str | Path | None = None) 
             _need(c)
             return 0, c.recall(" ".join(rest), context=ctx, k=k)
         if cmd == "dossier":
+            no_far = _flag(rest, "--no-far")
             _need(c)
-            return 0, c.dossier(" ".join(rest))
+            out = c.dossier(" ".join(rest))
+            if c.lore is not None:
+                from ..lore.far import gm_footer
+
+                out += gm_footer(c.lore, " ".join(rest), far=not no_far)
+            else:
+                from .secrets import gm_block
+
+                out += gm_block(c.cdir, [" ".join(rest)], space=c.space)
+            return 0, out
         if cmd == "retcon":
             refs = _opt(rest, "--ref", None)
             if len(rest) < 2:
@@ -106,6 +122,17 @@ def run(cdir: str | Path, argv: list[str], table_dir: str | Path | None = None) 
                                                              else " (no matching turn found; pass --ref <id>)")
         if cmd == "ledger":
             return ledger(c, rest)
+        if cmd == "prep":
+            from .secrets import prep
+
+            kind = _opt(rest, "--kind", "npc")
+            return 0, prep(c.cdir, " ".join(rest), kind=kind)
+        if cmd == "secret":
+            return secret(c, rest)
+        if cmd == "secrets":  # OOC: the player looks behind the screen
+            from .secrets import peek
+
+            return 0, peek(c.cdir)
         if cmd == "check-draft":
             _need(c)
             f = _opt(rest, "--file")
@@ -319,6 +346,40 @@ def ledger(c: Canon, rest: list[str]) -> tuple[int, str]:
         fn(rest[0], " ".join(rest[1:]), refs=ref.split(",") if ref else [])
         return 0, f"{sub}d {rest[0]}"
     raise CanonError(f"unknown ledger command '{sub}'")
+
+
+def secret(c: Canon, rest: list[str]) -> tuple[int, str]:
+    from .secrets import Secrets, add_checked
+
+    S = Secrets(c.cdir, space=c.space)
+    if not rest or rest[0] in ("list", "--all"):
+        allx = "--all" in rest
+        rest = [a for a in rest[1:] if a != "--all"] if rest and rest[0] == "list" else []
+        return 0, S.render(" ".join(rest), include_all=allx)
+    sub, rest = rest[0], rest[1:]
+    if sub == "add":
+        kind = _opt(rest, "--kind", "npc")
+        force = _flag(rest, "--force")
+        llm = _flag(rest, "--llm")
+        if len(rest) < 2:
+            raise CanonError('usage: secret add "<subject>" "want: ..." ["secret: ..." ...] [--kind npc] [--force]')
+        try:
+            return 0, add_checked(c.cdir, rest[0], rest[1:], kind=kind, force=force, llm=llm)
+        except ValueError as e:
+            raise CanonError(str(e)) from None
+    if sub in ("reveal", "drop"):
+        ref = _opt(rest, "--ref", "")
+        if not rest:
+            raise CanonError(f'usage: secret {sub} H3 "<how/why>"')
+        try:
+            if sub == "reveal":
+                S.reveal(rest[0], " ".join(rest[1:]), ref=ref)
+            else:
+                S.drop(rest[0], " ".join(rest[1:]))
+        except KeyError as e:
+            raise CanonError(str(e.args[0])) from None
+        return 0, f"{'revealed' if sub == 'reveal' else 'dropped'} {rest[0]}"
+    raise CanonError(f"unknown secret command '{sub}'")
 
 
 def main(argv: list[str] | None = None) -> None:

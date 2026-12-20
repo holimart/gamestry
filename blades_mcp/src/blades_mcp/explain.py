@@ -61,7 +61,7 @@ ENTANGLEMENT - rolled once per downtime after a score (dice = Wanted level; 0 = 
   crew picks how to pay it (coin, rep, a scene)."""),
     "downtime": (["downtime actions", "activities", "extra action"], """\
 DOWNTIME - after each score, each PC gets 2 activities free; more cost 1 coin or rep each. Activities: indulge
-  (clear stress), train (+1 XP to a track; once per track per downtime), recover (healing), acquire asset, long-
+  (clear stress), train (+1 XP to a track; once per track per downtime by the book), recover (healing), acquire asset, long-
   term project (an action roll ticks a clock), reduce heat, or a custom action (`downtime <pc> action "<what>"`).
   +1d for each coin spent, +Nd for help: --bonus N. Free-play scenes cost no activity."""),
     "indulge": (["overindulge", "vice", "brag"], """\
@@ -76,7 +76,8 @@ XP - during play: a desperate roll marks 1 XP in that action's attribute. Traini
     - you struggled with your vice or traumas
   Playbook track 8 = a new special ability (veteran: one from another playbook). Attribute track 6 = +1 action dot.
   Command: advance session_end --xp ash=playbook:2+beliefs:1@insight --why ash="<the scene>" --crew-xp 2
-  Preview first: advance session_end ... --dry-run"""),
+  Preview first: advance session_end ... --dry-run
+  House rule xp_at_downtime (configure --house xp_at_downtime=true): award these at each downtime instead."""),
     "crew xp": (["crew advance", "upgrade", "cohort"], """\
 CREW XP - end of session: the crew type's trigger (Smugglers: contraband / transport), a target above your tier,
   bolstering reputation, the crew's goals. 8 crew XP = crew advance: a new crew ability or 2 upgrade boxes
