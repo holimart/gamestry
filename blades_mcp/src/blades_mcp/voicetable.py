@@ -252,6 +252,8 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         "ADVISORY_PANELS": json.dumps([{"id": "dashboard", "title": "Dashboard",
                                         "url": f"http://127.0.0.1:{args.dashboard_port}"}]),
         "ADVISORY_MEDIA_DIRS": f"campaign={campaigns / (camp or '_') / 'media'}",
+        # book view: a small portrait at a character's first mention on a page (approved portraits only)
+        "ADVISORY_ENTITY_INDEX_URL": f"{mcp_url}/entities",
         "ADVISORY_TURN_WEBHOOK": f"{mcp_url}/turn",
         "ADVISORY_TURN_WEBHOOK_TOKEN": hook_tok,
         "ADVISORY_SERVICE_TOKEN": svc_tok,

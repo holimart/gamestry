@@ -84,6 +84,7 @@ def test_deploy_profile_env(dep):
     assert ea["TTS_ENGINE"] == "xtts" and ea["TTS_SIDECAR_PORT"] == "8742" and ea["TTS_FALLBACK_ENGINE"] == "piper"
     assert ea["UI_VIEW"] == "book" and ea["ADVISORY_AGENT"] == "gm" and ea["ADVISORY_MODEL"].endswith("opus-5-5")
     assert ea["ADVISORY_TURN_WEBHOOK"] == "http://127.0.0.1:8771/turn" and ea["ADVISORY_WORKSPACE_DIR"].endswith("/table")
+    assert ea["ADVISORY_ENTITY_INDEX_URL"] == "http://127.0.0.1:8771/entities"  # book-view portraits, loopback
     assert p["url"] == "https://glt.artisens.eu/" and not p["warnings"][:0]
     assert not [w for w in p["warnings"] if "missing" in w]
     # the dashboard binds loopback only (the service default; nothing passes --host)

@@ -421,6 +421,47 @@ class Cast:
                 "scene_media": scene_media}
 
 
+# ====================================================================== entity index (advisory page decorators)
+# advisory serves the campaign media dir as /media/campaign/ (voicetable.py ADVISORY_MEDIA_DIRS "campaign=...")
+ADVISORY_MEDIA_URL = "/media/campaign/"
+
+
+def _index_names(names: list[str]) -> list[str]:
+    """Names the book view may match: whole words, case-sensitive, so each needs a capital letter (a lowercase
+    alias would hit ordinary words) and two or more characters."""
+    out: list[str] = []
+    for n in names:
+        n = re.sub(r"\s+", " ", str(n or "")).strip()
+        if len(n) >= 2 and any(ch.isupper() for ch in n) and n not in out:
+            out.append(n)
+    return out
+
+
+def entity_index(store, campaign: str, url_prefix: str = ADVISORY_MEDIA_URL) -> list[dict]:
+    """The characters with an APPROVED portrait (else an approved reference image), for advisory's book view:
+    [{id, name, names, image, type, pronouns}]. Hidden characters and drafts are left out; a name two characters
+    share is dropped from both (the page would guess). The image file is materialized from the DB if needed,
+    so advisory's /media/campaign/ route can serve it."""
+    cast = Cast(store, campaign)
+    rows: list[dict] = []
+    for c in cast.roster():
+        eid = c["id"]
+        cur = next((r for r in (cast.current(eid, "portrait"), cast.current(eid, "reference"))
+                    if r and r.get("file") and Path(r["file"]).suffix.lower() in IMAGE_EXT), None)
+        if not cur or not cast.space.media_file(cur["file"]):
+            continue
+        rows.append({"id": eid, "name": c["name"], "names": _index_names([c["name"], *c.get("aliases", [])]),
+                     "image": url_prefix + "/".join(urllib.parse.quote(x) for x in cur["file"].split("/")),
+                     "type": c["type"], "pronouns": c.get("pronouns")})
+    owners: dict[str, set[str]] = {}
+    for r in rows:
+        for n in r["names"]:
+            owners.setdefault(n, set()).add(r["id"])
+    for r in rows:
+        r["names"] = [n for n in r["names"] if len(owners[n]) == 1]
+    return rows
+
+
 def clarify_mark(mark: str) -> str:
     """A mark fact as an image prompt reads it unambiguously ('one eye' -> one eye lost, a normal two-eyed face)."""
     for rx, fixed in MARK_FIX:

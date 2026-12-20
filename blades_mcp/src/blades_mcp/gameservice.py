@@ -6,6 +6,8 @@
                   {"event":"turn.end", prompt, answer, ...} (or no event: the older body) after the turn: the answer
                   becomes the "previous GM reply", and in play mode the turn goes into narration.jsonl (OOC skipped)
     /health       {ok, campaign, play, dashboard, watcher}
+    /entities     GET: the entity index for advisory's book-view portraits (ADVISORY_ENTITY_INDEX_URL): characters with
+                  an approved portrait, [{id, name, names, image: /media/campaign/..., type, pronouns}]
     + the media watcher (avis /v1/events -> advisory media events; finished portrait jobs become draft character
       assets) and the dashboard (:8777) in threads; at start the character voice map goes to advisory.
 
@@ -89,6 +91,17 @@ def build_app(store, campaign: str, state_dir: Path, watcher: Any = None, dashbo
     async def health(req: Request) -> JSONResponse:
         return JSONResponse({"ok": True, "campaign": campaign, "play": playing(), "dashboard": dashboard_url,
                              "watcher": bool(watcher and watcher.thread and watcher.thread.is_alive())})
+
+    @mcp.custom_route("/entities", methods=["GET"])
+    async def entities(req: Request) -> JSONResponse:
+        from .characters import entity_index
+
+        try:
+            rows = entity_index(store, campaign)
+        except Exception as e:  # noqa: BLE001 - advisory keeps its last good list
+            log(f"entity index failed: {e}")
+            return JSONResponse({"error": "entity index failed"}, status_code=500)
+        return JSONResponse(rows, headers={"cache-control": "no-store"})
 
     @mcp.custom_route("/turn", methods=["POST"])
     async def turn(req: Request) -> JSONResponse:

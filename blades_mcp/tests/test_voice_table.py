@@ -425,7 +425,11 @@ def wait_http_mcp(port, proc, secs=20):
 
 @pytest.mark.parametrize("dev", [False, True])
 def test_game_service_turns_guard_and_capture(camp, tmp_path, dev):
+    from blades_mcp import characters
+
     NarrationLog(camp.dir("lt")).init()
+    (tmp_path / "face.png").write_bytes(b"\x89PNG-face")
+    characters.upload(camp, "lt", "Ash", str(tmp_path / "face.png"), "portrait", approve=True)
     port = free_port()
     env = _env(tmp_path, BLADES_PLAY="1", ADVISORY_TURN_WEBHOOK_TOKEN="hook")
     p = _spawn(["service", "--port", str(port), "--dashboard-port", "0", "--no-watcher",
@@ -437,6 +441,10 @@ def test_game_service_turns_guard_and_capture(camp, tmp_path, dev):
         assert h["campaign"] == "lt" and h["play"] is (not dev)
         lock = tmp_path / "locks" / "lt.lock"  # a play table holds the campaign (just play refuses meanwhile)
         assert lock.exists() is (not dev)
+        ents = json.loads(urllib.request.urlopen(base + "/entities").read())  # advisory's book-view portraits
+        assert [(e["id"], e["image"]) for e in ents] == [
+            ("marisol_teve", "/media/campaign/characters/marisol_teve/portrait-v1.png")]
+        assert "Ash" in ents[0]["names"]
         if not dev:
             assert json.loads(lock.read_text())["holder"] == "voice-table"
         H = {"x-advisory-webhook-token": "hook"}
@@ -511,6 +519,7 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert ea["AUTH_MODE"] == "dev" and ea["ADVISORY_MODEL"] == "anthropic/claude-opus-5-5"
     assert ea["PORT"] == "8750" and ea["OPENCODE_PORT"] == "8752" and ea["ADVISORY_AGENT"] == "gm"
     assert ea["UI_VIEW"] == "book" and ea["ADVISORY_TURN_WEBHOOK"] == "http://127.0.0.1:8771/turn"
+    assert ea["ADVISORY_ENTITY_INDEX_URL"] == "http://127.0.0.1:8771/entities"  # book-view portraits
     assert ea["ADVISORY_SESSION_IMPORT"] == "1", "just app-history import needs POST /api/sessions/import"
     assert ea["ADVISORY_WORKSPACE_DIR"].endswith("/table")
     data = Path(ea["ADVISORY_DATA_DIR"])

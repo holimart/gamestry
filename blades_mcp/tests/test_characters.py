@@ -411,6 +411,38 @@ def test_upload_and_kinds(camp, tmp_path):
         C.upload(camp, "lt", "Ash", str(bad))
 
 
+def test_entity_index_lists_approved_portraits_for_the_book_view(camp, tmp_path):
+    img = tmp_path / "face.png"
+    img.write_bytes(b"\x89PNG-face")
+    assert C.entity_index(camp, "lt") == []
+    C.upload(camp, "lt", "Vanna", str(img), "portrait")  # a draft: not shown
+    assert C.entity_index(camp, "lt") == []
+    C.upload(camp, "lt", "Vanna", str(img), "portrait", approve=True)
+    C.upload(camp, "lt", "Ash", str(img), "reference", approve=True)  # an approved reference image counts too
+    C.upload(camp, "lt", "Old Marr", str(img), "portrait", approve=True)
+    lo = LoreStore(lore_dir(camp, "lt"))
+    lo.add_entity("Pip Mott", "npc", aliases=["pip", "Vanna"])  # lowercase alias + a name another character has
+    lo.save_entities()
+    C.upload(camp, "lt", "Pip Mott", str(img), "portrait", approve=True)
+    rows = {r["id"]: r for r in C.entity_index(camp, "lt")}
+    assert set(rows) == {"lady_vanna_strell", "marisol_teve", "old_marr", "pip_mott"}
+    v = rows["lady_vanna_strell"]
+    assert v["name"] == "Lady Vanna Strell" and v["names"] == ["Lady Vanna Strell"]  # "Vanna" is ambiguous now
+    assert v["image"] == "/media/campaign/characters/lady_vanna_strell/portrait-v2.png" and v["pronouns"] == "she/her"
+    assert "Ash" in rows["marisol_teve"]["names"] and rows["marisol_teve"]["type"] == "pc"
+    assert rows["marisol_teve"]["image"].endswith("/reference-v1.png")
+    assert rows["pip_mott"]["names"] == ["Pip Mott"]  # "pip" (lowercase) and the shared "Vanna" are dropped
+    assert rows["old_marr"]["names"] == ["Old Marr"]
+    # the file advisory serves exists (materialized from the DB when only the blob is left)
+    f = camp.dir("lt") / "media" / "characters" / "lady_vanna_strell" / "portrait-v2.png"
+    assert f.read_bytes() == b"\x89PNG-face"
+    # hidden characters stay out
+    lo = LoreStore(lore_dir(camp, "lt"))
+    lo.hide("old_marr", "test")
+    lo.save_entities()
+    assert "old_marr" not in {r["id"] for r in C.entity_index(camp, "lt")}
+
+
 # ------------------------------------------------------------------ CLI
 def test_cli_character_commands(camp, fakes, tmp_path):
     av, ad = fakes
