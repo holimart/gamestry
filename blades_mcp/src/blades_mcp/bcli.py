@@ -57,7 +57,7 @@ JOURNAL journal "<prose>" [--title ".."]   journal fill <log#|N.k> "<prose>"   (
 FIX     adjust <pc|crew> <field> <+n|-n|=v> "<reason>"  (stress, coin, heat, armor.special_used =false, pending =clear, ...)
         undo   (also strikes its transcript entries)
 CONFIG  configure [--preset helper_terse|helper_full|strict_clerk|silent_bookkeeper|dashboard] [--set hooks=false,reminders_max=2] [--reset]
-        configure --resist-policy ash=special_if_in_scope_else_ask   (the player's standing choice; default ask)
+        configure --resist-policy ash=special_if_in_scope_else_ask (player's standing choice) | --house xp_at_downtime=true
 LORE    lore who "<npc>" (once per scene)   lore search "<..>"   lore conflicts   lore seed   lore ingest <file> --llm
 FILES   status (write status.md)    lint [--fix]    new <seed> (create campaign from seed)    list    char <name> <playbook> ...
 ANY     call <tool> key=value ...   (any MCP tool by name, values JSON or text)    <command> --help: usage + examples
@@ -169,6 +169,14 @@ EXTRA_USAGE: dict[str, tuple[str, list[str]]] = {
                 'retcon "Marr is in debt" "Marr does coin: 10 a month from the Ledger House" --ref s2.t5']),
     "ledger": ('ledger [--all] | ledger add "<text>" --who X --kind offer --ref id | ledger settle L3 "<how>"',
                ["ledger", 'ledger add "3 coin to sell Marr out" --who Corin --kind offer --ref s1.t900']),
+    # round 16: hidden truths (GM-only; decided before the player guesses)
+    "prep": ('prep "<subject>" [--kind npc|faction|place|mystery|job|scene]   (canon + far facts + the slots: want, '
+             'secret, lie, if ignored, one tie)', ['prep "Silas Venn"', 'prep "who emptied the Venn vault" --kind mystery']),
+    "secret": ('secret add "<subject>" "want: ..." "secret: ..." [--kind npc] [--force] | secret [list] [<subject>] [--all] '
+               '| secret reveal H3 "<how>" [--ref id] | secret drop H3 "<why>"   (GM-only; checked against canon)',
+               ['secret add "Silas Venn" "want: to sell the ledger before the Watch finds it" "lie: says he never met Kellis"',
+                'secret reveal H2 "Pip found the letters"']),
+    "secrets": ("secrets   (OOC: the player peeks behind the GM's screen; every hidden truth, spoilers)", ["secrets"]),
     "check-draft": ('check-draft "<draft reply>" | --file F   (contradictions with canon before you send)',
                     ['check-draft "Marr owes the Ledger House..."', "check-draft --file draft.txt"]),
     "ideate": ('ideate "<situation>"   (ideas grounded in canon)', ['ideate "the crew meets Kestrel at dawn"',
@@ -199,7 +207,8 @@ EXTRA_USAGE["alias"] = (
     'map; logged, undo works; a dropped alias stays out of the automatic alias builder) [--reason ..]',
     ['alias drop "Baron Glass"', 'alias set "Marr" faction rival_smugglers'])
 MEDIA_CMDS = ("scene", "art", "music")
-CANON_CMDS = ("narr", "recall", "dossier", "retcon", "ledger", "check-draft", "ideate", "audit-session", "capture")
+CANON_CMDS = ("narr", "recall", "dossier", "retcon", "ledger", "check-draft", "ideate", "audit-session", "capture",
+              "prep", "secret", "secrets")
 
 
 def usage_text(cmd: str) -> str:
@@ -517,7 +526,10 @@ def build_call(cmd: str, pos: list[str], opts: dict) -> tuple[str, dict]:
     if cmd == "configure":
         if opts.get("reset"):
             return "configure", {"op": "reset"}
-        out: dict[str, Any] = {"op": "set" if ("preset" in opts or "set" in opts or "resist_policy" in opts) else "get"}
+        out: dict[str, Any] = {"op": "set" if ("preset" in opts or "set" in opts or "resist_policy" in opts
+                                               or "house" in opts) else "get"}
+        if "house" in opts:
+            out["house_rules"] = opts["house"]
         if "resist_policy" in opts:
             out["resist_policy"] = opts["resist_policy"]
         if "preset" in opts:

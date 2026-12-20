@@ -516,12 +516,29 @@ def voice_block(store, name: str, inp: dict) -> dict:
             "the player didn't state); ask instead (\"What does Ash say?\"). Then re-send your complete reply."}
 
 
+def praise_nudge(store, name: str, inp: dict) -> None:
+    """round 16: a reply that praises / confirms the player's guess queues a GM-only note (praise.py)."""
+    if not playing() or inp.get("stop_hook_active"):
+        return
+    from .agency import last_exchange
+    from .canon.capture import OOC_RE
+    from .praise import queue
+
+    try:
+        prompt, _prev, cur = last_exchange(inp.get("transcript_path"))
+    except Exception:  # noqa: BLE001
+        return
+    if cur and not OOC_RE.match(prompt or ""):
+        queue(store, name, "\n\n".join(cur))
+
+
 def on_stop(inp: dict) -> dict:
     out = session_reader(inp, "Stop")
     _canon("stop", inp)
     store = _store()
     name = _campaign(store)
     if name:
+        praise_nudge(store, name, inp)
         vb = voice_block(store, name, inp)
         if vb:
             return vb
@@ -758,6 +775,7 @@ def on_stop_enforce(inp: dict) -> dict:
     path = inp.get("transcript_path")
     if not name or not path:
         return {}
+    praise_nudge(store, name, inp)
     vb = voice_block(store, name, inp)
     if vb:
         return vb

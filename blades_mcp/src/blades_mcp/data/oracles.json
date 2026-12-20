@@ -144,5 +144,25 @@
     "noble": ["lord", "lady", "councilman", "council", "baron", "noble", "estate"],
     "occult": ["cult", "ghost", "forgotten", "path", "echo", "demon"],
     "smugglers": ["smuggl", "barge", "marr", "canal"]
-  }
+  },
+  "world_factions": [
+    "The Bluecoats (city watch): a captain wants a showy arrest before the next inspection; anyone will do.",
+    "The Spirit Wardens: a lightning-barrier inspection is due; they are short-handed and cutting corners on paperwork.",
+    "The Leviathan Hunters: a hunt ship returned late and light; crews are idle, angry and spending on credit.",
+    "The Church of Ecstasy: a novice fled the cathedral with something small and precious; quiet people are asking.",
+    "The Path of Echoes: they want an old house's foundation stone for a rite; the owners do not know yet.",
+    "The Foundation (builders' guild): a bridge contract is up; bribes are moving in both directions.",
+    "The Dimmer Sisters: they are buying up spirit-bottles from anyone who will sell, no questions asked.",
+    "The Gondoliers: a canal toll war is brewing between two guild houses; boats are refusing certain fares.",
+    "The Sparkwrights: a lamp-relay failed in a whole district for one night; someone paid for that darkness.",
+    "The Unseen: a broker is quietly recalling favours; three crews owe and none know about the others.",
+    "The Grinders: dock workers from Skovlan are organising; a foreman went into the canal last week.",
+    "The Lampblacks and the Red Sashes: an old feud flares; both are hiring muscle by the night.",
+    "The Ministry of Preservation: an electroplasm shipment is overdue; inspectors are opening crates at random.",
+    "The Cult of the Forgotten Gods: a sign painted on a bridge overnight; people who touched it dream the same dream.",
+    "The Iruvian Consulate: an attaché wants a document out of a noble's study before a dinner on the weekend.",
+    "The Silver Nails: veterans back from the war want a place to drink and a job worth their blades.",
+    "The Fog Hounds: a cheap smuggling crew undercuts everyone on the canals; someone will make an example of them.",
+    "The Circle of Flame: a society auction of 'curios' is planned; one lot is a thing best not sold."
+  ]
 }

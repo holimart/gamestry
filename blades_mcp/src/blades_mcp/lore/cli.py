@@ -3,6 +3,7 @@
   ingest <paths...> [--llm] [--base DIR]   deterministic parse + FTS index (+ Haiku extraction with --llm)
   who <npc> | what <thing> | where <place> | timeline <entity> | related <entity>
   search <text> | recall <text>             facts+passages | raw passages only (BM25)
+                                            (who/related/search/scene end with GM-only far facts; --no-far drops them)
   promises [who] | lies [who] | debts [who] | secrets [who]
   conflicts [--all]                         open contradictions for the GM to rule on
   scene "<who/where/what>" [--budget N]     size-capped dossier for a scene
@@ -26,6 +27,7 @@ from pathlib import Path
 
 from .store import LoreStore
 from . import query as Q
+from .far import gm_footer as far_footer
 
 
 def _opt(args, flag, default=None, cast=str):
@@ -55,6 +57,7 @@ def main(argv=None):
         from .hooks import main_hook
         main_hook(rest[0]); return 0
     st = LoreStore()
+    no_far = _flag(rest, "--no-far")
     text = " ".join(rest)
     out = ""
     if cmd == "ingest":
@@ -68,15 +71,15 @@ def main(argv=None):
         if llm:
             out += "\n" + json.dumps(llm_extract(st, rest, base=base, log=lambda m: print(m, file=sys.stderr)))
     elif cmd in ("who", "what"):
-        out = Q.who(st, text)
+        out = Q.who(st, text) + far_footer(st, text, far=not no_far)
     elif cmd == "where":
         out = Q.where(st, text)
     elif cmd == "timeline":
         out = Q.timeline(st, text)
     elif cmd == "related":
-        out = Q.related(st, text)
+        out = Q.related(st, text) + far_footer(st, text, far=not no_far)
     elif cmd == "search":
-        out = Q.search(st, text)
+        out = Q.search(st, text) + far_footer(st, text, far=not no_far)
     elif cmd == "recall":
         out = Q.recall(st, text)
     elif cmd in ("promises", "lies", "debts", "secrets", "claims"):
@@ -86,7 +89,7 @@ def main(argv=None):
         out = Q.conflicts(st, _flag(rest, "--all"))
     elif cmd == "scene":
         b = _opt(rest, "--budget", 3500, int)
-        out = Q.scene(st, " ".join(rest), b)
+        out = Q.scene(st, " ".join(rest), b) + far_footer(st, " ".join(rest), far=not no_far)
     elif cmd == "check":
         from .check import check
         llm = _flag(rest, "--llm")

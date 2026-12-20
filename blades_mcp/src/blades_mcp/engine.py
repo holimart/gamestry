@@ -1538,6 +1538,9 @@ class Engine:
         # once per downtime; with an entanglement pending it is applied when that is rolled (as before)
         if not entanglement and self.state.get("crew") and self.auto_on("auto_passive_heat"):
             out["passive_heat"] = self.apply_passive_heat()
+        if self.cfg.get("xp_at_downtime"):  # round 16: table house rule
+            out["xp_now"] = ("House rule: XP at each downtime. Award the session XP triggers for the stretch since "
+                             "the last award now (advance session_end ... --dry-run first); the player picks tracks.")
         return out
 
     def _note_manual_upkeep(self, coin: int, reason: str) -> None:
@@ -1750,6 +1753,14 @@ class Engine:
             self.begin_downtime(entanglement=False, upkeep=False)
             self.announce("Downtime opened automatically (no entanglement, no upkeep) for this activity.")
         dt = self.state["downtime"]
+        if activity == "train" and self.cfg["train_same_track_once_per_downtime"] and not self.override:
+            done = (dt["actions"].get(ch["id"]) or {}).get("trained") or []
+            if track in done:  # round 16: a hard rule (not a soft warning); override=true with a reason still applies
+                raise RuleError(
+                    f"{ch['name']} already trained {track} this downtime: by the book a track is trained once per "
+                    f"downtime. Offer another track ({', '.join(t for t in self.cfg['xp_track'] if t not in done)}) or "
+                    "another activity. (A table house rule can allow it: configure --house "
+                    "train_same_track_once_per_downtime=false.)", rule="train")
         if dt["entanglement_pending"] and self.cfg["entanglement_before_downtime"]:
             self.check(False, "The entanglement is rolled before downtime activities (still pending).", "entanglement")
         if not dt["entanglement_pending"] and not dt.get("passive_heat_applied") and self.state.get("crew") \
@@ -1821,8 +1832,6 @@ class Engine:
                        overindulge=over, manual=roll["manual"])
 
         elif activity == "train":
-            if self.cfg["train_same_track_once_per_downtime"]:
-                self.check(track not in slot["trained"], f"{ch['name']} already trained {track} this downtime.", "train")
             n = 1 + sum(1 for up, tr in self.crews["training_upgrades"].items()
                         if tr == track and up in crew.get("upgrades", []))
             res["xp"] = self.mark_xp(ch, track, n, "train")
@@ -2454,7 +2463,7 @@ class Engine:
             for p in ch.get("pending", []):
                 if p["type"] in ("trauma", "overindulge"):
                     out.append(("pending", f"{ch['name']}: pending {p['type']} choice (advance choose {ch['id']} <choice>)"))
-        if st["phase"] != "free_play":
+        if st["phase"] != "free_play" and not (st["phase"] == "downtime" and self.cfg.get("xp_at_downtime")):
             out.append(("phase", f"phase is still {st['phase']}: " + ("downtime end" if st["phase"] == "downtime" else
                                                                       "score payoff / abort") + " first"))
         hints = (st.get("session") or {}).get("crew_xp_hints") or {}

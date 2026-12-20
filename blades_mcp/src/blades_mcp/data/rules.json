@@ -103,8 +103,10 @@
   ],
   "downtime_coin_bonus": "dice",
   "_downtime_coin_note": "Table house rule: each coin spent on a downtime roll gives +1d (RAW: +1 result level after the roll).",
-  "train_same_track_once_per_downtime": false,
-  "_train_note": "RAW forbids training the same XP track twice in one downtime; the table trained Resolve x2 (log 20). Set true for RAW.",
+  "train_same_track_once_per_downtime": true,
+  "_train_note": "RAW (default): a PC trains a given XP track once per downtime (s4: Ash trained playbook 3x in one downtime). House rule per table: configure --house train_same_track_once_per_downtime=false.",
+  "xp_at_downtime": false,
+  "_xp_at_downtime_note": "RAW (default): session XP triggers are awarded at the end of a session. House rule (this table likes XP at each downtime): configure --house xp_at_downtime=true; then advance session_end works during downtime and downtime start reminds the GM to award it.",
   "downtime_ticks": {
     "1-3": 1,
     "4-5": 2,

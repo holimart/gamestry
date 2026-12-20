@@ -15,6 +15,7 @@ handoff *args:
 #   just dossier "Mother Kestrel"    what canon says about an NPC, every line cites ids
 #   just narr show s1.t313 --before 2 --after 1
 #   just retcon "<wrong>" "<right>" [--ref id]      just ledger [add|settle ...]
+#   just prep "<subject>" [--kind npc]   just secret add|list|reveal ...   just secrets (OOC peek)
 #   just check-draft "<draft>"       just ideate "<situation>"      just audit-session [N]
 #   just capture [--dry-run]         just narr bootstrap <sources...>   (migration)
 
@@ -37,6 +38,18 @@ retcon *args:
 # open business: just ledger | ledger add "<text>" --who X --kind offer --ref id | ledger settle L3 "<how>"
 ledger *args:
     @"{{extras_bin}}" ledger "$@"
+
+# hidden truths (GM-only): just prep "<subject>" [--kind npc|faction|place|mystery|job|scene]
+prep *args:
+    @"{{extras_bin}}" prep "$@"
+
+# just secret add "<subject>" "want: ..." "secret: ..." [--kind npc] | secret [list] | secret reveal H3 "<how>"
+secret *args:
+    @"{{extras_bin}}" secret "$@"
+
+# OOC, for the player after the campaign: every hidden truth (spoilers)
+secrets *args:
+    @"{{extras_bin}}" secrets "$@"
 
 # check a draft reply against canon before sending: just check-draft "<draft>"
 check-draft *args:

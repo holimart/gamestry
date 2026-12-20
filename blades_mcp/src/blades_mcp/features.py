@@ -81,9 +81,36 @@ FLAGS: dict[str, tuple[Any, str, Any]] = {
                                    "(block) | allowed with a note (warn) | off", ("block", "warn", "off")),
     "gm_voices_pcs": (True, "the GM may give the PCs short lines and small actions to tell a whole scene (off = the "
                             "GM never voices or moves a PC; the stop hook blocks quoted PC speech)", bool),
+    # round 16: world layers (lore answers carry far facts; hidden truths; praise check)
+    "far_facts": (True, "lore who/search/scene/related (and dossier) end with a GM-only block of far, unconnected facts, "
+                        "a faction agenda and one tactic (env BLADES_FAR_FACTS=0 turns it off everywhere)", bool),
+    "praise_check": (True, "a GM reply that praises or confirms a player's guess ('You're right', 'Good idea') gets a "
+                           "GM-only note on the next turn", bool),
     "verbosity": ("terse", "convenience preset: terse | full (sets maxes, next_options, diff, detail)", ("terse", "full")),
 }
 DEFAULTS = {k: v[0] for k, v in FLAGS.items()}
+
+# round 16: table house rules = rules.json values a campaign overrides (stored in state.config, the rules layer).
+# key -> one-line description (the default is in rules.json; by the book unless the note there says otherwise)
+HOUSE_RULES: dict[str, str] = {
+    "train_same_track_once_per_downtime": "true = by the book: a PC trains a given XP track once per downtime "
+                                          "(false = house rule: the same track may be trained again)",
+    "xp_at_downtime": "false = by the book: XP triggers are awarded at session end; true = house rule: award them at "
+                      "each downtime (advance session_end works during downtime, and downtime start reminds you)",
+}
+
+
+def coerce_house(key: str, value: Any) -> Any:
+    if key not in HOUSE_RULES:
+        raise RuleError(f"unknown house rule '{key}'. House rules: {', '.join(HOUSE_RULES)}.", rule="input")
+    if isinstance(value, bool):
+        return value
+    v = str(value).strip().lower()
+    if v in ("1", "true", "yes", "on", "raw", "book"):
+        return True
+    if v in ("0", "false", "no", "off", "house"):
+        return False
+    raise RuleError(f"house rule {key} is true or false (got {value!r}).", rule="input")
 
 VERBOSITY = {
     "terse": {"verbosity": "terse", "reminders_max": 3, "hooks_max": 2, "next_options": "phase_change",

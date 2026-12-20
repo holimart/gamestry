@@ -17,7 +17,7 @@ columns for queries). Reading a path back gives the same bytes in both backends,
 A Space is one campaign in one backend: `get_storage(root).campaign(name)`, or `space_for_dir(<campaign dir>)` for code
 that only knows a campaign directory. On top of the path primitives the Space has typed helpers for every kind of
 campaign data (state, event log, snapshots, journal, recent, hook state, narration + HEAD, FTS index, ledger,
-lore, media index, player turns, game sessions).
+lore, media index, player turns, game sessions, GM-only hidden truths).
 
 Scratch files (locks, the async canon-check markers, LLM caches) are not campaign data: they stay files under the
 campaign dir in both backends. Media bytes go through Space.media_put / media_ingest / media_file (not the text path
@@ -54,6 +54,7 @@ ROUTES: list[tuple[re.Pattern, str, str]] = [(re.compile(rx + r"\Z"), t, s) for 
     (r"narration/HEAD", "narration_head", DOC),
     (r"narration/checks\.jsonl", "canon_check", LINES),
     (r"canon/ledger\.jsonl", "ledger", LINES),
+    (r"canon/secrets\.jsonl", "gm_secret", LINES),
     (r"media/index\.jsonl", "media", LINES),
     (r"lore/facts\.jsonl", "lore_fact", LINES),
     (r"lore/pending\.jsonl", "lore_pending", LINES),
@@ -71,6 +72,7 @@ EXTRA_COLS: dict[str, list[tuple[str, str]]] = {
                   ("game_session_id", "integer references game_session(id) on delete set null")],
     "canon_check": [("ref", "text")],
     "ledger": [("lid", "text"), ("op", "text"), ("kind", "text")],
+    "gm_secret": [("sid", "text"), ("op", "text"), ("subject", "text")],
     "media": [("ts", "text"), ("ref", "text"), ("job_id", "text"), ("kind", "text"), ("status", "text"),
               ("file", "text"), ("sha256", "text"), ("prompt", "text"), ("caption", "text"), ("model", "text"),
               ("seed", "text"), ("scene", "text")],
