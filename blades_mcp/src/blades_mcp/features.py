@@ -97,12 +97,24 @@ HOUSE_RULES: dict[str, str] = {
                                           "(false = house rule: the same track may be trained again)",
     "xp_at_downtime": "false = by the book: XP triggers are awarded at session end; true = house rule: award them at "
                       "each downtime (advance session_end works during downtime, and downtime start reminds you)",
+    "xp_downtime_cap": "with xp_at_downtime: the most XP one trigger gives at a downtime award (1 = scaled: about two "
+                       "downtimes per evening ~ one book session; 2 = no scaling)",
 }
+HOUSE_INT = {"xp_downtime_cap": (1, 2)}
 
 
 def coerce_house(key: str, value: Any) -> Any:
     if key not in HOUSE_RULES:
         raise RuleError(f"unknown house rule '{key}'. House rules: {', '.join(HOUSE_RULES)}.", rule="input")
+    if key in HOUSE_INT:
+        lo, hi = HOUSE_INT[key]
+        try:
+            n = int(str(value).strip())
+        except ValueError:
+            n = None
+        if n is None or not lo <= n <= hi:
+            raise RuleError(f"house rule {key} is a number {lo}-{hi} (got {value!r}).", rule="input")
+        return n
     if isinstance(value, bool):
         return value
     v = str(value).strip().lower()

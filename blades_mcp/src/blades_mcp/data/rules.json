@@ -106,6 +106,8 @@
   "train_same_track_once_per_downtime": true,
   "_train_note": "RAW (default): a PC trains a given XP track once per downtime (s4: Ash trained playbook 3x in one downtime). House rule per table: configure --house train_same_track_once_per_downtime=false.",
   "xp_at_downtime": false,
+  "xp_downtime_cap": 1,
+  "_xp_downtime_cap_note": "House rule scaling for xp_at_downtime: each trigger gives at most this much XP per downtime award (a book session gives 1-2 per trigger; a table with ~2 downtimes an evening gets about the same total with 1).",
   "_xp_at_downtime_note": "RAW (default): session XP triggers are awarded at the end of a session. House rule (this table likes XP at each downtime): configure --house xp_at_downtime=true; then advance session_end works during downtime and downtime start reminds the GM to award it.",
   "downtime_ticks": {
     "1-3": 1,

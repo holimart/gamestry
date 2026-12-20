@@ -2597,6 +2597,12 @@ class Engine:
                 out.append((name, key))
         return out
 
+    def _downtime_xp_cap(self) -> int | None:
+        """The per-trigger XP cap when XP is awarded at a downtime (house rule xp_at_downtime), else None."""
+        if not (self.cfg.get("xp_at_downtime") and self.state.get("phase") == "downtime"):
+            return None
+        return int(self.cfg.get("xp_downtime_cap", 1))
+
     def session_end(self, characters: dict | None = None, crew: dict | int | None = None, reason: str = "",
                     force: bool = False, journal_blockers: Sequence[str] = (), session_text: str = "",
                     unsaved_names: Sequence[str] = (), waive: Sequence[str] = (), dry_run: bool = False) -> dict:
@@ -2688,6 +2694,21 @@ class Engine:
             xp_issues += self._check_attribute_xp(ch, plain_attr)
             plans.append((ch, per_track))
             awarded[ch["id"]] = per_track
+        cap = self._downtime_xp_cap()
+        if cap is not None and not force:
+            over = []
+            for cid, trig in (characters or {}).items():
+                for tr, v in (trig.items() if isinstance(trig, dict) else []):
+                    base = str(tr).split("@")[0].strip().lower()
+                    if base in ("track", "why", "note", "xp", "n", "amount", "total", *self.cfg["xp_track"]):
+                        continue
+                    n = v.get("n", v.get("xp", 1)) if isinstance(v, dict) else v
+                    if _int(n, f"xp {tr}") > cap:
+                        over.append(f"{cid}: {tr}={n}")
+            over += [f"crew: {k}={v}" for k, v in (crew.items() if isinstance(crew, dict) else []) if _int(v, k) > cap]
+            if over:
+                raise RuleError(f"House rule xp_downtime_cap={cap}: XP is awarded at each downtime, so each trigger "
+                                f"gives at most {cap} here ({'; '.join(over)}). Lower them, or force=true.", rule="xp")
         if self.session_closed_already() and not force:
             raise RuleError(f"Session {self.state['session'].get('n', 1) - 1} was already closed and nothing happened since. "
                             "Closing again would award XP twice: pass force=true (CLI --force) if you really mean it.",
