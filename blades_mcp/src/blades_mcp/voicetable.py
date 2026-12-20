@@ -270,6 +270,11 @@ def plan(args, environ: dict | None = None, probe: bool = True) -> dict:
         # the table talks freely: speech is collected as a draft and sent only on "Send now"; talk while the GM works queues
         "FLOW_SEND_MODE": env0.get("VOICE_TABLE_SEND_MODE", "manual"), "FLOW_INTERRUPT": "queue",
         "TTS_LOOKAHEAD": "50",  # synthesise whole replies ahead: XTTS goes idle while the reply plays, pictures render
+        # speech text cleanup in avis (avis/speechtext.py): blades_mcp/voice/speech/blades.json extends advisory's
+        # default profile; dice lines, n/9 stress, arrows and recaps are said short. Empty = advisory's local cleanup.
+        "TTS_TEXT_PROFILE": env0.get("VOICE_TABLE_TEXT_PROFILE", "blades"),
+        "TTS_TEXT_PROFILE_DIRS": str(VOICE / "speech"),
+        "TTS_TABLES": env0.get("VOICE_TABLE_TABLES", "first_cell"),  # the burger menu changes it live (tts.tables)
         "UI_VOICE_MODES": "onoff",  # speech Off / On only: the advisory mode presets would override the settings above
         "OPENCODE_BIN": oc,
     }

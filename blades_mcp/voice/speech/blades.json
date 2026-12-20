@@ -1,0 +1,211 @@
+{
+ "name": "blades",
+ "extends": "advisory",
+ "description": "gamestry voice table (Blades in the Dark): dice lines, stress and clock fractions, arrows and dice counts said the short natural way; recaps and status tables left on screen. The GM writes the mechanics as usual; only the ear version changes. Edit and test: python -m avis.speechtext -p blades --dir blades_mcp/voice/speech <file.md>",
+ "options": {
+  "tables": "first_cell",
+  "transforms": {
+   "paths": false,
+   "identifiers": false,
+   "flags": false
+  }
+ },
+ "rules": {
+  "block": [
+   {
+    "id": "blades.recap",
+    "section": {
+     "start": "^\\s*\\*\\*(?:What you(?:'re| now| just)? (?:know|hold|holding|learned|learn|walked out with|have)|Where everyone is|Where things stand)\\b[^*\\n]*:\\*\\*\\s*$",
+     "flags": "i",
+     "say": "{@details_on_screen}"
+    }
+   },
+   {
+    "id": "blades.status-table",
+    "table": {
+     "match": "^\\|\\s*(?:🕐\\s*)?\\**\\s*(?:coin|rep|heat|crew|crew xp|wanted)\\b\\**\\s*\\|",
+     "flags": "im",
+     "mode": "on_screen",
+     "say": "{@details_on_screen}"
+    }
+   }
+  ],
+  "inline": [
+   {
+    "id": "blades.clock",
+    "flags": "m",
+    "match": "^\\s*🕐\\s*\\**\\s*(?:Finish\\s+)?(?P<name>[^:\\n*]+?)\\**\\s*:\\s*\\**\\s*(?P<a>\\d+)\\s*/\\s*(?P<b>\\d+)\\**\\.?",
+    "say": "{name}: {a|num} of {b|num}."
+   },
+   {
+    "id": "blades.roll-indulge",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*(?P<who>[^·\\n\\[]+?)\\s*·\\s*Indulge\\b[^\\[\\n]*\\[[^\\]\\n]*\\]\\s*→\\s*(?P<n>\\d+)[^\\n]*$",
+    "say": "{who} indulges: {n|num}."
+   },
+   {
+    "id": "blades.roll-action",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*(?P<who>[^·\\n\\[]+?)\\s*·\\s*(?P<act>[^\\[\\n]+?)\\s+(?P<n>\\d+)d\\b[^\\[\\n]*\\[[^\\]\\n]*\\]\\s*→\\s*(?P<top>\\d+)\\s*(?P<res>[^\\n]*?)\\s*$",
+    "say": "{who}, {act}, {n|num} {n|pl:die:dice}: {top|num}, {res}."
+   },
+   {
+    "id": "blades.roll-resist",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*(?P<who>[^\\n\\[]+?)\\s+resists\\s+with\\s+(?P<attr>[^\\[\\n]+?)\\s*(?:\\d+d\\s*)?\\[[^\\]\\n]*\\]\\s*→\\s*(?P<s>-?\\d+)\\s*stress\\b(?P<rest>[^\\n]*)$",
+    "say": "{who} resists with {attr}: {s|num} stress{rest}."
+   },
+   {
+    "id": "blades.roll-engagement",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*Engagement\\b[^\\[\\n]*\\[[^\\]\\n]*\\]\\s*→\\s*(?P<r>[^\\n]+?)\\s*$",
+    "say": "Engagement: {r}."
+   },
+   {
+    "id": "blades.roll-entanglement",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*Entanglement\\b[^\\[\\n]*\\[[^\\]\\n]*\\]\\s*→\\s*\\d+\\s*(?:·\\s*)?(?P<r>[^\\n]*?)\\s*$",
+    "say": "Entanglement: {r}."
+   },
+   {
+    "id": "blades.roll-fortune",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*Fortune\\b[^\\[\\n]*\\[[^\\]\\n]*\\]\\s*→\\s*(?P<n>\\d+)\\s*(?P<r>[^\\n]*?)\\s*$",
+    "say": "Fortune: {n|num}, {r}."
+   },
+   {
+    "id": "blades.roll-other",
+    "flags": "m",
+    "match": "^\\s*🎲\\s*(?P<who>[^·\\n\\[]+?)\\s*·\\s*(?P<act>[^\\[\\n]+?)\\s*(?:\\(\\s*[^)\\n]*\\)\\s*)?\\[[^\\]\\n]*\\]\\s*→\\s*(?P<n>\\d+)\\s*(?P<res>[^\\n]*?)\\s*$",
+    "say": "{who}, {act}: {n|num}, {res}."
+   },
+   {
+    "id": "blades.roll-leftover",
+    "match": "🎲|\\[\\d+(?:\\s*,\\s*\\d+)*\\]",
+    "say": ""
+   },
+   {
+    "id": "blades.position-effect",
+    "flags": "i",
+    "match": "\\b(controlled|risky|desperate)\\s*/\\s*(zero|limited|standard|great|extreme)\\b",
+    "say": "{1}, {2} effect"
+   },
+   {
+    "id": "blades.stress-of-9",
+    "flags": "i",
+    "match": "\\b(stress)(\\s*:?\\s*)\\**\\s*(\\d+)\\s*/\\s*9\\b\\**",
+    "say": "{1} {3|num}"
+   },
+   {
+    "id": "blades.of-9-stress",
+    "flags": "i",
+    "match": "\\**\\b(\\d+)\\s*/\\s*9\\b\\**(\\s*stress)",
+    "say": "{1|num}{2}"
+   },
+   {
+    "id": "blades.at-of-9",
+    "match": "\\b(at\\s+)\\**(\\d+)\\s*/\\s*9\\b\\**",
+    "say": "{1}{2|num} stress"
+   },
+   {
+    "id": "blades.track-full",
+    "match": "\\**\\b(\\d+)\\s*/\\s*\\1\\b\\**",
+    "say": "full"
+   },
+   {
+    "id": "blades.fraction",
+    "match": "\\b(\\d+)\\s*/\\s*(\\d+)\\b",
+    "say": "{1|num} of {2|num}"
+   },
+   {
+    "id": "blades.arrow-numbers",
+    "match": "\\**(-?\\d+)\\**\\s*→\\s*\\**(-?\\d+)\\b\\**",
+    "say": "{1|num}, now {2|num}"
+   },
+   {
+    "id": "blades.arrow",
+    "match": "\\s*→\\s*",
+    "say": ", now "
+   },
+   {
+    "id": "blades.range",
+    "match": "\\b(\\d{1,2})\\s*[–-]\\s*(\\d{1,2})\\b",
+    "say": "{1|num} to {2|num}"
+   },
+   {
+    "id": "blades.plus-dice",
+    "match": "\\+\\s*(\\d)d\\b",
+    "say": "plus {1|num} {1|pl:die:dice}"
+   },
+   {
+    "id": "blades.dice",
+    "match": "\\b(\\d)d\\b",
+    "say": "{1|num} {1|pl:die:dice}"
+   },
+   {
+    "id": "blades.minus",
+    "match": "[−–-]\\s*(\\d+)\\b(?=\\s*(?:stress|heat|coin|rep|xp|\\.|,|\\)|$))",
+    "say": "minus {1|num}",
+    "flags": "im"
+   },
+   {
+    "id": "blades.plus",
+    "match": "(?<![\\w+])\\+\\s*(\\d+)\\b",
+    "say": "plus {1|num}"
+   },
+   {
+    "id": "blades.sum",
+    "match": "(\\d)\\s*\\+\\s*(\\d)",
+    "say": "{1} plus {2}"
+   },
+   {
+    "id": "blades.equals",
+    "match": "\\s=\\s",
+    "say": " makes "
+   },
+   {
+    "id": "blades.percent",
+    "match": "(\\d)\\s*%",
+    "say": "{1} percent"
+   },
+   {
+    "id": "blades.dot-separator",
+    "match": "\\s*·\\s*",
+    "say": ", "
+   },
+   {
+    "id": "blades.eg",
+    "flags": "i",
+    "match": "\\be\\.g\\.",
+    "say": "for example"
+   },
+   {
+    "id": "blades.lt",
+    "match": "\\bLt\\.\\s",
+    "say": "Lieutenant "
+   },
+   {
+    "id": "blades.dr",
+    "match": "\\bDr\\.\\s",
+    "say": "Doctor "
+   }
+  ],
+  "plain": [
+   {
+    "id": "blades.emoji",
+    "match": "[\\U0001F000-\\U0001FAFF☀-➿⬀-⯿️‍♪]",
+    "say": ""
+   },
+   {
+    "id": "blades.word-slash",
+    "match": "(?<=[A-Za-z)])\\s*/\\s*(?=[A-Za-z(])",
+    "say": " or "
+   },
+   {
+    "id": "blades.dash-cell",
+    "match": "(^|[,:]\\s*)[—–-](?=\\s*(?:[,.]|$))",
+    "say": "{1}"
+   }
+  ]
+ }
+}
