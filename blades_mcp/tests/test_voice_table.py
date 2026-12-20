@@ -524,6 +524,9 @@ def test_launcher_plan_env_and_dry_run_hides_the_key(camp, tmp_path):
     assert ea["ADVISORY_TURN_WEBHOOK_TOKEN"] == es["ADVISORY_TURN_WEBHOOK_TOKEN"]
     assert ea["ADVISORY_SERVICE_TOKEN"] == es["ADVISORY_SERVICE_TOKEN"] and len(es["ADVISORY_SERVICE_TOKEN"]) >= 16
     assert ea["TTS_ENGINE"] == "piper"  # no avis facade probed
+    assert ea["TTS_TEXT_PROFILE"] == "blades" and ea["TTS_TABLES"] == "first_cell"  # avis speech text profile
+    assert Path(ea["TTS_TEXT_PROFILE_DIRS"], "blades.json").is_file()
+    assert vt.plan(_args(), {**env, "VOICE_TABLE_TEXT_PROFILE": ""}, probe=False)["env_advisory"]["TTS_TEXT_PROFILE"] == ""
     assert "ADVISORY_MODELS" not in ea and ea["DOTENV_CONFIG_PATH"].endswith("empty.env")
     assert p["overlay_json"]["mcp"]["blades"]["url"] == "http://127.0.0.1:8771/mcp"
     assert es["BLADES_AUTO_MUSIC"] == "1"  # score / downtime starts cue music at the voice table
