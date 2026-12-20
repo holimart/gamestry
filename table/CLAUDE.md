@@ -132,6 +132,8 @@ Short beats, NPCs with their own voice and price, the dice in the open, and the 
   downtime. A table may set house rules (`just configure --house xp_at_downtime=true` or
   `train_same_track_once_per_downtime=false`; the brief lists them). With `xp_at_downtime`, award the triggers at
   each downtime (`just advance session_end ... --dry-run` first); the player picks the tracks.
+  Scaled: each trigger gives at most `xp_downtime_cap` XP (default 1) per downtime award, so two downtimes an
+  evening add up to about one book session.
 
 The player may watch a live dashboard (`just dashboard`, http://127.0.0.1:8777) that shows stress, harm, clocks,
 pending choices, the event feed and the story. With the `dashboard` preset (`just configure --preset dashboard`)
